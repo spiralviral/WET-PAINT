@@ -134,3 +134,25 @@ test('being downed resolves through the existing Aoife/Biscuit rescue choices', 
   assert.equal(rescued.currentNodeId, 'ch2_refuge');
   assert.equal(rescued.trust.biscuit, downed.trust.biscuit + 1);
 });
+
+test('two, three and rotating party modes preserve their active roster and Latch exit rules', () => {
+  const cases = [
+    { mode: 'two' as const, party: ['kale', 'philo'], latchCanOpen: false },
+    { mode: 'three' as const, party: ['kale', 'philo', 'latch'], latchCanOpen: true },
+    { mode: 'rotating' as const, party: ['latch', 'biscuit'], latchCanOpen: true },
+  ];
+
+  for (const [index, entry] of cases.entries()) {
+    const base = createNewGame(`DRAIN-PARTY-${index}`, entry.mode, entry.party);
+    const started = startDrainRescueEncounter(base);
+    assert.equal(started.partyMode, entry.mode);
+    assert.deepEqual(started.party, entry.party);
+    const placed = {
+      ...started,
+      drainRescue: { ...started.drainRescue!, miloX: 2, miloY: 4 },
+    };
+    const grate = drainUseAction(placed, 'latch_back_grate');
+    assert.equal(grate.drainRescue?.backGrateOpen, entry.latchCanOpen);
+    assert.deepEqual(grate.rng, base.rng);
+  }
+});
