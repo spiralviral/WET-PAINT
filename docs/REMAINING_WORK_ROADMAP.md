@@ -2,7 +2,7 @@
 
 **Baseline:** `main` at the start of the current PR  
 **Working branch:** `work/ch2-5-completion`  
-**Status:** Phase 0 world canon and provisional two-part cast names are committed on this branch. Gameplay phases 1–7 are planned, not implemented.  
+**Status:** Phase 0 canon is committed. Phase 2 artwork/browser verification is in final CI. Phase 3's dedicated rising-tide encounter is integrated on the working branch; automated acceptance is pending.  
 **Delivery rule:** Complete phases in order. Each phase ends with a reviewable commit and evidence. Do not merge or release before Phase 8 sign-off.
 
 ## Project operating contract
@@ -199,18 +199,18 @@ Six scene modules, art-ID mapping, accessibility labels and visual comparison sh
 
 ### Encounter model
 
-Create a distinct encounter identity and configuration using reusable grid primitives. State must separately represent player/companion positions, pursuer positions and awareness, sluice/grate, culvert, stairs, traversable/blocked tiles, waterline, resident objectives, per-resident penalty flags, telegraphed enemy intents and story return node.
+Create a distinct encounter identity and configuration using reusable grid primitives. State separately represents Milo, pursuers, sluice/grate, culvert, stairs, waterline, three resident objectives, per-resident penalty flags, telegraphed enemy intents and story return node. Open the sluice with one action, then require a separate rescue action for each resident.
 
 ### Implementation sequence
 
 1. Define a drain-specific map, terrain and spawn points; do not mutate Koru gallery map.
 2. Place Milo, available companions, pursuers, sluice/grate, exit stairs and three rescue objectives.
-3. Implement tide clock as a deterministic encounter-turn counter. Advance exactly once after every two completed player turns and expose waterline in UI.
+3. Implement tide clock as a deterministic encounter-turn counter. Advance exactly once after every two completed player turns and expose waterline in UI. The one-use dry plank delays the next surge by exactly one completed turn.
 4. Define movement/occupancy constraints for flooded tiles and carried residents. Avoid impossible states where carrier cannot reach exit.
-5. Add interactions to approach, assist, carry and evacuate each resident.
+5. Add an action to open the sluice, then one individual rescue action for each resident. Retain independent trapped/following/saved/lost states.
 6. Apply exactly one −2 Witnesses consequence when a resident is lost. Make penalty idempotent and save-safe.
 7. Set completion rule around evacuated residents and safe escape, not simply eliminating every enemy.
-8. Preserve the Bible's plank/culvert clever-escape route as a meaningful non-grid resolution. Account for resident states explicitly.
+8. Preserve the Bible's plank/culvert clever-escape route as a one-use in-encounter delay and Latch's back grate as a party-dependent alternate exit. The authored safe-plank and rush story choices remain available.
 9. Consume Phase 1's selected chase origin and resident set in map framing and objective configuration.
 10. Give pursuers distinct encounter roles and eligible intents: pursue Milo, intercept the rescue stairs, suppress the sluice lane or threaten a resident. Show the pending intent before the enemy acts; persist it across save/reload.
 11. Return to correct Chapter 2 node with companion status, resident outcomes and Witness total intact.
@@ -228,7 +228,13 @@ Create a distinct encounter identity and configuration using reusable grid primi
 
 ### Phase output
 
-Dedicated drain encounter, objective state, UI feedback, test matrix and playthroughs for 3/3, partial and 0/3 rescue.
+Dedicated drain engine, individual resident objectives, deterministic tide, telegraphed pursuers, companion orders, conditional Latch exit, save migration and automated rules tests. CI acceptance pending.
+
+---
+
+### Phase 3 implementation note
+
+See `docs/PHASE_3_DRAIN_RESCUE.md`. Implementation is separated into `drainRescueEngine.ts`, `drainRescueTactics.ts`, `drainRescueCompanions.ts`, `DrainRescueView.tsx` and `types/drainRescue.ts`; automated tests cover tide, per-resident rescue, Witness penalties, companion support, alternate exits, intent updates and save/reload.
 
 ---
 

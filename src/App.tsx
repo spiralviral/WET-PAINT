@@ -66,6 +66,15 @@ import {
   startCardDuelEncounter,
   startGridGalleryEncounter,
 } from './game/extraCombatEngine';
+import {
+  drainAttackPursuer,
+  drainEndTurn,
+  drainMoveMilo,
+  drainResolveRescue,
+  drainUseAction,
+  startDrainRescueEncounter,
+} from './game/drainRescueEngine';
+import { drainGiveOrder } from './game/drainRescueCompanions';
 import type { CanvasId } from './data/canvases';
 import type { CityLocationId } from './data/cityTime';
 import type { RelicId } from './data/relics';
@@ -444,7 +453,11 @@ export default function App() {
         if (!prev) return prev;
         const prevScars = prev.scars.length;
         const next = applyStoryChoice(prev, choice);
-        if (choice.id === 'ch2_start_grid_fight' || choice.id === 'ch4_start_grid_brant') {
+        if (choice.id === 'ch2_start_grid_fight') {
+          sound.dice();
+          return startDrainRescueEncounter(next);
+        }
+        if (choice.id === 'ch4_start_grid_brant') {
           sound.dice();
           return startGridGalleryEncounter(next);
         }
@@ -549,7 +562,7 @@ export default function App() {
 
   const handleUniversalRescue = useCallback((choiceId: string) => {
     sound.success();
-    setGame((prev) => (prev ? resolveUniversalRescue(prev, choiceId) : prev));
+    setGame((prev) => (prev ? (prev.drainRescue ? drainResolveRescue(prev, choiceId) : resolveUniversalRescue(prev, choiceId)) : prev));
   }, []);
 
   const handleMenuOrder = useCallback((companionId: CompanionId, orderId: string) => {
@@ -568,7 +581,7 @@ export default function App() {
     sound.footsteps(2, 'bar');
     setGame((prev) => {
       if (!prev) return prev;
-      const next = gridMoveMilo(prev, x, y);
+      const next = prev.drainRescue ? drainMoveMilo(prev, x, y) : gridMoveMilo(prev, x, y);
       if (next.screen === 'SUMMARY') sound.success();
       return next;
     });
@@ -578,7 +591,7 @@ export default function App() {
     sound.hit();
     setGame((prev) => {
       if (!prev) return prev;
-      const next = gridAttackEnemy(prev, enemyId);
+      const next = prev.drainRescue ? drainAttackPursuer(prev, enemyId) : gridAttackEnemy(prev, enemyId);
       if (next.screen === 'SUMMARY') sound.success();
       return next;
     });
@@ -588,7 +601,7 @@ export default function App() {
     sound.click();
     setGame((prev) => {
       if (!prev) return prev;
-      const next = gridUseScenery(prev, trickId);
+      const next = prev.drainRescue ? drainUseAction(prev, trickId) : gridUseScenery(prev, trickId);
       if (next.screen === 'SUMMARY') sound.success();
       return next;
     });
@@ -599,7 +612,7 @@ export default function App() {
     setGame((prev) => {
       if (!prev) return prev;
       const prevScars = prev.scars.length;
-      const next = gridGiveOrder(prev, companionId, orderId);
+      const next = prev.drainRescue ? drainGiveOrder(prev, companionId, orderId) : gridGiveOrder(prev, companionId, orderId);
       if (next.scars.length > prevScars) sound.scar();
       else if (next.screen === 'SUMMARY') sound.success();
       return next;
@@ -611,7 +624,7 @@ export default function App() {
     setGame((prev) => {
       if (!prev) return prev;
       const prevScars = prev.scars.length;
-      const next = gridEndTurn(prev);
+      const next = prev.drainRescue ? drainEndTurn(prev) : gridEndTurn(prev);
       if (next.scars.length > prevScars) sound.scar();
       else if (next.screen === 'SUMMARY') sound.success();
       return next;

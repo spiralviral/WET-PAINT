@@ -1,4 +1,4 @@
-name: Phase 2 artwork browser review
+name: WET-PAINT quality and Phase 2 artwork review
 
 on:
   push:
@@ -27,6 +27,9 @@ jobs:
 
       - name: Type-check
         run: npm run lint
+
+      - name: Automated game rules tests
+        run: npm test
 
       - name: Production build
         run: npm run build

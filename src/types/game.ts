@@ -1,3 +1,5 @@
+import type { DrainRescueState } from './drainRescue';
+
 export type ScreenId = 'TITLE' | 'NEW_GAME' | 'STORY' | 'COMBAT' | 'GRID_COMBAT' | 'CARD_DUEL' | 'SUMMARY';
 
 export type TraitKey = 'law' | 'good' | 'honesty' | 'mercy' | 'greed' | 'self';
@@ -450,6 +452,7 @@ export interface GameState {
   } | null;
   combat: CombatState | null;
   gridCombat?: GridCombatState | null;
+  drainRescue?: DrainRescueState | null;
   cardDuel?: CardDuelState | null;
   lastOutcome?: CombatOutcome | null;
   rollLog: RollLogEntry[];

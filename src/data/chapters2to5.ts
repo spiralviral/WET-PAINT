@@ -214,10 +214,10 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     choices: [
       {
         id: 'ch2_start_grid_fight',
-        label: 'Fight the drain chase on the 8×8 grid',
-        detail: 'Use cover, scenery, and companions, then return straight to the refuge.',
-        dangerNote: 'Real grid tactics encounter. Composure hits 0 → Scar roll.',
-        effectSummary: 'Starts 8×8 Grid combat → returns to refuge',
+        label: 'Open the sluice and run the rising-tide rescue',
+        detail: 'Pull the three residents through the grate, then reach the north stairs before the tide and Ndlovu’s men close the route.',
+        dangerNote: 'The tide rises one row every two turns. Each resident lost costs 2 Witnesses; Composure at 0 triggers a Scar and rescue scene.',
+        effectSummary: 'Dedicated underdrain rescue board · 3 residents · rising tide · telegraphed pursuers',
         effects: {
           flags: { story_return_node: 'ch2_refuge', is_test_encounter: false },
         },

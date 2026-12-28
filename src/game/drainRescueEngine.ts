@@ -58,6 +58,7 @@ export function startDrainRescueEncounter(input: GameState): GameState {
     sluiceOpen: false,
     plankBraced: false,
     backGrateOpen: false,
+    shieldActive: false,
     residents: [
       { id: 'left', label: 'Resident at the west post', x: 2, y: 3, status: 'trapped', witnessPenaltyApplied: false },
       { id: 'middle', label: 'Resident at the centre post', x: 3, y: 3, status: 'trapped', witnessPenaltyApplied: false },
@@ -73,6 +74,7 @@ export function startDrainRescueEncounter(input: GameState): GameState {
         hp: 4,
         maxHp: 4,
         defeated: false,
+        offBalance: false,
         intent: 'approach_milo',
         intentText: 'Sweeps the culvert and closes on Milo.',
       },
@@ -85,6 +87,7 @@ export function startDrainRescueEncounter(input: GameState): GameState {
         hp: 4,
         maxHp: 4,
         defeated: false,
+        offBalance: false,
         intent: 'take_stairs',
         intentText: 'Moves to block the north stairs.',
       },
@@ -97,6 +100,7 @@ export function startDrainRescueEncounter(input: GameState): GameState {
         hp: 3,
         maxHp: 3,
         defeated: false,
+        offBalance: false,
         intent: 'approach_resident',
         intentText: 'Moves to cut off the nearest trapped resident.',
       },
@@ -251,7 +255,7 @@ export function drainMoveMilo(input: GameState, x: number, y: number): GameState
   if (distance(drain.miloX, drain.miloY, x, y) < 1 || distance(drain.miloX, drain.miloY, x, y) > 3) return input;
   if (isBlockedTile(drain, x, y)) return input;
 
-  const nextDrain = { ...drain, miloX: x, miloY: y, hasMoved: true };
+  const nextDrain = withPlannedIntents({ ...drain, miloX: x, miloY: y, hasMoved: true });
   let state = setDrain(input, nextDrain);
   state = pushLog(state, 'milo', `Milo moves to (${x + 1}, ${y + 1}).`);
   if (isMainExit(x, y) || (drain.backGrateOpen && isBackExit(x, y))) {
@@ -264,21 +268,29 @@ export function drainUseAction(input: GameState, actionId: string): GameState {
   const drain = input.drainRescue;
   if (!drain || drain.turn !== 'player' || drain.hasActed) return input;
 
-  if (actionId === 'rescue_residents') {
-    if (distance(drain.miloX, drain.miloY, RESCUE_GATE.x, RESCUE_GATE.y) > 1) return input;
-    const trapped = drain.residents.filter((r) => r.status === 'trapped');
-    if (trapped.length === 0) return input;
+  if (actionId === 'open_sluice') {
+    if (drain.sluiceOpen || distance(drain.miloX, drain.miloY, RESCUE_GATE.x, RESCUE_GATE.y) > 1) return input;
+    if (!drain.residents.some((r) => r.status === 'trapped')) return input;
+    const state = setDrain(input, { ...drain, sluiceOpen: true, hasActed: true });
+    return pushLog(state, 'milo', 'Milo shoulders the rusted release bar. The sluice lifts; each resident must still be pulled through separately.');
+  }
+
+  if (actionId.startsWith('rescue_resident:')) {
+    if (!drain.sluiceOpen) return input;
+    const targetId = actionId.slice('rescue_resident:'.length) as DrainResidentId;
+    const resident = drain.residents.find((r) => r.id === targetId && r.status === 'trapped');
+    if (!resident || distance(drain.miloX, drain.miloY, resident.x, resident.y) > 1) return input;
     const residents = drain.residents.map((r) =>
-      r.status === 'trapped' ? { ...r, status: 'following' as const } : r
+      r.id === targetId ? { ...r, status: 'following' as const } : r
     );
-    let state = setDrain(input, { ...drain, sluiceOpen: true, residents, hasActed: true });
-    state = pushLog(state, 'milo', 'Milo shoulders the rusted release bar. The grate lifts; the three residents follow his lead.');
+    let state = setDrain(input, withPlannedIntents({ ...drain, residents, hasActed: true }));
+    state = pushLog(state, 'resident', `${resident.label} climbs through the opened sluice and follows Milo.`);
     return state;
   }
 
   if (actionId === 'bridge_plank') {
     if (drain.plankBraced || distance(drain.miloX, drain.miloY, PLANK_POINT.x, PLANK_POINT.y) > 1) return input;
-    const next = { ...drain, plankBraced: true, roundsUntilSurge: drain.roundsUntilSurge + 2, hasActed: true };
+    const next = { ...drain, plankBraced: true, roundsUntilSurge: drain.roundsUntilSurge + 1, hasActed: true };
     return pushLog(setDrain(input, next), 'scene', 'The dry mill plank braces the culvert. The next surge is delayed by one turn.');
   }
 
@@ -322,7 +334,7 @@ export function drainAttackPursuer(input: GameState, pursuerId: string): GameSta
     state = pushLog(state, 'milo', `Milo's strike glances off ${pursuer.label}.`);
   }
 
-  return setDrain(state, { ...state.drainRescue!, hasActed: true });
+  return setDrain(state, withPlannedIntents({ ...state.drainRescue!, hasActed: true }));
 }
 
 function approachMilo(input: GameState, pursuer: DrainPursuerState): GameState {
@@ -355,10 +367,19 @@ function approachResident(input: GameState, pursuer: DrainPursuerState, targetId
 function strikeMilo(input: GameState, pursuer: DrainPursuerState): GameState {
   const drain = input.drainRescue!;
   if (distance(pursuer.x, pursuer.y, drain.miloX, drain.miloY) > 1) return approachMilo(input, pursuer);
-  let state = input;
+  if (drain.shieldActive) {
+    const blocked = setDrain(input, { ...drain, shieldActive: false });
+    return pushLog(blocked, 'companion', `Companion cover blocks ${pursuer.label}'s strike.`);
+  }
+  const offBalance = pursuer.offBalance;
+  const cleared = setDrain(input, {
+    ...drain,
+    pursuers: drain.pursuers.map((p) => p.id === pursuer.id ? { ...p, offBalance: false } : p),
+  });
+  let state = cleared;
   const d20 = rollDie(state.rng, 20);
   state = { ...state, rng: d20.rng };
-  const target = 12;
+  const target = offBalance ? 14 : 12;
   const hit = d20.value >= target;
   state = recordDrainRoll(state, `${pursuer.label} attacks Milo`, d20.value, target, d20.value, hit ? 'Hit' : 'Missed');
   if (!hit) return pushLog(state, 'enemy', `${pursuer.label} swings wide.`);
@@ -412,6 +433,8 @@ export function drainEndTurn(input: GameState): GameState {
       }
     }
   }
+
+  if (state.drainRescue?.turn === 'rescue') return state;
 
   let drain = state.drainRescue!;
   let roundsUntilSurge = drain.roundsUntilSurge - 1;

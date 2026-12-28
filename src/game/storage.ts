@@ -130,6 +130,7 @@ export function loadFromSlot(slot: 1 | 2 | 3): GameState | null {
         ? loaded.currentNodeId
         : 'ch1_flat',
     gridCombat: loaded.gridCombat ?? null,
+    drainRescue: loaded.drainRescue ?? null,
     cardDuel: loaded.cardDuel ?? null,
     lastOutcome: loaded.lastOutcome ?? null,
     combat: loaded.combat ? { ...loaded.combat, busy: false } : null,

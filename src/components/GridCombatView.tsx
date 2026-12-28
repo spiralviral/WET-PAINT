@@ -11,6 +11,7 @@ import type { GameState } from '../types/game';
 import { AnimatedDie } from './AnimatedDie';
 import { CompanionOrderPanel } from './CompanionOrderPanel';
 import { Portrait } from './Portraits';
+import { DrainRescueView } from './DrainRescueView';
 
 interface GridCombatViewProps {
   state: GameState;
@@ -37,6 +38,20 @@ export function GridCombatView({
   onBargain,
   onRescue,
 }: GridCombatViewProps) {
+  if (state.drainRescue) {
+    return (
+      <DrainRescueView
+        state={state}
+        onMove={onMove}
+        onAttack={onAttack}
+        onAction={onScenery}
+        onOrder={onOrder}
+        onEndTurn={onEndTurn}
+        onRescue={onRescue}
+      />
+    );
+  }
+
   const grid = state.gridCombat;
   if (!grid) return null;
 

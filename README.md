@@ -16,7 +16,8 @@ The central lie is local: Regional Registrar **Marek Okoye** falsifies the Saltl
 - [Procedural Director design](docs/PROCEDURAL_DIRECTOR.md) — solo-RPG-inspired Oracle, deterministic location details, curated city tables and telegraphed enemy intentions.
 - [2D6 Dungeon design notes](docs/2D6_DESIGN_INSPIRATION.md) — spatial clarity, contextual improvisation, persistent discoveries and curated location procedures.
 - [TTRPG tools research](docs/TTRPG_TOOLS_RESEARCH.md) — relevance of the ten surveyed tools and their safe application to WET-PAINT.
-- [Phase 2 artwork evidence](docs/PHASE_2_ARTWORK_EVIDENCE.md) — six location-to-art mappings and remaining visual acceptance checks.
+- [Phase 2 artwork evidence](docs/PHASE_2_ARTWORK_EVIDENCE.md) — six location-to-art mappings and browser verification.
+- [Phase 3 drain rescue](docs/PHASE_3_DRAIN_RESCUE.md) — rising-tide encounter, independent resident rescue, companion support and acceptance tests.
 - [Phase 0 name audit](docs/NAME_AUDIT.md) — provisional two-part cast register and source-sweep notes.
 
 Use the world canon for setting terminology and the story bible for plot canon. Internal IDs may retain old tokens for save compatibility; visible names must follow the canon.
@@ -31,6 +32,7 @@ Requirements: Node.js and npm.
 The development server uses Vite on port 3000. Production checks:
 
     npm run lint
+    npm test
     npm run build
 
 ## Project structure

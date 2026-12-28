@@ -4,13 +4,13 @@ import type {
   DrainResidentState,
 } from '../types/drainRescue';
 
-const BOARD_SIZE = 8;
-const RESCUE_GATE = { x: 3, y: 4 };
-const PLANK_POINT = { x: 3, y: 5 };
-const MAIN_EXITS = [{ x: 6, y: 0 }, { x: 7, y: 0 }];
-const BACK_EXITS = [{ x: 0, y: 0 }, { x: 0, y: 1 }];
+export const BOARD_SIZE = 8;
+export const RESCUE_GATE = { x: 3, y: 4 };
+export const PLANK_POINT = { x: 3, y: 5 };
+export const MAIN_EXITS = [{ x: 6, y: 0 }, { x: 7, y: 0 }];
+export const BACK_EXITS = [{ x: 0, y: 0 }, { x: 0, y: 1 }];
 
-function distance(ax: number, ay: number, bx: number, by: number): number {
+export function distance(ax: number, ay: number, bx: number, by: number): number {
   return Math.abs(ax - bx) + Math.abs(ay - by);
 }
 
@@ -28,13 +28,13 @@ function nearestTrappedResident(
     .sort((a, b) => distance(x, y, a.x, a.y) - distance(x, y, b.x, b.y) || a.id.localeCompare(b.id))[0];
 }
 
-function nearestMainExit(x: number, y: number): { x: number; y: number } {
+export function nearestMainExit(x: number, y: number): { x: number; y: number } {
   return [...MAIN_EXITS].sort(
     (a, b) => distance(x, y, a.x, a.y) - distance(x, y, b.x, b.y)
   )[0];
 }
 
-function withPlannedIntents(drain: DrainRescueState): DrainRescueState {
+export function withPlannedIntents(drain: DrainRescueState): DrainRescueState {
   return {
     ...drain,
     pursuers: drain.pursuers.map((p) => {
@@ -44,7 +44,7 @@ function withPlannedIntents(drain: DrainRescueState): DrainRescueState {
         return {
           ...p,
           intent: strike ? 'strike_milo' : 'approach_milo',
-          intentText: strike ? 'Telegraphs a baton strike at Milo.' : 'Sweeps the culvert and closes on Milo.',
+          intentText: strike ? (p.offBalance ? 'Telegraphs a weakened baton strike at Milo (off balance).' : 'Telegraphs a baton strike at Milo.') : 'Sweeps the culvert and closes on Milo.',
           targetResidentId: undefined,
         };
       }
@@ -79,13 +79,13 @@ function withPlannedIntents(drain: DrainRescueState): DrainRescueState {
   };
 }
 
-function isBlockedTile(drain: DrainRescueState, x: number, y: number, exceptId?: string): boolean {
+export function isBlockedTile(drain: DrainRescueState, x: number, y: number, exceptId?: string): boolean {
   if (livePursuers(drain).some((p) => p.id !== exceptId && p.x === x && p.y === y)) return true;
   if (drain.residents.some((r) => r.status === 'trapped' && r.x === x && r.y === y)) return true;
   return false;
 }
 
-function moveOneStep(
+export function moveOneStep(
   pursuer: DrainPursuerState,
   goal: { x: number; y: number },
   drain: DrainRescueState
@@ -107,7 +107,7 @@ function moveOneStep(
   return next ? { ...pursuer, x: next.x, y: next.y } : pursuer;
 }
 
-function moveTowardResident(
+export function moveTowardResident(
   pursuer: DrainPursuerState,
   resident: DrainResidentState,
   drain: DrainRescueState
