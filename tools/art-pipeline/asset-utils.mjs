@@ -19,8 +19,8 @@ export function assertSafeSvg(svg, label = 'SVG') {
   if (!/<\/svg>\s*$/i.test(trimmed)) {
     throw new Error(`${label} is missing its closing SVG element.`);
   }
-  if (/<\s*(script|foreignObject)\b|\son[a-z]+\s*=|(?:href|xlink:href)\s*=\s*["']\s*https?:|url\(\s*["']?https?:/i.test(trimmed)) {
-    throw new Error(`${label} contains active content or an external reference.`);
+  if (/<!DOCTYPE|<!ENTITY|<\s*(script|foreignObject)\b|\son[a-z]+\s*=|\b(?:href|xlink:href)\s*=/i.test(trimmed)) {
+    throw new Error(`${label} contains active content, entities or external references.`);
   }
   if (!/\bviewBox\s*=\s*["'][^"']+["']/i.test(trimmed)) {
     throw new Error(`${label} has no viewBox; it may not scale correctly.`);
