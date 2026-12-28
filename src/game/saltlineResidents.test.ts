@@ -85,6 +85,8 @@ test('backing and setting aside requests persist distinct relationships into Cha
   assert.ok(support && setAside);
 
   const backed = applyStoryChoice(state, support);
+  const responseNode = resolveSeededStoryNode(backed, OPENING_NODES.ch2_refuge_requests);
+  assert.ok(responseNode.lines.find((line) => line.id === 'c2rr_nar_1')?.text.includes(profiles[0].supportReaction));
   assert.equal(backed.flags[`ch2_resident_${profiles[0].id}_response`], 'supported');
   assert.equal(backed.flags[`ch2_resident_${profiles[0].id}_relationship`], '1');
   const backedStairs = resolveSeededStoryNode(backed, OPENING_NODES.ch5_stairs);
@@ -111,6 +113,25 @@ test('the request scene removes a resident after one answer and returns to the r
   assert.ok(nextNode.choices.some((choice) => choice.id === `ch2_resident_${profiles[2].id}_support`));
   assert.ok(nextNode.choices.some((choice) => choice.id === 'ch2_refuge_requests_return'));
   assert.ok(nextNode.choices.find((choice) => choice.id === 'ch2_refuge_requests_return')?.nextNodeId === 'ch2_refuge');
+});
+
+test('the two existing shortcut routes also preserve deterministic resident identities', () => {
+  const state = createNewGame('RESIDENT-SHORTCUTS');
+  const chase = resolveSeededStoryNode(state, OPENING_NODES.ch2_grid_chase);
+  const profiles = getSaltlineResidentProfiles(state.variations.chapter2.residentSet);
+  const safeChoice = chase.choices.find((choice) => choice.id === 'ch2_drain_plank_safe');
+  const rushChoice = chase.choices.find((choice) => choice.id === 'ch2_drain_rush');
+  assert.ok(safeChoice && rushChoice);
+
+  const safe = applyStoryChoice(state, safeChoice);
+  const safeResidents = readSaltlineResidentOutcomes(safe.flags, state.variations.chapter2.residentSet);
+  assert.ok(safeResidents.every((resident) => resident.status === 'saved'));
+  assert.equal(safe.flags.ch2_resident_left_name, profiles[0].name);
+
+  const rushed = applyStoryChoice(state, rushChoice);
+  const rushedResidents = readSaltlineResidentOutcomes(rushed.flags, state.variations.chapter2.residentSet);
+  assert.deepEqual(rushedResidents.map((resident) => resident.status), ['saved', 'saved', 'lost']);
+  assert.equal(rushed.flags.ch2_resident_right_name, profiles[2].name);
 });
 
 test('a full-rescue legacy state can still enter requests after the upgrade', () => {
