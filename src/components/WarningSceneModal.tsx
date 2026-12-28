@@ -7,6 +7,7 @@ interface WarningSceneModalProps {
   warning: PendingWarningScene;
   bleed: NightBleedId;
   bleedIntensity: number;
+  chapter5ConfrontationFollows?: boolean;
   onResolve: (companionId: CompanionId, choice: 'promise' | 'dismiss') => void;
 }
 
@@ -14,6 +15,7 @@ export function WarningSceneModal({
   warning,
   bleed,
   bleedIntensity,
+  chapter5ConfrontationFollows = false,
   onResolve,
 }: WarningSceneModalProps) {
   const id = warning.companionId as CompanionId;
@@ -65,6 +67,11 @@ export function WarningSceneModal({
         <p className="font-mono text-xs border-l-4 border-[#FFFFFF] pl-3">
           {warning.secretHint}
         </p>
+        {chapter5ConfrontationFollows && (
+          <p className="border-2 border-[#E01616] p-3 font-mono text-xs font-bold">
+            This warning must be resolved first. The Chapter 5 confrontation will still follow either choice.
+          </p>
+        )}
 
         <div className="grid gap-3 pt-2">
           <button
@@ -79,7 +86,7 @@ export function WarningSceneModal({
             onClick={() => onResolve(id, 'dismiss')}
             className="noir-btn min-h-[48px] w-full border-[3px] border-[#E01616] bg-[#000000] px-5 py-3 text-left text-sm sm:text-base font-bold text-[#FFFFFF] hover:bg-[#E01616] hover:text-[#FFFFFF]"
           >
-            2. {warning.dismissLabel}
+            {chapter5ConfrontationFollows ? '2. Dismiss the warning — confrontation still follows' : `2. ${warning.dismissLabel}`}
           </button>
         </div>
       </div>

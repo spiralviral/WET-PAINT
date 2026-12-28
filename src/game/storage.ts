@@ -101,6 +101,7 @@ export function loadFromSlot(slot: 1 | 2 | 3): GameState | null {
     },
     liesCountToPhilo: loaded.liesCountToPhilo ?? 0,
     pendingWarning: loaded.pendingWarning ?? null,
+    pendingWarningQueue: Array.isArray(loaded.pendingWarningQueue) ? loaded.pendingWarningQueue : [],
     recentComments: loaded.recentComments ?? [],
     objectionNote: loaded.objectionNote ?? null,
     majorChoicesMade: loaded.majorChoicesMade ?? 0,

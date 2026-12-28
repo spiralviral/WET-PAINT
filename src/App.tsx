@@ -18,6 +18,7 @@ import { SummaryView } from './components/SummaryView';
 import { TitleScreen } from './components/TitleScreen';
 import { TutorialModal } from './components/TutorialModal';
 import { WarningSceneModal } from './components/WarningSceneModal';
+import { Chapter5BetrayalHost } from './components/Chapter5BetrayalHost';
 import { FIVE_LIES, PARTY_MODE_META } from './data/alignmentAndJournal';
 import type { CompanionId } from './data/companions';
 import { evaluateEndings } from './data/endings';
@@ -1193,11 +1194,16 @@ export default function App() {
         />
       )}
 
+      <Chapter5BetrayalHost state={game} setGame={setGame} />
+
       {game?.pendingWarning && (
         <WarningSceneModal
           warning={game.pendingWarning}
           bleed={activeBleed}
           bleedIntensity={bleedIntensity}
+          chapter5ConfrontationFollows={Boolean(
+            game.chapter5Betrayals?.queue.some((id) => id === game.pendingWarning?.companionId)
+          )}
           onResolve={handleResolveWarning}
         />
       )}

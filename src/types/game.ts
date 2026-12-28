@@ -1,5 +1,6 @@
 import type { DrainRescueState } from './drainRescue';
 import type { ProceduralDirectorState } from './proceduralDirector';
+import type { Chapter5BetrayalState } from './chapter5Betrayals';
 import type { PoliceRoute, SeedVariations } from './seedVariations';
 export type { PoliceRoute, SeedVariations } from './seedVariations';
 
@@ -23,14 +24,12 @@ export interface PendingWarningScene {
   promiseLabel: string;
   dismissLabel: string;
 }
-
 export interface CompanionComment {
   companionId: string;
   name: string;
   text: string;
   tone: 'approve' | 'warn' | 'clash';
 }
-
 export interface CityMoveEntry {
   id: number;
   day: number;
@@ -430,6 +429,8 @@ export interface GameState {
   liesCountToPhilo: number;
   liesCountToMina: number;
   pendingWarning: PendingWarningScene | null;
+  pendingWarningQueue?: PendingWarningScene[];
+  chapter5Betrayals?: Chapter5BetrayalState;
   recentComments: CompanionComment[];
   objectionNote: string | null;
   majorChoicesMade: number;

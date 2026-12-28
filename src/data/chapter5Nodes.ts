@@ -21,7 +21,7 @@ export const CHAPTER_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c5b_nar_1',
         kind: 'narration',
-        text: 'Every companion at Trust 2 or lower turns at the bottom step right now. Any one of them can still be won back with one costly plain truth — no polish, no bargaining.',
+        text: 'Every companion at Trust 2 or lower is waiting at the bottom step. If they have not warned you already, you hear them first. Then they turn one by one, in the order you know them. Any one can still be won back with one costly plain truth — no polish, no bargaining.',
       },
     ],
     choices: [
