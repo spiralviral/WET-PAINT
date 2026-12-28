@@ -152,7 +152,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Orchard behind the Ravelin Turbine Yards',
     timeOfDay: 'Night',
     clockLabel: '10:45 PM',
-    art: 'zoya_rooftop',
+    art: 'mistral_orchard',
     lines: [
       {
         id: 'c2m_cap_1',
@@ -198,7 +198,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Saltline Underdrains',
     timeOfDay: 'Night',
     clockLabel: '11:40 PM',
-    art: 'police_both',
+    art: 'saltline_underdrains',
     lines: [
       {
         id: 'c2g_cap_1',
@@ -478,7 +478,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Nacre Civic Health Clinic · Second floor',
     timeOfDay: 'Afternoon',
     clockLabel: '2:15 PM',
-    art: 'flat_fan',
+    art: 'nacre_clinic',
     lines: [
       {
         id: 'c3cl_cap_1',
@@ -539,7 +539,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Serein Cinema above the night pharmacy',
     timeOfDay: 'Night',
     clockLabel: '11:10 PM',
-    art: 'zoya_rooftop',
+    art: 'serein_cinema',
     lines: [
       {
         id: 'c3p_cap_1',
@@ -829,7 +829,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Nacre Sluice Archive · Knee deep',
     timeOfDay: 'Afternoon',
     clockLabel: '3:00 PM',
-    art: 'room19_inside',
+    art: 'nacre_sluice_archive',
     lines: [
       {
         id: 'c4sa_nar_1',
@@ -1286,7 +1286,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Koru Bell Tower gallery',
     timeOfDay: 'Night',
     clockLabel: '11:56 PM',
-    art: 'police_roof',
+    art: 'koru_bell_tower',
     lines: [
       {
         id: 'c5ff_nar_1',

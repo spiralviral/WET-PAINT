@@ -197,8 +197,13 @@ export type ArtId =
   | 'zoya_rooftop'
   | 'zoya_silhouette'
   | 'nira_interlude'
-  | 'lodger_seawall';
-
+  | 'lodger_seawall'
+  | 'mistral_orchard'
+  | 'saltline_underdrains'
+  | 'nacre_clinic'
+  | 'serein_cinema'
+  | 'nacre_sluice_archive'
+  | 'koru_bell_tower';
 export interface StoryLine {
   id: string;
   kind: 'caption' | 'narration' | 'dialogue' | 'message';
