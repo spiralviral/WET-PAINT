@@ -9,6 +9,7 @@ import {
   startDrainRescueEncounter,
 } from './drainRescueEngine';
 import { drainGiveOrder } from './drainRescueCompanions';
+import { getSaltlineResidentProfiles } from '../data/saltlineResidents';
 import type { GameState } from '../types/game';
 
 function begin(seed = 'DRAIN-PHASE-3', party = ['kale', 'philo']): GameState {
@@ -63,6 +64,14 @@ test('sluice opening does not rescue residents; each resident needs a separate a
   assert.equal(escaped.screen, 'STORY');
   assert.equal(escaped.flags.ch2_residents_saved, true);
   assert.equal(escaped.flags.ch2_residents_saved_count, '3');
+  const profiles = getSaltlineResidentProfiles(started.variations.chapter2.residentSet);
+  assert.equal(escaped.flags.ch2_resident_left_name, profiles[0].name);
+  assert.equal(escaped.flags.ch2_resident_middle_name, profiles[1].name);
+  assert.equal(escaped.flags.ch2_resident_right_name, profiles[2].name);
+  assert.deepEqual(
+    ['left', 'middle', 'right'].map((slot) => escaped.flags[`ch2_resident_${slot}_status`]),
+    ['saved', 'saved', 'saved'],
+  );
   assert.equal(escaped.traits.good, started.traits.good + 1);
 });
 
@@ -73,6 +82,10 @@ test('partial rescue records resident outcomes and withholds the all-three bonus
   const escaped = drainMoveMilo(placeMilo(middle, 6, 1), 6, 0);
   assert.equal(escaped.flags.ch2_residents_saved_count, '1');
   assert.equal(escaped.flags.ch2_residents_saved, false);
+  assert.deepEqual(
+    ['left', 'middle', 'right'].map((slot) => escaped.flags[`ch2_resident_${slot}_status`]),
+    ['lost', 'saved', 'lost'],
+  );
   assert.equal(escaped.witnesses, started.witnesses - 4);
   assert.equal(escaped.traits.good, started.traits.good);
 });
