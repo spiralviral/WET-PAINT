@@ -58,14 +58,21 @@ for old,new in [
 ("onClick={handleRedo}","onClick={onRedo}"),
 ]:
     jsx=jsx.replace(old,new)
-# Keep the map creation/export handlers in the parent; make child call those callbacks.
-jsx=jsx.replace("onAddMap({", "onAddBlankMap(); /* onAddMap({")
-jsx=jsx.replace("              })", "              }) */")
-# replace JSON download statement with callback
-start=jsx.find("downloadTextFile(")
-if start>=0:
-    end=jsx.find(")",start)+1
-    jsx=jsx[:start]+"onExportJson()"+jsx[end:]
+# Keep stateful map creation and export handlers in the parent.
+creation = """onAddMap({
+                id: makeId('map'),
+                name: 'Untitled Map ' + (maps.length + 1),
+                cols: 28,
+                rows: 18,
+                mode: activeMap.mode,
+                gridScaleLabel: '1 sq = 5 ft',
+                cells: Array(28 * 18).fill(activeMap.mode === 'painterly' ? 'water' : 'void'),
+                stamps: [],
+                labels: [],
+                tokens: [],
+                layers: { grid: true, hatch: true, wash: true, stamps: true, labels: true, tokens: true },
+              })"""
+jsx=jsx.replace(creation, "onAddBlankMap()")
 (comp/'MapStudioToolbar.tsx').write_text(header+jsx+"\n  );\n};\n")
 s=s[:a]+"""      <MapStudioToolbar maps={maps} activeMap={activeMap} onSelectMap={onSelectMap}
         onAddBlankMap={handleAddBlankMap} onDeleteMap={onDeleteMap} onUndo={handleUndo} onRedo={handleRedo}
@@ -118,6 +125,11 @@ export const MiniatureStudioControls: React.FC<MiniatureStudioControlsProps> = (
 }) => {
 """
 controls += jsx
+controls = controls.replace(
+    '  return (\\n    <div className="relative h-full w-full overflow-hidden bg-[#dfe4ea]">\\n      <div ref={mountRef} className="absolute inset-0 w-full h-full" />',
+    '  return (\\n    <>'
+)
+controls = controls.replace('    </div>\\n  );\\n};\\n', '    </>\\n  );\\n};\\n')
 for old,new in [
 ("onClick={randomizeMini}","onClick={onRandomize}"),
 ("onClick={() => setSpin((v) => !v)}","onClick={onToggleSpin}"),
