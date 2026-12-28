@@ -142,6 +142,19 @@ Typed variation schema, pure resolver, migration function, Director query/snapsh
 
 **Goal:** Give each missing location its own readable composition instead of reusing a generic room, rooftop or gallery panel.
 
+### Spatial-design reference: Toby Lancaster's 2D6 Dungeon
+
+The project reviewed the high-level design of Toby Lancaster's *2D6 Dungeon* as a solo-game reference. We are borrowing design principles, not copying its text, artwork, tables or proprietary presentation.
+
+- **Readable spaces:** a location illustration should expose useful geography, thresholds, routes, obstacles, cover and focal objects rather than functioning only as atmosphere.
+- **Persistent discovery:** visually distinct routes and objects should correspond to stable authored scene state; returning to a place must not imply a fresh random layout.
+- **Plausible improvisation:** important props should be legible enough to support later authored interactions (for example, a grate, rope, cabinet, plank, flooded step or bell mechanism).
+- **Location-specific procedures:** any later procedural detail belongs to a curated table for that place and may select supported props/overlays only. It cannot rearrange canonical architecture, obscure clues or invent mandatory evidence.
+- **2D6 and D66 are future rules-design references, not Phase 2 implementation requirements.** A 2D6 curve may be evaluated for the Oracle in the Phase 8 decision register; do not replace the existing RNG or change probability thresholds during the art phase.
+
+The six compositions below must remain bespoke and authored. The reference informs spatial clarity and the connection between environment and play, not procedural generation of the artwork.
+
+
 ### Required locations and visual briefs
 
 1. **Mistral Orchard:** flooded tree rows, high-water marks, reflected Ravelin industrial silhouettes and route to the underdrains.

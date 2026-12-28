@@ -14,6 +14,7 @@ The central lie is local: Regional Registrar **Marek Okoye** falsifies the Saltl
 - [Story bible — Version 3.2](public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md) — premise, plot, chapters, mechanics and endings.
 - [Implementation roadmap](docs/REMAINING_WORK_ROADMAP.md) — dependency-ordered delivery phases, one GitHub commit per completed phase, and final sign-off decisions.
 - [Procedural Director design](docs/PROCEDURAL_DIRECTOR.md) — solo-RPG-inspired Oracle, deterministic location details, curated city tables and telegraphed enemy intentions.
+- [2D6 Dungeon design notes](docs/2D6_DESIGN_INSPIRATION.md) — spatial clarity, contextual improvisation, persistent discoveries and curated location procedures.
 - [Phase 0 name audit](docs/NAME_AUDIT.md) — provisional two-part cast register and source-sweep notes.
 
 Use the world canon for setting terminology and the story bible for plot canon. Internal IDs may retain old tokens for save compatibility; visible names must follow the canon.
