@@ -16,7 +16,7 @@ test('protector targets Ndlovu while interceptor pressures the nearest companion
   const interceptor = unit('guard_c', 'enemy', 1, 4, 'interceptor');
   const breaker = unit('guard_d', 'enemy', 6, 4, 'breaker');
   const units = [milo, ndlovu, diallo, aoife, protector, interceptor, breaker];
-  assert.equal(getGalleryGuardTarget(protector, units)?.id, 'brant');
+  assert.equal(getGalleryGuardTarget(protector, units)?.id, 'cover_5_2');
   assert.equal(getGalleryGuardTarget(interceptor, units)?.id, 'kale');
   assert.equal(getGalleryGuardTarget(breaker, units)?.id, 'north_exit');
 });
@@ -71,6 +71,7 @@ test('persisted intents distinguish interception, exit blocking and ordinary adv
   assert.equal(intents.find((intent) => intent.unitId === 'guard_c')?.action, 'intercept');
   assert.equal(intents.find((intent) => intent.unitId === 'guard_d')?.action, 'block_exit');
   assert.equal(intents.find((intent) => intent.unitId === 'guard_a')?.action, 'advance');
+  assert.equal(intents.find((intent) => intent.unitId === 'guard_a')?.targetId, 'cover_5_2');
 });
 
 test('telegraphed attacks only connect if Milo remains on the announced tile', () => {
@@ -84,4 +85,15 @@ test('telegraphed attacks only connect if Milo remains on the announced tile', (
   };
   assert.equal(intentStillTargetsMilo(intent, { x: 3, y: 7 }), true);
   assert.equal(intentStillTargetsMilo(intent, { x: 4, y: 7 }), false);
+});
+
+test('protector holds its assigned display-case tile once it reaches cover', () => {
+  const units = [
+    unit('milo', 'player', 3, 7),
+    unit('brant', 'enemy', 4, 1, 'commander'),
+    unit('guard_a', 'enemy', 5, 2, 'protector'),
+  ];
+  const intent = buildGalleryEnemyIntents(units).find((entry) => entry.unitId === 'guard_a');
+  assert.equal(intent?.targetId, 'cover_5_2');
+  assert.equal(intent?.action, 'hold');
 });
