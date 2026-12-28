@@ -45,19 +45,19 @@ Example local experiment (not a project dependency):
 
 ```bash
 didder -i source-3840x2160.png -o test-atkinson.png \
-  --palette "black white" --grayscale --downscale 2 \
+  --palette "black white" --grayscale --width 1920 --height 1080 \
   edm --serpentine Atkinson
 
 didder -i source-3840x2160.png -o test-bayer.png \
-  --palette "black white" --grayscale --downscale 2 \
+  --palette "black white" --grayscale --width 1920 --height 1080 \
   bayer 4x4
 
 didder -i source-3840x2160.png -o test-fs.png \
-  --palette "black white" --grayscale --downscale 2 \
+  --palette "black white" --grayscale --width 1920 --height 1080 \
   edm --serpentine FloydSteinberg
 ```
 
-The source render is 3840 × 2160; `--downscale 2` makes the dither operation happen at 1920 × 1080. Do not downscale the dithered output afterwards. Test dither strength and brightness/contrast per source rather than applying the same aggressive settings to all three scenes.
+The source render is 3840 × 2160; `--width 1920 --height 1080` resizes it to the exact final dimensions before dithering. Do not resize the dithered output afterwards. Do not downscale the dithered output afterwards. Test dither strength and brightness/contrast per source rather than applying the same aggressive settings to all three scenes.
 
 ### Token and production economics
 
