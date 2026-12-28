@@ -163,3 +163,19 @@ The Studio verification suite `tests/phase1-verify.ts` is 499 lines. Its tests c
 ## 9. Branch and document history
 
 The only integration work in this audit is the creation of `integration/studio-monorepo` from the exact current main head above and the addition of these three audit documents. No game, Studio or art source files were changed. No source branch was deleted, no shared history was rewritten, no force-push was used, and main was not modified.
+
+
+## 10. Targeted source-size audit
+
+A targeted line-count check was performed on 14 representative new/refactored candidate files. It found three Studio files that exceed the project's 500-line ceiling and must be split before migration:
+
+| Candidate file | Observed lines | Disposition |
+|---|---:|---|
+| Studio `src/App.tsx` | 652 | Split shell/routing and deferred workspace view responsibilities into focused modules |
+| Studio `src/components/GamePackHub.tsx` | 628 | Split export, import/diff review and operation-approval UI into focused components |
+| Studio `src/lib/gamePackEngine.ts` | 1,122 | Split manifest/export, ChangeSet validation/diff and accepted-operation application into cohesive modules, retaining a small compatibility facade if useful |
+| Studio `tests/phase1-verify.ts` | 499 | Within limit; do not add more tests to this file without splitting the suite |
+
+Selected game candidate files checked in the same pass were within the limit: `drainRescueEngine.ts` 500 lines, `LegacySceneArt.tsx` 491, `cardDuelEngine.ts` 489, `seedVariationResolver.ts` 333 and `phase7ReleaseCandidate.test.ts` 307. The chapter aggregator is 17 lines and the refactored `extraCombatEngine.ts` is 58 lines.
+
+This was a targeted sample, not a full line-count audit of every added or modified source file across all branches. Complete that audit as part of each port. Treat 500 as the maximum inclusive count: files at 500 lines must not be expanded.
