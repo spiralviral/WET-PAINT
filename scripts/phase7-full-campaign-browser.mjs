@@ -273,6 +273,7 @@ async function runCampaign(page) {
 
   await chooseStory(page, 'ch2_station_tell', /Tell the crowd plainly/);
   await chooseStory(page, 'ch2_kind_biscuit', /Buy Biscuit a warm bun/);
+  await chooseStory(page, 'ch2_leave_latch_alone', /Keep moving alone toward the Mistral Orchard/);
   await chooseStory(page, 'ch2_decline_mushrooms', /Decline and read the flood chart sober/);
   await chooseStory(page, 'ch2_start_grid_fight', /Open the sluice and run the rising-tide rescue/);
   await finishDrainRescue(page);
