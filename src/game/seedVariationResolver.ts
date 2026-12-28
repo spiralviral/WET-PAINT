@@ -293,9 +293,9 @@ function resolveRefugeRequestsNode(state: GameState, source: StoryNode): StoryNo
   const answered = saved.filter((outcome) => outcome.response !== null);
   const requests = saved.map(({ profile, response }) => {
     const stateLine = response === 'supported'
-      ? 'You backed this request.'
+      ? profile.supportReaction
       : response === 'set_aside'
-        ? 'You set this request aside.'
+        ? profile.setAsideReaction
         : 'You have not answered this request.';
     return `${profile.name} (${profile.role}): ${profile.request} ${stateLine}`;
   }).join(' ');
