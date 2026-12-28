@@ -7,7 +7,7 @@ function unit(id: string, team: GridUnitState['team'], x: number, y: number, rol
   return { id, name: id, team, x, y, role, hp: 5, maxHp: 5, nerve: 4, maxNerve: 4, move: 4, range: 2, damageMin: 1, damageMax: 2, status: 'active', offBalance: false, firstFallChecked: false, halfStrengthChecked: false, inCover: false };
 }
 
-test('protector targets Ndlovu while interceptor pressures the nearest companion', () => {
+test('protector targets Ndlovu's cover flank while interceptor pressures the nearest companion', () => {
   const milo = unit('milo', 'player', 3, 7);
   const ndlovu = unit('brant', 'enemy', 4, 1, 'commander');
   const diallo = unit('kale', 'companion', 2, 6);
