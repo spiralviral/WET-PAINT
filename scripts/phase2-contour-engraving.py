@@ -54,6 +54,9 @@ def prepare(path: Path) -> Image.Image:
     if abs((width / height) - (16 / 9)) > 0.003:
         raise ValueError(f"{path.name}: expected a 16:9 source, received {width}x{height}")
     gray = ImageOps.grayscale(image)
+    # Remove isolated photographic grain before creating binary ink; contour
+    # extraction is performed separately so architectural edges are retained.
+    gray = gray.filter(ImageFilter.MedianFilter(3))
     gray = ImageOps.autocontrast(gray, cutoff=(0.5, 0.5))
     return ImageEnhance.Contrast(gray).enhance(CONTRAST)
 
