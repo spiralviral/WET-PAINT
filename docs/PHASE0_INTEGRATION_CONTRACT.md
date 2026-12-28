@@ -203,7 +203,7 @@ The exact `SceneAudioProfile` / cue union is to be settled before Phase 4 coding
 - [x] Existing visual and audio entry points documented.
 - [x] Gameplay / visual-audio / shared ownership boundaries defined.
 - [x] Incorrect AI Studio commit to `main` reversed with a new non-force-pushed revert commit.
-- [ ] Both agent branches exist from the shared Phase 0 documentation head.
+- [x] Both agent branches exist at the same Phase 0 documentation head.
 - [ ] Both agents acknowledge the file boundaries and interface contract.
 
-**Phase 0 exit condition:** branches are isolated, the source baseline is unchanged, and both agents can identify their exact ownership and integration obligations. Phase 1 gameplay and Phase 2 visual proof work must not begin until the branch check is complete.
+**Phase 0 status:** repository setup and branch isolation are complete. The source baseline is unchanged on both agent branches. Formal agent acknowledgement is the remaining sign-off item. The technical lead treats this contract as binding; work must not cross ownership boundaries.
