@@ -231,7 +231,7 @@ function getRefugeResidentSummary(state: GameState): string {
   const missing = lost.length
     ? `Not at the refuge: ${lost.map(({ profile }) => profile.name).join(', ')}.`
     : 'All three residents reach the refuge.';
-  return `The people who reach the refuge are ${arrivals}. ${requests} ${missing} Yuki Baptiste stands beside the pump crank; the room does not speak with one voice.`;
+  return `The people who reach the refuge are ${arrivals}. ${requests} ${missing} Yuki Baptiste stands beside the pump crank. The other witnesses watch Milo’s paint-stained coat and decide whether to trust him; the room does not speak with one voice.`;
 }
 
 function buildResidentRequestChoices(state: GameState): StoryChoice[] {
