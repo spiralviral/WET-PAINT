@@ -214,17 +214,32 @@ function pushGridLog(grid: GridCombatState, actor: GridCombatState['log'][number
   };
 }
 
-function wakeGalleryGuards(state: GameState): GameState {
-  if (state.flags.ch4_guard_condition !== 'asleep' || state.flags.ch4_gallery_guards_awake || !state.gridCombat) return state;
-  const grid = pushGridLog(state.gridCombat, 'enemy', 'The noise carries through the gallery. All four guards wake and take their positions.');
+function refreshGalleryEnemyIntents(state: GameState): GameState {
+  if (!state.gridCombat) return state;
   return {
     ...state,
-    flags: { ...state.flags, ch4_gallery_guards_awake: true },
     gridCombat: {
-      ...grid,
-      enemyIntents: buildGalleryEnemyIntents(grid.units, 'asleep', true),
+      ...state.gridCombat,
+      enemyIntents: buildGalleryEnemyIntents(
+        state.gridCombat.units,
+        typeof state.flags.ch4_guard_condition === 'string' ? state.flags.ch4_guard_condition : undefined,
+        Boolean(state.flags.ch4_gallery_guards_awake)
+      ),
     },
   };
+}
+
+function wakeGalleryGuards(state: GameState): GameState {
+  if (!state.gridCombat) return state;
+  if (state.flags.ch4_guard_condition !== 'asleep' || state.flags.ch4_gallery_guards_awake) {
+    return refreshGalleryEnemyIntents(state);
+  }
+  const grid = pushGridLog(state.gridCombat, 'enemy', 'The noise carries through the gallery. All four guards wake and take their positions.');
+  return refreshGalleryEnemyIntents({
+    ...state,
+    flags: { ...state.flags, ch4_gallery_guards_awake: true },
+    gridCombat: grid,
+  });
 }
 
 function finishGrid(state: GameState, outcome: CombatOutcome): GameState {
@@ -430,7 +445,7 @@ export function gridAttackEnemy(input: GameState, enemyId: string): GameState {
   };
   state = wakeGalleryGuards(state);
   state = checkGridNerve(state, firstFallNow);
-  return state;
+  return refreshGalleryEnemyIntents(state);
 }
 
 export function gridUseScenery(input: GameState, trickId: string): GameState {
@@ -470,7 +485,7 @@ export function gridUseScenery(input: GameState, trickId: string): GameState {
     'scene',
     `No roll: ${def.label}. ${def.effectText}`
   );
-  return checkGridNerve(wakeGalleryGuards({ ...input, gridCombat: nextGrid }), false);
+  return refreshGalleryEnemyIntents(checkGridNerve(wakeGalleryGuards({ ...input, gridCombat: nextGrid }), false));
 }
 
 export function gridGiveOrder(input: GameState, companionId: CompanionId, orderId: string): GameState {
@@ -510,7 +525,7 @@ export function gridGiveOrder(input: GameState, companionId: CompanionId, orderI
       : `${res.feedback.companionName} REFUSED (${res.feedback.orderLabel}): ${res.feedback.reason}`
   );
 
-  return checkGridNerve(wakeGalleryGuards({ ...state, gridCombat: grid }), firstFallNow);
+  return refreshGalleryEnemyIntents(checkGridNerve(wakeGalleryGuards({ ...state, gridCombat: grid }), firstFallNow));
 }
 
 export function gridBargain(input: GameState, accept: boolean): GameState {
