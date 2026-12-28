@@ -3,7 +3,7 @@
 **Audit date:** 29 December 2026 (Asia/Kolkata)  
 **Integration branch:** `integration/studio-monorepo`  
 **Integration base:** `main` at `6e6939d96ad472bacea271a410ad1911a017be3b`  
-**Scope:** repository inventory and integration foundation only. No gameplay, Studio, or art-pipeline features are implemented by this audit.
+**Scope:** repository inventory, integration foundation and selectively integrated local art-pipeline tooling. No gameplay implementation, Studio migration or runtime artwork promotion is included.
 
 ## Executive status
 
@@ -99,7 +99,7 @@ The branch adds:
 
 The documented workflow keeps original images unchanged, writes conversion candidates and SHA-256 metadata into the generated workbench, and requires a separate explicit promotion command. Promotion checks source and output hashes and registers a provenance record; it does not wire the asset into a scene renderer.
 
-**Outstanding:** no Actions run is associated with the current VTracer head and no commit status checks were returned. The PR explicitly says the local install, `art:validate`, real image conversion, reviewed promotion and subsequent build have not yet been executed. No lockfile exists inside the isolated art-pipeline package. Validate path handling, SVG safety, metadata/provenance and overwrite behaviour before accepting the tool.
+**At the initial audit only:** no Actions run was associated with the VTracer head, no lockfile existed, and local installation/vectorization had not been run. The resulting execution and fixes are recorded in §11 below.
 
 The pipeline is a candidate for integration as an isolated authoring dependency. It must not become a game runtime dependency, and its successful SVG export must never be treated as artwork approval.
 
@@ -162,7 +162,7 @@ The Studio verification suite `tests/phase1-verify.ts` is 499 lines. Its tests c
 
 ## 9. Branch and document history
 
-The only integration work in this audit is the creation of `integration/studio-monorepo` from the exact current main head above and the addition of these three audit documents. No game, Studio or art source files were changed. No source branch was deleted, no shared history was rewritten, no force-push was used, and main was not modified.
+The initial audit created `integration/studio-monorepo` from the exact current main head and added the three integration documents. A later, separately committed change selectively integrated the local VTracer authoring tool; no game or Studio source and no runtime artwork were changed. No source branch was deleted, no shared history was rewritten, no force-push was used, and main was not modified.
 
 
 ## 10. Targeted source-size audit

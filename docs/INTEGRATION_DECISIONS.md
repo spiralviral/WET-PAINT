@@ -57,7 +57,7 @@ When gameplay work is ported:
 - Every newly written or refactored source file must be no more than 500 lines. Split large components/modules into focused units; do not add to already oversized modules without first extracting a suitable boundary.
 - Count actual lines in the integrated tree; byte sizes and diff additions are not a substitute for line counts.
 - Keep Studio and art-pipeline dependencies in their own package boundary. Do not add a workspace/root dependency arrangement that causes their packages to be installed into the game runtime.
-- Avoid lockfile churn. The inspected baselines are different: WET-PAINT main has no root lockfile; Studio uses `bun.lock`; the VTracer subpackage currently has no lockfile.
+- Avoid lockfile churn. The initial baselines differed: WET-PAINT main had no root lockfile; Studio uses `bun.lock`; the VTracer tool initially had no lockfile. The integrated VTracer package now has its own committed `tools/art-pipeline/package-lock.json`; do not hoist or merge it into the game dependency graph.
 
 ## 7. Verification and documentation
 
