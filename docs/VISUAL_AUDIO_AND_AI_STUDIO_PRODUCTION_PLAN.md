@@ -98,6 +98,14 @@ Build:
 
 All synthesis and assets remain local and offline. Audio randomness stays separate from the gameplay RNG.
 
+### Optional audio-production and QA workflow references
+
+These support the production process only; none is part of the shipped audio engine.
+
+- **[Touch Portal](https://www.touchportal.com/)** — optional external macro deck for repeatable manual audio QA: launch the local build, open test notes and invoke existing test controls while checking location profiles, transitions, mute and foley. It must not become a runtime dependency or a required way to operate the game. The free tier is limited to an 8-button grid and two pages.
+- **[Syncthing](https://syncthing.net/)** — optional synchronization of a separate folder containing audio references, review exports, stems and production notes. Never synchronize the active Git worktree/repository: concurrent modifications can create conflict copies. Git remains the source-control mechanism; keep backups.
+- **[DocGoblin](https://www.docgoblin.com/)** — optional offline search across locally owned sound-design and music-reference PDFs/EPUBs. Use research to inform original compositions; do not copy protected scores, recordings or text into the game.
+
 **Exit condition:** the soundscape changes with actual chapter, location, weather, scene entry and action; no API, network, cloud or downloaded runtime assets are required.
 
 ## 5. Phase 5 — Functional application integration (Google AI Studio)
