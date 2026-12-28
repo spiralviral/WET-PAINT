@@ -13,7 +13,7 @@ function pushCompanionLog(input: GameState, text: string): GameState {
   if (!drain) return input;
   return setDrain(input, {
     ...drain,
-    log: [{ id: drain.nextEntryId, actor: 'companion', text }, ...drain.log].slice(0, 60),
+    log: [{ id: drain.nextEntryId, actor: 'companion' as const, text }, ...drain.log].slice(0, 60),
     nextEntryId: drain.nextEntryId + 1,
   });
 }
@@ -29,7 +29,7 @@ export function drainGiveOrder(input: GameState, companionId: CompanionId, order
 
   if (!resolution.feedback.obeyed) {
     state = setDrain(state, { ...updatedDrain, hasActed: true });
-    return pushLog(state, 'companion', `${resolution.feedback.companionName} REFUSED: ${resolution.feedback.reason}`);
+    return pushCompanionLog(state, `${resolution.feedback.companionName} REFUSED: ${resolution.feedback.reason}`);
   }
 
   const nearest = updatedDrain.pursuers
@@ -59,6 +59,6 @@ export function drainGiveOrder(input: GameState, companionId: CompanionId, order
     hasActed: true,
   });
   state = setDrain(state, nextDrain);
-  return pushLog(state, 'companion', `${resolution.feedback.companionName}: ${resolution.feedback.reason}`);
+  return pushCompanionLog(state, `${resolution.feedback.companionName}: ${resolution.feedback.reason}`);
 }
 

@@ -12,6 +12,8 @@ import { rollDie } from './rng';
 
 import {
   BACK_EXITS,
+  BOARD_SIZE,
+  isBlockedTile,
   MAIN_EXITS,
   PLANK_POINT,
   RESCUE_GATE,
