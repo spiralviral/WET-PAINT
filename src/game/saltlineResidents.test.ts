@@ -134,6 +134,21 @@ test('the two existing shortcut routes also preserve deterministic resident iden
   assert.equal(rushed.flags.ch2_resident_right_name, profiles[2].name);
 });
 
+test('answered requests close the optional request entry without changing the group decisions', () => {
+  let state = refugeState('RESIDENT-REQUESTS-COMPLETE');
+  const profiles = getSaltlineResidentProfiles(state.variations.chapter2.residentSet);
+  for (const profile of [profiles[0], profiles[2]]) {
+    const node = resolveSeededStoryNode(state, OPENING_NODES.ch2_refuge_requests);
+    const choice = node.choices.find((entry) => entry.id === `ch2_resident_${profile.id}_support`);
+    assert.ok(choice);
+    state = applyStoryChoice(state, choice);
+  }
+  const hub = resolveSeededStoryNode(state, OPENING_NODES.ch2_refuge);
+  assert.ok(!hub.choices.some((choice) => choice.id === 'ch2_refuge_ask_them'));
+  assert.ok(hub.choices.some((choice) => choice.id === 'ch2_refuge_secret'));
+  assert.ok(hub.choices.some((choice) => choice.id === 'ch2_refuge_offer_names'));
+});
+
 test('a full-rescue legacy state can still enter requests after the upgrade', () => {
   const state = createNewGame('LEGACY-REFUGE-REQUEST');
   const legacy = {
