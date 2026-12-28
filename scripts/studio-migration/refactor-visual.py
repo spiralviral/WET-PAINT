@@ -115,11 +115,39 @@ export const MiniatureStudioControls: React.FC<MiniatureStudioControlsProps> = (
 }) => {
 """
 controls += jsx
-controls = controls.replace(
-    '  return (\\n    <div className="relative h-full w-full overflow-hidden bg-[#dfe4ea]">\\n      <div ref={mountRef} className="absolute inset-0 w-full h-full" />',
-    '  return (\\n    <>'
+controls = re.sub(
+    r'  return \\(\\s*<div className="relative h-full w-full overflow-hidden bg.?#dfe4ea.?"?[^>]*>\\s*<div ref=\\{mountRef\\} className="absolute inset-0 w-full h-full" \/>',
+    '  return (\\n    <>',
+    controls,
+    count=1,
 )
-controls = controls.replace('    </div>\\n  );\\n};\\n', '    </>\\n  );\\n};\\n')
+controls = re.sub(r'\\n    </div>\\n  \\);\\n};\\s*
+for old,new in [
+("onClick={randomizeMini}","onClick={onRandomize}"),
+("onClick={() => setSpin((v) => !v)}","onClick={onToggleSpin}"),
+("onClick={handleSnapshot}","onClick={onSnapshot}"),
+("onClick={() => setDockOpen((v) => !v)}","onClick={onToggleDock}"),
+("onClick={() => setDockTab(k)}","onClick={() => onSetDockTab(k)}"),
+("onClick={() => setCameraPreset(v.pos)}","onClick={() => onCameraPreset(v.pos)}")]:
+    controls=controls.replace(old,new)
+(comp/'MiniatureStudioControls.tsx').write_text(controls)
+s=s[:ret]+"""  return (
+    <div className="relative h-full w-full overflow-hidden bg-[#dfe4ea]">
+      <div ref={mountRef} className="absolute inset-0 w-full h-full" />
+      <MiniatureStudioControls mini={mini} onUpdateMini={onUpdateMini} dockOpen={dockOpen}
+        onToggleDock={()=>setDockOpen(v=>!v)} dockTab={dockTab} onSetDockTab={setDockTab} spin={spin}
+        onToggleSpin={()=>setSpin(v=>!v)} onSnapshot={handleSnapshot} onRandomize={randomizeMini}
+        onCameraPreset={setCameraPreset}/>
+    </div>
+  );
+};
+"""
+a=s.index('import { ChevronDown'); b=s.index("} from 'lucide-react';",a)+len("} from 'lucide-react';"); s=s[:a]+s[b:]
+s=s.replace("import type { MiniConfig, MiniFinish } from '../types/wetpaint';","import type { MiniConfig } from '../types/wetpaint';")
+p.write_text(s)
+
+print('Visual split complete')
+, '\\n    </>\\n  );\\n};\\n', controls)
 for old,new in [
 ("onClick={randomizeMini}","onClick={onRandomize}"),
 ("onClick={() => setSpin((v) => !v)}","onClick={onToggleSpin}"),
