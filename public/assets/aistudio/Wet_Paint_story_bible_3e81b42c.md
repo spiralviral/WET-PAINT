@@ -28,7 +28,7 @@ These are influences for rhythm and structure. All lines are original.
 
 ## The city and its rules
 
-**Veyra Quay** is a tidebound charter port in the equatorial monsoon belt: dense mixed-population terrace blocks, café mirrors, dead turbine chimneys, the Veyra Loop Line, licensed night rooms and floodgates. The central address is **19 Orison Quay**. Other fixed locations include the **Saltline Terraces**, **The Lattice Room**, **Night Pharmacy Arcade**, **Mistral Orchard**, **Ravelin Turbine Yards**, **Saltline Underdrains**, **Kestrel Cistern Refuge**, **Nacre Civic Health Clinic**, **Serein Cinema**, **Nacre Sluice Archive**, **Aster Records Hall**, **Koru Bellhouse**, **Koru Bell Tower**, **Meridian Finance Quarter**, and the **Veyra Seawall**.
+**Veyra Quay** is a tidebound charter port in the equatorial monsoon belt: dense mixed-population terrace blocks, café mirrors, dead turbine chimneys, the Veyra Loop Line, licensed night rooms and floodgates. The central address is **19 Orison Quay**. Other fixed locations include the **Saltline Terraces**, **The Lattice Room**, **Night Pharmacy Arcade**, **Mistral Orchard**, **Ravelin Turbine Yards**, **Saltline Underdrains**, **Kestrel Cistern Refuge**, **Nacre Civic Health Clinic**, **Serein Cinema**, **Aveline Barge**, **Nacre Sluice Archive**, **Aster Records Hall**, **Koru Bellhouse**, **Koru Bell Tower**, **Meridian Finance Quarter**, and the **Veyra Seawall**.
 
 **The Meridian Compact** is the sole global government. National governments and national borders no longer structure public life. The Compact sets common civic law, citizenship, transport standards and a shared monetary system. Port-cities such as Veyra Quay operate through charter administrations, but remain under the one world government. The Compact is a vast bureaucracy, not an omniscient hive mind.
 
@@ -186,7 +186,7 @@ If Zoya Rahman-Silva is clear-headed and wants to, and Milo does too, they can g
 
 > He’s on the 8:10 Veyra Loop Line, hanging from the door, smiling. The wind does not move his hair.
 
-**1. The station.** A Kabir who cannot blink repeats “I’m fine” to everyone. Sable-Ng’s office photographs him.
+**1. Aster Station.** A Kabir who cannot blink repeats “I’m fine” to everyone. Sable-Ng’s office photographs him.
 
 - Tell the crowd he isn’t Kabir. Honesty+1 (hard Mouth roll)
 - Say nothing and tail him. Self+1
