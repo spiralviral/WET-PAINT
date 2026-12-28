@@ -23,7 +23,7 @@ function isolatedRng(seed: string, namespace: string, key: string) {
 function oracleKey(questionId: string, contextId: string): string {
   return `${questionId}::${contextId}`;
 }
-function classifyOracleRoll(roll: number): OracleResultClass {
+export function classifyOracleRoll(roll: number): OracleResultClass {
   if (roll <= 5) return 'no';
   if (roll <= 10) return 'no_but';
   if (roll <= 15) return 'yes_but';
