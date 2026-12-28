@@ -21,6 +21,19 @@ function record(list, value) {
   list.push(value);
 }
 
+async function clickWhenEnabled(locator, label, timeoutMs = 25_000) {
+  await locator.waitFor({ state: 'visible', timeout: timeoutMs });
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (await locator.isEnabled().catch(() => false)) {
+      await locator.click({ timeout: 5_000 });
+      return;
+    }
+    await delay(100);
+  }
+  throw new Error(`Timed out waiting for ${label} to become enabled on the player's turn.`);
+}
+
 async function waitForServer(url = BASE_URL, timeoutMs = 60_000) {
   const started = Date.now();
   while (Date.now() - started < timeoutMs) {
@@ -102,11 +115,10 @@ async function finishPoliceEncounter(page) {
       continue;
     }
     const lookMenu = page.getByRole('button', { name: /3. Look/ });
-    await lookMenu.waitFor({ state: 'visible', timeout: 15_000 });
-    await lookMenu.click();
+    await clickWhenEnabled(lookMenu, 'Look action');
     const studyLead = page.getByRole('button', { name: /Study Civic Warden Rafael Zhang/ });
     if (await studyLead.count()) {
-      await studyLead.click();
+      await clickWhenEnabled(studyLead, 'Study More');
     } else {
       const talkMenuFallback = page.getByRole('button', { name: /Back/ });
       if (await talkMenuFallback.count()) await talkMenuFallback.click();
@@ -115,8 +127,7 @@ async function finishPoliceEncounter(page) {
     const stillInCombat = page.getByRole('heading', { name: 'The police arrive' });
     if (await stillInCombat.count() === 0) break;
     const talkMenu = page.getByRole('button', { name: /2. Talk/ });
-    await talkMenu.waitFor({ state: 'visible', timeout: 15_000 });
-    await talkMenu.click();
+    await clickWhenEnabled(talkMenu, 'Talk action');
     await page.getByRole('button', { name: /Point out Ndlovu.s early Civic Police stamp/ })
       .click({ timeout: 15_000 });
     await delay(220);
