@@ -163,36 +163,17 @@ The established endings already test Okoye's warning in different ways:
 
 Do not rewrite the endings to vindicate Okoye. Let the player's route reveal whether his warning was a serious risk, a self-serving exaggeration, or both.
 
-## 10. Scene and dialogue guidance
+## 10. Scene and dialogue implementation
 
-### Chapter 4 — the offer
+The actual Chapter 4 veranda scene and Chapter 5 tower dialogue are now written in the story bible Version 3.3 and implemented in the chapter data modules:
 
-Play the offer after the player has seen the gate order and confronted Ndlovu. Okoye should not spend the scene denying every fact. He knows enough to make denial pointless. He should instead move from evidence to consequence, then from consequence to Milo's personal price.
+- `src/data/chapter4Nodes.ts` contains the Chapter 4 tea-and-exhibition offer. It acknowledges the signed false list, makes Okoye's feared civic consequences concrete, lets Milo name the twelve-year delay, and makes the exhibition/clean-record offer personal.
+- `src/data/chapter5Nodes.ts` contains the four-part Order / Peace / Necessity / Grief argument and the existing final challenge. The names remain the established duel identities; this writing change does not add card types, effects, Resolve changes or new turn rules.
+- `src/data/chapters2to5.ts` remains the stable import surface and now assembles chapter modules. The existing encounter and ending IDs remain unchanged.
 
-Suggested beat order:
+The game presents dialogue line by line before the existing player choices. Chapter 4 still offers Refuse / Ask for time / Accept the show. Chapter 5 still offers the existing final Card Duel or the option to withdraw belief and step past Okoye. No new branches, flags or ending conditions have been introduced.
 
-1. Acknowledge the evidence without conceding the whole moral case.
-2. Name the Registry functions ordinary people rely on.
-3. Argue that public exposure will make every record suspect.
-4. Offer Milo the clean record and exhibition as a practical way out.
-5. Let Milo's response determine whether Okoye sees him as a witness, a buyer, or a person who might still be persuaded.
-
-### Chapter 5 — the duel
-
-Use the existing Order / Peace / Necessity / Grief labels as the sequence of claims. The visible pressure of one witness being lost every third turn prevents the debate from becoming cost-free. Okoye's argument is happening while the roll call continues.
-
-The more evidence Milo holds, the more specific his replies can be. Proof-backed Truth should feel like a documented answer, not a generic moral attack.
-
-### Illustrative lines — non-canonical drafting material
-
-These lines are examples of tone and argument only. They are not authorised story-bible dialogue and must not be copied into game data without a separate writing pass.
-
-- “A register is how a stranger proves a room is theirs. You think you are breaking my lie. You may teach the city to doubt the next honest name.”
-- “I know what the list says. I signed it. I am asking what you think happens to the people who still need the other pages.”
-- “You brought me the order, the book and the witnesses. You have proved the lie. You have not yet told me how you keep the city from using it as an excuse to refuse every correction.”
-- “I said their names until I could sleep. That is not the same as saying I put them back.”
-
-Use no more than one or two such lines in a scene. Okoye should not narrate the design document's thesis at the player.
+Okoye's fear that the wider Registry may be distrusted remains his argument, not an established inevitable outcome. The player's rebuttal is evidential: the gate order, true register and living witnesses distinguish correcting this specific falsification from destroying the whole Registry. The endings continue to express the different outcomes already authored in the bible.
 
 ## 11. Questions deliberately left open
 

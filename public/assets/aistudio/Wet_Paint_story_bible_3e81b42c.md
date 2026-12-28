@@ -1,6 +1,6 @@
 # Wet Paint: story bible
 
-28 December 2026 · Version 3.2 — Global Name Revision
+28 December 2026 · Version 3.3 — Okoye Dialogue Integration
 
 ## Premise
 
@@ -280,7 +280,23 @@ If he will not confess, Yuki or Aoife cuts it out. The register is damaged and w
 
 **5. Fight: grid, Ndlovu.** Ndlovu holds the gallery with four guards. Cover is display cases. He can be beaten, arrested (Diallo) or talked down with the ledger page. He did kill Costa, on Okoye’s order. Proof: the foundry mud, the early Civic Police stamp, the ledger page and Biscuit’s memory of his hair oil.
 
-**6. Okoye’s offer.** Tea, a clean record, a real exhibition.
+**6. Okoye’s offer.** After the confrontation with Ndlovu, Okoye receives Milo on the registrar’s veranda. Two cups are set out. The proof from the gallery remains beneath Milo’s coat.
+
+**Okoye:** “A registry is not a story. It is how a stranger proves a room is theirs, how a child is counted, how a court knows whose claim it is hearing. The page is not the person. It is how the city is made to recognise them.”
+
+**Milo:** “You signed a page saying almost nobody lived in the Saltline Terraces.”
+
+**Okoye:** “I signed it. I know what the page says. You think you can remove one false line and leave every other entry untouched. Every person who relies on the Registry will ask whether their home, their child’s name, their claim or their dead have also been entered for convenience. Some of those questions will be justified. Others will be fear looking for somewhere to land. Courts may stop accepting records until they can tell which are sound. The wait will not fall on officials alone.”
+
+**Milo:** “The Saltline families have already waited twelve years.”
+
+**Okoye:** “I know. I can recite their names. That does not put them back. It does not make me certain the city can survive the way you mean to tell it.”
+
+**Milo:** “You want me to take the clean page while theirs stay blank.”
+
+**Okoye:** “I can give you a clean record and a real exhibition under your name. A room where your work is not pasted on a wall scheduled for demolition. You can be seen for what you make. You can stop living inside a name you invented. I am asking you to leave the city’s record alone.”
+
+The player’s existing choices remain:
 
 - Refuse. Greed−1 Self+1
 - Ask for time. Debt+2
@@ -310,7 +326,19 @@ Declined, Bastian Nguyen answers the third question over tea, with the same effe
 
 **4. The final fights.** Grid: climb the Koru Bell Tower while the roll is read, one name per turn. Cards: face Okoye. His cards are Order, Peace, Necessity and a last one, Grief. Truth backed by a proof does double damage. Every third turn he holds, witnesses falls by 1.
 
+Okoye lays four cards on the rail beside the bell rope. The roll call continues below.
+
+**Order:** “A deed is how a stranger proves a room is theirs. A birth entry lets a child be counted. A death record tells a family the city has not misplaced one of its own. The page is not the person. It is how the city is forced to recognise them.”
+
+**Peace:** “You will call this one false list. The city will hear that the record itself can lie. People will ask whether their deeds, births and deaths are next. Some will be right to ask. Others will be afraid. Both will stand outside the same office.”
+
+**Necessity:** “I believed the city would come down if I told the truth. I still believe the damage may spread beyond this tower. You have proved what I signed; you have not made its correction painless.”
+
+**Grief:** “I knew their names. I said them every night for a year. Then one night I missed one, and slept. I could remember them perfectly and still leave them where I put them.”
+
 > “Tell them,” Okoye says, “and nobody trusts a deed, a court or a birth certificate again. Is your conscience worth that?”
+
+The four names are arguments and card identities, not new card mechanics. The existing duel rules remain: proof-backed Truth deals double damage; every third completed Okoye turn costs one Witness.
 
 **5. The last confession.** Milo’s own name comes up on the list. He can tell Aoife he has been wanting to disappear from this conversation since it began, and confess any earlier lie he kept. Honesty+2 per lie confessed.
 
