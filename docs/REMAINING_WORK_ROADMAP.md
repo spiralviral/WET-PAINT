@@ -2,7 +2,7 @@
 
 **Baseline:** `main` at the start of the current PR  
 **Working branch:** `work/ch2-5-completion`  
-**Status:** Phase 0 canon is committed. The story bible is Version 3.3 with the Chapter 4 Okoye tea-and-exhibition scene and Chapter 5 Order / Peace / Necessity / Grief dialogue in playable nodes. Phase 1 deterministic variations and Director foundation are implemented and verified. Phase 2 artwork and Phase 3 rising-tide rescue are implemented and browser-verified. **Phase 4 gallery encounter is now implemented and validated:** five-enemy roster, role-specific saved intent telegraphs, asleep/doubled/playing-card guard states, evidence-gated arrest/talk-down, Biscuit hair-oil inspection, and party-aware companion deployment. GitHub Actions run #102 (`52308993655`) passed TypeScript, all 41 tests, production build, Chapter 2 drain smoke and Chapter 4 gallery desktop/mobile smoke; gallery artifact `wet-paint-browser-review` (`18056071845`). See `docs/PHASE_4_GALLERY.md`. Phases 5–7 and Phase 8 sign-off remain outstanding.
+**Status:** Phase 0 canon is committed. The story bible is Version 3.3 with the Chapter 4 Okoye tea-and-exhibition scene and Chapter 5 Order / Peace / Necessity / Grief dialogue in playable nodes. Phase 1 deterministic variations and Director foundation are implemented and verified. Phase 2 artwork and Phase 3 rising-tide rescue are implemented and browser-verified. **Phase 4 gallery encounter is implemented and validated:** five-enemy roster, role-specific saved intent telegraphs, asleep/doubled/playing-card guard states, evidence-gated arrest/talk-down, Biscuit hair-oil inspection, and party-aware companion deployment. GitHub Actions run #102 (`52308993655`) passed TypeScript, all 41 tests, production build, Chapter 2 drain smoke and Chapter 4 gallery desktop/mobile smoke; artifact `wet-paint-browser-review` (`18056071845`). See `docs/PHASE_4_GALLERY.md`. **Phase 5 Okoye duel is implemented and validated:** distinct Order / Peace / Necessity / Grief deck, 7/10 Resolve start, proof-backed Truth, and every-third-reply Witness loss. Run #108 (`52317552694`) passed TypeScript, all 52 tests, production build, Chapter 2/4/5 desktop/mobile browser smoke; artifact `wet-paint-browser-review` (`18060350163`). See `docs/PHASE_5_OKOYE_DUEL.md`. Phases 6–7 and Phase 8 sign-off remain outstanding.
 **Delivery rule:** Complete phases in order. Each phase ends with a reviewable commit and evidence. Do not merge or release before Phase 8 sign-off.
 
 ## Project operating contract
@@ -285,6 +285,8 @@ Dedicated gallery encounter, guard-state resolver, evidence gate tests and three
 
 ## Phase 5 — Chapter 5 bespoke Marek Okoye card duel
 
+**Status:** Implemented and validated on December 28, 2026. Run #108 (`52317552694`) passed TypeScript, all 52 tests, production build and the Chapter 2 drain, Chapter 4 gallery and Chapter 5 Okoye desktop/mobile browser smokes. Artifact: `wet-paint-browser-review` (`18060350163`). Detailed evidence: `docs/PHASE_5_OKOYE_DUEL.md`.
+
 **Goal:** Give Marek Okoye a distinct argument deck and witness-pressure rule without altering the Better Milo duel.
 
 ### Opponent rules
@@ -456,7 +458,7 @@ Before asking for a decision, provide:
 | 2 — Bespoke artwork | Complete | Six dedicated SVG scene modules and story-node mappings; GitHub Actions run #9 and manual desktop/mobile/bleed screenshot review passed. See PHASE_2_ARTWORK_EVIDENCE.md. |
 | 3 — Drain rescue | Implemented and validated; Phase 1 resident identities integrated | Dedicated 8×8 encounter, individual rescue actions, tide, companion support, 12 tests, CI run #18 and desktop/mobile browser smoke passed. Phase 1 now supplies seeded resident names/roles while fixed IDs and positions remain intact; see PHASE_3_DRAIN_RESCUE.md. |
 | 4 — Gallery encounter | Implemented and validated | Five-enemy gallery, distinct guard roles, saved intent telegraphs, guard conditions, evidence-gated outcomes, Biscuit evidence inspection and party-aware companion deployment. 41 tests, type-check, build and desktop/mobile gallery browser smoke passed; see PHASE_4_GALLERY.md. |
-| 5 — Okoye duel | Planned | No implementation commit yet. |
+| 5 — Okoye duel | Complete and validated | Phase 5 commit `3509ab66e000a27b0d1275ceb6234888adab21d8`; 52 tests, type-check, production build and Chapter 2/4/5 desktop/mobile browser smoke passed in run #108 (`52317552694`). Artifact `wet-paint-browser-review` (`18060350163`); see `PHASE_5_OKOYE_DUEL.md`. |
 | 6 — Betrayal vignettes | Planned | No implementation commit yet. |
 | 7 — Integration | Planned | No new runtime verification claimed. |
 | 8 — User sign-off | Not started | Only after Phase 7 evidence exists. |

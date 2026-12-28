@@ -1,6 +1,6 @@
 # WET-PAINT — Phase 5: Marek Okoye Card Duel
 
-**Status:** Implementation submitted; automated and browser verification pending.
+**Status:** **Complete and validated** on December 28, 2026. GitHub Actions run #108 (`52317552694`) passed all required checks.
 **Branch:** `work/ch2-5-completion`
 **Scope:** A bespoke Chapter 5 opponent path. The Chapter 3 Better Milo duel remains behaviourally unchanged.
 
@@ -23,8 +23,15 @@
 - `src/types/game.ts` and all new source files remain within the 500-line limit.
 - No new story-bible canon, ending condition, or global Registry outcome is introduced.
 
-## Verification targets
+## Verification results
 
-- Unit coverage: start Resolve, deck order and effects, proof/no-proof Truth, third/sixth reply cadence, blocked replies, no post-defeat penalty, scenery, companion action, bargain/return path, Better Milo regression and legacy save inference.
-- Browser coverage: desktop and 390px mobile, opponent-specific title/deck/proof/countdown, first three replies and Witness loss, no browser errors or horizontal overflow.
-- CI results and screenshot artifact will be recorded here after the branch run completes.
+- TypeScript check: passed.
+- Automated game rules: **52 passed, 0 failed**.
+- Production build: passed.
+- Chapter 2 drain desktop/mobile smoke: passed.
+- Chapter 4 gallery desktop/mobile smoke: passed.
+- Chapter 5 Okoye desktop/mobile smoke: passed. It verified the opponent-specific title and deck, proof condition, the first three replies, Witness reduction from 29 to 28, no Better Milo Yukimed selector, no browser errors and no horizontal mobile overflow.
+- Workflow: [GitHub Actions run #108](https://github.com/spiralviral/WET-PAINT/actions/runs/52317552694).
+- Screenshot artifact: `wet-paint-browser-review` (ID `18060350163`).
+
+The artwork-only Phase 2 visual review was skipped as expected because Phase 5 did not change artwork.
