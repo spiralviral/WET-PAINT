@@ -122,7 +122,7 @@ export function repeatRumour(input: GameState, rumourId: RumourId, audience: str
 
 /**
  * Called by runNightMoves: any rumour at 2/3 repeats turns real by night,
- * fulfilling story.md ("Say Brant-Sato keeps a diary, and by night there is one").
+ * fulfilling story.md ("Say Ndlovu keeps a diary, and by night there is one").
  */
 export function ripenRumoursAtNight(input: GameState): { state: GameState; manifestedTitles: string[] } {
   let state = input;
@@ -149,13 +149,13 @@ export function confessRumour(input: GameState, rumourId: RumourId): GameState {
   };
   state = applyEffects(state, { traits: { honesty: 1 }, trust: { nira: 1 } });
   state = rechargeRelic(state, 'pillai_coin', `Confessed rumour: ${def.title}`);
-  state = rechargeRelic(state, 'solvent_swab', `Told Nira the truth about ${def.title}`);
+  state = rechargeRelic(state, 'solvent_swab', `Told Aoife the truth about ${def.title}`);
   state = {
     ...state,
     lastReaction: {
       title: `Confessed rumour: ${def.title}`,
       text: `You own up to putting the story in the air. The pocket empties, though the crooked fact stays in the city.`,
-      effectLine: 'Honesty +1 · Nira +1 · Lie burden cleared · Relics recharged.',
+      effectLine: 'Honesty +1 · Aoife +1 · Lie burden cleared · Relics recharged.',
     },
   };
   return pushRumourLog(state, rumourId, `Confessed ${def.title}`, 'Removed lie burden from Ten Pockets.');

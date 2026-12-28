@@ -1,5 +1,5 @@
 import {
-  NIRA_RESCUE_CHOICES,
+  AOIFE_RESCUE_CHOICES,
   OUTCOME_COPY,
   POLICE_ENEMIES,
   SCENE_TRICKS,
@@ -150,7 +150,7 @@ export function createNewGame(
   let extraSelf = 0;
   let extraHonesty = 0;
   let extraLaw = 0;
-  let extraNira = 0;
+  let extraAoife = 0;
   let startReaction: GameState['lastReaction'] = null;
 
   if (replayMode === 'second_draft') {
@@ -163,7 +163,7 @@ export function createNewGame(
     else if (secondDraftLie === 'brother') { extraDebt += 1; extraSelf -= 1; }
     else if (secondDraftLie === 'sober') { extraSelf += 1; }
     else if (secondDraftLie === 'mural') { extraWitnesses += 1; extraLaw -= 1; }
-    else if (secondDraftLie === 'disappear') { extraNira += 1; extraDebt += 1; }
+    else if (secondDraftLie === 'disappear') { extraAoife += 1; extraDebt += 1; }
     startReaction = {
       title: `Second Draft — ${copy.title}`,
       text: 'One lie from your last ending is already true before you open your eyes.',
@@ -219,7 +219,7 @@ export function createNewGame(
     witnesses: STARTING_WITNESSES + extraWitnesses,
     trust: {
       ...PROTAGONIST.initialTrust,
-      nira: clamp(PROTAGONIST.initialTrust.nira + extraNira, TRUST_MIN, TRUST_MAX),
+      nira: clamp(PROTAGONIST.initialTrust.nira + extraAoife, TRUST_MIN, TRUST_MAX),
     },
     party: defaultParty,
     partyMode,
@@ -239,7 +239,7 @@ export function createNewGame(
       asha: false,
       biscuit: false,
     },
-    liesCountToPhilo: 0,
+    liesCountToMina: 0,
     pendingWarning: null,
     recentComments: [],
     objectionNote: null,
@@ -399,15 +399,15 @@ export function applyEffects(input: GameState, effects?: ChoiceEffect): GameStat
     });
   }
 
-  // Story.md: lie twice to Philo and she shuts the door (warning first!)
+  // Story.md: lie twice to Mina and she shuts the door (warning first!)
   if ((effects.traits?.honesty ?? 0) < 0 && state.party.includes('philo')) {
-    const nextLies = state.liesCountToPhilo + 1;
-    state = { ...state, liesCountToPhilo: nextLies };
+    const nextLies = state.liesCountToMina + 1;
+    state = { ...state, liesCountToMina: nextLies };
     if (nextLies >= 2) {
       state = triggerWarningOrConsequence(
         state,
         'philo',
-        'You lied twice around Aunty Philo Mensah-Lobo. She warns that her licensed-room door is shutting.'
+        'You lied twice around Aunty Mina Alvarez. She warns that her licensed-room door is shutting.'
       );
     }
   }
@@ -580,10 +580,10 @@ export function applyStoryChoice(input: GameState, choice: StoryChoice): GameSta
       };
     }
     if (choice.id === 'zoya_tell_nira_plain') {
-      state = rechargeRelic(state, 'solvent_swab', 'Told Nira the plain fact about Zoya Rahman-Silva');
+      state = rechargeRelic(state, 'solvent_swab', 'Told Aoife the plain fact about Lena Haddad');
     }
     if (choice.id === 'kale_give_ledger') {
-      state = rechargeRelic(state, 'kabir_pencil', 'Returned the torn ledger page to Inspector Kale-Mbaye');
+      state = rechargeRelic(state, 'kabir_pencil', 'Returned the torn ledger page to Inspector Diallo');
     }
     if (choice.addItemOnInspect) {
       state = addPocketItem(state, choice.addItemOnInspect);
@@ -644,7 +644,7 @@ export function applyStoryChoice(input: GameState, choice: StoryChoice): GameSta
     }
   }
 
-  // Dr. Anu Alvarez-Patel's clinic clears hangover and comedown burdens
+  // Dr. Noor Oliveira's clinic clears hangover and comedown burdens
   if (choice.id === 'ch3_clinic_honest') {
     state = {
       ...state,
@@ -1180,7 +1180,7 @@ export function resolveUsePocketItem(input: GameState, itemId: string): GameStat
     combat = pushCombatLog(
       combat,
       'milo',
-      'You shove the phone screen into the doorway light. Brant-Sato’s wet stamp sits clear as daylight. (−2 nerve to both)'
+      'You shove the phone screen into the doorway light. Ndlovu’s wet stamp sits clear as daylight. (−2 nerve to both)'
     );
   } else if (item.id === 'item_ledger_page') {
     const more = enemies.find((e) => e.id === 'more');
@@ -1253,7 +1253,7 @@ export function resolvePlayerRun(input: GameState): GameState {
     combat = pushCombatLog(
       combat,
       'milo',
-      `You break past the wet sill and catch the iron rail (${total} vs ${target}). Nira follows a pace behind.`
+      `You break past the wet sill and catch the iron rail (${total} vs ${target}). Aoife follows a pace behind.`
     );
     return finishCombat({ ...state, combat }, 'escaped');
   }
@@ -1269,8 +1269,8 @@ export function resolvePlayerRun(input: GameState): GameState {
   };
 }
 
-/** Computer-controlled companion turn: Nira Sawant-Bello acts automatically. */
-export function resolveNiraTurn(input: GameState): GameState {
+/** Computer-controlled companion turn: Aoife Mensah acts automatically. */
+export function resolveAoifeTurn(input: GameState): GameState {
   if (!input.combat || input.screen !== 'COMBAT') return input;
   let state = input;
   let combat = state.combat!;
@@ -1286,21 +1286,21 @@ export function resolveNiraTurn(input: GameState): GameState {
     combat = pushCombatLog(
       combat,
       'nira',
-      `Nira steps right across your shoulder. “Stand back. I take witness statements for a living.” (${lead.name} off balance, −1 nerve)`
+      `Aoife steps right across your shoulder. “Stand back. I take witness statements for a living.” (${lead.name} off balance, −1 nerve)`
     );
   } else if (state.flags.room_photos || state.flags.room_stamp_seen) {
     lead.nerve = Math.max(0, lead.nerve - 1);
     combat = pushCombatLog(
       combat,
       'nira',
-      `Nira reads the timestamp off Brant-Sato’s folder aloud, slow and flat. ${lead.name} blinks hard. (−1 nerve)`
+      `Aoife reads the timestamp off Ndlovu’s folder aloud, slow and flat. ${lead.name} blinks hard. (−1 nerve)`
     );
   } else if (state.flags.ledger_page) {
     lead.offBalance = true;
     combat = pushCombatLog(
       combat,
       'nira',
-      `Nira kicks an empty paint tin across the doorway so ${lead.name} checks his boots instead of your coat. (${lead.name} off balance)`
+      `Aoife kicks an empty paint tin across the doorway so ${lead.name} checks his boots instead of your coat. (${lead.name} off balance)`
     );
   } else {
     const weakest = live.reduce((a, b) => (a.nerve <= b.nerve ? a : b));
@@ -1308,7 +1308,7 @@ export function resolveNiraTurn(input: GameState): GameState {
     combat = pushCombatLog(
       combat,
       'nira',
-      `Nira pulls out her notebook and asks ${weakest.name} for his badge number. (−1 nerve)`
+      `Aoife pulls out her notebook and asks ${weakest.name} for his badge number. (−1 nerve)`
     );
   }
 
@@ -1369,11 +1369,11 @@ export function resolveEnemyTurn(input: GameState): GameState {
   });
 
   if (state.composure === 0) {
-    // Part 3: Hit again at 0 Composure -> Milo goes down, player runs a short scene as Nira.
+    // Part 3: Hit again at 0 Composure -> Milo goes down, player runs a short scene as Aoife.
     combat = pushCombatLog(
       combat,
       'enemy',
-      `${attacker.name} shoves you back against the bare wall. Already at 0 Composure, your legs fold. Nira takes the doorway.`
+      `${attacker.name} shoves you back against the bare wall. Already at 0 Composure, your legs fold. Aoife takes the doorway.`
     );
     return {
       ...state,
@@ -1407,9 +1407,9 @@ export function resolveEnemyTurn(input: GameState): GameState {
   return state;
 }
 
-export function resolveNiraRescueChoice(input: GameState, choiceId: string): GameState {
+export function resolveAoifeRescueChoice(input: GameState, choiceId: string): GameState {
   if (!input.combat) return input;
-  const def = NIRA_RESCUE_CHOICES.find((c) => c.id === choiceId);
+  const def = AOIFE_RESCUE_CHOICES.find((c) => c.id === choiceId);
   if (!def) return input;
 
   let state = applyEffects(input, {

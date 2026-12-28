@@ -31,7 +31,7 @@ function pushCityLog(state: GameState, entry: Omit<CityMoveEntry, 'id'>): GameSt
 }
 
 /**
- * Runs the end-of-day Night Moves for Sable-Ng, Brant-Sato, the Lodgers, and the residents.
+ * Runs the end-of-day Night Moves for Okoye, Ndlovu, the Lodgers, and the residents.
  * Uses the exact Part 3 d6 rule: 1–3 goes against Milo, 4–6 goes for him.
  */
 export function runNightMoves(input: GameState, visitedToday: string[]): GameState {

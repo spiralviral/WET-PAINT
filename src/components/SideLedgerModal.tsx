@@ -41,10 +41,10 @@ import {
   Portrait,
   type BetterMiloExpression,
   type BiscuitExpression,
-  type JadhavExpression,
+  type PetrovExpression,
   type MiloExpression,
   type MoreExpression,
-  type NiraExpression,
+  type AoifeExpression,
 } from './Portraits';
 
 interface SideLedgerModalProps {
@@ -86,9 +86,9 @@ type TabId =
 
 const ALL_CHARACTERS: CompanionId[] = ['nira', 'kale', 'philo', 'latch', 'asha', 'biscuit'];
 const MILO_EXPS: MiloExpression[] = ['hungover', 'alert', 'lying', 'hurt', 'steady'];
-const NIRA_EXPS: NiraExpression[] = ['guarded', 'angry', 'searching', 'soft'];
+const AOIFE_EXPS: AoifeExpression[] = ['guarded', 'angry', 'searching', 'soft'];
 const MORE_EXPS: MoreExpression[] = ['stern', 'suspicious', 'shaken', 'struck'];
-const JADHAV_EXPS: JadhavExpression[] = ['tense', 'nervous', 'shaken', 'resigned'];
+const PETROV_EXPS: PetrovExpression[] = ['tense', 'nervous', 'shaken', 'resigned'];
 const BISCUIT_EXPS: BiscuitExpression[] = ['alert', 'smug', 'barking', 'sad'];
 const BETTER_EXPS: BetterMiloExpression[] = ['composed', 'smug', 'shaken', 'cracked'];
 
@@ -147,9 +147,9 @@ export function SideLedgerModal({
 }: SideLedgerModalProps) {
   const [tab, setTab] = useState<TabId>('attitudes');
   const [miloExp, setMiloExp] = useState<MiloExpression>('hungover');
-  const [niraExp, setNiraExp] = useState<NiraExpression>('guarded');
+  const [niraExp, setAoifeExp] = useState<AoifeExpression>('guarded');
   const [moreExp, setMoreExp] = useState<MoreExpression>('stern');
-  const [jadhavExp, setJadhavExp] = useState<JadhavExpression>('tense');
+  const [jadhavExp, setPetrovExp] = useState<PetrovExpression>('tense');
   const [biscuitExp, setBiscuitExp] = useState<BiscuitExpression>('smug');
   const [betterExp, setBetterExp] = useState<BetterMiloExpression>('composed');
 
@@ -331,9 +331,9 @@ export function SideLedgerModal({
                             {COMPANION_WARNING_SCENES[cid].secretHint}
                           </div>
                         )}
-                        {cid === 'philo' && state.liesCountToPhilo > 0 && (
+                        {cid === 'philo' && state.liesCountToMina > 0 && (
                           <div className="font-mono">
-                            Lies told around Philo: {state.liesCountToPhilo}/2 before door shuts.
+                            Lies told around Mina: {state.liesCountToMina}/2 before door shuts.
                           </div>
                         )}
                       </div>
@@ -1127,7 +1127,7 @@ export function SideLedgerModal({
                 <div className="flex justify-between pt-1 font-bold">
                   <span className={name30Restored ? 'text-[#FFFFFF]' : 'text-[#E01616]'}>
                     {name30Restored
-                      ? '30. Milo D’Souza-Kim (Saltline Terraces 3)'
+                      ? '30. Milo Okafor (Saltline Terraces 3)'
                       : '30. [scraped off with razor blade]'}
                   </span>
                   <span className={name30Restored ? 'text-[#FFFFFF]' : 'text-[#E01616]'}>
@@ -1244,7 +1244,7 @@ export function SideLedgerModal({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="font-bold text-base">
-                      Active Roster ({state.party.length}/{activePartyMeta.maxSlots} slots · Nira takes no slot)
+                      Active Roster ({state.party.length}/{activePartyMeta.maxSlots} slots · Aoife takes no slot)
                     </h3>
                     <p className="text-xs">
                       Toggle companions into or out of Milo’s active crew. Anyone left or betrayed cannot be added until won back.
@@ -1330,7 +1330,7 @@ export function SideLedgerModal({
                   <div className="flex items-center gap-4">
                     <Portrait who="milo" expression={miloExp} size="lg" bleed={activeBleed} bleedIntensity={bleedIntensity} />
                     <div>
-                      <h4 className="font-display text-xl font-bold">Milo D’Souza-Kim</h4>
+                      <h4 className="font-display text-xl font-bold">Milo Okafor</h4>
                       <p className="text-xs font-mono uppercase mt-1">{miloExp}</p>
                     </div>
                   </div>
@@ -1354,16 +1354,16 @@ export function SideLedgerModal({
                   <div className="flex items-center gap-4">
                     <Portrait who="nira" expression={niraExp} size="lg" bleed={activeBleed} bleedIntensity={bleedIntensity} />
                     <div>
-                      <h4 className="font-display text-xl font-bold">Nira Sawant-Bello</h4>
+                      <h4 className="font-display text-xl font-bold">Aoife Mensah</h4>
                       <p className="text-xs font-mono uppercase mt-1">{niraExp}</p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {NIRA_EXPS.map((exp) => (
+                    {AOIFE_EXPS.map((exp) => (
                       <button
                         key={exp}
                         type="button"
-                        onClick={() => setNiraExp(exp)}
+                        onClick={() => setAoifeExp(exp)}
                         className={`noir-btn border px-2.5 py-1 text-xs font-mono capitalize ${
                           niraExp === exp ? 'border-[#E01616] bg-[#E01616] text-[#FFFFFF] font-bold' : 'border-[#FFFFFF] bg-[#000000] text-[#FFFFFF]'
                         }`}
@@ -1426,7 +1426,7 @@ export function SideLedgerModal({
                   <div className="flex items-center gap-4">
                     <Portrait who="more" expression={moreExp} size="lg" bleed={activeBleed} bleedIntensity={bleedIntensity} />
                     <div>
-                      <h4 className="font-display text-xl font-bold">Civic Warden Teo More-Li</h4>
+                      <h4 className="font-display text-xl font-bold">Civic Warden Rafael Zhang</h4>
                       <p className="text-xs font-mono uppercase mt-1">{moreExp}</p>
                     </div>
                   </div>
@@ -1450,16 +1450,16 @@ export function SideLedgerModal({
                   <div className="flex items-center gap-4">
                     <Portrait who="jadhav" expression={jadhavExp} size="lg" bleed={activeBleed} bleedIntensity={bleedIntensity} />
                     <div>
-                      <h4 className="font-display text-xl font-bold">Civic Warden Amara Jadhav-Rossi</h4>
+                      <h4 className="font-display text-xl font-bold">Civic Warden Samir Petrov</h4>
                       <p className="text-xs font-mono uppercase mt-1">{jadhavExp}</p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {JADHAV_EXPS.map((exp) => (
+                    {PETROV_EXPS.map((exp) => (
                       <button
                         key={exp}
                         type="button"
-                        onClick={() => setJadhavExp(exp)}
+                        onClick={() => setPetrovExp(exp)}
                         className={`noir-btn border px-2.5 py-1 text-xs font-mono capitalize ${
                           jadhavExp === exp ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#000000] font-bold' : 'border-[#FFFFFF] bg-[#000000] text-[#FFFFFF]'
                         }`}

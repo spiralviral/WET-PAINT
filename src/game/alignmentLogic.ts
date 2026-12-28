@@ -111,7 +111,7 @@ export function applySingleTrustDelta(
 
 /**
  * Triggers a manual/scripted confrontation or warning when a companion hits a story boundary
- * (e.g., lying twice to Philo or exposing Kale-Mbaye), always preserving the warning-first rule.
+ * (e.g., lying twice to Mina or exposing Diallo), always preserving the warning-first rule.
  */
 export function triggerWarningOrConsequence(
   input: GameState,
@@ -199,7 +199,7 @@ export function resolveWarningChoice(
     party: input.party.filter((id) => id !== companionId),
     companionStatus: { ...input.companionStatus, [companionId]: endStatus },
     lastReaction: {
-      title: `${profile.name} ${endStatus === 'betrayed' ? 'turned away to Sable-Ng' : 'walked out'}`,
+      title: `${profile.name} ${endStatus === 'betrayed' ? 'turned away to Okoye' : 'walked out'}`,
       text:
         endStatus === 'betrayed'
           ? 'You ignored the warning. You can still try to win them back with a costly truth in the Journal.'
@@ -285,9 +285,9 @@ export function confessLie(input: GameState, lieId: string): GameState {
     }
   }
 
-  // Part 3 Relics: confessing recharges Pillai-Nguyen's coin (and Nira's swab when honest to her)
+  // Part 3 Relics: confessing recharges Nguyen's coin (and Aoife's swab when honest to her)
   state = rechargeRelic(state, 'pillai_coin', `Confessed: ${def.shortTitle}`);
-  state = rechargeRelic(state, 'solvent_swab', `Told Nira the truth about ${def.shortTitle}`);
+  state = rechargeRelic(state, 'solvent_swab', `Told Aoife the truth about ${def.shortTitle}`);
 
   return {
     ...state,
@@ -387,7 +387,7 @@ export function setPartyMode(input: GameState, mode: PartyMode): GameState {
 }
 
 export function togglePartyMember(input: GameState, companionId: CompanionId): GameState {
-  if (companionId === 'nira') return input; // Nira takes no slot
+  if (companionId === 'nira') return input; // Aoife takes no slot
   const status = input.companionStatus[companionId];
   if (status === 'left' || status === 'betrayed') return input;
 
@@ -471,7 +471,7 @@ export function maybeApplyThreePartyObjection(input: GameState, choiceLabel: str
   };
 }
 
-/** Collects short reactive comments from Nira and active party companions for a choice. */
+/** Collects short reactive comments from Aoife and active party companions for a choice. */
 export function buildChoiceComments(
   state: GameState,
   effects?: ChoiceEffect
@@ -519,8 +519,8 @@ export function buildChoiceComments(
   return comments.slice(0, 3);
 }
 
-/** Shifts dialogue slightly based on Nira's trust or Milo's Honesty/Law. */
-export function getDynamicNiraSubtitle(state: GameState): string {
+/** Shifts dialogue slightly based on Aoife's trust or Milo's Honesty/Law. */
+export function getDynamicAoifeSubtitle(state: GameState): string {
   const n = state.trust.nira;
   const status = state.companionStatus.nira;
   if (status === 'left' || status === 'betrayed') return 'Stepped back from the file';

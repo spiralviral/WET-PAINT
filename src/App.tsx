@@ -42,7 +42,7 @@ import {
   resolveBargain,
   resolveEnemyTurn,
   resolveMenuCompanionOrder,
-  resolveNiraTurn,
+  resolveAoifeTurn,
   resolvePlayerLook,
   resolvePlayerRun,
   resolvePlayerStrike,
@@ -378,7 +378,7 @@ export default function App() {
       const timer = window.setTimeout(() => {
         setGame((prev) => {
           if (!prev || prev.screen !== 'COMBAT' || prev.combat?.turn !== 'nira') return prev;
-          const next = resolveNiraTurn(prev);
+          const next = resolveAoifeTurn(prev);
           if (next.screen === 'SUMMARY') sound.success();
           return next;
         });
@@ -1054,7 +1054,7 @@ export default function App() {
                 onRun={handleRun}
                 onBargain={handleBargain}
                 onOrder={handleMenuOrder}
-                onNiraRescue={handleUniversalRescue}
+                onAoifeRescue={handleUniversalRescue}
               />
             )}
 

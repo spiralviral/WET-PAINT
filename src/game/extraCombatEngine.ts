@@ -1,5 +1,5 @@
 import {
-  ASHAMED_TRUTHS,
+  YUKIMED_TRUTHS,
   BETTER_MILO_CARDS,
   CARD_SCENERY_TRICK,
   COVER_DEFENSE_BONUS,
@@ -110,7 +110,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
     },
     {
       id: 'kale',
-      name: 'Inspector Kale-Mbaye',
+      name: 'Inspector Diallo',
       team: 'companion',
       companionId: 'kale',
       x: 2,
@@ -166,7 +166,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
       {
         id: 2,
         actor: 'scene',
-        text: '8×8 Koru Bellhouse Gallery set piece. Display cases grant +3 defence cover. Reach an exit at top or break Brant-Sato’s line.',
+        text: '8×8 Koru Bellhouse Gallery set piece. Display cases grant +3 defence cover. Reach an exit at top or break Ndlovu’s line.',
       },
       {
         id: 1,
@@ -522,7 +522,7 @@ export function gridEndTurn(input: GameState): GameState {
   const milo = units.find((u) => u.id === 'milo');
   if (!milo) return state;
 
-  // Kale-Mbaye (grid ally) fires a steady covering shot at the nearest active enemy each round
+  // Diallo (grid ally) fires a steady covering shot at the nearest active enemy each round
   const kale = units.find((u) => u.id === 'kale' && u.status === 'active');
   const firstEnemyTarget = units
     .filter((u) => u.team === 'enemy' && (u.status === 'active' || u.status === 'shaken'))
@@ -544,7 +544,7 @@ export function gridEndTurn(input: GameState): GameState {
     grid = pushGridLog(
       grid,
       'companion',
-      `Kale-Mbaye fires covering shot at ${firstEnemyTarget.name} for ${kDmg} damage (−1 nerve).${firstEnemyTarget.hp === 0 ? ' Down!' : ''}`
+      `Diallo fires covering shot at ${firstEnemyTarget.name} for ${kDmg} damage (−1 nerve).${firstEnemyTarget.hp === 0 ? ' Down!' : ''}`
     );
     state = checkGridNerve({ ...state, gridCombat: { ...grid, units } }, kaleFirstFall);
     if (state.screen !== 'GRID_COMBAT' || state.gridCombat?.bargainOffer?.active) return state;
@@ -611,7 +611,7 @@ export function gridEndTurn(input: GameState): GameState {
         state = { ...state, rng: dmgDie.rng };
         const dmg = dmgDie.value;
         if (state.composure === 0) {
-          grid = pushGridLog(grid, 'enemy', `${e.name} drops Milo at 0 Composure. Nira or Biscuit must pull him clear.`);
+          grid = pushGridLog(grid, 'enemy', `${e.name} drops Milo at 0 Composure. Aoife or Biscuit must pull him clear.`);
           return {
             ...state,
             gridCombat: { ...grid, units, turn: 'rescue', miloDowned: true, hasMoved: false, hasActed: false },
@@ -666,8 +666,8 @@ export function startCardDuelEncounter(
   input: GameState,
   opponent: 'better_milo' | 'sable' = 'better_milo'
 ): GameState {
-  const isSable = opponent === 'sable';
-  const sableStartResolve = isSable && input.flags.sable_secret_known ? 7 : 10;
+  const isOkoye = opponent === 'sable';
+  const sableStartResolve = isOkoye && input.flags.sable_secret_known ? 7 : 10;
   const duel: CardDuelState = {
     encounterId: 'test_card_better_milo',
     round: 1,
@@ -676,7 +676,7 @@ export function startCardDuelEncounter(
     maxPlayerResolve: 10,
     enemyResolve: sableStartResolve,
     maxEnemyResolve: sableStartResolve,
-    enemyName: isSable ? 'Regional Registrar Prakash Sable-Ng' : 'The Better Milo',
+    enemyName: isOkoye ? 'Regional Registrar Marek Okoye' : 'The Better Milo',
     silenceActive: false,
     sceneryUsed: false,
     ashamedUsedIndices: [],
@@ -692,10 +692,10 @@ export function startCardDuelEncounter(
       {
         id: 1,
         actor: 'enemy',
-        text: isSable
+        text: isOkoye
           ? sableStartResolve === 7
-            ? '“You spoke with Ilyan Pillai-Nguyen,” Sable-Ng murmurs, pouring tea. “Then you already know belief runs both ways.” (Starts at 7 Resolve.)'
-            : '“Tell them,” Sable-Ng says calmly, “and nobody trusts a deed, a court or a birth certificate again.”'
+            ? '“You spoke with Bastian Nguyen,” Okoye murmurs, pouring tea. “Then you already know belief runs both ways.” (Starts at 7 Resolve.)'
+            : '“Tell them,” Okoye says calmly, “and nobody trusts a deed, a court or a birth certificate again.”'
           : '“I’m not your enemy,” the Better Milo says, holding flowers. “I’m what you told her.”',
       },
     ],
@@ -705,8 +705,8 @@ export function startCardDuelEncounter(
   return {
     ...input,
     screen: 'CARD_DUEL',
-    location: isSable ? 'Koru Bell Tower Gallery' : 'Nira’s Breakfast Table',
-    clockLabel: isSable ? '11:57 PM' : '9:15 AM',
+    location: isOkoye ? 'Koru Bell Tower Gallery' : 'Aoife’s Breakfast Table',
+    clockLabel: isOkoye ? '11:57 PM' : '9:15 AM',
     cardDuel: duel,
     combat: null,
     gridCombat: null,
@@ -775,7 +775,7 @@ function runBetterMiloReply(input: GameState, lieHealBonus: boolean): GameState 
         bargainOffer: {
           active: true,
           enemyName: duel.enemyName,
-          prompt: '“Let me retract Sable-Ng’s statement quietly and walk out the back. Neither of us owns this breakfast.”',
+          prompt: '“Let me retract Okoye’s statement quietly and walk out the back. Neither of us owns this breakfast.”',
           costText: 'Ends duel cleanly with Mercy tone. Law −1 · Debt +1.',
         },
       };
@@ -827,7 +827,7 @@ function runBetterMiloReply(input: GameState, lieHealBonus: boolean): GameState 
   };
 
   if (duel.playerResolve <= 0) {
-    duel = pushCardLog(duel, 'system', 'Milo’s Resolve breaks. Nira or Biscuit steps into the argument.');
+    duel = pushCardLog(duel, 'system', 'Milo’s Resolve breaks. Aoife or Biscuit steps into the argument.');
     return {
       ...state,
       cardDuel: { ...duel, turn: 'rescue', miloDowned: true },
@@ -851,15 +851,15 @@ export function playCardDuelCard(
   let lieHeal = false;
 
   if (cardId === 'truth') {
-    const isAshamed =
+    const isYukimed =
       typeof ashamedIndex === 'number' && !duel.ashamedUsedIndices.includes(ashamedIndex);
-    const dmg = isAshamed ? 6 : 3;
-    const text = isAshamed ? ASHAMED_TRUTHS[ashamedIndex!] : 'You state a plain unflattering fact without polishing it.';
+    const dmg = isYukimed ? 6 : 3;
+    const text = isYukimed ? YUKIMED_TRUTHS[ashamedIndex!] : 'You state a plain unflattering fact without polishing it.';
     duel = {
       ...duel,
       enemyResolve: Math.max(0, duel.enemyResolve - dmg),
-      ashamedUsedIndices: isAshamed ? [...duel.ashamedUsedIndices, ashamedIndex!] : duel.ashamedUsedIndices,
-      lastPlayerCard: isAshamed ? 'Ashamed Truth' : 'Truth',
+      ashamedUsedIndices: isYukimed ? [...duel.ashamedUsedIndices, ashamedIndex!] : duel.ashamedUsedIndices,
+      lastPlayerCard: isYukimed ? 'Yukimed Truth' : 'Truth',
     };
     if (state.composure > 0) {
       const nextComp = Math.max(0, state.composure - 1);
@@ -869,7 +869,7 @@ export function playCardDuelCard(
         duel = state.cardDuel!;
       }
     }
-    duel = pushCardLog(duel, 'milo', `${isAshamed ? 'Ashamed Truth' : 'Truth'}: “${text}” (−${dmg} double Resolve, −1 Composure).`);
+    duel = pushCardLog(duel, 'milo', `${isYukimed ? 'Yukimed Truth' : 'Truth'}: “${text}” (−${dmg} double Resolve, −1 Composure).`);
   } else if (cardId === 'lie') {
     lieHeal = true;
     state = applyEffects(state, { debt: 1 });

@@ -83,7 +83,7 @@ export function useRelic(input: GameState, relicId: RelicId): GameState {
       lastReaction: {
         title: `${def.name}: underpainting revealed`,
         text: def.useText,
-        effectLine: 'Recharges when Milo tells Nira something true.',
+        effectLine: 'Recharges when Milo tells Aoife something true.',
       },
     };
     return pushRelicLog(state, relicId, 'Underpainting revealed', def.useText);
