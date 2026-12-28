@@ -34,7 +34,7 @@ async function assertBoard(page) {
 async function playRescueSteps(page) {
   await page.getByRole('button', { name: /Lift the rusted sluice release bar/ }).click();
   await page.getByRole('button', { name: /End turn/ }).click();
-  const pull = page.getByRole('button', { name: /Pull through: Resident at the centre post/ });
+  const pull = page.getByRole('button', { name: /^Pull through:/ });
   await pull.waitFor({ state: 'visible' });
   await pull.click();
   await page.getByText('FOLLOWING', { exact: true }).waitFor({ state: 'visible' });
