@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import type { GridUnitState } from '../types/game';
-import { getGalleryGuardIntent, getGalleryGuardTarget } from './galleryTactics';
+import type { GameState, GridUnitState } from '../types/game';
+import { getGalleryGuardIntent, getGalleryGuardTarget, shouldGalleryGuardAct } from './galleryTactics';
 
 function unit(id: string, team: GridUnitState['team'], x: number, y: number, role?: GridUnitState['role']): GridUnitState {
   return { id, name: id, team, x, y, role, hp: 5, maxHp: 5, nerve: 4, maxNerve: 4, move: 4, range: 2, damageMin: 1, damageMax: 2, status: 'active', offBalance: false, firstFallChecked: false, halfStrengthChecked: false, inCover: false };
@@ -25,4 +25,14 @@ test('each gallery role exposes a distinct authored intent', () => {
   const roles: NonNullable<GridUnitState['role']>[] = ['commander', 'protector', 'flanker', 'interceptor', 'breaker'];
   const intents = roles.map((role, index) => getGalleryGuardIntent(unit(String(index), 'enemy', index, 1, role)));
   assert.equal(new Set(intents).size, 5);
+});
+
+test('sleeping guards remain inactive until noise wakes the watch', () => {
+  const sleeping = { flags: { ch4_guard_condition: 'asleep' } } as unknown as GameState;
+  const awake = { flags: { ch4_guard_condition: 'asleep', ch4_gallery_guards_awake: true } } as unknown as GameState;
+  const guard = unit('guard_a', 'enemy', 1, 2, 'protector');
+  const ndlovu = unit('brant', 'enemy', 4, 1, 'commander');
+  assert.equal(shouldGalleryGuardAct(sleeping, guard), false);
+  assert.equal(shouldGalleryGuardAct(sleeping, ndlovu), true);
+  assert.equal(shouldGalleryGuardAct(awake, guard), true);
 });
