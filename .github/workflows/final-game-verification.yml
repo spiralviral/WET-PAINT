@@ -1,0 +1,97 @@
+name: Final game verification
+
+on:
+  push:
+    branches:
+      - work/gpt-visual-audio
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "docs/**"
+      - "package.json"
+      - "vite.config.ts"
+      - ".github/workflows/final-game-verification.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-game:
+    name: Rules, campaign, encounters and responsive browser checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out verification source
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package.json
+
+      - name: Install project dependencies
+        run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
+
+      - name: Create evidence directory
+        if: always()
+        run: mkdir -p artifacts
+
+      - name: Type-check
+        run: npm run lint 2>&1 | tee artifacts/typecheck.log
+
+      - name: Run deterministic game-rule and migration tests
+        run: npm test 2>&1 | tee artifacts/unit-tests.log
+
+      - name: Build production bundle
+        run: npm run build 2>&1 | tee artifacts/production-build.log
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --legacy-peer-deps --no-save --no-package-lock --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run fixed-seed five-chapter campaign through the normal UI
+        run: node scripts/phase7-full-campaign-browser.mjs 2>&1 | tee artifacts/full-campaign-browser.log
+
+      - name: Run dedicated encounter browser smokes
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          npm run dev -- --host 127.0.0.1 > artifacts/vite-encounter-server.log 2>&1 &
+          vite_pid=$!
+          cleanup() {
+            kill "$vite_pid" 2>/dev/null || true
+            wait "$vite_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          ready=0
+          for attempt in $(seq 1 120); do
+            if curl --fail --silent http://127.0.0.1:3000/ >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 0.5
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat artifacts/vite-encounter-server.log
+            echo "Vite did not become ready."
+            exit 1
+          fi
+
+          node scripts/phase3-drain-browser.mjs 2>&1 | tee artifacts/chapter-2-drain-browser.log
+          node scripts/phase4-gallery-browser.mjs 2>&1 | tee artifacts/chapter-4-gallery-browser.log
+          node scripts/phase5-duel-browser.mjs 2>&1 | tee artifacts/chapter-5-okoye-browser.log
+          node scripts/phase6-betrayal-browser.mjs 2>&1 | tee artifacts/chapter-5-betrayal-browser.log
+
+      - name: Upload screenshots, state traces and command output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wet-paint-final-game-verification
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30
