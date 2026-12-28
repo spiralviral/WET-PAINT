@@ -14,7 +14,8 @@ import {
 } from './proceduralDirector';
 import { startGridGalleryEncounter } from './galleryGridEngine';
 import { gridEndTurn } from './galleryEnemyTurn';
-import type { GameState } from '../types/game';
+import { getGalleryGuardTarget } from './galleryTactics';
+import type { GameState, GridUnitState } from '../types/game';
 
 test('Oracle d20 distribution and all four result boundaries remain explicit', () => {
   const counts = { no: 0, no_but: 0, yes_but: 0, yes: 0 };
@@ -152,4 +153,33 @@ test('gallery telegraph persists through reload and a moved target evades the an
   assert.equal(resolved.composure, composure);
   assert.deepEqual(resolved.rng, rng);
   assert.ok(resolved.gridCombat?.log.some((entry) => entry.text.includes('slips the telegraphed strike')));
+});
+
+function galleryUnit(
+  id: string,
+  team: GridUnitState['team'],
+  x: number,
+  y: number,
+  role?: GridUnitState['role']
+): GridUnitState {
+  return {
+    id, name: id, team, role, x, y, hp: 5, maxHp: 5, nerve: 4, maxNerve: 4,
+    move: 4, range: 2, damageMin: 1, damageMax: 2, status: 'active',
+    offBalance: false, firstFallChecked: false, halfStrengthChecked: false, inCover: false,
+  };
+}
+
+test('equidistant interceptor targets use a stable roster-order tie-break after save/reload', () => {
+  const guard = galleryUnit('guard_c', 'enemy', 4, 4, 'interceptor');
+  const units = [
+    galleryUnit('milo', 'player', 4, 7),
+    guard,
+    galleryUnit('kale', 'companion', 3, 4),
+    galleryUnit('philo', 'companion', 5, 4),
+  ];
+  const first = getGalleryGuardTarget(guard, units);
+  const reloaded = JSON.parse(JSON.stringify(units)) as GridUnitState[];
+  const secondGuard = reloaded.find((unit) => unit.id === 'guard_c')!;
+  assert.deepEqual(first, { id: 'kale', x: 3, y: 4 });
+  assert.deepEqual(getGalleryGuardTarget(secondGuard, reloaded), first);
 });
