@@ -590,6 +590,7 @@ export function gridEndTurn(input: GameState): GameState {
       for (const c of candidates) {
         if (
           c.x >= 0 && c.x < GRID_SIZE && c.y >= 0 && c.y < GRID_SIZE &&
+          !(c.x === e.x && c.y === e.y) &&
           !GALLERY_COVER_TILES.some((cv) => cv.x === c.x && cv.y === c.y) &&
           !units.some((ou) => ou.id !== e.id && (ou.status === 'active' || ou.status === 'shaken') && ou.x === c.x && ou.y === c.y)
         ) {
@@ -599,7 +600,6 @@ export function gridEndTurn(input: GameState): GameState {
           break;
         }
       }
-      targetDistance = manhattan(e.x, e.y, movementTarget.x, movementTarget.y);
     }
 
     const attackDistance = manhattan(e.x, e.y, miloRef.x, miloRef.y);
