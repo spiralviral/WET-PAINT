@@ -117,7 +117,7 @@ async function answerResidentRequests(page) {
   for (let index = 0; index < 3; index += 1) {
     await resolveWarnings(page);
     await advanceStory(page);
-    const support = page.getByRole('button', { name: /^Back .+:/ });
+    const support = page.getByRole('button', { name: /Back .+:/ });
     if (!(await support.count())) break;
     const label = await support.first().innerText();
     await support.first().click();
@@ -127,7 +127,7 @@ async function answerResidentRequests(page) {
   }
   await resolveWarnings(page);
   await advanceStory(page);
-  const returnChoice = page.getByRole('button', { name: /^Return to Idris and the group/ });
+  const returnChoice = page.getByRole('button', { name: /Return to Idris and the group/ });
   await returnChoice.waitFor({ state: 'visible', timeout: 15_000 });
   await returnChoice.click();
   record(results.choices, { id: 'ch2_refuge_requests_return', label: 'Return to Idris and the group' });
