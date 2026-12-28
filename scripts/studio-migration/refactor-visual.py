@@ -154,10 +154,19 @@ a = s.index('const FINISH_PARAMS:')
 b = s.index('function disposeGroup', a)
 c = s.index('function buildMiniature', b)
 d = s.index('export const MiniatureStudio', c)
+model = s[a:b]
+for old, new in [
+    ('const FINISH_PARAMS', 'export const FINISH_PARAMS'),
+    ('const PAINT_SWATCHES', 'export const PAINT_SWATCHES'),
+    ('function disposeGroup', 'export function disposeGroup'),
+    ('function buildMiniature', 'export function buildMiniature'),
+]:
+    model = model.replace(old, new, 1)
 (components / 'miniatureModel.ts').write_text(
     "import * as THREE from 'three';\nimport type { MiniConfig, MiniFinish } from '../types/wetpaint';\n\n"
-    + s[a:b] + s[b:d]
+    + model + '\n'
 )
+
 s = s[:a] + s[d:]
 s = s.replace(
     "import { downloadDataUrl } from '../lib/storage';",
@@ -167,6 +176,17 @@ s = s.replace(
 )
 ret = s.rfind('  return (')
 jsx = s[ret:]
+root_marker = '<div className="relative h-full w-full overflow-hidden bg-[#dfe4ea]">'
+mount_marker = '<div ref={mountRef} className="absolute inset-0 w-full h-full" />'
+root_start = jsx.find(root_marker)
+mount_start = jsx.find(mount_marker, root_start)
+root_close = jsx.rfind('\n    </div>\n  );\n};')
+if root_start < 0 or mount_start < 0 or root_close < 0:
+    raise SystemExit('Could not isolate MiniatureStudio controls from the WebGL mount')
+inner_start = mount_start + len(mount_marker)
+if inner_start > root_close:
+    raise SystemExit('MiniatureStudio controls boundary is invalid')
+inner = jsx[inner_start:root_close]
 controls_header = """import React from 'react';
 import { ChevronDown, ChevronUp, Download, RotateCw, Shuffle } from 'lucide-react';
 import type { MiniConfig, MiniFinish } from '../types/wetpaint';
@@ -193,12 +213,7 @@ export const MiniatureStudioControls: React.FC<MiniatureStudioControlsProps> = (
   return (
     <>
 """
-controls = controls_header + jsx
-controls = controls.replace(
-    '  return (\n    <div className="relative h-full w-full overflow-hidden bg-[#dfe4ea]">\n      {/* Dedicated WebGL Mount */}\n      <div ref={mountRef} className="absolute inset-0 w-full h-full" />',
-    '  return (\n    <>',
-    1
-)
+controls = controls_header + inner + '\n    </>\n  );\n};\n'
 for old, new in [
     ('onClick={randomizeMini}', 'onClick={onRandomize}'),
     ('onClick={() => setSpin((v) => !v)}', 'onClick={onToggleSpin}'),
@@ -208,10 +223,6 @@ for old, new in [
     ('onClick={() => setCameraPreset(v.pos)}', 'onClick={() => onCameraPreset(v.pos)}'),
 ]:
     controls = controls.replace(old, new)
-closing = '    </div>\n  );\n};\n'
-if not controls.endswith(closing):
-    raise SystemExit('Unexpected MiniatureStudio root wrapper; refusing to emit invalid controls.')
-controls = controls[:-len(closing)] + '    </>\n  );\n};\n'
 (components / 'MiniatureStudioControls.tsx').write_text(controls)
 s = s[:ret] + """  return (
     <div className="relative h-full w-full overflow-hidden bg-[#dfe4ea]">
