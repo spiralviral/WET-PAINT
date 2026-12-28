@@ -142,6 +142,8 @@ Typed variation schema, pure resolver, migration function, Director query/snapsh
 
 **Goal:** Give each missing location its own readable composition instead of reusing a generic room, rooftop or gallery panel.
 
+**Verification:** Dedicated browser review harness and GitHub Actions capture are being added. Phase 2 remains open until build, browser assertions, desktop/mobile screenshots and bleed-mode checks pass.
+
 **Status:** Six bespoke scene modules and story mappings are committed. Desktop/mobile, bleed-intensity and in-app visual verification remain pending; Phase 2 is not yet signed off.
 
 ### Spatial-design reference: Toby Lancaster's 2D6 Dungeon

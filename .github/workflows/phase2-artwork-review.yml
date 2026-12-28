@@ -1,0 +1,52 @@
+name: Phase 2 artwork browser review
+
+on:
+  push:
+    branches:
+      - work/ch2-5-completion
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  artwork-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install project dependencies
+        run: npm install --no-package-lock --no-audit --no-fund
+
+      - name: Type-check
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build
+
+      - name: Install Playwright browser runner
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run desktop and mobile artwork review
+        run: |
+          mkdir -p artifacts
+          node scripts/phase2-artwork-visual.mjs
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-2-artwork-review
+          path: artifacts/phase2-artwork-*.png
+          if-no-files-found: warn
+          retention-days: 14

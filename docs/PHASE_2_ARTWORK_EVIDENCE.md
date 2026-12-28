@@ -1,39 +1,41 @@
-# Phase 2 — Location artwork implementation evidence
+# Phase 2 — Location artwork implementation and browser evidence
 
 **Implementation commit:** `005c3c878ac47d86fa59c4c1f869d620f50daf17`  
-**Status:** Code and scene mapping committed; visual acceptance remains open.
+**Review harness:** `artwork-review.html`  
+**Automated browser check:** `scripts/phase2-artwork-visual.mjs`  
+**Workflow:** `.github/workflows/phase2-artwork-review.yml`
 
 ## Scene mapping
 
-| Canonical location | Art ID | Story node | Distinct visual information |
-| --- | --- | --- | --- |
-| Mistral Orchard | `mistral_orchard` | `ch2_orchard_mushrooms` | Flooded tree rows, old high-water marks, industrial silhouettes and the drain route. |
-| Saltline Underdrains | `saltline_underdrains` | `ch2_grid_chase` | Culvert perspective, sluice grate, rising waterline, rescue stairs and three resident silhouettes. |
-| Nacre Civic Health Clinic | `nacre_clinic` | `ch3_clinic` | Examination area, chart, water glass and a separated private consultation corner. |
-| Serein Cinema | `serein_cinema` | `ch3_party_mdma` | Dead screen, seat rows, speakers, overheated bulbs and gathering silhouettes. |
-| Nacre Sluice Archive | `nacre_sluice_archive` | `ch4_sluice_archive` | Flooded filing aisles, submerged shelving and the signed gate-order focal point. |
-| Koru Bell Tower | `koru_bell_tower` | `ch5_final_fights` | Vertical stair/landing composition, bell, rope, tower openings and city view. |
+| Canonical location | Art ID | Story node |
+| --- | --- | --- |
+| Mistral Orchard | `mistral_orchard` | `ch2_orchard_mushrooms` |
+| Saltline Underdrains | `saltline_underdrains` | `ch2_grid_chase` |
+| Nacre Civic Health Clinic | `nacre_clinic` | `ch3_clinic` |
+| Serein Cinema | `serein_cinema` | `ch3_party_mdma` |
+| Nacre Sluice Archive | `nacre_sluice_archive` | `ch4_sluice_archive` |
+| Koru Bell Tower | `koru_bell_tower` | `ch5_final_fights` |
 
 ## Static implementation checks
 
-- Six distinct art IDs were added; existing art IDs were retained.
-- Six separate SVG component modules were added under `src/components/sceneArt/`.
-- Story mappings were changed only for the six corresponding location nodes.
-- Existing scene renderer was preserved as `LegacySceneArt.tsx`; `SceneArt.tsx` is now a small dispatcher.
-- `src/types/game.ts` remains below the 500-line project limit.
-- All six artwork modules and the shared location-art renderer are below 100 lines.
-- Artwork is authored SVG; no runtime image generation or procedural rearrangement is introduced.
-- The Chapter 1 art IDs and their SVG compositions are unchanged.
+- Six art IDs; six separate SVG components in `src/components/sceneArt/`.
+- The six story nodes reference the corresponding dedicated art IDs.
+- Existing art IDs and existing SVGs are retained in `LegacySceneArt.tsx`.
+- The new `SceneArt.tsx` dispatcher is intentionally small.
+- `src/types/game.ts` remains below the 500-line limit.
+- New location art components and the location renderer are below 100 lines each.
+- No runtime art generation or random architecture changes.
 
-## Visual acceptance still required
+## Browser acceptance
 
-The GitHub editing connection does not provide the local Vite/browser runtime. Therefore no browser screenshots, build, lint or visual playtest are claimed here.
+The automated workflow must pass all of the following before Phase 2 is considered complete:
 
-Before Phase 2 can be marked complete, verify:
-1. Desktop and narrow viewport composition for all six scenes.
-2. Normal and night-bleed rendering at low, medium and maximum supported intensity.
-3. Native-size readability of the rescue stairs, three residents, signed gate order and tower route.
-4. No SVG clipping, unwanted crop, missing dither layer or console/type errors.
-5. Chapter 1 scenes remain visually identical to the pre-Phase-2 baseline.
+1. `npm run lint` succeeds.
+2. `npm run build` succeeds.
+3. Six cards each contain a visible, non-zero-size SVG and dither canvas.
+4. Desktop captures include normal rendering and full-intensity mushrooms, MDMA, LSD and DMT bleed.
+5. A 390px mobile viewport renders all six panels without horizontal page overflow.
+6. Browser console and page errors remain empty.
+7. Desktop and mobile screenshots are uploaded as the `phase-2-artwork-review` workflow artifact.
 
-Capture a six-panel comparison sheet and attach the desktop/mobile screenshots when these checks are run in the local app.
+The GitHub Actions workflow runs on pushes to `work/ch2-5-completion`. No browser pass is claimed until the run result and screenshots are inspected.
