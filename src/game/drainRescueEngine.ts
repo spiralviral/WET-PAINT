@@ -9,6 +9,7 @@ import type {
 } from '../types/drainRescue';
 import { applyEffects, getEffectiveSkill, triggerScarRoll } from './engine';
 import { rollDie } from './rng';
+import { getDrainResidentLabels } from './seedVariationResolver';
 
 import {
   BACK_EXITS,
@@ -47,6 +48,7 @@ function setDrain(input: GameState, drain: DrainRescueState): GameState {
 }
 
 export function startDrainRescueEncounter(input: GameState): GameState {
+  const residentLabels = getDrainResidentLabels(input.variations.chapter2.residentSet);
   const initial: DrainRescueState = {
     encounterId: 'ch2_drain_rescue',
     round: 1,
@@ -62,9 +64,9 @@ export function startDrainRescueEncounter(input: GameState): GameState {
     backGrateOpen: false,
     shieldActive: false,
     residents: [
-      { id: 'left', label: 'Resident at the west post', x: 2, y: 3, status: 'trapped', witnessPenaltyApplied: false },
-      { id: 'middle', label: 'Resident at the centre post', x: 3, y: 3, status: 'trapped', witnessPenaltyApplied: false },
-      { id: 'right', label: 'Resident at the east post', x: 4, y: 3, status: 'trapped', witnessPenaltyApplied: false },
+      { id: 'left', label: residentLabels[0], x: 2, y: 3, status: 'trapped', witnessPenaltyApplied: false },
+      { id: 'middle', label: residentLabels[1], x: 3, y: 3, status: 'trapped', witnessPenaltyApplied: false },
+      { id: 'right', label: residentLabels[2], x: 4, y: 3, status: 'trapped', witnessPenaltyApplied: false },
     ],
     pursuers: [
       {

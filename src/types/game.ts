@@ -1,4 +1,7 @@
 import type { DrainRescueState } from './drainRescue';
+import type { ProceduralDirectorState } from './proceduralDirector';
+import type { PoliceRoute, SeedVariations } from './seedVariations';
+export type { PoliceRoute, SeedVariations } from './seedVariations';
 
 export type ScreenId = 'TITLE' | 'NEW_GAME' | 'STORY' | 'COMBAT' | 'GRID_COMBAT' | 'CARD_DUEL' | 'SUMMARY';
 
@@ -147,15 +150,6 @@ export interface RollLogEntry {
   total: number;
   outcome: string;
   atScene: string;
-}
-
-export type PoliceRoute = 'stairs' | 'roof' | 'both';
-
-export interface SeedVariations {
-  zoyaParty: 'wedding' | 'wake' | 'film wrap';
-  policeRoute: PoliceRoute;
-  receiptDrink: string;
-  receiptPartner: string;
 }
 
 export interface ChoiceEffect {
@@ -405,6 +399,7 @@ export interface GameState {
   clockLabel: string;
   location: string;
   variations: SeedVariations;
+  proceduralDirector: ProceduralDirectorState;
   traits: Traits;
   skills: Skills;
   skillPenalties: Partial<Skills>;

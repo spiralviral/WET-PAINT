@@ -59,6 +59,8 @@ import {
   triggerWarningOrConsequence,
 } from './alignmentLogic';
 import { rechargeRelic } from './relicsLogic';
+import { createProceduralDirectorState } from './proceduralDirector';
+import { deriveChapterVariations } from './seedVariationResolver';
 import type { CompanionId } from '../data/companions';
 
 function clamp(n: number, min: number, max: number): number {
@@ -109,7 +111,7 @@ function pushCombatLog(
   };
 }
 
-function rollVariations(rngInput: GameState['rng']): { variations: SeedVariations; rng: GameState['rng'] } {
+function rollVariations(rngInput: GameState['rng']): { variations: Pick<SeedVariations, 'zoyaParty' | 'policeRoute' | 'receiptDrink' | 'receiptPartner'>; rng: GameState['rng'] } {
   const p1 = pickOne(rngInput, SEED_POOLS.zoyaParty);
   const p2 = pickOne(p1.rng, SEED_POOLS.policeRoute);
   const p3 = pickOne(p2.rng, SEED_POOLS.receiptDrink);
@@ -135,7 +137,8 @@ export function createNewGame(
   const effectiveSeed =
     replayMode === 'todays_rain' ? getTodaysRainSeed() : seedString;
   const baseRng = createRngState(effectiveSeed);
-  const { variations, rng } = rollVariations(baseRng);
+  const { variations: chapterOneVariations, rng } = rollVariations(baseRng);
+  const variations: SeedVariations = { ...chapterOneVariations, ...deriveChapterVariations(effectiveSeed) };
   const startNode = OPENING_NODES.ch1_flat;
   const defaultParty =
     initialParty && initialParty.length > 0
@@ -203,6 +206,7 @@ export function createNewGame(
     clockLabel: startNode.clockLabel,
     location: startNode.location,
     variations,
+    proceduralDirector: createProceduralDirectorState(),
     traits: {
       law: extraLaw,
       good: 0,

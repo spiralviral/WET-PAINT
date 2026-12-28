@@ -2,7 +2,7 @@
 
 **Baseline:** `main` at the start of the current PR  
 **Working branch:** `work/ch2-5-completion`  
-**Status:** Phase 0 canon is committed. The story bible is now Version 3.3 with the Chapter 4 Okoye tea-and-exhibition scene and Chapter 5 Order / Peace / Necessity / Grief dialogue written into the playable story nodes. The Chapter 2–5 node data is separated into chapter modules of at most 406 lines, with the existing aggregate export preserved. This narrative work does not complete the Phase 4 gallery encounter or Phase 5 bespoke duel mechanics. Phase 2 artwork and desktop/mobile browser verification are complete. Phase 3's dedicated rising-tide encounter passed 12 rules tests, type-check, production build and desktop/mobile browser smoke. Integration with Phase 1's future seeded chase/resident variations is explicitly deferred because Phase 1 is not yet implemented.  
+**Status:** Phase 0 canon is committed. The story bible is now Version 3.3 with the Chapter 4 Okoye tea-and-exhibition scene and Chapter 5 Order / Peace / Necessity / Grief dialogue written into the playable story nodes. The Chapter 2–5 node data is separated into chapter modules of at most 406 lines, with the existing aggregate export preserved. This narrative work does not complete the Phase 4 gallery encounter or Phase 5 bespoke duel mechanics. Phase 2 artwork and desktop/mobile browser verification are complete. Phase 3's dedicated rising-tide encounter passed 12 rules tests, type-check, production build and desktop/mobile browser smoke. Phase 1's deterministic variation and Director foundation is now implemented on this branch, pending the current CI run; the drain encounter receives seeded resident identities while keeping its stable rescue positions and rules.  
 **Delivery rule:** Complete phases in order. Each phase ends with a reviewable commit and evidence. Do not merge or release before Phase 8 sign-off.
 
 ## Project operating contract
@@ -97,6 +97,8 @@ Updated bible, world canon, app copy and [Phase 0 name audit](NAME_AUDIT.md). No
 
 **Goal:** Put every Chapter 2–4 variant into a typed, save-safe variation model before scenes and encounters consume it.
 
+**Implementation status:** Code and deterministic regression tests are added on this branch. CI validation is the remaining Phase 1 exit check; probability tuning and broader procedural-event eligibility remain Phase 8/7 work.
+
 ### Scope
 
 Define strongly typed, serializable fields for:
@@ -120,7 +122,7 @@ Define strongly typed, serializable fields for:
 10. Implement a registered-question Oracle with four authored result classes: Yes, Yes-but, No and No-but. Context modifiers must come only from explicit flags, evidence, location/time and present companion state.
 11. Define six independent d12 location channels: pressure/threat, optional evidence/trace, environment, incidental person, object/resource and incident. Resolve to curated typed entries, not arbitrary generated prose.
 12. Persist Oracle answers and location snapshots by stable event/visit ID. Repeated requests for an existing ID return the saved result rather than rerolling.
-13. Add eligibility filters and safe fallbacks for optional NPC, rumour and urban-disruption tables. Preserve the current Rumours threshold, crooked-truth, Debt and confession rules.
+13. Keep the Phase 1 tables canon-safe and optional. Eligibility filters for future NPC/rumour/urban-disruption additions remain a later integration task; preserve the current Rumours threshold, crooked-truth, Debt and confession rules.
 14. Keep the new types, tables and resolvers in separate modules under the 500-line source-file limit.
 
 ### Acceptance criteria
@@ -136,7 +138,7 @@ Define strongly typed, serializable fields for:
 
 ### Phase output
 
-Typed variation schema, pure resolver, migration function, Director query/snapshot contracts, isolated deterministic derivation, unit tests and a developer-facing variation matrix.
+Typed variation schema, pure scene resolver, versioned migration, persisted Director query/snapshot contracts, isolated deterministic derivation, six curated d12 channel tables and regression tests. The current equal-width Oracle bands are provisional; Phase 8 owns final probability tuning.
 
 ---
 
@@ -213,7 +215,7 @@ Create a distinct encounter identity and configuration using reusable grid primi
 6. Apply exactly one −2 Witnesses consequence when a resident is lost. Make penalty idempotent and save-safe.
 7. Set completion rule around evacuated residents and safe escape, not simply eliminating every enemy.
 8. Preserve the Bible's plank/culvert clever-escape route as a one-use in-encounter delay and Latch's back grate as a party-dependent alternate exit. The authored safe-plank and rush story choices remain available.
-9. **Deferred dependency:** Phase 1 seeded chase-origin/resident-set data is not implemented. Until that phase lands, use the authored fallback origin and stable west/centre/east resident positions. Wire the resolver into this encounter when Phase 1 is completed; do not invent random resident names.
+9. Consume Phase 1's saved chase-origin and resident-set variations. Resident labels change by seed, while the `left` / `middle` / `right` rescue IDs, coordinates, tide rules and Witness penalties remain fixed.
 10. Give pursuers distinct encounter roles and eligible intents: pursue Milo, intercept the rescue stairs, suppress the sluice lane or threaten a resident. Show the pending intent before the enemy acts; persist it across save/reload.
 11. Return to correct Chapter 2 node with companion status, resident outcomes and Witness total intact.
 
@@ -230,7 +232,7 @@ Create a distinct encounter identity and configuration using reusable grid primi
 
 ### Phase output
 
-Dedicated drain engine, individual resident objectives, deterministic tide, telegraphed pursuers, companion orders, conditional Latch exit, save migration, 12 passing rules tests, type-check/build and desktop/mobile browser smoke. Phase 1 variation integration remains deferred.
+Dedicated drain engine, individual resident objectives, deterministic tide, telegraphed pursuers, companion orders, conditional Latch exit, save migration, 12 rules tests, type-check/build and desktop/mobile browser smoke. Phase 1 now supplies seeded resident identities without changing the encounter's rescue mechanics.
 
 ---
 
@@ -258,7 +260,7 @@ See `docs/PHASE_3_DRAIN_RESCUE.md`. Implementation is separated into `drainRescu
 
 1. Split gallery encounter from Chapter 2 drain configuration while retaining shared movement, cover and turn utilities.
 2. Define canonical guard placement and gallery geometry; keep evidence frame/mural outside combat path.
-3. Apply Phase 1's guard condition to readiness, visibility, positions and/or patrol behaviour using one documented resolver.
+3. Extend Phase 1's gallery guard setup resolver for the full encounter: asleep guards begin shaken, a doubled watch adds two guards, and card-playing guards begin distracted/off balance. Later Phase 4 work can add telegraphed patrol/intent behaviour.
 4. Implement display-case cover and breaker as gallery-only scenery interactions.
 5. Make defeat, arrest and talk-down three distinct outcomes. Arrest must verify Sofia Diallo's required context and legal evidence; talk-down must verify ledger/page proof.
 6. Preserve foundry mud, early Civic Police stamp, true ledger and Biscuit hair-oil memory evidence paths.

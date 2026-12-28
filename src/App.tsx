@@ -86,6 +86,7 @@ import { rechargeRelic, useRelic } from './game/relicsLogic';
 import { confessRumour, repeatRumour } from './game/rumoursLogic';
 import { discoverThirtiethClue, restoreThirtiethName } from './game/thirtiethNameLogic';
 import { getTodaysRainSeed } from './game/rng';
+import { resolveSeededStoryNode, seededGuardCondition } from './game/seedVariationResolver';
 import { sound, type MusicMood } from './game/sound';
 import { deleteSlot, listSaveSlots, loadFromSlot, saveToSlot } from './game/storage';
 import type {
@@ -459,7 +460,8 @@ export default function App() {
         }
         if (choice.id === 'ch4_start_grid_brant') {
           sound.dice();
-          return startGridGalleryEncounter(next);
+          const configured = { ...next, flags: { ...next.flags, ch4_guard_condition: seededGuardCondition(prev) } };
+          return startGridGalleryEncounter(configured);
         }
         if (choice.id === 'ch3_start_card_duel') {
           sound.dice();
@@ -855,6 +857,13 @@ export default function App() {
     [seedInput, partyMode, starterParty, replayMode]
   );
 
+  const activeStoryNode = game && game.screen === 'STORY' && OPENING_NODES[game.currentNodeId]
+    ? resolveSeededStoryNode(game, OPENING_NODES[game.currentNodeId])
+    : null;
+  const activeStoryState = game && activeStoryNode
+    ? { ...game, location: activeStoryNode.location, timeOfDay: activeStoryNode.timeOfDay, clockLabel: activeStoryNode.clockLabel }
+    : null;
+
   const pocketsUsed = game ? getPocketSlotsUsed(game.pockets) : 0;
   const slotsLeft = game ? 3 - Math.min(2, game.cityDaySlotsUsed ?? 0) : 3;
   const bleedSpec = NIGHT_BLEEDS[activeBleed];
@@ -1021,7 +1030,7 @@ export default function App() {
           <div className="border-b-2 border-[#FFFFFF] bg-[#000000]">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-2 font-mono text-xs font-bold tabular-nums">
               <span>
-                Ch. {game.chapter}: {game.chapterTitle} · Day {game.day} ({game.timeOfDay}, {game.clockLabel})
+                Ch. {game.chapter}: {game.chapterTitle} · Day {game.day} ({activeStoryNode?.timeOfDay ?? game.timeOfDay}, {activeStoryNode?.clockLabel ?? game.clockLabel})
                 {game.replayMode && game.replayMode !== 'standard'
                   ? ` · ${(REPLAY_MODES.find((r) => r.id === game.replayMode)?.label ?? game.replayMode).toUpperCase()}`
                   : ''}
@@ -1042,10 +1051,10 @@ export default function App() {
           )}
 
           <main className="flex-1 dither-12">
-            {game.screen === 'STORY' && OPENING_NODES[game.currentNodeId] && (
+            {game.screen === 'STORY' && activeStoryNode && activeStoryState && (
               <StoryView
-                state={game}
-                node={OPENING_NODES[game.currentNodeId]}
+                state={activeStoryState}
+                node={activeStoryNode}
                 bleed={activeBleed}
                 bleedIntensity={bleedIntensity}
                 onAdvanceLine={handleAdvanceLine}

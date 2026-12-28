@@ -4,6 +4,7 @@ import { applyEffects } from './engine';
 import { rechargeRelic } from './relicsLogic';
 import { rollDie } from './rng';
 import { ripenRumoursAtNight } from './rumoursLogic';
+import { describeLocationSnapshot, resolveLocationSnapshot } from './proceduralDirector';
 
 export const DAY_SLOTS: TimeOfDay[] = ['Morning', 'Afternoon', 'Night'];
 
@@ -159,6 +160,10 @@ export function visitCityLocation(input: GameState, locationId: CityLocationId):
   }
 
   let text = good ? loc.goodRollText : loc.badRollText;
+  const visitId = `day-${state.day}:${locationId}:slot-${currentSlotIdx}`;
+  const generated = resolveLocationSnapshot(state, locationId, visitId);
+  state = generated.state;
+  text = `${text} ${describeLocationSnapshot(generated.snapshot)}`;
   if (locationId === 'tank_bunder' && state.flags.room_confessed) {
     text = `Door 19 is already fading where you confessed it never existed. ${text}`;
   }

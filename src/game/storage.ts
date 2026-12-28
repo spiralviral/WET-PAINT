@@ -1,6 +1,7 @@
 import { GAME_VERSION } from '../data/rules';
 import { OPENING_NODES } from '../data/story';
 import type { GameState, SaveSlotRecord, SaveSlotSummary } from '../types/game';
+import { migrateGameState } from './saveMigrations';
 
 const STORAGE_KEY = 'wet_paint_saves_v1';
 export const SAVE_SLOTS: readonly (1 | 2 | 3)[] = [1, 2, 3];
@@ -77,7 +78,7 @@ export function loadFromSlot(slot: 1 | 2 | 3): GameState | null {
   const store = readStore();
   const record = store[String(slot) as '1' | '2' | '3'];
   if (!record || !record.state) return null;
-  const loaded = record.state;
+  const loaded = migrateGameState(record.state);
   return {
     ...loaded,
     partyMode: loaded.partyMode ?? 'two',

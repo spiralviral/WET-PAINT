@@ -1,7 +1,7 @@
 # WET-PAINT — Procedural Director
 ## Design proposal and phase integration
 
-**Status:** Design documented for planning; no implementation claimed.  
+**Status:** Phase 1 foundation implemented on `work/ch2-5-completion`: seed-isolated Oracle answers, persisted six-channel d12 location snapshots, five registered questions and six curated 12-entry tables. Equal-width Oracle bands are provisional; probability tuning, optional NPC/rumour tables and enemy-intent AI remain later-phase work.  
 **Primary integration point:** Phase 1 of docs/REMAINING_WORK_ROADMAP.md  
 **Reference inspiration:** Ginny Di's introduction to solo Dungeons & Dragons using Paul Bimweller's The Solo Adventurer's Toolbox, Parts One and Two. This document adapts the ideas described in that introduction; it is not a reproduction of the books' rules.
 
@@ -9,7 +9,7 @@
 
 WET-PAINT is already a single-player game, so it does not need a human Dungeon Master or a second game mode that imitates tabletop play. It can benefit from the design problem solo tabletop tools solve: deciding uncertain circumstances, filling in optional details, and giving the world behaviour that is not entirely predetermined by the author.
 
-The proposed **Procedural Director** is a set of small, deterministic systems that creates controlled uncertainty around the authored story.
+The **Procedural Director** is a set of small, deterministic systems that creates controlled uncertainty around the authored story.
 
 **Core principle: the main story is authored; the circumstances around it are allowed to surprise the player.**
 
@@ -66,7 +66,7 @@ Use a seeded d20-style check with a small, versioned set of likelihood bands, fr
 
 Do not infer a character's ancestry, personality or hidden history from their name or appearance. Do not add modifiers merely because a procedural writer thinks they sound plausible.
 
-Exact band boundaries and modifier limits remain a Phase 8 sign-off decision. Keep the probability table data-driven so tuning does not require rewriting the resolver.
+The current code uses four equal five-point d20 bands (1–5, 6–10, 11–15, 16–20) and clamps explicit modifiers to ±3 as a neutral placeholder. These are not a balance decision: final boundaries and modifiers remain a Phase 8 sign-off item. Keep the probability table data-driven so tuning does not require rewriting the resolver.
 
 ### Outcome shape
 
@@ -102,7 +102,7 @@ Use six independent d12 selections to populate an optional location visit. This 
 | 5. Object | Key, receipt, tool, discarded item, useful resource or suspicious possession. |
 | 6. Incident | Interruption, discovery, argument, transit delay, local disruption or complication. |
 
-Each channel has its own curated d12 table. A table result resolves to a typed data entry with eligibility conditions, concise authored text, optional effects and (where appropriate) a follow-up interaction. Avoid generic copy that simply restates the same result with a different noun.
+Each channel has its own curated 12-entry d12 table. Current entries are typed, optional environmental details with concise authored text; they do not grant effects, reveal mandatory evidence or launch new encounters. Location-specific eligibility, optional NPC/rumour tables and follow-up interactions remain future work. Avoid generic copy that simply restates the same result with a different noun.
 
 ### Location boundaries
 
@@ -110,7 +110,7 @@ Each channel has its own curated d12 table. A table result resolves to a typed d
 - A generated detail is an optional overlay or side interaction, not a new mandatory room or replacement for the main clue.
 - Some channels may legitimately return “nothing unusual”; every visit does not need six active complications.
 - A location snapshot is generated once for a stable visit/event key and persisted. Returning to the same saved visit does not reroll it.
-- A later visit can generate a new snapshot only when the game supplies a genuinely new day/visit/event key.
+- A later visit can generate a new snapshot only when the game supplies a genuinely new day/visit/event key. Current City Time visits use `day:{day}:{location}:slot:{slot}`.
 - Critical evidence and the five central lies are never placed behind a random roll.
 
 ## 6. Tool C — Curated city tables and rumours
@@ -177,7 +177,7 @@ Do not make every enemy smarter in the same way. Guard, pursuer, suppressor and 
 
 | Roadmap phase | Director work |
 | --- | --- |
-| **Phase 1 — Seeded foundation** | Add isolated deterministic context derivation, typed Director save data, Oracle resolver, six-channel location-table schema, stable snapshot keys, legacy migration and unit tests. No new free-roaming mode. |
+| **Phase 1 — Seeded foundation** | Implemented: isolated deterministic context derivation, typed Director save data, five registered Oracle questions, six curated d12 channels, stable location snapshot keys, versioned save migration and regression tests. No new free-roaming mode. |
 | **Phase 2 — Artwork** | Allow generated location details to select only supported art states/overlays. Do not generate new art at runtime or alter the six bespoke compositions. |
 | **Phase 3 — Drain rescue** | Add drain-specific, telegraphed enemy roles/intents. Rescue objectives and tide timing remain explicit deterministic encounter rules. |
 | **Phase 4 — Gallery** | Add guard roles and intent AI for the Bellhouse layout. The seeded asleep/doubled/playing-cards condition affects setup and readiness, not arbitrary narrative facts. |

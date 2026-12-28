@@ -24,6 +24,7 @@ import type {
   RollLogEntry,
 } from '../types/game';
 import { evaluateCompanionOrder } from './companionLogic';
+import { prepareGalleryGuardSetup } from './galleryGuardSetup';
 import { applyEffects, getEffectiveSkill, getReputationMod, triggerScarRoll } from './engine';
 import { pickOne, roll2d6, rollDie } from './rng';
 
@@ -139,11 +140,12 @@ export function startGridGalleryEncounter(input: GameState): GameState {
     })),
   ];
 
+  const guardSetup = prepareGalleryGuardSetup(state, units);
   const grid: GridCombatState = {
     encounterId: 'test_grid_gallery',
     round: 1,
     turn: 'player',
-    units,
+    units: guardSetup.units,
     selectedUnitId: 'milo',
     hasMoved: false,
     hasActed: false,
@@ -166,7 +168,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
       {
         id: 2,
         actor: 'scene',
-        text: '8×8 Koru Bellhouse Gallery set piece. Display cases grant +3 defence cover. Reach an exit at top or break Ndlovu’s line.',
+        text: `8×8 Koru Bellhouse Gallery set piece. Display cases grant +3 defence cover. ${guardSetup.description} Reach an exit at top or break Ndlovu’s line.`,
       },
       {
         id: 1,

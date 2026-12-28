@@ -33,7 +33,7 @@ The existing companion-order panel is available for active party members. Trust/
 - If Latch is in the active party, he can open the west back grate. Without Latch, the alternate exit cannot be created.
 - At zero Composure, the existing Scar system and Aoife/Biscuit rescue choices remain in use; the scene returns to the refuge.
 - Encounter state is part of `GameState` and uses the existing save slots. Older saves load with `drainRescue: null`; save key and Chapter 1 RNG sequence are unchanged.
-- The three residents retain stable west/centre/east identifiers. No random names, ancestry or mandatory story facts are generated. Phase 1's seeded chase-origin/resident-set variations have not been implemented yet; this encounter currently uses its authored fallback positions. Wire the Director data into the encounter when Phase 1 is delivered.
+- The three residents retain stable `left` / `middle` / `right` identifiers and west/centre/east coordinates. Their authored names and roles vary by the saved Chapter 2 resident set; no ancestry or mandatory story facts are generated. The chase-origin variation is also resolved in the Chapter 2 opening and chase narration.
 - The authored safe-plank and rush choices remain available.
 
 ## TTRPG design application
@@ -46,4 +46,4 @@ Dungeon Scrawl and Inkarnate informed tactical-map readability, not imported ass
 
 **Verified:** GitHub Actions run #18 (`52216867277`) on commit `270459bd8c36df1847756c88fc997bb6b6107f84` passed TypeScript, all 12 rules tests, production build and the desktop/mobile browser smoke. The uploaded artifact `wet-paint-browser-review` is ID `18017209815`; the desktop/mobile encounter screenshots were manually inspected. The smoke mounts the real encounter component and verifies the 64-tile board, sluice opening, separate resident-rescue action, optional plank/Latch actions, no browser errors and no mobile horizontal overflow. The Phase 2 desktop/mobile/bleed screenshot matrix remains available for Phase 2 commits/manual dispatch.
 
-**Deferred dependency:** Phase 1 seeded chase-origin/resident-set variations are not yet implemented. The current Chapter 2 encounter uses the authored fallback origin and stable resident positions until that Phase 1 data resolver is delivered.
+**Phase 1 integration:** The seeded resident-set resolver now supplies three identities at encounter start. Rescue coordinates, stable IDs, turn rules and penalties remain deterministic and unchanged.
