@@ -25,7 +25,7 @@ import type {
 } from '../types/game';
 import { evaluateCompanionOrder } from './companionLogic';
 import { prepareGalleryGuardSetup } from './galleryGuardSetup';
-import { getGalleryGuardTarget, shouldGalleryGuardAct } from './galleryTactics';
+import { buildGalleryEnemyIntents, getGalleryGuardTarget, shouldGalleryGuardAct } from './galleryTactics';
 import { applyEffects, getEffectiveSkill, getReputationMod, triggerScarRoll } from './engine';
 import { pickOne, roll2d6, rollDie } from './rng';
 
@@ -178,6 +178,11 @@ export function startGridGalleryEncounter(input: GameState): GameState {
       },
     ],
     nextEntryId: 3,
+    enemyIntents: buildGalleryEnemyIntents(
+      guardSetup.units,
+      typeof state.flags.ch4_guard_condition === 'string' ? state.flags.ch4_guard_condition : undefined,
+      Boolean(state.flags.ch4_gallery_guards_awake)
+    ),
   };
 
   state = {
@@ -211,10 +216,14 @@ function pushGridLog(grid: GridCombatState, actor: GridCombatState['log'][number
 
 function wakeGalleryGuards(state: GameState): GameState {
   if (state.flags.ch4_guard_condition !== 'asleep' || state.flags.ch4_gallery_guards_awake || !state.gridCombat) return state;
+  const grid = pushGridLog(state.gridCombat, 'enemy', 'The noise carries through the gallery. All four guards wake and take their positions.');
   return {
     ...state,
     flags: { ...state.flags, ch4_gallery_guards_awake: true },
-    gridCombat: pushGridLog(state.gridCombat, 'enemy', 'The noise carries through the gallery. All four guards wake and take their positions.'),
+    gridCombat: {
+      ...grid,
+      enemyIntents: buildGalleryEnemyIntents(grid.units, 'asleep', true),
+    },
   };
 }
 
@@ -575,7 +584,8 @@ export function gridEndTurn(input: GameState): GameState {
   for (const e of enemies) {
     const miloRef = units.find((u) => u.id === 'milo');
     if (!miloRef) break;
-    const movementTarget = getGalleryGuardTarget(e, units) ?? miloRef;
+    const intent = grid.enemyIntents?.find((entry) => entry.unitId === e.id);
+    const movementTarget = intent ?? getGalleryGuardTarget(e, units) ?? miloRef;
     let targetDistance = manhattan(e.x, e.y, movementTarget.x, movementTarget.y);
     if (e.role === 'protector' && movementTarget.id === 'brant' && targetDistance <= 1) {
       targetDistance = 0;
@@ -666,6 +676,11 @@ export function gridEndTurn(input: GameState): GameState {
     gridCombat: {
       ...grid,
       units,
+      enemyIntents: buildGalleryEnemyIntents(
+        units,
+        typeof state.flags.ch4_guard_condition === 'string' ? state.flags.ch4_guard_condition : undefined,
+        Boolean(state.flags.ch4_gallery_guards_awake)
+      ),
       shieldActive: false,
       round: grid.round + 1,
       hasMoved: false,
