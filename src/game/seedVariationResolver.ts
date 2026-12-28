@@ -4,7 +4,7 @@ import type {
   EntryRoute, GuardCondition, PartyVenue, ResidentSetId, SeedVariations,
 } from '../types/seedVariations';
 import { createRngState, pickOne, rollInt } from './rng';
-import { getSaltlineResidentProfiles, readSaltlineResidentOutcomes } from '../data/saltlineResidents';
+import { buildSaltlineResidentOutcomeFlags, getSaltlineResidentProfiles, readSaltlineResidentOutcomes } from '../data/saltlineResidents';
 
 function choose<T>(seed: string, key: string, values: readonly T[]): T {
   return pickOne(createRngState(`${seed}|wet-paint|variation|v1|${key}`), values).value;
@@ -164,6 +164,7 @@ export function resolveSeededStoryNode(state: GameState, source: StoryNode): Sto
   if (source.id === 'ch4_brant_gallery') {
     node = replaceLine(node, 'c4bg_nar_1', `Deputy Registrar Elias Ndlovu holds the gallery. ${GUARDS[v.chapter4.guardCondition]} Foundry mud, the early stamp, the ledger page, and Biscuit’s memory of his hair oil all point straight at Pavel Costa’s killer.`);
   }
+  if (source.id === 'ch2_grid_chase') node = resolveDrainShortcutOutcomes(state, node);
   if (source.id === 'ch2_refuge') node = resolveRefugeNode(state, node);
   if (source.id === 'ch2_refuge_requests') node = resolveRefugeRequestsNode(state, node);
   if (source.id === 'ch5_stairs') node = resolveChapterFiveResidentCallback(state, node);
@@ -172,6 +173,45 @@ export function resolveSeededStoryNode(state: GameState, source: StoryNode): Sto
 
 export function seededGuardCondition(state: GameState): GuardCondition {
   return state.variations.chapter4.guardCondition;
+}
+
+function resolveDrainShortcutOutcomes(state: GameState, source: StoryNode): StoryNode {
+  const set = state.variations.chapter2.residentSet;
+  const allSaved = [
+    { id: 'left' as const, status: 'saved' as const },
+    { id: 'middle' as const, status: 'saved' as const },
+    { id: 'right' as const, status: 'saved' as const },
+  ];
+  const rush = [
+    { id: 'left' as const, status: 'saved' as const },
+    { id: 'middle' as const, status: 'saved' as const },
+    { id: 'right' as const, status: 'lost' as const },
+  ];
+  return {
+    ...source,
+    choices: source.choices.map((choice) => {
+      const outcomes = choice.id === 'ch2_drain_plank_safe'
+        ? allSaved
+        : choice.id === 'ch2_drain_rush'
+          ? rush
+          : null;
+      if (!outcomes) return choice;
+      const count = outcomes.filter((outcome) => outcome.status === 'saved').length;
+      return {
+        ...choice,
+        effects: {
+          ...choice.effects,
+          flags: {
+            ...choice.effects?.flags,
+            ...buildSaltlineResidentOutcomeFlags(set, outcomes),
+            ch2_residents_saved: count === 3,
+            ch2_residents_saved_count: String(count),
+            ch2_drain_rescue_completed: true,
+          },
+        },
+      };
+    }),
+  };
 }
 
 function getRefugeResidentSummary(state: GameState): string {
