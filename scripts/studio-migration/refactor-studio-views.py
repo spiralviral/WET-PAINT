@@ -29,7 +29,7 @@ export { DEFAULT_CHARACTERS } from './defaultCharacters';
 p=root/'src/components/CampaignWiki.tsx'; s=p.read_text()
 a=s.index('const CATEGORIES:'); b=s.index('\n\nexport const CampaignWiki',a)
 u=s[a:b].replace('\nconst CAT_COLORS','\nexport const CAT_COLORS').replace('\nfunction extractLinks','\nexport function extractLinks')
-(root/'src/components/campaignWikiUtils.ts').write_text("import type { WikiNote } from '../types/wetpaint';\n\nexport "+u+"\n")
+(root/'src/components/campaignWikiUtils.ts').write_text("import type { WikiNote } from '../types/wetpaint';\n\n"+u+"\n")
 s=s[:a]+s[b:]
 s=s.replace("import { makeId } from '../lib/storage';","import { makeId } from '../lib/storage';\nimport { CATEGORIES, CAT_COLORS, extractLinks } from './campaignWikiUtils';")
 p.write_text(s)
@@ -146,8 +146,3 @@ s=s.replace("import { CanonOverview, type PrimaryViewId } from './components/Can
 "import { CanonOverview, type PrimaryViewId } from './components/CanonOverview';\nimport { LegacyToolRouter } from './components/LegacyToolRouter';")
 p.write_text(s)
 
-# Final fixes to exports moved out of these components.
-p=root/'src/components/encounterBuilderUtils.ts'
-s=p.read_text().replace('const ROLES:','export const ROLES:').replace('function getMultiplier','export function getMultiplier'); p.write_text(s)
-p=root/'src/components/campaignWikiUtils.ts'
-s=p.read_text().replace('\nexport { CATEGORIES };\n','\n'); p.write_text(s)
