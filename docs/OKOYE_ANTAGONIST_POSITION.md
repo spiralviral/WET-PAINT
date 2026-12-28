@@ -2,7 +2,7 @@
 
 **Status:** Provisional narrative-design brief; not a story-bible revision.  
 **Purpose:** Make Okoye's established defence intelligible and formidable without justifying the falsified register, the threatened erasure of the Saltline witnesses, or Pavel Costa's murder.  
-**Authority:** The Version 3.2 story bible remains canon. This document interprets existing facts and identifies questions that must remain open until deliberate story-bible revision and Phase 8 review.
+**Authority:** The Version 3.3 story bible remains canon. This document interprets existing facts and identifies questions that must remain open until deliberate story-bible revision and Phase 8 review.
 
 ## 1. Canonical anchors — do not change
 

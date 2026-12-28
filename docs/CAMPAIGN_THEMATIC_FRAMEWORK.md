@@ -136,4 +136,4 @@ All new campaign material must satisfy these constraints:
 
 Before adding a major NPC, faction, scene or ending variation, record: **whose answer to the seed question it expresses; what it protects; what it gets wrong; who pays; what the player can do; and what changes as a result.** If those answers are unclear, the material is not ready to become canon.
 
-This framework is a design constraint for subsequent story work, not permission to silently rewrite Version 3.2 of the story bible. Any proposed change to established plot, motives, magic rules or endings must be recorded as a deliberate story-bible revision for review.
+This framework is a design constraint for subsequent story work, not permission to silently rewrite Version 3.3 of the story bible. Any proposed change to established plot, motives, magic rules or endings must be recorded as a deliberate story-bible revision for review.

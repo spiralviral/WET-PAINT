@@ -2,7 +2,7 @@
 
 **Baseline:** `main` at the start of the current PR  
 **Working branch:** `work/ch2-5-completion`  
-**Status:** Phase 0 canon is committed. Phase 2 artwork and desktop/mobile browser verification are complete. Phase 3's dedicated rising-tide encounter passed 12 rules tests, type-check, production build and desktop/mobile browser smoke. Integration with Phase 1's future seeded chase/resident variations is explicitly deferred because Phase 1 is not yet implemented.  
+**Status:** Phase 0 canon is committed. The story bible is now Version 3.3 with the Chapter 4 Okoye tea-and-exhibition scene and Chapter 5 Order / Peace / Necessity / Grief dialogue written into the playable story nodes. The Chapter 2–5 node data is separated into chapter modules of at most 406 lines, with the existing aggregate export preserved. This narrative work does not complete the Phase 4 gallery encounter or Phase 5 bespoke duel mechanics. Phase 2 artwork and desktop/mobile browser verification are complete. Phase 3's dedicated rising-tide encounter passed 12 rules tests, type-check, production build and desktop/mobile browser smoke. Integration with Phase 1's future seeded chase/resident variations is explicitly deferred because Phase 1 is not yet implemented.  
 **Delivery rule:** Complete phases in order. Each phase ends with a reviewable commit and evidence. Do not merge or release before Phase 8 sign-off.
 
 ## Project operating contract
