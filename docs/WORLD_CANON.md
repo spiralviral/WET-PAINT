@@ -1,6 +1,6 @@
 # WET-PAINT — World Canon
 
-**Version:** 2.0 — two-part global names  
+**Version:** 2.1 — two-part global names  
 **Status:** Governing setting reference  
 **Canonical story source:** public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md  
 **Project roadmap:** docs/REMAINING_WORK_ROADMAP.md

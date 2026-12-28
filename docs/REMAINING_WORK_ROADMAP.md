@@ -2,7 +2,7 @@
 
 **Baseline:** `main` at the start of the current PR  
 **Working branch:** `work/ch2-5-completion`  
-**Status:** World canon and two-part name revision are being applied; gameplay phases below are planned, not implemented.  
+**Status:** Phase 0 world canon and provisional two-part cast names are committed on this branch. Gameplay phases 1–7 are planned, not implemented.  
 **Delivery rule:** Complete phases in order. Each phase ends with a reviewable commit and evidence. Do not merge or release before Phase 8 sign-off.
 
 ## Project operating contract
@@ -13,8 +13,9 @@
 4. Keep new source files at or below 500 lines. Do not expand an already oversized module; extract a subsystem when a phase must touch one.
 5. Reuse the existing RNG, grid primitives, card-duel primitives, dialogue data structures and UI patterns. Do not create parallel engines for one encounter.
 6. Every phase has a narrow acceptance contract. Do not start the next phase until the current phase's tests and manual checks pass.
+7a. **Commit after each phase:** deliver each completed phase as its own GitHub commit, with a phase-specific commit message, changed-file summary, acceptance checklist and test evidence. Do not combine work from two phases in one commit. Commit the phase only after its acceptance criteria pass; if a phase fails verification, keep it open and fix it before declaring it complete.
 7. Do not make irreversible decisions about ending conditions, save compatibility or player-facing difficulty while coding. Record them in the Phase 8 decision register for the user's final sign-off.
-8. No phase merges itself. The final PR remains draft until the user explicitly signs off.
+9. No phase merges itself. The final PR remains draft until the user explicitly signs off.
 
 ## Canonical references and hierarchy
 
@@ -43,7 +44,7 @@ Phases 3 and 4 are siblings and can reuse Phase 2 art and Phase 1's seed resolve
 
 ## Phase 0 — Global world canon and two-part names
 
-**Status:** Canon revision defined; repository application is the current task.
+**Status:** Implemented on the working branch; pending final Phase 8 user approval.
 
 ### Goal
 
@@ -79,7 +80,7 @@ Replace the prior cast naming pattern with globally varied two-part names and ma
 
 ### Phase output
 
-Updated bible, world canon, app copy and a name-audit report. No story mechanics or save schema changes.
+Updated bible, world canon, app copy and [Phase 0 name audit](NAME_AUDIT.md). No story mechanics or save schema changes. Phase 0 is committed separately from the upcoming implementation phases.
 
 ---
 
@@ -394,7 +395,7 @@ Before asking for a decision, provide:
 
 | Phase | State | Evidence |
 | --- | --- | --- |
-| 0 — World canon and names | In progress | Bible and world-canon update; full-repository name audit pending. |
+| 0 — World canon and names | Implemented; provisional pending Phase 8 sign-off | Bible, world canon, app copy and static name audit committed. |
 | 1 — Seeded variations | Planned | No implementation commit yet. |
 | 2 — Bespoke artwork | Planned | No implementation commit yet. |
 | 3 — Drain rescue | Planned | No implementation commit yet. |
