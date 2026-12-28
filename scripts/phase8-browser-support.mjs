@@ -114,6 +114,8 @@ export function createPhase8BrowserSupport({
     await page.getByRole('button', { name: /Scenery.*Point at his dry collar/ }).click();
     await page.getByRole('button', { name: /I painted over the Saltline Terraces/ }).click();
     await page.getByRole('button', { name: /^Truth/ }).click();
+    await page.getByRole('button', { name: /^Truth/ }).waitFor({ state: 'visible', timeout: 15_000 });
+    await page.getByRole('button', { name: /^Truth/ }).click();
     await page.getByRole('heading', { name: 'Card Duel — The Better Milo' }).waitFor({ state: 'hidden', timeout: 30_000 });
     await page.getByText(/Chapter 3: Confession/).first().waitFor({ state: 'visible', timeout: 15_000 });
     record(results.checkpoints, 'Chapter 3 Better Milo Card Duel: dry-collar scenery, authored ashamed Truth and normal duel return to confession.');
