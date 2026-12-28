@@ -1,3 +1,4 @@
+import { GALLERY_EXIT_TILES } from '../data/encountersData';
 import type { GridUnitState } from '../types/game';
 
 const ACTIVE = new Set(['active', 'shaken']);
@@ -10,11 +11,17 @@ function distance(a: GridUnitState, b: GridUnitState): number {
 export function getGalleryGuardTarget(
   guard: GridUnitState,
   units: GridUnitState[]
-): GridUnitState | null {
+): { id: string; x: number; y: number } | null {
   const milo = units.find((unit) => unit.id === 'milo');
   if (!milo) return null;
   if (guard.role === 'protector') {
     return units.find((unit) => unit.id === 'brant' && ACTIVE.has(unit.status)) ?? milo;
+  }
+  if (guard.role === 'breaker') {
+    const exit = [...GALLERY_EXIT_TILES].sort((a, b) =>
+      Math.abs(milo.x - a.x) + Math.abs(milo.y - a.y) - Math.abs(milo.x - b.x) - Math.abs(milo.y - b.y)
+    )[0];
+    return exit ? { id: 'north_exit', x: exit.x, y: exit.y } : milo;
   }
   if (guard.role === 'interceptor') {
     return units
