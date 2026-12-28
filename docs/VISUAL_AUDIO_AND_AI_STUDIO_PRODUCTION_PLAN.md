@@ -39,6 +39,8 @@ Create three complete visual proofs before scaling production:
 2. Nacre Sluice Archive — `ch4_sluice_archive`.
 3. Koru Bell Tower — `ch5_final_fights`.
 
+The first three scene proofs are authored SVG composition drafts. Before scaling to all 23 panels, benchmark a hybrid offline asset pipeline: reusable Blender location geometry → high-resolution lossless PNG render → exact final-size downscale before dithering → compare Atkinson, Floyd–Steinberg and Bayer variants → lossless PNG export. Use `didder` as an optional local authoring CLI, not a shipped/runtime dependency; evaluate its GPL-3.0 license before any redistribution. Do not add image-processing dependencies to the game. The decision is recorded in `docs/PHASE2_VISUAL_DIRECTION.md`.
+
 Develop a visual style bible covering:
 - Composition, focal hierarchy, camera distance and panel rhythm.
 - Character drawing, silhouette, pose and expression.
