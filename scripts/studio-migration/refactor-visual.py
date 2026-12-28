@@ -63,7 +63,7 @@ jsx = re.sub(r"onAddMap\(\{[\s\S]*?\n\s*\}\)", "onAddBlankMap()", jsx, count=1)
 jsx = jsx.replace("onClick={generateRandomDungeon}", "onClick={onGenerate}")
 jsx = jsx.replace("onChange={handleImportMap}", "onChange={onImportMap}")
 jsx = re.sub(r"onClick=\{\(\)\s*=>\s*downloadTextFile\([\s\S]*?\)\s*\}", "onClick={onExportJson}", jsx, count=1)
-(comp/'MapStudioToolbar.tsx').write_text(header+jsx+"\n  );\n};\n")
+(comp/'MapStudioToolbar.tsx').write_text(header+jsx+"\n    </>\n  );\n};\n")
 s=s[:a]+"""      <MapStudioToolbar maps={maps} activeMap={activeMap} onSelectMap={onSelectMap}
         onAddBlankMap={handleAddBlankMap} onDeleteMap={onDeleteMap} onUndo={handleUndo} onRedo={handleRedo}
         undoDisabled={undoStack.length===0} redoDisabled={redoStack.length===0} onGenerate={generateRandomDungeon}
