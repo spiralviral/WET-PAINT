@@ -17,19 +17,27 @@ async function main() {
   const ids = new Set();
   const registeredFiles = new Set();
   for (const asset of manifest.assets) {
-    if (!asset.id || ids.has(asset.id)) throw new Error(`Missing or duplicate asset ID: ${asset.id ?? '(empty)'}`);
-    ids.add(asset.id);
-    if (typeof asset.file !== 'string' || !asset.file.startsWith('/assets/art/') || asset.file.includes('..')) {
-      throw new Error(`Unsafe asset path for "${asset.id}".`);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(asset.id ?? '') || ids.has(asset.id)) {
+      throw new Error(`Missing, invalid or duplicate asset ID: ${asset.id ?? '(empty)'}`);
     }
+    ids.add(asset.id);
+    const expectedFile = `/assets/art/${asset.id}.svg`;
+    if (asset.file !== expectedFile) throw new Error(`Unexpected asset path for "${asset.id}".`);
     if (registeredFiles.has(asset.file)) throw new Error(`Duplicate asset file: ${asset.file}`);
     registeredFiles.add(asset.file);
 
-    const diskPath = path.join(ROOT, 'public', asset.file.replace(/^\//, ''));
+    const diskPath = path.join(PUBLIC_ROOT, `${asset.id}.svg`);
     const svg = await readFile(diskPath);
     assertSafeSvg(svg.toString('utf8'), asset.file);
     if (sha256(svg) !== asset.svgSha256) throw new Error(`SVG hash mismatch for "${asset.id}".`);
-    if (!asset.description || !asset.sourceSha256 || !asset.vectorizer || !asset.profile) {
+    if (
+      typeof asset.description !== 'string' ||
+      !asset.description.trim() ||
+      !/^[a-f0-9]{64}$/i.test(asset.sourceSha256 ?? '') ||
+      !/^[a-f0-9]{64}$/i.test(asset.svgSha256 ?? '') ||
+      !asset.vectorizer ||
+      !asset.profile
+    ) {
       throw new Error(`Incomplete provenance or description for "${asset.id}".`);
     }
   }
