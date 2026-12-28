@@ -2,7 +2,7 @@
 
 **Baseline:** `main` at the start of the current PR  
 **Working branch:** `work/ch2-5-completion`  
-**Status:** Phase 0 canon is committed. The story bible is now Version 3.3 with the Chapter 4 Okoye tea-and-exhibition scene and Chapter 5 Order / Peace / Necessity / Grief dialogue written into the playable story nodes. The Chapter 2–5 node data is separated into chapter modules of at most 406 lines, with the existing aggregate export preserved. This narrative work does not complete the Phase 4 gallery encounter or Phase 5 bespoke duel mechanics. Phase 2 artwork and desktop/mobile browser verification are complete. Phase 3's dedicated rising-tide encounter passed 12 rules tests, type-check, production build and desktop/mobile browser smoke. Phase 1's deterministic variation and Director foundation is implemented and verified. GitHub Actions run #27 (`52299992297`) on commit `7342f15b436debfcdd8bfe87dae5a5eb48bd1b01` passed TypeScript, all 24 tests, production build and desktop/mobile Chapter 2 drain browser smoke; artifact `wet-paint-browser-review` (`18052435907`). The drain encounter receives seeded resident identities while keeping stable rescue positions and rules.  
+**Status:** Phase 0 canon is committed. The story bible is Version 3.3 with the Chapter 4 Okoye tea-and-exhibition scene and Chapter 5 Order / Peace / Necessity / Grief dialogue in playable nodes. Phase 1 deterministic variations and Director foundation are implemented and verified. Phase 2 artwork and Phase 3 rising-tide rescue are implemented and browser-verified. **Phase 4 gallery encounter is now implemented and validated:** five-enemy roster, role-specific saved intent telegraphs, asleep/doubled/playing-card guard states, evidence-gated arrest/talk-down, Biscuit hair-oil inspection, and party-aware companion deployment. GitHub Actions run #76 (`52307680770`) passed TypeScript, all 39 tests, production build, Chapter 2 drain smoke and Chapter 4 gallery desktop/mobile smoke; gallery artifact `wet-paint-browser-review` (`18055287633`). See `docs/PHASE_4_GALLERY.md`. Phases 5–7 and Phase 8 sign-off remain outstanding.
 **Delivery rule:** Complete phases in order. Each phase ends with a reviewable commit and evidence. Do not merge or release before Phase 8 sign-off.
 
 ## Project operating contract
@@ -260,12 +260,12 @@ See `docs/PHASE_3_DRAIN_RESCUE.md`. Implementation is separated into `drainRescu
 
 1. Split gallery encounter from Chapter 2 drain configuration while retaining shared movement, cover and turn utilities.
 2. Define canonical guard placement and gallery geometry; keep evidence frame/mural outside combat path.
-3. Extend Phase 1's gallery guard setup resolver for the full encounter: asleep guards begin shaken, a doubled watch increases the existing guards’ movement/range without adding enemy units, and card-playing guards begin distracted/off balance. Later Phase 4 work can add telegraphed patrol/intent behaviour.
+3. Extend Phase 1's gallery guard setup resolver for the full encounter: asleep guards remain inactive until noise wakes them, a doubled watch increases all four guards' movement/range without adding units, and card-playing guards begin distracted/off balance.
 4. Implement display-case cover and breaker as gallery-only scenery interactions.
 5. Make defeat, arrest and talk-down three distinct outcomes. Arrest must verify Sofia Diallo's required context and legal evidence; talk-down must verify ledger/page proof.
 6. Preserve foundry mud, early Civic Police stamp, true ledger and Biscuit hair-oil memory evidence paths.
 7. Return to Marek Okoye's offer with encounter flags and story state intact.
-8. Add telegraphed intent labels and persist each guard's pending intent until its action resolves; intent selection must be deterministic and role-aware.
+8. Add telegraphed intent labels and persist each guard's pending intent until its action resolves; intent selection must be deterministic and role-aware. Resolve attacks against the announced tile so movement can evade a telegraphed strike.
 9. Test standard, asleep and doubled variants; each resolution with and without required proof.
 
 ### Acceptance criteria
@@ -455,7 +455,7 @@ Before asking for a decision, provide:
 | 1 — Seeded variations + Director foundation | Complete and validated | Implementation `9b92df693fde845038eef88a275aa50162b32db6`, smoke-test correction `ba7154764199552b4123707a29cda857a9b48684`, guard-balance correction `7342f15b436debfcdd8bfe87dae5a5eb48bd1b01`; CI run #27 passed all 24 tests, type-check, build and desktop/mobile drain smoke. Evidence: PHASE_1_SEEDED_DIRECTOR.md. |
 | 2 — Bespoke artwork | Complete | Six dedicated SVG scene modules and story-node mappings; GitHub Actions run #9 and manual desktop/mobile/bleed screenshot review passed. See PHASE_2_ARTWORK_EVIDENCE.md. |
 | 3 — Drain rescue | Implemented and validated; Phase 1 resident identities integrated | Dedicated 8×8 encounter, individual rescue actions, tide, companion support, 12 tests, CI run #18 and desktop/mobile browser smoke passed. Phase 1 now supplies seeded resident names/roles while fixed IDs and positions remain intact; see PHASE_3_DRAIN_RESCUE.md. |
-| 4 — Gallery encounter | Planned | No implementation commit yet. |
+| 4 — Gallery encounter | Implemented and validated | Five-enemy gallery, distinct guard roles, saved intent telegraphs, guard conditions, evidence-gated outcomes, Biscuit evidence inspection and party-aware companion deployment. 39 tests, type-check, build and desktop/mobile gallery browser smoke passed; see PHASE_4_GALLERY.md. |
 | 5 — Okoye duel | Planned | No implementation commit yet. |
 | 6 — Betrayal vignettes | Planned | No implementation commit yet. |
 | 7 — Integration | Planned | No new runtime verification claimed. |
