@@ -61,7 +61,7 @@ export function createPhase8BrowserSupport({
   
     await dialog.getByRole('button', { name: 'Load', exact: true }).first().click();
     await dialog.waitFor({ state: 'hidden' });
-    await page.getByText(/Ch\\. 2:/).first().waitFor({ state: 'visible' });
+    await page.getByText(/Ch\. 2:/).first().waitFor({ state: 'visible' });
     await page.getByText('He Looked Fine', { exact: false }).first().waitFor({ state: 'visible' });
   
     await page.getByRole('button', { name: 'Load', exact: true }).click();
