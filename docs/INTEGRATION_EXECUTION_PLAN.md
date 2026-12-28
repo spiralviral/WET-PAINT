@@ -1,0 +1,162 @@
+# WET-PAINT Monorepo Integration Execution Plan
+
+**Working branch:** `integration/studio-monorepo`  
+**Base:** current WET-PAINT main `6e6939d96ad472bacea271a410ad1911a017be3b`  
+**Plan date:** 29 December 2026
+
+This plan is intentionally staged. The current task establishes the audit and integration foundation; it does not start broad feature development.
+
+## Stage 0 — Baseline and audit foundation
+
+**Status: complete**
+
+- Re-read both live repository metadata, default branches, branch heads, recursive trees, PRs and relevant diffs.
+- Created `integration/studio-monorepo` from the latest observed WET-PAINT main head.
+- Added the integration status, decisions and execution plan documents.
+- Retained all source branches and PRs unchanged.
+
+**Exit evidence:** branch points to the recorded main baseline; audit documents exist and are verified on the integration branch.
+
+## Stage 1 — Resolve source authority before porting
+
+**Status: pending · blocking dependency**
+
+1. Reconcile current WET-PAINT Story Bible Version 3 with the Version 3.3 candidate on `work/ch2-5-completion` / `work/gpt-visual-audio`.
+2. Compare the story bible, WORLD_CANON, playable story data, names, aliases, location references and current game code. Identify every source-of-truth difference.
+3. Keep the current main canon as the technical baseline until the candidate changes are deliberately reconciled. Do not silently overwrite current names or story events.
+4. Record the adopted canon revision and its source hashes on the integration branch.
+5. Update the Studio source pin only after this target revision is stable.
+
+**Exit criteria:** one coherent WET-PAINT canon/source revision and a documented reconciliation record.
+
+## Stage 2 — Port game work selectively
+
+**Status: pending · depends on Stage 1**
+
+Work from `work/ch2-5-completion` as the primary Phase 0–7 implementation source. Use `work/aistudio-gameplay` only for its additional rejection-review document; it contains no separate game-code difference from the Phase 0–7 branch.
+
+Port feature groups in dependency order:
+
+1. Canon/schema and stable identifiers.
+2. Seeded variation, independent Director substreams, location snapshots and save migration.
+3. Scene data and approved non-Koru visual modules.
+4. Drain rescue encounter and regression tests.
+5. Gallery encounter, tactical telegraphs and regression tests.
+6. Okoye duel and proof-backed dialogue outcomes.
+7. Companion betrayal queue and win-back handling.
+8. Release-candidate matrix, browser smoke harnesses and integration documentation.
+
+Rules during the port:
+
+- Apply changes as new integration commits; do not rebase or rewrite the source branches.
+- Avoid wholesale merging of the diverged PR branch.
+- Preserve stable node IDs, choice IDs, encounter IDs, save keys, RNG boundaries and existing game mechanics.
+- Reconcile every code path affected by the Version 3/3.3 canon decision.
+- Count every new or refactored source file. Split anything that exceeds 500 lines.
+- Keep rejected art and experiment workflows out of runtime dispatch and accepted asset manifests.
+
+**Exit criteria:** each ported phase has a reviewable diff, focused tests, migration/determinism evidence and recorded limitations.
+
+## Stage 3 — Integrate Wet Paint Studio as an isolated local tool
+
+**Status: pending · source pin depends on Stage 1**
+
+1. Migrate `spiralviral/wet-paint-studio` into `tools/wet-paint-studio/` without bringing over its separate Git history as the game repository's history.
+2. Preserve Studio source, local images, documentation, tests and the Bun lockfile. Keep its package manifest and dependency graph local to the folder.
+3. Reconcile stale Phase 0 branch policies in copied Studio documents with the new monorepo branch policy. Keep historical records clearly labelled.
+4. Rebuild `public/canon/source-hashes.json`, contracts, canonical snapshot and playable-story reference bundle for the selected WET-PAINT integration revision. Do not point Studio at the rejected visual branch.
+5. Verify that Studio remains local-first, uses no API/cloud dependency and does not write to game source.
+6. Run Studio tests, lint/typecheck, production build and browser checks for IndexedDB/localStorage fallback, backup/restore, stale pin handling and explicit ChangeSet approval.
+
+**Exit criteria:** Studio opens and works from its monorepo folder, all source references/hashes match the documented game pin, and its dependency graph is isolated.
+
+## Stage 4 — Validate and integrate the local VTracer pipeline
+
+**Status: pending · independent of Studio, but requires Stage 0 baseline**
+
+1. Port PR #2's `tools/art-pipeline/`, `art-workbench/` and root command wrappers as a separate, reviewable tool integration.
+2. Keep `@visioncortex/vtracer` inside the art-pipeline subpackage. Add and commit a reproducible subpackage lockfile after confirming the intended npm install path.
+3. Test path containment, symlink/traversal cases, overwrite protections, malformed SVG rejection, manifest identity, source/output hashes and provenance.
+4. Run isolated install and `art:validate` on the integration branch.
+5. Convert at least one representative source image to a generated candidate. Do not modify the original source.
+6. Review the candidate at native size and actual desktop/mobile story-panel size. Compare geometry, joins, text, focal evidence, path complexity and lost painterly detail.
+7. Promote only after an explicit human review decision. Promotion and renderer integration are separate steps.
+8. Run `art:validate` and the game production build after any approved asset is promoted.
+
+**Exit criteria:** reproducible local conversion, passing validation and explicit per-asset approval. No generated image is runtime art by default.
+
+## Stage 5 — Cross-project regression and integration verification
+
+**Status: pending · depends on Stages 2–4**
+
+Run against the actual integration branch head:
+
+### Game
+- `npm run lint`
+- `npm test`
+- `npm run build`
+- Existing chapter/encounter browser smoke scripts on desktop and mobile.
+- Save migration and save/reload tests.
+- Fixed-seed determinism and auxiliary RNG isolation.
+- Scene/node/choice/ending link integrity.
+- Manual uninterrupted five-chapter playthrough.
+
+### Studio
+- Install from within `tools/wet-paint-studio/` using the documented Bun/npm workflow.
+- `bun run test` (or the verified npm test equivalent).
+- `bun run lint`
+- `bun run build`
+- Browser verification of local persistence, backup safety, stale pin detection, package/hash validation and explicit approval UI.
+
+### Art pipeline
+- Install from within `tools/art-pipeline/`.
+- `npm run art:validate`
+- Representative `npm run art:vectorize -- --input art-workbench/source/<image> --profile illustration`.
+- Human review before `art:promote`.
+- Re-run validation and game build after any accepted promotion.
+
+Record command, environment, commit SHA, exit status, test counts, browser viewport and remaining limitation in the relevant docs. If a check cannot run, record the blocker and use an independent alternative where possible.
+
+## Stage 6 — Release candidate and later sign-off
+
+**Status: not started**
+
+- Recheck the remote main and integration branch heads before any later operations.
+- Confirm no source changes, runtime assets or dependencies crossed their intended boundaries.
+- Re-run the full verification matrix on the final integration head.
+- Record unresolved canon, balance, visual and manual-playthrough decisions.
+- Keep the integration branch separate from main. No main merge is part of this plan.
+
+**Release gate:** no release-ready claim until all technical evidence and required creative/manual acceptance are documented.
+
+## Dependency map
+
+```text
+Stage 0 — current-main baseline + audit docs
+             |
+             v
+Stage 1 — canon/source reconciliation
+             |
+        +----+----------------------+
+        |                           |
+        v                           v
+Stage 2 — game feature ports   Stage 3 — Studio migration
+        |                           |
+        +------------+--------------+
+                     |
+                     v
+             Stage 5 — cross-project verification
+
+Stage 4 — VTracer pipeline validation
+   (can proceed independently after Stage 0;
+    runtime asset promotion still needs human art approval)
+                     |
+                     +-------------> Stage 5
+
+Stage 6 — release candidate / sign-off
+   (requires Stages 2–5)
+```
+
+## Current execution status
+
+Only Stage 0 is complete. No game, Studio or art-pipeline source was ported by this audit. No tests, builds, browser checks or image conversions were executed in this environment. The next engineering work should begin by resolving the Story Bible Version 3 versus Version 3.3 source mismatch, not by copying either old source branch wholesale.
