@@ -119,6 +119,6 @@ export const SECOND_DRAFT_LIE_COPY: Record<LastRunMeta['lieId'], { title: string
   },
   disappear: {
     title: 'You really are not the kind who disappears',
-    effect: 'Nira +1 · Debt +1 · The Lodgers remember your promise word for word.',
+    effect: 'Aoife +1 · Debt +1 · The Lodgers remember your promise word for word.',
   },
 };

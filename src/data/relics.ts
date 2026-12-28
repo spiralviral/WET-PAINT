@@ -13,7 +13,7 @@ export interface RelicDef {
 export const RELICS: RelicDef[] = [
   {
     id: 'solvent_swab',
-    name: 'Nira’s solvent swab',
+    name: 'Aoife’s solvent swab',
     does: 'Shows one underpainting',
     rechargesWhen: 'Milo tells her something true',
     useLabel: 'Wipe the top coat',
@@ -22,7 +22,7 @@ export const RELICS: RelicDef[] = [
   },
   {
     id: 'pillai_coin',
-    name: 'Pillai-Nguyen’s coin',
+    name: 'Nguyen’s coin',
     does: 'Forces one honest yes or no',
     rechargesWhen: 'Milo confesses anything',
     useLabel: 'Set the coin on the table',
@@ -40,12 +40,12 @@ export const RELICS: RelicDef[] = [
   },
   {
     id: 'kabir_pencil',
-    name: 'Kabir’s pencil',
+    name: 'Idris’s pencil',
     does: 'Maps one drain route',
     rechargesWhen: 'Something is returned to its owner',
     useLabel: 'Sketch the runoff line',
     useText:
-      'Stubby carpenter’s graphite scratches out a dry brick culvert behind the Saltline Terraces, clear of Deputy Registrar Elias Brant-Sato’s stairs.',
+      'Stubby carpenter’s graphite scratches out a dry brick culvert behind the Saltline Terraces, clear of Deputy Registrar Elias Ndlovu’s stairs.',
   },
 ];
 

@@ -89,7 +89,7 @@ export function TitleScreen({
                 </div>
 
                 <p className="mt-6 text-base leading-relaxed text-[#FFFFFF]">
-                  Milo D’Souza-Kim wakes to a studio he never owned, a dead clerk on the floorboards, and two Civic Wardens coming up the landing.
+                  Milo Okafor wakes to a studio he never owned, a dead clerk on the floorboards, and two Civic Wardens coming up the landing.
                 </p>
               </div>
 
@@ -136,7 +136,7 @@ export function TitleScreen({
                     <div className="flex gap-1 font-mono text-[10px]">
                       {(
                         [
-                          ['mixed', 'Mixed (Kale 2)'],
+                          ['mixed', 'Mixed (Diallo 2)'],
                           ['balanced', 'Trust 4'],
                           ['loyal', 'Trust 7+'],
                         ] as const
@@ -198,14 +198,14 @@ export function TitleScreen({
                 <div className="panel-frame flex items-center gap-4 p-4">
                   <Portrait who="milo" expression="hungover" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
                   <div className="min-w-0">
-                    <p className="font-display text-lg font-bold leading-tight">Milo D’Souza-Kim</p>
+                    <p className="font-display text-lg font-bold leading-tight">Milo Okafor</p>
                     <p className="mt-1 font-mono text-xs">34 · Painter · 6/10 pockets full</p>
                   </div>
                 </div>
                 <div className="panel-frame-red flex items-center gap-4 p-4">
                   <Portrait who="nira" expression="guarded" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
                   <div className="min-w-0">
-                    <p className="font-display text-lg font-bold leading-tight">Nira Sawant-Bello</p>
+                    <p className="font-display text-lg font-bold leading-tight">Aoife Mensah</p>
                     <p className="mt-1 font-mono text-xs">32 · Claims · “There’s no window.”</p>
                   </div>
                 </div>
@@ -344,7 +344,7 @@ export function TitleScreen({
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="text-base font-bold">Party style</span>
                     <span className="font-mono text-xs">
-                      Nira joins scripted scenes (no slot)
+                      Aoife joins scripted scenes (no slot)
                     </span>
                   </div>
                   <div className="grid gap-2 sm:grid-cols-3">

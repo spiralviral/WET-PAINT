@@ -10,7 +10,7 @@ export interface ThirtiethClueDef {
 /**
  * Exact Part 3 "The thirtieth name" from story.md:
  * "The register lists 29 witnesses. Below them one line has been scraped off.
- * Three optional clues (a school photo, a flood mark on an old sketch, Philo
+ * Three optional clues (a school photo, a flood mark on an old sketch, Mina
  * calling him by a childhood name) reveal it was Milo. He grew up in the Salt
  * Saltline Terraces and lied about it for so long that it stopped being true. Restoring
  * his own name opens a last scene in every ending except The Better Man."
@@ -19,20 +19,20 @@ export const THIRTIETH_CLUES: ThirtiethClueDef[] = [
   {
     id: 'school_photo',
     title: 'A school photo',
-    whereFound: 'Saltline Terraces drains, Records Hall, or Kabir’s pencil',
+    whereFound: 'Saltline Terraces drains, Records Hall, or Idris’s pencil',
     text: 'A curling class photograph from Veyra Civic School. Bottom row, second from the left — a quiet boy with paint on both cuffs.',
   },
   {
     id: 'flood_mark',
     title: 'A flood mark on an old sketch',
-    whereFound: 'Room 19 wall stamp or Nira’s solvent swab',
+    whereFound: 'Room 19 wall stamp or Aoife’s solvent swab',
     text: 'Under the fresh coat sits a charcoal waterline marked June ’98 — Saltline Terraces — Block 3. Someone painted out the room number after the flood.',
   },
   {
     id: 'childhood_name',
-    title: 'Philo calling him by a childhood name',
+    title: 'Mina calling him by a childhood name',
     whereFound: 'The Lattice Room',
-    text: 'Philo forgets herself while sliding a cold glass across the zinc: “Stop pacing like that, Mili.” Nobody outside the Saltline Terraces ever used that name.',
+    text: 'Mina forgets herself while sliding a cold glass across the zinc: “Stop pacing like that, Mili.” Nobody outside the Saltline Terraces ever used that name.',
   },
 ];
 

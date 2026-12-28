@@ -36,7 +36,7 @@ export function CityMapModal({
               Veyra Quay · Meridian Compact — Day {state.day} ({currentTime})
             </h2>
             <p className="mt-1 font-mono text-xs tabular-nums">
-              3 time slots per day · 5 charter locations worth visiting · After Night, Sable, Brant, the Lodgers & the residents each move (d6: 1–3 against, 4–6 for).
+              3 time slots per day · 5 charter locations worth visiting · After Night, Okoye, Ndlovu, the Lodgers & the residents each move (d6: 1–3 against, 4–6 for).
             </p>
           </div>
           <button

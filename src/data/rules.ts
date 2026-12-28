@@ -27,14 +27,14 @@ export const SKILL_META: Record<SkillKey, { label: string; note: string }> = {
 export const CITY_RULES = [
   'A lie that someone believes starts to come true.',
   'The more it is believed, the more solid it gets.',
-  'The Meridian Compact’s Global Register is the single worldwide civic record; Sable turns one forged Veyra entry into an official lie that the whole system repeats.',
+  'The Meridian Compact’s Global Register is the single worldwide civic record; Okoye turns one forged Veyra entry into an official lie that the whole system repeats.',
   'A lie ends when its teller confesses to those who believed it.',
   'Confession undoes the magic, not the hurt.',
 ] as const;
 
 export const PART3_NOTES = [
   'Ten pockets hold objects and burdens together: each unconfessed lie, a hangover, and every 5 Debt. If all ten fill, Composure drops to 0.',
-  'No levels or XP. At 0 Composure, roll d6 for a Scar. Hit again at 0 and you go down — Nira steps in to pull you out.',
+  'No levels or XP. At 0 Composure, roll d6 for a Scar. Hit again at 0 and you go down — Aoife steps in to pull you out.',
   'Strangers roll 2d6 for mood. Enemies check nerve at first fall and half strength, and may flee or bargain.',
   'A clever use of the scene works without a roll. Danger is shown before every choice.',
 ] as const;
@@ -68,7 +68,7 @@ export function moodFromTotal(total: number): { mood: MoodLabel; summary: string
   }
   return {
     mood: 'Helpful',
-    summary: 'They already hate Deputy Registrar Elias Brant-Sato’s rush jobs. They want this finished clean.',
+    summary: 'They already hate Deputy Registrar Elias Ndlovu’s rush jobs. They want this finished clean.',
   };
 }
 
