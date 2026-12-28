@@ -4,7 +4,7 @@
 **Benchmark commit:** `7f45439ef64fcd133240fb9d445d955cab6e22ad`  
 **GitHub Actions run:** [#2 — successful](https://github.com/spiralviral/WET-PAINT/actions/runs/52370041238)  
 **Artifact:** `wet-paint-phase2-dither-benchmark` (30-day retention; artifact ID `18080282955`)  
-**Status:** first-pass comparison complete; production settings remain provisional.
+**Status:** historical first-pass comparison complete; the dither outputs are not part of the active art direction.
 
 ## Inputs
 
@@ -37,7 +37,7 @@ The benchmark also exports a continuous-tone grayscale baseline. It is a referen
 
 ## Findings
 
-**Provisional winner: Floyd–Steinberg for environment scenes.**
+**Historical comparison result: Floyd–Steinberg retained the most photographic detail. It is not the active production choice.**
 
 - **Floyd–Steinberg:** best balance of structural detail and tonal continuity in the tunnel, archive shelving, water reflections, bell, stairs and ironwork. Fine diffusion texture reads less mechanically than Bayer's repeated matrix.
 - **Atkinson:** strongest poster-like breakup but it becomes too dark on these already shadow-heavy images. It loses useful midtone separation in the culvert, archive shelves and tower structure. Keep it available for selected illustrations where a deliberately coarse, high-contrast print treatment is wanted.
@@ -73,7 +73,7 @@ The Actions artifact contains:
 
 ## Decision and remaining work
 
-Adopt Floyd–Steinberg as the **provisional first-pass environment conversion**. Do not bake it into the renderer as a universal one-size-fits-all rule.
+Do not adopt Floyd–Steinberg as the current production treatment. It remains a historical comparator. The active direction uses a hard-threshold black/white woodcut base, separate architectural contours and selective shadow engraving; see `docs/PHASE2_CONTOUR_ENGRAVING_REVIEW.md`.
 
 Still required before accepting these as final art:
 
@@ -84,4 +84,4 @@ Still required before accepting these as final art:
 - Review scene fidelity and character/evidence details against the story bible.
 - Compare these processed illustrations with the existing SVG composition proofs.
 
-This benchmark does **not** approve the three illustrations as final game art and does not authorize scaling the full asset library.
+This benchmark does **not** approve the three illustrations as final game art and does not authorize scaling the full asset library. The user has chosen to skip the dot-based dither treatment for now.
