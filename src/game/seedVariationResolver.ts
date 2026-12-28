@@ -224,10 +224,13 @@ function getRefugeResidentSummary(state: GameState): string {
   const arrivals = saved.length
     ? saved.map(({ profile }) => profile.name).join(', ')
     : 'Nobody from the underdrains';
-  const requests = saved.map(({ profile }) => `${profile.name}: ${profile.requestTitle.toLowerCase()}.`).join(' ');
+  const requests = saved.map(({ profile, response }) => {
+    const decision = response === 'supported' ? 'You backed it.' : response === 'set_aside' ? 'You set it aside.' : 'No answer yet.';
+    return `${profile.name}: ${profile.requestTitle.toLowerCase()}. ${decision}`;
+  }).join(' ');
   const missing = lost.length
     ? `Not at the refuge: ${lost.map(({ profile }) => profile.name).join(', ')}.`
-    : 'All three people pulled through the sluice reach the refuge.';
+    : 'All three residents reach the refuge.';
   return `The people who reach the refuge are ${arrivals}. ${requests} ${missing} Yuki Baptiste stands beside the pump crank; the room does not speak with one voice.`;
 }
 
@@ -309,14 +312,19 @@ function resolveRefugeRequestsNode(state: GameState, source: StoryNode): StoryNo
 }
 
 function resolveChapterFiveResidentCallback(state: GameState, source: StoryNode): StoryNode {
-  const outcomes = readSaltlineResidentOutcomes(state.flags, state.variations.chapter2.residentSet).filter((outcome) => outcome.status === 'saved');
+  const allOutcomes = readSaltlineResidentOutcomes(state.flags, state.variations.chapter2.residentSet);
+  const outcomes = allOutcomes.filter((outcome) => outcome.status === 'saved');
   if (outcomes.length === 0) return source;
   const callbacks = outcomes.map(({ profile, response }) => {
     if (response === 'supported') return profile.stairsSupported;
     if (response === 'set_aside') return profile.stairsSetAside;
     return profile.stairsUnanswered;
   });
-  const lineText = `${source.lines.find((line) => line.id === 'c5st_nar_1')?.text ?? ''} ${callbacks.join(' ')} Those who were not brought out of the underdrains are not among the people on the steps.`;
+  const lost = allOutcomes.filter((outcome) => outcome.status === 'lost');
+  const absence = lost.length
+    ? `Not on the steps: ${lost.map(({ profile }) => profile.name).join(', ')} were not brought out of the underdrains.`
+    : 'All three residents who entered the underdrains are present on the steps.';
+  const lineText = `${source.lines.find((line) => line.id === 'c5st_nar_1')?.text ?? ''} ${callbacks.join(' ')} ${absence}`;
   return {
     ...source,
     lines: source.lines.map((line) => line.id === 'c5st_nar_1' ? { ...line, text: lineText } : line),
