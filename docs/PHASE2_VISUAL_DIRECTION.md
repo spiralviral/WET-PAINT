@@ -65,12 +65,16 @@ Coding three scene-specific compositions is still substantial authoring work; a 
 
 ## Shared visual direction
 
-- **Format:** 16:9 vector illustration, designed to remain legible in the game's existing scene panel.
-- **Value structure:** near-black structural shadows, hard white highlights, controlled gray mid-tones.
-- **Ink:** cut lines, etched hatching, stipple and irregular surface marks; texture follows material and perspective.
-- **Depth:** distinct foreground, middle ground and background, with a deliberate vanishing point.
+- **Format:** landscape 16:9 scene artwork, designed for the existing story panel and checked at real desktop/mobile viewport sizes.
+- **Value structure:** near-black structural shadows, hard white highlights and controlled gray mid-tones; retain readable focal areas at normal display size.
+- **Ink:** cut lines, etched hatching, stipple, halftone and irregular surface marks; texture follows material and perspective.
+- **Depth:** distinct foreground, middle ground and background, deliberate vanishing points, atmospheric perspective and camera hierarchy.
 - **Lighting:** motivated architectural light, not general neon or decorative glow.
-- **Composition:** environmental storytelling first. The location should be recognizable before the viewer inspects the smaller details.
+- **Composition:** environmental storytelling first. The location should be recognizable before the viewer inspects smaller details.
+- **Character drawing:** consistent anatomy, silhouette, scale, pose, expression and recognisable portrait identity; no generic interchangeable faces.
+- **Typography:** establish a consistent hierarchy for titles, narration, dialogue, captions and evidence labels. Lettering must remain legible and must not be baked into the scene artwork unless explicitly required.
+- **Panel layouts:** define full-bleed scene, character/portrait, paired clue-inset, map/combat and dialogue-panel relationships.
+- **Colour states:** check normal black/white/red and the appropriate special colour-bleed states. Additional night colours remain restricted to their established narrative meaning.
 - **Narrative restraint:** no invented characters, faction insignia, signage, events or evidence.
 
 
@@ -107,10 +111,12 @@ The existing `SceneArt` prop contract is unchanged. These three existing `ArtId`
 - [x] All current proof assets are local and deterministic.
 - [x] Existing `ArtId` and `SceneArt` contracts preserved.
 - [x] Offline 3D-to-dither pipeline researched; no runtime dependency added.
-- [ ] Browser preview at the actual story-panel aspect ratio reviewed.
+- [ ] Browser preview at actual story-panel aspect ratio reviewed on desktop and mobile.
+- [ ] Each proof checked in normal black/white/red and relevant special colour-bleed states.
 - [ ] One reusable 3D scene kit and one full render → dither proof benchmarked against the vector proofs.
 - [ ] Dither algorithm and strength selected using a three-method contact sheet.
-- [ ] Visual review accepts composition, surface quality and canon fidelity.
+- [ ] Typography, character/portrait treatment, clue-panel relationship and panel layouts documented in the visual style bible.
+- [ ] Visual review accepts composition, surface quality, readability and canon fidelity.
 - [ ] No scene-wide expansion until the proofs are accepted.
 
 **Status:** vector composition draft implemented; hybrid render/dither pipeline selected for a benchmark; Phase 2 visual acceptance remains open.
