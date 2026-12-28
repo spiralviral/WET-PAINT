@@ -12,7 +12,7 @@ import { AnimatedDie } from './AnimatedDie';
 import { CompanionOrderPanel } from './CompanionOrderPanel';
 import { Portrait } from './Portraits';
 import { DrainRescueView } from './DrainRescueView';
-import { getGalleryGuardIntent } from '../game/galleryTactics';
+
 
 interface GridCombatViewProps {
   state: GameState;
@@ -82,13 +82,14 @@ export function GridCombatView({
       </div>
 
       <div className="panel-frame px-4 py-3">
-        <p className="font-mono text-[11px] font-black uppercase tracking-wide">Gallery watch · tactical roles</p>
+        <p className="font-mono text-[11px] font-black uppercase tracking-wide">Next guard intentions · saved encounter state</p>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {liveEnemies.map((enemy) => (
-            <p key={enemy.id} className="text-xs leading-snug">
-              <strong className="font-mono uppercase">{enemy.name}:</strong> {getGalleryGuardIntent(enemy)}
-            </p>
+          {(grid.enemyIntents ?? []).map((intent) => (
+            <p key={intent.unitId} className="text-xs leading-snug">{intent.description}</p>
           ))}
+          {(grid.enemyIntents ?? []).length === 0 && (
+            <p className="text-xs">No guard actions are telegraphed. The watch is inactive or has stood down.</p>
+          )}
         </div>
       </div>
 
