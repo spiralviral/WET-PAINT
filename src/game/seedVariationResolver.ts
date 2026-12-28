@@ -4,6 +4,7 @@ import type {
   EntryRoute, GuardCondition, PartyVenue, ResidentSetId, SeedVariations,
 } from '../types/seedVariations';
 import { createRngState, pickOne, rollInt } from './rng';
+import { getSaltlineResidentProfiles, readSaltlineResidentOutcomes } from '../data/saltlineResidents';
 
 function choose<T>(seed: string, key: string, values: readonly T[]): T {
   return pickOne(createRngState(`${seed}|wet-paint|variation|v1|${key}`), values).value;
@@ -30,12 +31,7 @@ export function deriveChapterVariations(seed: string): Pick<SeedVariations, 'cha
 }
 
 export function getDrainResidentLabels(set: ResidentSetId): [string, string, string] {
-  const sets: Record<ResidentSetId, [string, string, string]> = {
-    west_gate: ['Amara Bell · pump operator', 'Tomas Imani · tram porter', 'Nadiya Costa · shopkeeper'],
-    pump_house: ['Ren Ito · boiler fitter', 'Sana Baptiste · laundry worker', 'Elias Mensah · night clerk'],
-    mill_steps: ['Mina Park · porter', 'Dara Okafor · sign painter', 'Oren Diallo · dock tally clerk'],
-  };
-  return [...sets[set]];
+  return getSaltlineResidentProfiles(set).map((resident) => resident.label) as [string, string, string];
 }
 
 const ORIGINS: Record<ChaseOrigin, string> = {
@@ -173,4 +169,113 @@ export function resolveSeededStoryNode(state: GameState, source: StoryNode): Sto
 
 export function seededGuardCondition(state: GameState): GuardCondition {
   return state.variations.chapter4.guardCondition;
+}
+
+function getRefugeResidentSummary(state: GameState): string {
+  const outcomes = readSaltlineResidentOutcomes(state.flags);
+  const saved = outcomes.filter((outcome) => outcome.status === 'saved');
+  const lost = outcomes.filter((outcome) => outcome.status === 'lost');
+  if (outcomes.length === 0) {
+    return 'Twelve years off the Register leaves a sharp edge on people. Yuki Baptiste stands beside the pump crank while the survivors decide whether to trust Milo.';
+  }
+  const arrivals = saved.length
+    ? saved.map(({ profile }) => profile.name).join(', ')
+    : 'Nobody from the underdrains';
+  const requests = saved.map(({ profile }) => `${profile.name}: ${profile.requestTitle.toLowerCase()}.`).join(' ');
+  const missing = lost.length
+    ? `Not at the refuge: ${lost.map(({ profile }) => profile.name).join(', ')}.`
+    : 'All three people pulled through the sluice reach the refuge.';
+  return `The people who reach the refuge are ${arrivals}. ${requests} ${missing} Yuki Baptiste stands beside the pump crank; the room does not speak with one voice.`;
+}
+
+function buildResidentRequestChoices(state: GameState): StoryChoice[] {
+  const outcomes = readSaltlineResidentOutcomes(state.flags);
+  const saved = outcomes.filter((outcome) => outcome.status === 'saved');
+  const pending = saved.filter((outcome) => outcome.response === null);
+  const choices: StoryChoice[] = pending.flatMap(({ profile }) => {
+    const responseKey = `ch2_resident_${profile.id}_response`;
+    const relationshipKey = `ch2_resident_${profile.id}_relationship`;
+    return [
+      {
+        id: `ch2_resident_${profile.id}_support`,
+        label: `Back ${profile.name}: ${profile.requestTitle}`,
+        detail: profile.request,
+        dangerNote: `This records that Milo backed ${profile.name}'s request.`,
+        effectSummary: `${profile.name}: relationship +1`,
+        effects: { flags: { [responseKey]: 'supported', [relationshipKey]: '1' } },
+        nextNodeId: 'ch2_refuge_requests',
+      },
+      {
+        id: `ch2_resident_${profile.id}_set_aside`,
+        label: `Set aside ${profile.name}'s request`,
+        detail: `You decide not to take up this request now. ${profile.name} will remember that.`,
+        dangerNote: `This records that Milo set ${profile.name}'s request aside.`,
+        effectSummary: `${profile.name}: relationship −1`,
+        effects: { flags: { [responseKey]: 'set_aside', [relationshipKey]: '-1' } },
+        nextNodeId: 'ch2_refuge_requests',
+      },
+    ];
+  });
+  choices.push({
+    id: 'ch2_refuge_requests_return',
+    label: pending.length
+      ? 'Return to Idris and the group (some requests remain unanswered)'
+      : 'Return to Idris and the group',
+    detail: pending.length
+      ? `${pending.length} saved resident request(s) remain unanswered. You can return and listen again before making the group decision.`
+      : 'The saved residents have each had a chance to state what they need.',
+    dangerNote: 'Unanswered requests remain unresolved; this does not count as agreement.',
+    effectSummary: 'Return to the refuge decision',
+    nextNodeId: 'ch2_refuge',
+  });
+  return choices;
+}
+
+function resolveRefugeNode(state: GameState, source: StoryNode): StoryNode {
+  const outcomes = readSaltlineResidentOutcomes(state.flags);
+  const saved = outcomes.filter((outcome) => outcome.status === 'saved');
+  const pending = saved.filter((outcome) => outcome.response === null);
+  const lines = source.lines.map((line) => line.id === 'c2r_nar_1'
+    ? { ...line, text: getRefugeResidentSummary(state) }
+    : line);
+  const choices = source.choices.filter((choice) => (
+    choice.id !== 'ch2_refuge_ask_them' || pending.length > 0
+  ));
+  return { ...source, lines, choices };
+}
+
+function resolveRefugeRequestsNode(state: GameState, source: StoryNode): StoryNode {
+  const outcomes = readSaltlineResidentOutcomes(state.flags);
+  const saved = outcomes.filter((outcome) => outcome.status === 'saved');
+  const answered = saved.filter((outcome) => outcome.response !== null);
+  const requests = saved.map(({ profile, response }) => {
+    const stateLine = response === 'supported'
+      ? 'You backed this request.'
+      : response === 'set_aside'
+        ? 'You set this request aside.'
+        : 'You have not answered this request.';
+    return `${profile.name} (${profile.role}): ${profile.request} ${stateLine}`;
+  }).join(' ');
+  const lineText = saved.length
+    ? `${requests} ${answered.length} of ${saved.length} requests have an answer. Each person gets to decide what their own evidence and belongings are for.`
+    : 'No resident reached the refuge from the underdrains. The names that did not make it are not here to answer for themselves.';
+  const lines = source.lines.map((line) => line.id === 'c2rr_nar_1'
+    ? { ...line, text: lineText }
+    : line);
+  return { ...source, lines, choices: buildResidentRequestChoices(state) };
+}
+
+function resolveChapterFiveResidentCallback(state: GameState, source: StoryNode): StoryNode {
+  const outcomes = readSaltlineResidentOutcomes(state.flags).filter((outcome) => outcome.status === 'saved');
+  if (outcomes.length === 0) return source;
+  const callbacks = outcomes.map(({ profile, response }) => {
+    if (response === 'supported') return profile.stairsSupported;
+    if (response === 'set_aside') return profile.stairsSetAside;
+    return profile.stairsUnanswered;
+  });
+  const lineText = `${source.lines.find((line) => line.id === 'c5st_nar_1')?.text ?? ''} ${callbacks.join(' ')} Those who were not brought out of the underdrains are not among the people on the steps.`;
+  return {
+    ...source,
+    lines: source.lines.map((line) => line.id === 'c5st_nar_1' ? { ...line, text: lineText } : line),
+  };
 }
