@@ -13,6 +13,7 @@ The central lie is local: Regional Registrar **Marek Okoye** falsifies the Saltl
 - [World canon](docs/WORLD_CANON.md) — global government, mixed-ancestry population rules, two-part names, fictional geography and visual direction.
 - [Story bible — Version 3.2](public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md) — premise, plot, chapters, mechanics and endings.
 - [Campaign thematic framework](docs/CAMPAIGN_THEMATIC_FRAMEWORK.md) — six-step campaign design constraint, working seed question, stakeholder lenses and opening-hour test; subordinate to the story bible.
+- [Okoye antagonist position](docs/OKOYE_ANTAGONIST_POSITION.md) — provisional argument map for Order, Peace, Necessity and Grief; clarifies the civic-trust defence and its limits without rewriting canon.
 - [Implementation roadmap](docs/REMAINING_WORK_ROADMAP.md) — dependency-ordered delivery phases, one GitHub commit per completed phase, and final sign-off decisions.
 - [Procedural Director design](docs/PROCEDURAL_DIRECTOR.md) — solo-RPG-inspired Oracle, deterministic location details, curated city tables and telegraphed enemy intentions.
 - [2D6 Dungeon design notes](docs/2D6_DESIGN_INSPIRATION.md) — spatial clarity, contextual improvisation, persistent discoveries and curated location procedures.

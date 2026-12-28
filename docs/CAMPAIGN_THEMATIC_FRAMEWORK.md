@@ -49,6 +49,8 @@ The question should stay debatable. Do not write the campaign so that every reas
 
 The existing anchor is Okoye's established belief that revealing the truth would bring the city down. His position must become understandable as an argument, not an excuse.
 
+A focused argument map based on the Registry's actual role, Okoye's Chapter 4 offer, the Chapter 5 duel and his grief interlude is maintained in [Okoye's antagonist position brief](OKOYE_ANTAGONIST_POSITION.md). It remains provisional and subordinate to the story bible.
+
 When developing his scenes:
 
 - Make clear what he believes the city would lose or suffer if the false register were exposed. Develop this from the stakes already present in the bible; do not invent a new catastrophe or secret motive without revising the bible deliberately.

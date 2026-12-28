@@ -22,6 +22,7 @@
 - `docs/WORLD_CANON.md` governs the global government, population rules, two-part human names, aliases and place names.
 - `public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md` governs premise, five lies, character motivations, chapter beats, mechanics and endings.
 - `docs/CAMPAIGN_THEMATIC_FRAMEWORK.md` governs the thematic design process and working seed question for new narrative development. It is interpretive and subordinate to the story bible and world canon; it does not create or alter plot facts, antagonist roles, formal factions or opening events.
+- `docs/OKOYE_ANTAGONIST_POSITION.md` records a provisional, evidence-grounded argument map for Okoye's existing position, his personal offer to Milo, and the four duel cards. It is not a story-bible amendment; unresolved motive details remain open for deliberate authoring.
 - `docs/PROCEDURAL_DIRECTOR.md` defines the deterministic Oracle, six-channel location details, curated city tables and telegraphed enemy-intent design to be introduced in the later phases.
 - This file governs implementation order, interfaces, tests and delivery evidence.
 - If the bible and source conflict, document the discrepancy and use existing playable behaviour as a temporary compatibility constraint. Do not silently rewrite plot logic to make code easier.
