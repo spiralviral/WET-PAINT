@@ -74,7 +74,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
       range: 3,
       damageMin: 2,
       damageMax: 3,
-      status: 'active',
+      status: 'active' as const,
       offBalance: false,
       firstFallChecked: false,
       halfStrengthChecked: false,
