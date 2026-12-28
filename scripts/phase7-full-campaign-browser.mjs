@@ -403,6 +403,7 @@ async function main() {
   phase8Support = createPhase8BrowserSupport({
     browser, BASE_URL, SEED, results, record, screenshot, assertChapter,
   });
+  await page.goto(BASE_URL, { waitUntil: 'networkidle' });
   await phase8Support.verifyAudioMixer(page, 'desktop-title');
   await runCampaign(page);
   await phase8Support.runMobileSmoke(errors);
