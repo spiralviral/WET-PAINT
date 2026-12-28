@@ -100,23 +100,23 @@ test('City Time uses three visit slots and executes four night faction moves onc
 test('canonical rumour thresholds, crooked manifestation and confession burden remain intact', () => {
   const base = createNewGame('PHASE7-RUMOUR-REPLAY');
   const first = repeatRumour(base, 'brant_diary', 'The Lattice Room');
-  assert.equal(first.rumourCounts.brant_diary, 1);
-  assert.equal(first.rumourTrueFlags.brant_diary, undefined);
+  assert.equal(first.rumourCounts?.brant_diary, 1);
+  assert.equal(first.rumourTrueFlags?.brant_diary, undefined);
   assert.equal(first.debt, base.debt);
 
   const second = repeatRumour(first, 'brant_diary', 'the tram platform');
-  assert.equal(second.rumourCounts.brant_diary, 2);
-  assert.equal(second.rumourTrueFlags.brant_diary, undefined);
+  assert.equal(second.rumourCounts?.brant_diary, 2);
+  assert.equal(second.rumourTrueFlags?.brant_diary, undefined);
   const ripened = ripenRumoursAtNight(second);
   const definition = RUMOURS.find((entry) => entry.id === 'brant_diary')!;
   assert.deepEqual(ripened.manifestedTitles, [definition.title]);
-  assert.equal(ripened.state.rumourTrueFlags.brant_diary, true);
+  assert.equal(ripened.state.rumourTrueFlags?.brant_diary, true);
   assert.equal(ripened.state.debt, base.debt + 1);
   assert.ok(ripened.state.pockets.some((item) => item.id === definition.burdenId));
 
   const confessed = confessRumour(ripened.state, 'brant_diary');
-  assert.equal(confessed.rumourConfessed.brant_diary, true);
-  assert.equal(confessed.rumourTrueFlags.brant_diary, true);
+  assert.equal(confessed.rumourConfessed?.brant_diary, true);
+  assert.equal(confessed.rumourTrueFlags?.brant_diary, true);
   assert.ok(!confessed.pockets.some((item) => item.id === definition.burdenId));
   assert.equal(confessed.debt, ripened.state.debt);
 });
