@@ -207,7 +207,7 @@ test('Trust cannot drop a companion out from under their unresolved warning', ()
 });
 
 test('failed win-back leaves only the selected betrayer unchanged; success reactivates only that companion', () => {
-  const base = makeState(0, { statuses: { kale: 'betrayed', philo: 'betrayed' } });
+  const base = { ...makeState(0, { statuses: { kale: 'betrayed', philo: 'betrayed' } }), party: ['latch', 'asha', 'biscuit'] };
   const failed = attemptWinBack({ ...base, skills: { ...base.skills, mouth: -100 } }, 'kale');
   assert.equal(failed.companionStatus.kale, 'betrayed');
   assert.equal(failed.companionStatus.philo, 'betrayed');
