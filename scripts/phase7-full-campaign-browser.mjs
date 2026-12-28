@@ -34,6 +34,18 @@ async function clickWhenEnabled(locator, label, timeoutMs = 25_000) {
   throw new Error(`Timed out waiting for ${label} to become enabled on the player's turn.`);
 }
 
+async function waitForPoliceTurn(page, timeoutMs = 25_000) {
+  const deadline = Date.now() + timeoutMs;
+  const encounter = page.getByRole('heading', { name: 'The police arrive' });
+  const playerTurn = page.getByText('Milo’s turn', { exact: true });
+  while (Date.now() < deadline) {
+    if (await encounter.count() === 0) return false;
+    if (await playerTurn.count()) return true;
+    await delay(100);
+  }
+  throw new Error('Police encounter did not return to Milo’s turn within 25 seconds.');
+}
+
 async function waitForServer(url = BASE_URL, timeoutMs = 60_000) {
   const started = Date.now();
   while (Date.now() - started < timeoutMs) {
@@ -108,12 +120,14 @@ async function finishPoliceEncounter(page) {
   for (let attempt = 0; attempt < 6; attempt += 1) {
     const combatHeading = page.getByRole('heading', { name: 'The police arrive' });
     if (await combatHeading.count() === 0) break;
+
     const refuseBargain = page.getByRole('button', { name: /2. Refuse/ });
     if (await refuseBargain.count()) {
       await refuseBargain.click();
       await delay(180);
-      continue;
     }
+    if (!(await waitForPoliceTurn(page))) break;
+
     const lookMenu = page.getByRole('button', { name: /3. Look/ });
     await clickWhenEnabled(lookMenu, 'Look action');
     const studyLead = page.getByRole('button', { name: /Study Civic Warden Rafael Zhang/ });
@@ -123,9 +137,8 @@ async function finishPoliceEncounter(page) {
       const talkMenuFallback = page.getByRole('button', { name: /Back/ });
       if (await talkMenuFallback.count()) await talkMenuFallback.click();
     }
+    if (!(await waitForPoliceTurn(page))) break;
 
-    const stillInCombat = page.getByRole('heading', { name: 'The police arrive' });
-    if (await stillInCombat.count() === 0) break;
     const talkMenu = page.getByRole('button', { name: /2. Talk/ });
     await clickWhenEnabled(talkMenu, 'Talk action');
     await page.getByRole('button', { name: /Point out Ndlovu.s early Civic Police stamp/ })
