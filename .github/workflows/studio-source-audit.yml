@@ -1,6 +1,11 @@
 name: Studio source verification and handoff
 
 on:
+  push:
+    branches:
+      - integration/studio-monorepo
+    paths:
+      - ".github/workflows/studio-source-audit.yml"
   workflow_dispatch:
 
 permissions:
