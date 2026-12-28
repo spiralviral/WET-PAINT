@@ -335,7 +335,7 @@ export interface GalleryEnemyIntent {
   targetId: string;
   targetX: number;
   targetY: number;
-  action: 'advance' | 'hold' | 'attack';
+  action: 'advance' | 'hold' | 'attack' | 'intercept' | 'block_exit';
   description: string;
 }
 
