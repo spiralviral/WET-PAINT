@@ -1,5 +1,5 @@
 import { GALLERY_EXIT_TILES } from '../data/encountersData';
-import type { GameState, GridUnitState } from '../types/game';
+import type { GameState, GalleryEnemyIntent, GridUnitState } from '../types/game';
 
 const ACTIVE = new Set(['active', 'shaken']);
 
@@ -48,4 +48,41 @@ export function shouldGalleryGuardAct(state: GameState, guard: GridUnitState): b
     !state.flags.ch4_gallery_guards_awake &&
     guard.id.startsWith('guard_')
   );
+}
+
+export function buildGalleryEnemyIntents(
+  units: GridUnitState[],
+  guardCondition?: string,
+  guardsAwake = false
+): GalleryEnemyIntent[] {
+  return units
+    .filter((unit) =>
+      unit.team === 'enemy' &&
+      ACTIVE.has(unit.status) &&
+      !(guardCondition === 'asleep' && !guardsAwake && unit.id.startsWith('guard_'))
+    )
+    .flatMap((unit) => {
+      const target = getGalleryGuardTarget(unit, units);
+      if (!target) return [];
+      const distanceToTarget = Math.abs(unit.x - target.x) + Math.abs(unit.y - target.y);
+      let action: GalleryEnemyIntent['action'] = distanceToTarget <= unit.range ? 'attack' : 'advance';
+      if (unit.role === 'protector' && target.id === 'brant' && distanceToTarget <= 1) action = 'hold';
+      if (unit.role === 'interceptor') action = 'intercept';
+      if (unit.role === 'breaker') action = 'block_exit';
+      const actionText = {
+        advance: 'advance toward',
+        hold: 'hold beside',
+        attack: 'attack',
+        intercept: 'intercept',
+        block_exit: 'block the route to',
+      }[action];
+      return [{
+        unitId: unit.id,
+        targetId: target.id,
+        targetX: target.x,
+        targetY: target.y,
+        action,
+        description: `${unit.name}: ${getGalleryGuardIntent(unit)} — ${actionText} ${target.id} at (${target.x + 1}, ${target.y + 1}).`,
+      }];
+    });
 }
