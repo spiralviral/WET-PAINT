@@ -131,6 +131,19 @@ test('gallery guard condition changes the actual encounter setup', () => {
   assert.equal(setup('playing_cards').enemyIntents?.length, 5);
 });
 
+test('gallery encounter deploys Diallo only when he is in the active party', () => {
+  const base = createNewGame('GALLERY-PARTY-SEED');
+  const withDiallo = startGridGalleryEncounter(base).gridCombat!;
+  assert.ok(withDiallo.units.some((unit) => unit.id === 'kale'));
+  const withoutDiallo = startGridGalleryEncounter({
+    ...base,
+    party: base.party.filter((id) => id !== 'kale'),
+    companionStatus: { ...base.companionStatus, kale: 'left' },
+  }).gridCombat!;
+  assert.ok(!withoutDiallo.units.some((unit) => unit.id === 'kale'));
+  assert.equal(withoutDiallo.enemyIntents?.length, 5);
+});
+
 test('Oracle answers are registered, seed-stable, persisted and idempotent', () => {
   const base = createNewGame('ORACLE-SEED');
   const first = resolveOracleQuestion(base, 'records_hall_clerk', 'day-3:records-hall:night');
