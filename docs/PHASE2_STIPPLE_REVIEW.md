@@ -4,7 +4,7 @@
 **Renderer:** `scripts/phase2-stipple-artwork.py`  
 **Workflow:** `.github/workflows/phase2-stipple-artwork.yml`  
 **Latest review run:** [GitHub Actions run #3](https://github.com/spiralviral/WET-PAINT/actions/runs/52371810767)  
-**Status:** generated review treatments; not yet approved for runtime use.
+**Status:** SHELVED at the user's direction (December 29, 2026). Do not refine, rerun automatically or integrate these treatments unless the user explicitly reopens stipple.
 
 ## Source preservation
 
@@ -51,3 +51,8 @@ The source images themselves remain compositionally detailed and photographic. S
 - Decide whether a contour/engraving layer improves readability without flattening the stipple field.
 - Review canon fidelity and scene focal points.
 - Keep all current outputs in the review-artifact area until approved; do not wire them into runtime `SceneArt` yet.
+
+
+## Current disposition
+
+This document is retained as a historical record of the experiment only. The active Phase 2 direction is documented in `docs/PHASE2_VISUAL_DIRECTION.md` and `docs/PHASE2_CONTOUR_ENGRAVING_REVIEW.md`. The stipple workflow is manual-dispatch only.
