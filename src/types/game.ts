@@ -325,6 +325,7 @@ export interface GridUnitState {
   firstFallChecked: boolean;
   halfStrengthChecked: boolean;
   inCover: boolean;
+  role?: 'commander' | 'protector' | 'flanker' | 'interceptor' | 'breaker';
 }
 
 export interface GridCombatState {
