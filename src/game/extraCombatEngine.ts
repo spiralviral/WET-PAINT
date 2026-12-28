@@ -173,12 +173,7 @@ export function startGridGalleryEncounter(
         : '8×8 Bellhouse Gallery set piece. Display cases grant +3 defence cover. Reach an exit at top or break Brant’s line.';
 
   const grid: GridCombatState = {
-    encounterId:
-      variant === 'drain_chase'
-        ? 'ch2_drain_chase'
-        : variant === 'brant_gallery'
-          ? 'ch4_brant_gallery'
-          : 'test_grid_gallery',
+    encounterId: 'test_grid_gallery',
     variant,
     waterRow: variant === 'drain_chase' ? 7 : undefined,
     residents,
@@ -785,7 +780,7 @@ export function startCardDuelEncounter(
   const sableStartResolve = isSable && input.flags.sable_secret_known ? 7 : 10;
   const proofBonusReady = isSable && (Boolean(input.flags.proof_order) || input.flags.register === 'whole');
   const duel: CardDuelState = {
-    encounterId: isSable ? 'ch5_sable_duel' : 'test_card_better_milo',
+    encounterId: 'test_card_better_milo',
     opponentId: opponent,
     sableHolds: 0,
     proofBonusReady,
@@ -884,8 +879,6 @@ function runBetterMiloReply(input: GameState, lieHealBonus: boolean): GameState 
     return finishCardDuel(state, 'talked_down');
   }
 
-  const isSable = duel.opponentId === 'sable';
-
   // Nerve/bargain check once at half Resolve
   if (duel.enemyResolve <= 5 && !duel.bargainOffer && duel.round >= 2) {
     const pick = roll2d6(state.rng);
@@ -896,19 +889,15 @@ function runBetterMiloReply(input: GameState, lieHealBonus: boolean): GameState 
         bargainOffer: {
           active: true,
           enemyName: duel.enemyName,
-          prompt: isSable
-            ? '“Take the clean transfer and let the bell ring once on schedule. Kajal Bunder stays upright.”'
-            : '“Let me retract Sable’s statement quietly and walk out the back. Neither of us owns this breakfast.”',
+          prompt: '“Let me retract Sable’s statement quietly and walk out the back. Neither of us owns this breakfast.”',
           costText: 'Ends duel cleanly with Mercy tone. Law −1 · Debt +1.',
         },
       };
-      duel = pushCardLog(
-        duel,
-        'enemy',
-        `${duel.enemyName} checks his composure (2d6: ${pick.total}) and offers a quiet deal.`
-      );
+      duel = pushCardLog(duel, 'enemy', `The Better Milo checks his composure (2d6: ${pick.total}) and offers a quiet deal.`);
     }
   }
+
+  const isSable = duel.opponentId === 'sable';
   const deck = isSable ? SABLE_CARDS : BETTER_MILO_CARDS;
   const cardPick = pickOne(state.rng, deck);
   state = { ...state, rng: cardPick.rng };
@@ -981,9 +970,6 @@ export function playCardDuelCard(
   ashamedIndex?: number
 ): GameState {
   if (!input.cardDuel || input.cardDuel.turn !== 'player') return input;
-  if (input.replayMode === 'plain_speech' && (cardId === 'lie' || cardId === 'bluff')) {
-    return input;
-  }
   const def = MILO_CARDS.find((c) => c.id === cardId);
   if (!def) return input;
 
@@ -1015,11 +1001,7 @@ export function playCardDuelCard(
         duel = state.cardDuel!;
       }
     }
-    duel = pushCardLog(
-      duel,
-      'milo',
-      `${isAshamed ? 'Ashamed Truth' : proofDouble ? 'Proof Truth' : 'Truth'}: “${text}” (−${dmg} ${duel.enemyName} Resolve, −1 Composure).`
-    );
+    duel = pushCardLog(duel, 'milo', `${isAshamed ? 'Ashamed Truth' : 'Truth'}: “${text}” (−${dmg} double Resolve, −1 Composure).`);
   } else if (cardId === 'lie') {
     lieHeal = true;
     state = applyEffects(state, { debt: 1 });
@@ -1029,13 +1011,7 @@ export function playCardDuelCard(
       lieCountAgainstDouble: duel.lieCountAgainstDouble + 1,
       lastPlayerCard: 'Lie',
     };
-    duel = pushCardLog(
-      duel,
-      'milo',
-      duel.opponentId === 'sable'
-        ? 'Lie: It bites for 4 Resolve — adds +1 Debt.'
-        : 'Lie: It bites for 4 Resolve — adds +1 Debt and feeds the double (+1 Resolve on reply).'
-    );
+    duel = pushCardLog(duel, 'milo', 'Lie: It bites for 4 Resolve — adds +1 Debt and feeds the double (+1 Resolve on reply).');
   } else if (cardId === 'bluff') {
     const d20 = rollDie(state.rng, 20);
     state = { ...state, rng: d20.rng };
@@ -1043,7 +1019,7 @@ export function playCardDuelCard(
     const total = d20.value + mouth;
     const success = total >= 12;
     state = logRoll(state, {
-      label: `Card Bluff vs ${duel.enemyName}`,
+      label: 'Card Bluff vs Better Milo',
       die: 'd20',
       rolls: [d20.value],
       modifier: mouth,
@@ -1062,7 +1038,7 @@ export function playCardDuelCard(
       'milo',
       success
         ? `Bluff lands (${total} vs 12) for 4 Resolve.`
-        : `Bluff misses completely (${total} vs 12). ${duel.enemyName} smiles politely.`
+        : `Bluff misses completely (${total} vs 12). The double smiles politely.`
     );
   } else if (cardId === 'threat') {
     state = applyEffects(state, { traits: { law: -1 } });
@@ -1137,11 +1113,7 @@ export function cardBargain(input: GameState, accept: boolean): GameState {
   return {
     ...state,
     cardDuel: {
-      ...pushCardLog(
-        state.cardDuel!,
-        'milo',
-        `You refuse ${state.cardDuel!.enemyName}’s quiet exit.`
-      ),
+      ...pushCardLog(state.cardDuel!, 'milo', 'You refuse the Better Milo’s quiet exit.'),
       bargainOffer: null,
     },
   };
