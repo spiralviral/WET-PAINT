@@ -71,3 +71,14 @@ When gameplay work is ported:
 **Decided now:** repository roles, paths, package isolation, one integration branch, preservation rules, art exclusions, and verification standards.
 
 **Still open:** whether the Version 3.3 narrative/canon update is adopted over the current main Version 3 source; final acceptance of individual scene artwork; and the release/sign-off decisions described in Phase 8. These require substantive canon or visual judgement and are not inferred from a successful build or a branch document.
+
+
+## 9. Known source-size blockers discovered during the audit
+
+The Studio candidate has three over-limit source files and they are not eligible for direct migration in their current form:
+
+- `src/App.tsx`: 652 lines. Extract the shell/navigation composition and deferred workspace CRUD/view sections into focused modules.
+- `src/components/GamePackHub.tsx`: 628 lines. Separate export/package download, import/validation, operation review/approval and revision UI into focused components.
+- `src/lib/gamePackEngine.ts`: 1,122 lines. Separate manifest/hash/export utilities, ChangeSet parsing and validation/diff logic, and accepted-operation application/reporting. Keep any public import facade small and backwards-compatible with the existing test/UI imports.
+
+These are architectural extraction requirements, not permission to reduce functionality. Preserve existing APIs or update all consumers and tests atomically. The 499-line Studio test file is currently within the limit; extend it only by splitting it first. The checked game candidates are at or below 500 lines, but their exact counts must remain in the integration audit.
