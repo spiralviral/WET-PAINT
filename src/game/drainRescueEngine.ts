@@ -10,6 +10,7 @@ import type {
 import { applyEffects, getEffectiveSkill, triggerScarRoll } from './engine';
 import { rollDie } from './rng';
 import { getDrainResidentLabels } from './seedVariationResolver';
+import { buildSaltlineResidentOutcomeFlags } from '../data/saltlineResidents';
 
 import {
   BACK_EXITS,
@@ -202,6 +203,13 @@ function finishAtRefuge(
   const residents = drain.residents.map((r) =>
     r.status === 'following' ? { ...r, status: 'saved' as const } : r
   );
+  const residentOutcomeFlags = buildSaltlineResidentOutcomeFlags(
+    input.variations.chapter2.residentSet,
+    residents.map((resident) => ({
+      id: resident.id,
+      status: resident.status === 'lost' ? 'lost' as const : 'saved' as const,
+    }))
+  );
 
   if (savedCount === 3 && !state.flags.ch2_residents_saved) {
     state = applyEffects(state, { traits: { good: 1 } });
@@ -232,6 +240,7 @@ function finishAtRefuge(
     },
     flags: {
       ...state.flags,
+      ...residentOutcomeFlags,
       story_return_node: '',
       ch2_residents_saved: savedCount === 3,
       ch2_residents_saved_count: String(savedCount),
