@@ -20,7 +20,7 @@ async function waitForServer(url, timeoutMs = 60_000) {
   throw new Error('Vite did not become ready within 60 seconds.');
 }
 
-async function assertScenePanels(page) {
+async function assertScenePanels(page, { requireBleed = false } = {}) {
   const cards = page.locator('.art-card');
   if (await cards.count() !== 6) throw new Error('Expected exactly six location cards.');
   for (let i = 0; i < 6; i += 1) {
@@ -28,17 +28,42 @@ async function assertScenePanels(page) {
     const svg = card.locator('svg');
     const canvas = card.locator('canvas');
     await svg.waitFor({ state: 'visible' });
-    await canvas.waitFor({ state: 'visible' });
     const box = await svg.boundingBox();
-    const canvasBox = await canvas.boundingBox();
-    if (!box || box.width < 150 || box.height < 90 || !canvasBox) {
-      throw new Error(`Artwork panel ${i + 1} has invalid rendered bounds.`);
+    if (!box || box.width < 150 || box.height < 90) {
+      throw new Error(`Artwork panel ${i + 1} has invalid SVG bounds.`);
     }
-    if (Math.abs(box.x - canvasBox.x) > 2 || Math.abs(box.y - canvasBox.y) > 2 ||
-        Math.abs(box.width - canvasBox.width) > 2 || Math.abs(box.height - canvasBox.height) > 2) {
-      throw new Error(`Artwork panel ${i + 1}: dither canvas does not cover the SVG frame.`);
+    const canvasCount = await canvas.count();
+    if (requireBleed && canvasCount !== 1) {
+      throw new Error(`Artwork panel ${i + 1} should have exactly one active bleed overlay.`);
+    }
+    if (canvasCount > 0) {
+      await canvas.waitFor({ state: 'visible' });
+      const canvasBox = await canvas.boundingBox();
+      if (!canvasBox ||
+          Math.abs(box.x - canvasBox.x) > 2 || Math.abs(box.y - canvasBox.y) > 2 ||
+          Math.abs(box.width - canvasBox.width) > 2 || Math.abs(box.height - canvasBox.height) > 2) {
+        throw new Error(`Artwork panel ${i + 1}: dither overlay does not cover the full SVG frame.`);
+      }
     }
   }
+}
+
+async function assertBleedPalette(page, allowedColours, mode) {
+  await assertScenePanels(page, { requireBleed: true });
+  const colourPixels = await page.evaluate((colours) => {
+    const palette = new Set(colours.map(([r, g, b]) => `${r},${g},${b}`));
+    return [...document.querySelectorAll('.location-art-frame canvas')].reduce((total, canvas) => {
+      const context = canvas.getContext('2d');
+      if (!context) return total;
+      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (palette.has(`${data[i]},${data[i + 1]},${data[i + 2]}`)) count += 1;
+      }
+      return total + count;
+    }, 0);
+  }, allowedColours);
+  if (colourPixels === 0) throw new Error(`No ${mode} palette pixels were rendered in the active bleed overlay.`);
 }
 
 async function main() {
@@ -54,28 +79,16 @@ async function main() {
   await desktop.screenshot({ path: 'artifacts/phase2-artwork-desktop-normal.png', fullPage: true });
 
   const bleedColours = {
-    mushrooms: [77, 166, 38],
-    mdma: [255, 62, 136],
-    lsd: [25, 113, 255],
-    dmt: [232, 255, 0],
+    mushrooms: [[77, 166, 38]],
+    mdma: [[255, 62, 136]],
+    lsd: [[25, 113, 255]],
+    dmt: [[232, 255, 0], [77, 166, 38], [255, 62, 136], [25, 113, 255], [255, 122, 0], [168, 40, 255]],
   };
   for (const [value, rgb] of Object.entries(bleedColours)) {
     await desktop.getByLabel('Night bleed').selectOption(value);
     await desktop.getByLabel('Bleed intensity').selectOption('1');
     await delay(450);
-    const colourPixels = await desktop.evaluate((colour) => {
-      return [...document.querySelectorAll('.location-art-frame canvas')].reduce((total, canvas) => {
-        const context = canvas.getContext('2d');
-        if (!context) return total;
-        const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
-        let count = 0;
-        for (let i = 0; i < data.length; i += 4) {
-          if (data[i] === colour[0] && data[i + 1] === colour[1] && data[i + 2] === colour[2]) count += 1;
-        }
-        return total + count;
-      }, 0);
-    }, rgb);
-    if (colourPixels === 0) throw new Error(`No ${value} palette pixels were drawn in the location bleed overlay.`);
+    await assertBleedPalette(desktop, rgb, value);
     await desktop.screenshot({ path: `artifacts/phase2-artwork-desktop-${value}-100.png`, fullPage: true });
   }
 
@@ -94,7 +107,8 @@ async function main() {
   await mobile.screenshot({ path: 'artifacts/phase2-artwork-mobile-normal.png', fullPage: true });
   await mobile.getByLabel('Night bleed').selectOption('mushrooms');
   await mobile.getByLabel('Bleed intensity').selectOption('1');
-  await delay(350);
+  await delay(450);
+  await assertBleedPalette(mobile, [[77, 166, 38]], 'mobile mushrooms');
   await mobile.screenshot({ path: 'artifacts/phase2-artwork-mobile-mushrooms-100.png', fullPage: true });
 
   if (errors.length) throw new Error(`Browser errors:\n${errors.join('\n')}`);
