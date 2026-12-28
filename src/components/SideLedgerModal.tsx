@@ -623,7 +623,7 @@ export function SideLedgerModal({
                   Part 3 · Relics
                 </div>
                 <p className="text-sm">
-                  Four things in Kajal Bunder carry a debt or a truth inside them. Each holds one charge at a time and recharges only when Milo pays its price.
+                  Four things in Veyra Quay carry a debt or a truth inside them. Each holds one charge at a time and recharges only when Milo pays its price.
                 </p>
                 <p className="font-mono text-xs pt-1">
                   Charged: {chargedRelics}/4 · Underpainting seen: {state.flags.underpainting_seen ? 'Yes' : 'No'} · Drain route mapped: {state.flags.drain_route_mapped ? 'Yes' : 'No'}
@@ -707,7 +707,7 @@ export function SideLedgerModal({
                             onClick={() =>
                               onRechargeRelic(
                                 'kabir_pencil',
-                                'Returned a loose keepsake to its owner in Kajal Bunder.'
+                                'Returned a loose keepsake to its owner in Veyra Quay.'
                               )
                             }
                             className="noir-btn min-h-[40px] border-2 border-[#FFFFFF] bg-[#000000] px-3 py-1.5 text-xs font-bold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000]"
@@ -1106,7 +1106,7 @@ export function SideLedgerModal({
                   Part 3 · The Thirtieth Name
                 </div>
                 <p className="text-sm">
-                  The witness register lists <strong>29 names</strong>. Below them, line 30 has been scraped off. Three optional clues reveal it was <strong>Milo</strong>. He grew up in the Salt Chawls and lied about it for so long that it stopped being true.
+                  The witness register lists <strong>29 names</strong>. Below them, line 30 has been scraped off. Three optional clues reveal it was <strong>Milo</strong>. He grew up in the Saltline Terraces and lied about it for so long that it stopped being true.
                 </p>
                 <p className="font-mono text-xs pt-1">
                   Clues found: {clues30Count}/3 · Line 30 status:{' '}
@@ -1127,7 +1127,7 @@ export function SideLedgerModal({
                 <div className="flex justify-between pt-1 font-bold">
                   <span className={name30Restored ? 'text-[#FFFFFF]' : 'text-[#E01616]'}>
                     {name30Restored
-                      ? '30. Milo D’Souza (Salt Chawl 3)'
+                      ? '30. Milo D’Souza-Kim (Saltline Terraces 3)'
                       : '30. [scraped off with razor blade]'}
                   </span>
                   <span className={name30Restored ? 'text-[#FFFFFF]' : 'text-[#E01616]'}>
@@ -1163,7 +1163,7 @@ export function SideLedgerModal({
                         </div>
                         <p className="font-mono text-[11px]">{clue.whereFound}</p>
                         <p className="text-xs leading-relaxed">
-                          {found ? clue.text : 'Explore Kajal Bunder or inspect this clue directly to record it.'}
+                          {found ? clue.text : 'Explore Veyra Quay or inspect this clue directly to record it.'}
                         </p>
                       </div>
                       {!found && (
@@ -1330,7 +1330,7 @@ export function SideLedgerModal({
                   <div className="flex items-center gap-4">
                     <Portrait who="milo" expression={miloExp} size="lg" bleed={activeBleed} bleedIntensity={bleedIntensity} />
                     <div>
-                      <h4 className="font-display text-xl font-bold">Milo D’Souza</h4>
+                      <h4 className="font-display text-xl font-bold">Milo D’Souza-Kim</h4>
                       <p className="text-xs font-mono uppercase mt-1">{miloExp}</p>
                     </div>
                   </div>
@@ -1354,7 +1354,7 @@ export function SideLedgerModal({
                   <div className="flex items-center gap-4">
                     <Portrait who="nira" expression={niraExp} size="lg" bleed={activeBleed} bleedIntensity={bleedIntensity} />
                     <div>
-                      <h4 className="font-display text-xl font-bold">Nira Sawant</h4>
+                      <h4 className="font-display text-xl font-bold">Nira Sawant-Bello</h4>
                       <p className="text-xs font-mono uppercase mt-1">{niraExp}</p>
                     </div>
                   </div>
@@ -1426,7 +1426,7 @@ export function SideLedgerModal({
                   <div className="flex items-center gap-4">
                     <Portrait who="more" expression={moreExp} size="lg" bleed={activeBleed} bleedIntensity={bleedIntensity} />
                     <div>
-                      <h4 className="font-display text-xl font-bold">Constable More</h4>
+                      <h4 className="font-display text-xl font-bold">Civic Warden Teo More-Li</h4>
                       <p className="text-xs font-mono uppercase mt-1">{moreExp}</p>
                     </div>
                   </div>
@@ -1450,7 +1450,7 @@ export function SideLedgerModal({
                   <div className="flex items-center gap-4">
                     <Portrait who="jadhav" expression={jadhavExp} size="lg" bleed={activeBleed} bleedIntensity={bleedIntensity} />
                     <div>
-                      <h4 className="font-display text-xl font-bold">Constable Jadhav</h4>
+                      <h4 className="font-display text-xl font-bold">Civic Warden Amara Jadhav-Rossi</h4>
                       <p className="text-xs font-mono uppercase mt-1">{jadhavExp}</p>
                     </div>
                   </div>
@@ -1506,7 +1506,7 @@ export function SideLedgerModal({
               </div>
 
               <div>
-                <h3 className="text-base font-bold mb-2">Kajal Bunder Rules</h3>
+                <h3 className="text-base font-bold mb-2">Veyra Quay Rules</h3>
                 <ol className="list-decimal pl-5 space-y-1.5">
                   {CITY_RULES.map((rule) => (
                     <li key={rule}>{rule}</li>

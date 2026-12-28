@@ -51,7 +51,7 @@ export function GridCombatView({
       {/* Header strip */}
       <div className="panel-frame px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-2.5">
-          <h2 className="font-display text-2xl font-black">Bellhouse Gallery — 8×8 Tactics</h2>
+          <h2 className="font-display text-2xl font-black">Koru Bellhouse Gallery — 8×8 Tactics</h2>
           <span aria-hidden="true">·</span>
           <span className="font-mono text-sm font-bold tabular-nums">Round {grid.round}</span>
           <span aria-hidden="true">·</span>

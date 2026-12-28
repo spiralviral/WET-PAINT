@@ -127,7 +127,7 @@ export function CardDuelView({
           />
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex justify-between items-baseline">
-              <h3 className="font-display text-xl font-bold">Milo D’Souza</h3>
+              <h3 className="font-display text-xl font-bold">Milo D’Souza-Kim</h3>
               <span className="font-mono text-sm font-black tabular-nums">
                 {duel.playerResolve}/{duel.maxPlayerResolve}
               </span>
