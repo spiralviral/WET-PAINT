@@ -19,8 +19,8 @@ export const THIRTIETH_CLUES: ThirtiethClueDef[] = [
   {
     id: 'school_photo',
     title: 'A school photo',
-    whereFound: 'Salt Chawl drains, Records Hall, or Kabir’s pencil',
-    text: 'A curling class photograph from Salt Chawl Municipal School. Bottom row, second from the left — a quiet boy with paint on both cuffs.',
+    whereFound: 'Saltline Terraces drains, Records Hall, or Kabir’s pencil',
+    text: 'A curling class photograph from Saltline Terraces Municipal School. Bottom row, second from the left — a quiet boy with paint on both cuffs.',
   },
   {
     id: 'flood_mark',
@@ -31,14 +31,14 @@ export const THIRTIETH_CLUES: ThirtiethClueDef[] = [
   {
     id: 'childhood_name',
     title: 'Philo calling him by a childhood name',
-    whereFound: 'Philo’s permit room',
-    text: 'Philo forgets herself while sliding a cold glass across the zinc: “Stop pacing like that, Mili.” Nobody outside the Salt Chawls ever used that name.',
+    whereFound: 'The Lattice Room',
+    text: 'Philo forgets herself while sliding a cold glass across the zinc: “Stop pacing like that, Mili.” Nobody outside the Saltline Terraces ever used that name.',
   },
 ];
 
 export const THIRTIETH_NAME_SCENE = {
   heading: 'Line 30 — Restored',
-  text: 'Beneath twenty-nine dry signatures, Milo writes his own name over the scraped groove in wet black ink. The Salt Chawls stop feeling like someone else’s rain. When dawn clears tank water off the steps, one extra line stays legible.',
+  text: 'Beneath twenty-nine dry signatures, Milo writes his own name over the scraped groove in wet black ink. The Saltline Terraces stop feeling like someone else’s rain. When dawn clears tank water off the steps, one extra line stays legible.',
   excludedNote:
     'The Better Man ending leaves line 30 blank — the double keeps Milo’s coat and leaves his childhood off the page.',
 } as const;

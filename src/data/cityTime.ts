@@ -5,7 +5,7 @@ export type CityLocationId =
   | 'philos_bar'
   | 'records_hall'
   | 'rooftop_terrace'
-  | 'salt_terrace block_drains';
+  | 'salt_chawl_drains';
 
 export interface CityLocationDef {
   id: CityLocationId;
@@ -82,8 +82,8 @@ export const CITY_LOCATIONS: CityLocationDef[] = [
     badEffectLabel: 'Self −1',
   },
   {
-    id: 'salt_terrace block_drains',
-    name: 'Saltline Terraces Storm Drains',
+    id: 'salt_chawl_drains',
+    name: 'Saltline Underdrains',
     shortRole: 'Foundry mud belt · Witnesses',
     dangerNote: 'd6 uncertain check: 1–3 spooks a watcher (−1 witness); 4–6 confirms names still hold (+1 witness note / Asha +1).',
     timeFlavor: {
@@ -109,21 +109,21 @@ export interface NightFactionDef {
   badLabel: string;
 }
 
-/** Exact four night factions from story.md: Sable, Brant, the Lodgers, and the residents. */
+/** Exact four night factions from story.md: Sable-Ng, Brant-Sato, the Lodgers, and the residents. */
 export const NIGHT_FACTIONS: NightFactionDef[] = [
   {
     id: 'sable',
     name: 'Regional Registrar Prakash Sable-Ng',
-    goodText: 'Sable misfiles a clerk’s tea memo and delays tonight’s erasure stamp.',
-    badText: 'Sable signs another clean margin line against the Saltline Terraces.',
+    goodText: 'Sable-Ng misfiles a clerk’s tea memo and delays tonight’s erasure stamp.',
+    badText: 'Sable-Ng signs another clean margin line against the Saltline Terraces.',
     goodLabel: 'Witnesses +1',
     badLabel: 'Witnesses −1',
   },
   {
     id: 'brant',
     name: 'Deputy Registrar Elias Brant-Sato',
-    goodText: 'Brant spends the night chasing a wrong stairwell lead across the docks.',
-    badText: 'Brant circulates a fresh whisper tying Milo’s coat to the Orison Quay door.',
+    goodText: 'Brant-Sato spends the night chasing a wrong stairwell lead across the docks.',
+    badText: 'Brant-Sato circulates a fresh whisper tying Milo’s coat to the Orison Quay door.',
     goodLabel: 'Composure +1',
     badLabel: 'Debt +1',
   },

@@ -22,16 +22,16 @@ export const RELICS: RelicDef[] = [
   },
   {
     id: 'pillai_coin',
-    name: 'Pillai’s coin',
+    name: 'Pillai-Nguyen’s coin',
     does: 'Forces one honest yes or no',
     rechargesWhen: 'Milo confesses anything',
     useLabel: 'Set the coin on the table',
     useText:
-      'The worn coin stops spinning flat. Nobody in Kajal Bunder can pad an answer while it sits between you. If you are in a fight or duel, opponent nerve/Resolve drops by 2.',
+      'The worn coin stops spinning flat. Nobody in Veyra Quay can pad an answer while it sits between you. If you are in a fight or duel, opponent nerve/Resolve drops by 2.',
   },
   {
     id: 'philo_rag',
-    name: 'Philo’s bar rag',
+    name: 'The Lattice Room rag',
     does: 'Restores 1d6 Composure',
     rechargesWhen: 'He rests at her bar',
     useLabel: 'Press cold cotton to your face (1d6)',
@@ -45,7 +45,7 @@ export const RELICS: RelicDef[] = [
     rechargesWhen: 'Something is returned to its owner',
     useLabel: 'Sketch the runoff line',
     useText:
-      'Stubby carpenter’s graphite scratches out a dry brick culvert behind the Salt Chawls, clear of Deputy Brant’s stairs.',
+      'Stubby carpenter’s graphite scratches out a dry brick culvert behind the Saltline Terraces, clear of Deputy Registrar Elias Brant-Sato’s stairs.',
   },
 ];
 

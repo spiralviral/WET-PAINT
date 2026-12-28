@@ -39,7 +39,7 @@ export interface CompanionProfile {
 export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   nira: {
     id: 'nira',
-    name: 'Nira Sawant-Bello',
+    name: 'Nira Sawant-Bello-Bello',
     role: 'Legal claims worker (no slot)',
     personality: 'Sharp, guarded, allergic to bluffing.',
     values: 'Straight truth and clean claims.',
@@ -82,7 +82,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   },
   kale: {
     id: 'kale',
-    name: 'Inspector Kale-Mbaye',
+    name: 'Inspector Irawati Kale-Mbaye-Mbaye',
     role: 'Investigate · Shield',
     personality: 'Dry, exact, unimpressed by panic.',
     values: 'Evidence and law.',
@@ -95,15 +95,15 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
         label: 'Hold the line / shield',
         tone: 'lawful',
         detail: 'Blocks the next blow and steadies Milo (+1 Composure).',
-        dangerNote: 'Aligned with Kale. Obeyed readily.',
+        dangerNote: 'Aligned with Kale-Mbaye. Obeyed readily.',
         modes: ['menu', 'grid', 'cards'],
       },
       {
         id: 'kale_bury',
         label: 'Pocket the evidence',
         tone: 'dirty',
-        detail: 'Ask Kale to look away while you hide proof or strike first.',
-        dangerNote: 'Danger: clashes with Kale (Law & evidence). Likely refused at Trust 0–2.',
+        detail: 'Ask Kale-Mbaye to look away while you hide proof or strike first.',
+        dangerNote: 'Danger: clashes with Kale-Mbaye (Law & evidence). Likely refused at Trust 0–2.',
         modes: ['menu', 'grid', 'cards'],
       },
       {
@@ -121,7 +121,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
       deceptive: '“I take statements. I don’t manufacture them.”',
       aggressive: '“I won’t crack a skull without cause. Drop your hands.”',
     },
-    genericRefusal: '“Trust is too thin to follow that order, D’Souza. Fix the record first.”',
+    genericRefusal: '“Trust is too thin to follow that order, D’Souza-Kim. Fix the record first.”',
   },
   philo: {
     id: 'philo',
@@ -209,7 +209,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   },
   asha: {
     id: 'asha',
-    name: 'Asha Gawde-Diallo',
+    name: 'Asha Gawde-Diallo-Diallo',
     role: 'Heavy hits · Protect',
     personality: 'Steady, plainspoken, stubborn as iron pipe.',
     values: 'Solidarity.',

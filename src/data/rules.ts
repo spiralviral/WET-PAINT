@@ -27,7 +27,7 @@ export const SKILL_META: Record<SkillKey, { label: string; note: string }> = {
 export const CITY_RULES = [
   'A lie that someone believes starts to come true.',
   'The more it is believed, the more solid it gets.',
-  'The city’s Register is an official lie that everyone is made to believe.',
+  'The Meridian Compact’s Global Register is the single worldwide civic record; Sable turns one forged Veyra entry into an official lie that the whole system repeats.',
   'A lie ends when its teller confesses to those who believed it.',
   'Confession undoes the magic, not the hurt.',
 ] as const;
@@ -68,7 +68,7 @@ export function moodFromTotal(total: number): { mood: MoodLabel; summary: string
   }
   return {
     mood: 'Helpful',
-    summary: 'They already hate Deputy Brant’s rush jobs. They want this finished clean.',
+    summary: 'They already hate Deputy Registrar Elias Brant-Sato’s rush jobs. They want this finished clean.',
   };
 }
 

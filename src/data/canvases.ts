@@ -71,7 +71,7 @@ export const CANVASES: CanvasDef[] = [
     slots: 2,
     subject: 'A face that makes a guard hesitate',
     does: 'Rattles uniforms (−2 enemy nerve & off-balance in combat/grid, Silence & −2 Resolve in a card duel; outside combat, primes −2 nerve against the next police encounter).',
-    seenRequirement: 'Truly seen: Room 19’s fresh ledger, Philo behind her counter, Kale taking the ledger, or facing uniforms.',
+    seenRequirement: 'Truly seen: Room 19’s fresh ledger, Philo behind her counter, Kale-Mbaye taking the ledger, or facing uniforms.',
     paintLabel: 'Paint canvas (2 slots)',
     useLabel: 'Hold up the painted face (+1 burden)',
     useText:
