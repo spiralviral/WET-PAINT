@@ -6,7 +6,7 @@
 
 ## Automated verification
 
-GitHub Actions run #117 (52326551374) on the Phase 7 branch passed:
+GitHub Actions run #118 (52328011545) on the final documentation head passed:
 - TypeScript check.
 - **83/83 automated tests, 0 failures.**
 - Production build.
@@ -23,7 +23,7 @@ The expanded Phase 7 tests cover:
 
 ## Browser and visual evidence
 
-- GitHub Actions run #114 (52325341000) passed the Chapter 2 drain, Chapter 4 gallery, Chapter 5 Okoye and Chapter 5 betrayal desktop/mobile browser smokes. Artifact: wet-paint-browser-review (18061068989).
+- GitHub Actions run #118 (52328011545) passed the Chapter 2 drain, Chapter 4 gallery, Chapter 5 Okoye and Chapter 5 betrayal desktop/mobile browser smokes. Artifact: wet-paint-browser-review (18064785630).
 - The six bespoke location illustrations and full-intensity bleed palettes were previously checked on desktop/mobile in Phase 2 run #9 (52213960366). Artifact: phase-2-artwork-review (18016459632). No artwork source was changed in Phase 7.
 - A Phase 7-triggered repeat of the Phase 2 visual harness remained in progress and did not produce a completed result in run #117. It is **not** recorded as a Phase 7 pass. The workflow has been restored to run this optional visual harness only on artwork changes or manual dispatch; the existing Phase 2 pass remains the verified artwork evidence.
 
@@ -46,7 +46,7 @@ The expanded Phase 7 tests cover:
 
 ## Commands and evidence
 
-The CI workflow runs the following commands with successful exit status in run #117:
+The CI workflow runs the following commands with successful exit status in run #118:
 
 | Command | Result |
 | --- | --- |
