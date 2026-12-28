@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-import { readFile, writeFile, mkdir, copyFile, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, copyFile, access, rename } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COPYFILE_EXCL } from 'node:constants';
 import { isWithin, sha256, assertSafeSvg, readJson } from './asset-utils.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const SOURCE_ROOT = path.join(ROOT, 'art-workbench/source');
 const GENERATED_ROOT = path.join(ROOT, 'art-workbench/generated');
 const PUBLIC_ROOT = path.join(ROOT, 'public/assets/art');
 const MANIFEST_PATH = path.join(PUBLIC_ROOT, 'manifest.json');
@@ -62,12 +62,16 @@ async function main() {
     readFile(candidatePath),
     readJson(metadataPath),
   ]);
+  if (!metadata || metadata.schemaVersion !== '1.0.0') {
+    throw new Error('Candidate is missing valid conversion metadata.');
+  }
   assertSafeSvg(svgBuffer.toString('utf8'), 'Candidate SVG');
   if (sha256(svgBuffer) !== metadata.outputSha256) {
     throw new Error('Candidate SVG hash does not match its metadata; regenerate or restore the original candidate.');
   }
 
   const sourcePath = path.resolve(ROOT, metadata.source);
+  if (!isWithin(SOURCE_ROOT, sourcePath)) throw new Error('Candidate provenance points outside art-workbench/source/.');
   const sourceBuffer = await readFile(sourcePath);
   if (sha256(sourceBuffer) !== metadata.sourceSha256) {
     throw new Error('Original source image hash does not match candidate provenance.');
@@ -109,17 +113,13 @@ async function main() {
     approval: 'human-reviewed',
   };
 
-  if (args.force) {
-    await writeFile(outputPath, svgBuffer);
-  } else {
-    await copyFile(candidatePath, outputPath, COPYFILE_EXCL);
-  }
+  if (args.force) await writeFile(outputPath, svgBuffer);
+  else await copyFile(candidatePath, outputPath);
   if (existingIndex >= 0) manifest.assets[existingIndex] = assetRecord;
   else manifest.assets.push(assetRecord);
   manifest.assets.sort((left, right) => left.id.localeCompare(right.id));
   const temporaryManifest = `${MANIFEST_PATH}.tmp`;
-  await writeFile(temporaryManifest, `${JSON.stringify(manifest, null, 2)}\\n`);
-  const { rename } = await import('node:fs/promises');
+  await writeFile(temporaryManifest, `${JSON.stringify(manifest, null, 2)}\n`);
   await rename(temporaryManifest, MANIFEST_PATH);
 
   console.log(`Promoted ${args.id} to ${publicRelative}`);
