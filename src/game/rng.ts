@@ -82,7 +82,7 @@ export function getTodaysRainSeed(): string {
 }
 
 export function generateRandomSeed(): string {
-  const words = ['VEYRA', 'ORISON', 'SALTLINE', 'NACRE', 'KORU', 'LEDGER', 'MURAL', 'BRANT', 'TRAM', 'ASHES'];
+  const words = ['VEYRA', 'ORISON', 'SALTLINE', 'NACRE', 'KORU', 'LEDGER', 'MURAL', 'NDLOVU', 'TRAM', 'ASHES'];
   const idx = Math.floor(Math.random() * words.length);
   const num = Math.floor(1000 + Math.random() * 9000);
   return `${words[idx]}-${num}`;
