@@ -1,0 +1,141 @@
+name: Validate local art pipeline
+
+on:
+  push:
+    branches:
+      - integration/studio-monorepo
+    paths:
+      - "tools/art-pipeline/**"
+      - "art-workbench/**"
+      - "public/assets/art/**"
+      - "scripts/art-pipeline-preview.mjs"
+      - "package.json"
+      - "ART_PIPELINE.md"
+      - "README.md"
+      - ".github/workflows/art-pipeline-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-art-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out integration branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package.json
+
+      - name: Install game dependencies
+        run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
+
+      - name: Install isolated VTracer dependency and create tool lockfile
+        run: npm install --prefix tools/art-pipeline --no-audit --no-fund
+
+      - name: Test pipeline safety helpers
+        run: npm test --prefix tools/art-pipeline
+
+      - name: Validate initial approved-asset manifest
+        run: npm run art:validate
+
+      - name: Fetch immutable original Saltline reference image
+        uses: actions/checkout@v4
+        with:
+          ref: 2ee01cd31d761134db39d4f8653f1a9519feb72d
+          path: reference-art
+          persist-credentials: false
+
+      - name: Preserve source and record pre-conversion hash
+        run: |
+          mkdir -p art-workbench/source art-workbench/generated artifacts
+          cp reference-art/artifacts/phase2-gemini-source/saltline-underdrains.png art-workbench/source/saltline-underdrains.png
+          sha256sum art-workbench/source/saltline-underdrains.png | tee artifacts/source-before.sha256
+
+      - name: Vectorize representative original artwork twice
+        run: |
+          npm run art:vectorize -- --input art-workbench/source/saltline-underdrains.png --profile illustration --output art-workbench/generated/saltline-underdrains.illustration.svg
+          npm run art:vectorize -- --input art-workbench/source/saltline-underdrains.png --profile illustration --output art-workbench/generated/repro/saltline-underdrains.illustration.svg
+
+      - name: Inspect SVG structure and prove reproducible output
+        run: |
+          cmp art-workbench/generated/saltline-underdrains.illustration.svg art-workbench/generated/repro/saltline-underdrains.illustration.svg
+          node --input-type=module <<'NODE'
+          import { readFile, stat } from 'node:fs/promises';
+          const svg = await readFile('art-workbench/generated/saltline-underdrains.illustration.svg', 'utf8');
+          const info = await stat('art-workbench/generated/saltline-underdrains.illustration.svg');
+          const paths = (svg.match(/<path\b/g) || []).length;
+          const groups = (svg.match(/<g\b/g) || []).length;
+          if (!svg.includes('<svg') || !svg.includes('viewBox=') || paths < 1 || info.size < 100) {
+            throw new Error('Candidate failed basic structure/complexity inspection.');
+          }
+          console.log(JSON.stringify({bytes: info.size, paths, groups, viewBox: svg.match(/viewBox="([^"]+)"/)?.[1]}, null, 2));
+          NODE
+          sha256sum art-workbench/source/saltline-underdrains.png | tee artifacts/source-after.sha256
+          cmp artifacts/source-before.sha256 artifacts/source-after.sha256
+          cp art-workbench/generated/saltline-underdrains.illustration.svg artifacts/
+          cp art-workbench/generated/saltline-underdrains.illustration.svg.meta.json artifacts/
+
+      - name: Install temporary browser for candidate preview
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+
+      - name: Render candidate preview for visual inspection
+        run: node scripts/art-pipeline-preview.mjs --input art-workbench/generated/saltline-underdrains.illustration.svg --output artifacts/saltline-underdrains-candidate.png
+
+      - name: Exercise explicit test-only promotion and manifest validation
+        run: |
+          npm run art:promote -- --input art-workbench/generated/saltline-underdrains.illustration.svg --id test-vtracer-pipeline --description "Temporary CI-only VTracer promotion validation" --test-only
+          npm run art:validate -- --allow-test-assets
+          node --input-type=module <<'NODE'
+          import { readFile } from 'node:fs/promises';
+          const svg = await readFile('public/assets/art/test-vtracer-pipeline.svg');
+          const manifest = JSON.parse(await readFile('public/assets/art/manifest.json', 'utf8'));
+          const item = manifest.assets.find((asset) => asset.id === 'test-vtracer-pipeline');
+          if (!item || item.approval !== 'validation-test-only') throw new Error('Temporary promotion record missing or incorrectly approved.');
+          if (svg.length < 100) throw new Error('Promoted test SVG is unexpectedly small.');
+          console.log('Temporary promotion recorded as validation-test-only.');
+          NODE
+
+      - name: Remove temporary test promotion and run strict validation
+        run: |
+          rm public/assets/art/test-vtracer-pipeline.svg
+          node --input-type=module <<'NODE'
+          import { readFile, writeFile } from 'node:fs/promises';
+          const path = 'public/assets/art/manifest.json';
+          const manifest = JSON.parse(await readFile(path, 'utf8'));
+          manifest.assets = manifest.assets.filter((asset) => asset.id !== 'test-vtracer-pipeline');
+          await writeFile(path, JSON.stringify(manifest, null, 2) + '\n');
+          NODE
+          npm run art:validate
+          test ! -e public/assets/art/test-vtracer-pipeline.svg
+
+      - name: Build WET-PAINT production bundle
+        run: npm run build
+
+      - name: Record generated lockfile and candidate inventory
+        if: always()
+        run: |
+          mkdir -p artifacts
+          cp tools/art-pipeline/package-lock.json artifacts/art-pipeline-package-lock.json 2>/dev/null || true
+          find art-workbench/generated -maxdepth 3 -type f -printf '%p %s bytes\n' 2>/dev/null | sort > artifacts/candidate-inventory.txt || true
+
+      - name: Upload pipeline validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wet-paint-art-pipeline-validation
+          path: |
+            artifacts/
+            tools/art-pipeline/package-lock.json
+            art-workbench/generated/saltline-underdrains.illustration.svg
+            art-workbench/generated/saltline-underdrains.illustration.svg.meta.json
+          if-no-files-found: warn
+          retention-days: 30
