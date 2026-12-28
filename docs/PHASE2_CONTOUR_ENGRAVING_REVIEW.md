@@ -3,8 +3,8 @@
 **Branch:** `work/gpt-visual-audio`  
 **Renderer:** `scripts/phase2-contour-engraving.py` (269 lines)  
 **Workflow:** `.github/workflows/phase2-contour-engraving.yml`  
-**GitHub Actions:** [review run #1 — successful](https://github.com/spiralviral/WET-PAINT/actions/runs/52373502654)  
-**Artifact:** `wet-paint-phase2-contour-engraving-review` (artifact ID `18081579810`; 30-day retention)  
+**GitHub Actions:** [review run #2 — successful](https://github.com/spiralviral/WET-PAINT/actions/runs/52373933661)  
+**Artifact:** `wet-paint-phase2-contour-engraving-review` (artifact ID `18082612511`; 30-day retention)  
 **Status:** generated review treatments; not approved for runtime use.
 
 ## Direction
@@ -12,7 +12,7 @@
 This pass deliberately avoids stipple, halftone, ordered dithering and error diffusion. The goal is to move the photographic Gemini sources toward a black/white woodcut or engraved architectural plate without adding dot fields.
 
 Each scene gets three composites:
-1. **Woodcut base:** high-contrast grayscale, then a per-scene hard black/white threshold.
+1. **Woodcut base:** high-contrast grayscale, a 3×3 median cleanup to suppress photographic grain, then a per-scene hard black/white threshold.
 2. **Architectural contours:** the base plus structural edges extracted after light Gaussian smoothing and widened to a three-pixel black ink stroke.
 3. **Engraved:** the base plus contour lines and sparse diagonal hatch marks restricted to a narrow mid-shadow band. A second hatch direction is used only in the darker part of that band.
 
@@ -23,7 +23,7 @@ The script also emits transparent PNG contour and engraving masks, so the layers
 | Setting | Value |
 |---|---:|
 | Source dimensions | 1344 × 756 |
-| Grayscale preparation | autocontrast, 0.5% cutoff |
+| Grayscale preparation | 3×3 median cleanup, then autocontrast with 0.5% cutoff |
 | Contrast | 1.22 |
 | Saltline threshold | 74 |
 | Nacre threshold | 68 |
@@ -42,9 +42,9 @@ Thresholds are explicit per scene, not auto-selected at runtime. They were tuned
 
 | Scene | Woodcut base | With contours | Contour + engraving |
 |---|---:|---:|---:|
-| Saltline Underdrains | 65.20% | 66.23% | 67.46% |
-| Nacre Sluice Archive | 65.66% | 67.01% | 68.36% |
-| Koru Bell Tower | 66.77% | 67.73% | 68.76% |
+| Saltline Underdrains | 64.53% | 65.23% | 66.53% |
+| Nacre Sluice Archive | 66.84% | 67.82% | 69.18% |
+| Koru Bell Tower | 67.34% | 68.07% | 69.13% |
 
 The contours add roughly one percentage point of black ink. The engraving adds a further one to 1.4 points. This is a controlled increase rather than a full-frame hatch or texture layer.
 
@@ -66,7 +66,7 @@ The hard threshold produces the strongest change in style: broad black masses an
 
 The three treatments are still fairly close because the source illustrations already contain considerable structural detail. The engraved version shows the clearest printmaking direction, but it also needs review at full resolution to ensure the hatch lines do not compete with important evidence or route readability. Saltline's water and Nacre's archive floor are especially sensitive areas.
 
-This result is a conversion proof, not a finished illustration. The code cannot correct inaccurate architecture, generic people, missing story-specific evidence, weak focal hierarchy or bad composition.
+This result is a conversion proof, not a finished illustration. The code cannot correct inaccurate architecture, generic people, missing story-specific evidence, weak focal hierarchy or bad composition. The median cleanup reduces isolated source grain, but a few tiny marks remain where they are part of the underlying image detail; there is no deliberately generated stipple pattern.
 
 ## Next review
 
