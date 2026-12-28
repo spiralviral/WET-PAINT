@@ -359,7 +359,7 @@ export interface GridResidentState {
 }
 
 export interface GridCombatState {
-  encounterId: 'test_grid_gallery' | 'ch2_drain_chase' | 'ch4_brant_gallery';
+  encounterId: 'test_grid_gallery';
   variant?: 'gallery' | 'drain_chase' | 'brant_gallery';
   waterRow?: number;
   residents?: GridResidentState[];
@@ -391,7 +391,7 @@ export interface GridCombatState {
 }
 
 export interface CardDuelState {
-  encounterId: 'test_card_better_milo' | 'ch5_sable_duel';
+  encounterId: 'test_card_better_milo';
   opponentId?: 'better_milo' | 'sable';
   sableHolds?: number;
   proofBonusReady?: boolean;
