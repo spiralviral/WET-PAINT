@@ -22,7 +22,7 @@ The gallery roster is Deputy Registrar Elias Ndlovu plus four guards. Existing g
 - Enemy movement uses the saved target coordinates instead of silently selecting a new target at resolution.
 - A telegraphed attack resolves only if Milo remains on the announced tile; moving away evades that strike.
 - Intent snapshots refresh after enemy turns and after player actions that change guard status.
-- Older saves without an intent array remain compatible through the fallback target resolver.
+- Older saves without an intent array remain compatible: the UI reconstructs their displayed intentions and the enemy turn uses the fallback target resolver.
 
 ## Guard conditions
 
