@@ -110,7 +110,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
     },
     {
       id: 'kale',
-      name: 'Kale',
+      name: 'Kale-Mbaye',
       team: 'companion',
       companionId: 'kale',
       x: 2,
@@ -166,7 +166,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
       {
         id: 2,
         actor: 'scene',
-        text: '8×8 Bellhouse Gallery set piece. Display cases grant +3 defence cover. Reach an exit at top or break Brant’s line.',
+        text: '8×8 Koru Bellhouse Gallery set piece. Display cases grant +3 defence cover. Reach an exit at top or break Brant-Sato’s line.',
       },
       {
         id: 1,
@@ -180,7 +180,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
   state = {
     ...state,
     screen: 'GRID_COMBAT',
-    location: 'Bellhouse Gallery (8×8)',
+    location: 'Koru Bellhouse Gallery (8×8)',
     clockLabel: '11:20 PM',
     gridCombat: grid,
     combat: null,
@@ -522,7 +522,7 @@ export function gridEndTurn(input: GameState): GameState {
   const milo = units.find((u) => u.id === 'milo');
   if (!milo) return state;
 
-  // Kale (grid ally) fires a steady covering shot at the nearest active enemy each round
+  // Kale-Mbaye (grid ally) fires a steady covering shot at the nearest active enemy each round
   const kale = units.find((u) => u.id === 'kale' && u.status === 'active');
   const firstEnemyTarget = units
     .filter((u) => u.team === 'enemy' && (u.status === 'active' || u.status === 'shaken'))
@@ -544,7 +544,7 @@ export function gridEndTurn(input: GameState): GameState {
     grid = pushGridLog(
       grid,
       'companion',
-      `Kale fires covering shot at ${firstEnemyTarget.name} for ${kDmg} damage (−1 nerve).${firstEnemyTarget.hp === 0 ? ' Down!' : ''}`
+      `Kale-Mbaye fires covering shot at ${firstEnemyTarget.name} for ${kDmg} damage (−1 nerve).${firstEnemyTarget.hp === 0 ? ' Down!' : ''}`
     );
     state = checkGridNerve({ ...state, gridCombat: { ...grid, units } }, kaleFirstFall);
     if (state.screen !== 'GRID_COMBAT' || state.gridCombat?.bargainOffer?.active) return state;
@@ -666,8 +666,8 @@ export function startCardDuelEncounter(
   input: GameState,
   opponent: 'better_milo' | 'sable' = 'better_milo'
 ): GameState {
-  const isSable = opponent === 'sable';
-  const sableStartResolve = isSable && input.flags.sable_secret_known ? 7 : 10;
+  const isSable-Ng = opponent === 'sable';
+  const sableStartResolve = isSable-Ng && input.flags.sable_secret_known ? 7 : 10;
   const duel: CardDuelState = {
     encounterId: 'test_card_better_milo',
     round: 1,
@@ -676,7 +676,7 @@ export function startCardDuelEncounter(
     maxPlayerResolve: 10,
     enemyResolve: sableStartResolve,
     maxEnemyResolve: sableStartResolve,
-    enemyName: isSable ? 'Registrar Prakash Sable' : 'The Better Milo',
+    enemyName: isSable-Ng ? 'Regional Registrar Prakash Sable-Ng' : 'The Better Milo',
     silenceActive: false,
     sceneryUsed: false,
     ashamedUsedIndices: [],
@@ -692,10 +692,10 @@ export function startCardDuelEncounter(
       {
         id: 1,
         actor: 'enemy',
-        text: isSable
+        text: isSable-Ng
           ? sableStartResolve === 7
-            ? '“You spoke with Mr. Pillai,” Sable murmurs, pouring tea. “Then you already know belief runs both ways.” (Starts at 7 Resolve.)'
-            : '“Tell them,” Sable says calmly, “and nobody trusts a deed, a court or a birth certificate again.”'
+            ? '“You spoke with Ilyan Pillai-Nguyen,” Sable-Ng murmurs, pouring tea. “Then you already know belief runs both ways.” (Starts at 7 Resolve.)'
+            : '“Tell them,” Sable-Ng says calmly, “and nobody trusts a deed, a court or a birth certificate again.”'
           : '“I’m not your enemy,” the Better Milo says, holding flowers. “I’m what you told her.”',
       },
     ],
@@ -705,8 +705,8 @@ export function startCardDuelEncounter(
   return {
     ...input,
     screen: 'CARD_DUEL',
-    location: isSable ? 'Bellhouse Tower Gallery' : 'Nira’s Breakfast Table',
-    clockLabel: isSable ? '11:57 PM' : '9:15 AM',
+    location: isSable-Ng ? 'Koru Bellhouse Tower Gallery' : 'Nira’s Breakfast Table',
+    clockLabel: isSable-Ng ? '11:57 PM' : '9:15 AM',
     cardDuel: duel,
     combat: null,
     gridCombat: null,
@@ -775,7 +775,7 @@ function runBetterMiloReply(input: GameState, lieHealBonus: boolean): GameState 
         bargainOffer: {
           active: true,
           enemyName: duel.enemyName,
-          prompt: '“Let me retract Sable’s statement quietly and walk out the back. Neither of us owns this breakfast.”',
+          prompt: '“Let me retract Sable-Ng’s statement quietly and walk out the back. Neither of us owns this breakfast.”',
           costText: 'Ends duel cleanly with Mercy tone. Law −1 · Debt +1.',
         },
       };
@@ -1007,7 +1007,7 @@ export function resolveUniversalRescue(
         ...state,
         screen: 'STORY',
         currentNodeId: 'ch1_philos_bar',
-        location: 'Philo’s permit room',
+        location: 'The Lattice Room',
         timeOfDay: 'Afternoon',
         clockLabel: '1:15 PM',
         seenLineCount: 1,
@@ -1017,7 +1017,7 @@ export function resolveUniversalRescue(
         lastReaction: {
           title: 'Pulled clear of Room 19',
           text: def.detail,
-          effectLine: 'Chapter 1 continues: Philo’s permit room',
+          effectLine: 'Chapter 1 continues: The Lattice Room',
         },
         combat: { ...state.combat, outcome: def.outcome, outcomeSummary: def.detail, busy: false },
       };

@@ -105,7 +105,7 @@ export function repeatRumour(input: GameState, rumourId: RumourId, audience: str
     rumourCounts: { ...(input.rumourCounts ?? {}), [rumourId]: nextCount },
     lastReaction: {
       title: `Spread rumour: ${def.title} (${nextCount}/${def.threshold})`,
-      text: `You repeat ${def.gossip} at ${audience}. One more push — or a quiet night — and Kajal Bunder will make it real.`,
+      text: `You repeat ${def.gossip} at ${audience}. One more push — or a quiet night — and Veyra Quay will make it real.`,
       effectLine:
         nextCount === def.threshold - 1
           ? 'Warning: 1 more repeat (or nightfall) turns it true crookedly (Debt +1, +1 lie burden).'
@@ -122,7 +122,7 @@ export function repeatRumour(input: GameState, rumourId: RumourId, audience: str
 
 /**
  * Called by runNightMoves: any rumour at 2/3 repeats turns real by night,
- * fulfilling story.md ("Say Brant keeps a diary, and by night there is one").
+ * fulfilling story.md ("Say Brant-Sato keeps a diary, and by night there is one").
  */
 export function ripenRumoursAtNight(input: GameState): { state: GameState; manifestedTitles: string[] } {
   let state = input;
