@@ -160,14 +160,18 @@ async function finishDrainRescue(page) {
   await page.getByRole('button', { name: /Lift the rusted sluice release bar/ }).click();
   await page.getByRole('button', { name: 'End turn' }).click();
 
-  // Round 2: rescue the middle and right residents on one move/action each.
+  // Round 2: move beside the right resident, then pull them through.
   await page.getByRole('button', { name: /^Pull through:/ }).first().waitFor({ state: 'visible', timeout: 15_000 });
-  await page.getByRole('button', { name: /^Pull through:/ }).click();
   await page.locator('button[title="Row 5, column 5"]').click();
   await page.getByRole('button', { name: /^Pull through:/ }).click();
   await page.getByRole('button', { name: 'End turn' }).click();
 
-  // Round 3: step beside the final resident and pull them clear.
+  // Round 3: move beside the middle resident, then pull them through.
+  await page.locator('button[title="Row 5, column 4"]').click();
+  await page.getByRole('button', { name: /^Pull through:/ }).click();
+  await page.getByRole('button', { name: 'End turn' }).click();
+
+  // Round 4: step beside the left resident and pull them clear.
   await page.locator('button[title="Row 5, column 3"]').click();
   await page.getByRole('button', { name: /^Pull through:/ }).click();
   await page.getByRole('button', { name: 'End turn' }).click();
