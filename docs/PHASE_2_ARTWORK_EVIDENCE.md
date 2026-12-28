@@ -28,7 +28,13 @@
 
 ## Browser acceptance
 
-The automated workflow must pass all of the following before Phase 2 is considered complete:
+<badge color="success">Verified</badge>
+
+**Verification run:** GitHub Actions run #9, ID `52213960366`, commit `59a8e567c954407895c95c596945b118f9082535`. **Artifact:** `phase-2-artwork-review`, ID `18016459632` (seven PNG captures: desktop normal, four desktop max-bleed palettes, mobile normal and mobile max mushrooms).
+
+Type-check, production build, six-panel desktop/mobile SVG render checks, full-frame bleed overlay checks, actual palette-pixel checks, browser error check and 390px mobile horizontal overflow check all passed. I inspected the downloaded desktop normal, desktop mushrooms, desktop DMT, mobile normal and mobile mushrooms captures. All six compositions remain distinct; the culvert residents and stair exit, archive clue focal point and tower route remain legible; night bleed is visible without hiding the authored composition.
+
+The accepted automated review criteria were:
 
 1. `npm run lint` succeeds.
 2. `npm run build` succeeds.
@@ -38,4 +44,4 @@ The automated workflow must pass all of the following before Phase 2 is consider
 6. Browser console and page errors remain empty.
 7. Desktop and mobile screenshots are uploaded as the `phase-2-artwork-review` workflow artifact.
 
-The GitHub Actions workflow runs on pushes to `work/ch2-5-completion`. No browser pass is claimed until the run result and screenshots are inspected.
+The GitHub Actions workflow runs on pushes to `work/ch2-5-completion`. Phase 2 is complete. Later changes must keep this workflow green as a regression check.

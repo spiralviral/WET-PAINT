@@ -2,7 +2,7 @@
 
 **Baseline:** `main` at the start of the current PR  
 **Working branch:** `work/ch2-5-completion`  
-**Status:** Phase 0 canon is committed. Phase 2 artwork/browser verification is in final CI. Phase 3's dedicated rising-tide encounter is integrated on the working branch; automated acceptance is pending.  
+**Status:** Phase 0 canon is committed. Phase 2 artwork and desktop/mobile browser verification are complete. Phase 3's dedicated rising-tide encounter is integrated; its automated acceptance suite is being finalised.  
 **Delivery rule:** Complete phases in order. Each phase ends with a reviewable commit and evidence. Do not merge or release before Phase 8 sign-off.
 
 ## Project operating contract
@@ -142,9 +142,9 @@ Typed variation schema, pure resolver, migration function, Director query/snapsh
 
 **Goal:** Give each missing location its own readable composition instead of reusing a generic room, rooftop or gallery panel.
 
-**Verification:** Dedicated browser review harness and GitHub Actions capture are being added. Phase 2 remains open until build, browser assertions, desktop/mobile screenshots and bleed-mode checks pass.
+**Verification:** Passed on December 28, 2026. GitHub Actions run #9 (`52213960366`) on commit `59a8e567c954407895c95c596945b118f9082535` completed TypeScript check, production build, browser rendering assertions, desktop and 390px mobile captures, four full-intensity desktop bleed palette checks, mobile mushrooms bleed check, no page/console errors and no horizontal mobile overflow. Uploaded artifact: `phase-2-artwork-review` (`18016459632`). The downloaded screenshots were manually inspected; all six location compositions remain distinct and readable, with the Saltline residents/stairs, archive gate-order focal point and Koru tower route visible.
 
-**Status:** Six bespoke scene modules and story mappings are committed. Review now loads production Tailwind styles, asserts full-frame canvas alignment, and checks that each bleed mode emits its palette colour. Final CI/screenshots pending.
+**Status:** Complete. Six bespoke SVG scene modules and six story mappings are committed; full-frame dither/bleed overlay works over the opaque art; legacy Chapter 1 artwork remains in `LegacySceneArt.tsx`.
 
 ### Spatial-design reference: Toby Lancaster's 2D6 Dungeon
 
