@@ -615,7 +615,9 @@ export function gridEndTurn(input: GameState): GameState {
 
     const attackDistance = manhattan(e.x, e.y, miloRef.x, miloRef.y);
     const announcedAttack = intent ? intent.action === 'attack' : attackDistance <= e.range;
-    if (announcedAttack && attackDistance <= e.range) {
+    const targetStayedPut = !intent || intent.targetId !== 'milo' ||
+      (miloRef.x === intent.targetX && miloRef.y === intent.targetY);
+    if (announcedAttack && targetStayedPut && attackDistance <= e.range) {
       if (blockedUsed) {
         blockedUsed = false;
         grid = pushGridLog(grid, 'companion', `Companion shield blocks ${e.name}’s swing!`);
