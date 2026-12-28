@@ -144,7 +144,7 @@ Typed variation schema, pure resolver, migration function, Director query/snapsh
 
 **Verification:** Dedicated browser review harness and GitHub Actions capture are being added. Phase 2 remains open until build, browser assertions, desktop/mobile screenshots and bleed-mode checks pass.
 
-**Status:** Six bespoke scene modules and story mappings are committed. Automated browser review is running with the actual app Tailwind stylesheet and a strict full-frame dither-canvas alignment assertion; Phase 2 remains unsigned until the latest CI result and screenshots are inspected.
+**Status:** Six bespoke scene modules and story mappings are committed. Review now loads production Tailwind styles, asserts full-frame canvas alignment, and checks that each bleed mode emits its palette colour. Final CI/screenshots pending.
 
 ### Spatial-design reference: Toby Lancaster's 2D6 Dungeon
 

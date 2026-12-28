@@ -52,15 +52,23 @@ export function LocationSceneArt({ art, bleed = 'none', bleedIntensity = 0, clas
       role="img"
       aria-label={label ?? LABELS[art] ?? `1-bit location panel: ${art}`}
     >
-      <DitherCanvas
-        mode={modeForLocation(art)}
-        width={180}
-        height={108}
-        bleed={bleed}
-        bleedIntensity={bleedIntensity}
-        className="absolute inset-0 h-full w-full"
-      />
       <Artwork art={art} />
+      {bleed !== 'none' && bleedIntensity > 0 && (
+        <div
+          className="pointer-events-none absolute inset-0 z-20 mix-blend-screen"
+          style={{ opacity: Math.min(0.58, Math.max(0, bleedIntensity) * 0.58) }}
+          aria-hidden="true"
+        >
+          <DitherCanvas
+            mode={modeForLocation(art)}
+            width={180}
+            height={108}
+            bleed={bleed}
+            bleedIntensity={bleedIntensity}
+            className="block h-full w-full"
+          />
+        </div>
+      )}
     </div>
   );
 }

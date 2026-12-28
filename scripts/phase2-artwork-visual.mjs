@@ -53,10 +53,29 @@ async function main() {
   await delay(500);
   await desktop.screenshot({ path: 'artifacts/phase2-artwork-desktop-normal.png', fullPage: true });
 
-  for (const value of ['mushrooms', 'mdma', 'lsd', 'dmt']) {
+  const bleedColours = {
+    mushrooms: [77, 166, 38],
+    mdma: [255, 62, 136],
+    lsd: [25, 113, 255],
+    dmt: [232, 255, 0],
+  };
+  for (const [value, rgb] of Object.entries(bleedColours)) {
     await desktop.getByLabel('Night bleed').selectOption(value);
     await desktop.getByLabel('Bleed intensity').selectOption('1');
-    await delay(350);
+    await delay(450);
+    const colourPixels = await desktop.evaluate((colour) => {
+      return [...document.querySelectorAll('.location-art-frame canvas')].reduce((total, canvas) => {
+        const context = canvas.getContext('2d');
+        if (!context) return total;
+        const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+        let count = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i] === colour[0] && data[i + 1] === colour[1] && data[i + 2] === colour[2]) count += 1;
+        }
+        return total + count;
+      }, 0);
+    }, rgb);
+    if (colourPixels === 0) throw new Error(`No ${value} palette pixels were drawn in the location bleed overlay.`);
     await desktop.screenshot({ path: `artifacts/phase2-artwork-desktop-${value}-100.png`, fullPage: true });
   }
 
