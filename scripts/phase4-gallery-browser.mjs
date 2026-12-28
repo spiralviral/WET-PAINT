@@ -32,6 +32,8 @@ async function openGallery(page) {
   if (await page.locator('button[title^="Deputy Registrar Elias Ndlovu"]').count() !== 1) {
     throw new Error('Ndlovu must be present as the fifth enemy.');
   }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(100);
 }
 
 async function main() {
