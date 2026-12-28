@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { appendFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
@@ -19,6 +20,8 @@ let server;
 
 function record(list, value) {
   list.push(value);
+  const kind = Object.entries(results).find(([, entries]) => entries === list)?.[0] ?? 'event';
+  appendFileSync(`${ARTIFACT_DIR}/phase7-full-campaign-progress.jsonl`, JSON.stringify({ kind, value }) + '\n');
 }
 
 async function clickWhenEnabled(locator, label, timeoutMs = 25_000) {
@@ -76,7 +79,9 @@ async function advanceStory(page) {
     if (current === before) {
       throw new Error('Story panel click did not advance from ' + before + '.');
     }
-    process.stdout.write('PHASE7_PANEL: ' + before + ' -> ' + (current || 'choices revealed') + '\n');
+    const panelEvent = 'PHASE7_PANEL: ' + before + ' -> ' + (current || 'choices revealed');
+    record(results.checkpoints, panelEvent);
+    process.stdout.write(panelEvent + '\n');
   }
 }
 
