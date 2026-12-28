@@ -42,12 +42,15 @@ Create three complete visual proofs before scaling production:
 The first three scene proofs are authored SVG composition drafts. Before scaling to all 23 panels, benchmark a hybrid offline asset pipeline: reusable Blender location geometry → high-resolution lossless PNG render → exact final-size downscale before dithering → compare Atkinson, Floyd–Steinberg and Bayer variants → lossless PNG export. Use `didder` as an optional local authoring CLI, not a shipped/runtime dependency; evaluate its GPL-3.0 license before any redistribution. Do not add image-processing dependencies to the game. The decision is recorded in `docs/PHASE2_VISUAL_DIRECTION.md`.
 
 Develop a visual style bible covering:
-- Composition, focal hierarchy, camera distance and panel rhythm.
-- Character drawing, silhouette, pose and expression.
-- Architecture and location-specific visual storytelling.
+- Composition, focal hierarchy, camera distance, foreground/middle/background depth and panel rhythm.
+- Character drawing, silhouette, anatomy, pose, expression and consistent portrait identity.
+- Architecture and location-specific visual storytelling, including civic, industrial and domestic spaces.
 - Printmaking, dither, contour, material and surface techniques.
-- Lighting, rain, water, glass, smoke, ink and colour bleed.
-- Desktop/mobile cropping and the relationship between illustration, dialogue, clue insets and controls.
+- Lighting, rain, water, glass, smoke, ink, atmospheric perspective and colour bleed.
+- Typography: title lettering, dialogue, narration, captions, evidence labels and readable hierarchy.
+- Panel layouts: full-bleed story panels, portrait pairings, clue insets, combat/map panels and interface framing.
+- Desktop and mobile composition/cropping, tested at real viewport sizes rather than only in an image editor.
+- Every proof in the normal black/white/red state and the relevant special colour-bleed states, preserving the canon meaning of each colour.
 
 The visual system remains rooted in hard black/white/red noir. The accent colour and existing special bleed palettes retain their narrative meaning. Selected SyntaxStep 2 ideas may be reimplemented in compact WET-PAINT-owned code; do not import the full engine, audio reactivity or its broad style catalogue.
 
@@ -62,7 +65,7 @@ These tools are optional authoring/research aids. They are not dependencies, run
 - **[Hero's Diary](https://heros-diary.com/)** — inspect compact character-sheet, status and dated-journal hierarchy as a UX reference only. It is a D&D 5e sheet; WET-PAINT's existing ledger and game-state model remain authoritative.
 - **[Instant Armory](https://trapstreetstudios.com/InstantArmory/)** — inspect equipment-card hierarchy and compact item presentation as a reference for WET-PAINT relic/evidence cards. Recreate the presentation with original WET-PAINT artwork; do not reuse its art, item designs or templates.
 
-**Exit condition:** the three proofs establish a visibly higher quality bar and fit the actual canonical locations and current scene IDs. No full production expansion before review of these proofs.
+**Exit condition:** all three illustrations establish a consistent, substantially higher quality bar; their composition and readability pass at desktop and mobile sizes in normal black/white/red and relevant special colour-bleed states; and the visual style bible is reviewed. Do not produce the full asset collection before this is accepted.
 
 ## 3. Phase 3 — Visual renderer and illustration production (GPT)
 
