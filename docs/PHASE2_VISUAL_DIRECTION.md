@@ -31,7 +31,7 @@ The current art direction is a **high-contrast black/white woodcut base with str
 
 ### Current contour and engraving benchmark
 
-The deterministic local authoring script is `scripts/phase2-contour-engraving.py`; its isolated review workflow is `.github/workflows/phase2-contour-engraving.yml`. The script emits three variants for each source: a hard-threshold woodcut base, an architectural-contour composite, and a contour-plus-engraving composite. It also emits the contour and engraving masks as separate transparent PNG layers.
+The deterministic local authoring script is `scripts/phase2-contour-engraving.py`; its isolated review workflow is `.github/workflows/phase2-contour-engraving.yml`. The script emits three variants for each source: a hard-threshold woodcut base, an architectural-contour composite, and a contour-plus-engraving composite. It first applies a 3×3 median cleanup to reduce isolated photographic grain, then emits contour and engraving masks as separate transparent PNG layers.
 
 - Method and measured output: `docs/PHASE2_CONTOUR_ENGRAVING_REVIEW.md`.
 - Successful GitHub Actions review: [run #1](https://github.com/spiralviral/WET-PAINT/actions/runs/52373502654).
@@ -41,9 +41,9 @@ The black coverage rises in a controlled way from the base to the contour and en
 
 | Scene | Woodcut base | With contours | Contour + engraving |
 |---|---:|---:|---:|
-| Saltline Underdrains | 65.20% | 66.23% | 67.46% |
-| Nacre Sluice Archive | 65.66% | 67.01% | 68.36% |
-| Koru Bell Tower | 66.77% | 67.73% | 68.76% |
+| Saltline Underdrains | 64.53% | 65.23% | 66.53% |
+| Nacre Sluice Archive | 66.84% | 67.82% | 69.18% |
+| Koru Bell Tower | 67.34% | 68.07% | 69.13% |
 
 The current contact sheet shows the strongest improvement in the stair, arch, shelf, bell and railing edges. Engraving stays in tonal shadow bands instead of becoming a full-frame screen. These are promising review treatments, **not accepted final game art**.
 
