@@ -167,15 +167,15 @@ async function main() {
     vectorizer: '@visioncortex/vtracer',
     vectorizerVersion: packageJson.dependencies['@visioncortex/vtracer'],
     profile,
-    source: path.relative(ROOT, inputPath).replaceAll('\\\\', '/'),
+    source: path.relative(ROOT, inputPath).split(path.sep).join('/'),
     sourceSha256: sha256(sourceBuffer),
-    output: path.relative(ROOT, outputPath).replaceAll('\\\\', '/'),
+    output: path.relative(ROOT, outputPath).split(path.sep).join('/'),
     outputSha256: sha256(svgBuffer),
     options,
   };
 
   await writeFile(outputPath, svgBuffer, { flag: args.force ? 'w' : 'wx' });
-  await writeFile(metadataPath, `${JSON.stringify(metadata, null, 2)}\\n`, { flag: args.force ? 'w' : 'wx' });
+  await writeFile(metadataPath, `${JSON.stringify(metadata, null, 2)}\n`, { flag: args.force ? 'w' : 'wx' });
   console.log(`Created ${path.relative(ROOT, outputPath)}`);
   console.log(`Source SHA-256: ${metadata.sourceSha256}`);
   console.log(`SVG SHA-256:    ${metadata.outputSha256}`);
