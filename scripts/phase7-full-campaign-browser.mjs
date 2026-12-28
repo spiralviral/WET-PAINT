@@ -297,7 +297,7 @@ async function runCampaign(page) {
   await assertChapter(page, 4, 'Underpainting');
   await screenshot(page, 'phase7-campaign-ch4-opening');
 
-  await chooseStory(page, 'ch4_entry_vents', /Enter through the upper vents/);
+  await chooseStory(page, 'ch4_entry_sluice', /Enter Koru Bellhouse through the flooded sluice/);
   await chooseStory(page, 'ch4_asha_public', /You’ll have to say it in public when we read the names/);
   await chooseStory(page, 'ch4_decline_lsd', /Decline and hold a low lamp along the wall sober/);
   await chooseStory(page, 'confess_mural_yes', /Confess: “I never touched this wall/);
