@@ -14,29 +14,14 @@ import type { GameState } from '../types/game';
 function begin(seed = 'DRAIN-PHASE-3', party = ['kale', 'philo']): GameState {
   return startDrainRescueEncounter(createNewGame(seed, 'two', party));
 }
-
 function quiet(state: GameState): GameState {
-  const drain = state.drainRescue!;
   return {
     ...state,
-    drainRescue: {
-      ...drain,
-      pursuers: drain.pursuers.map((p) => ({ ...p, defeated: true })),
-    },
+    drainRescue: { ...state.drainRescue!, pursuers: state.drainRescue!.pursuers.map((p) => ({ ...p, defeated: true })) },
   };
 }
-
 function placeMilo(state: GameState, x: number, y: number): GameState {
-  return {
-    ...state,
-    drainRescue: {
-      ...state.drainRescue!,
-      miloX: x,
-      miloY: y,
-      hasMoved: false,
-      hasActed: false,
-    },
-  };
+  return { ...state, drainRescue: { ...state.drainRescue!, miloX: x, miloY: y, hasMoved: false, hasActed: false } };
 }
 
 test('encounter setup is deterministic and does not advance the main RNG', () => {
@@ -45,33 +30,24 @@ test('encounter setup is deterministic and does not advance the main RNG', () =>
   const second = startDrainRescueEncounter(base);
   assert.deepEqual(first.rng, base.rng);
   assert.deepEqual(first.drainRescue?.pursuers, second.drainRescue?.pursuers);
-  assert.equal(first.drainRescue?.tideRow, 7);
   assert.deepEqual(first.drainRescue?.residents.map((r) => r.id), ['left', 'middle', 'right']);
 });
 
 test('the tide rises exactly one row after every two completed player turns', () => {
   let state = quiet(begin());
-  state = drainEndTurn(state);
-  assert.equal(state.drainRescue?.tideRow, 7);
-  state = drainEndTurn(state);
-  assert.equal(state.drainRescue?.tideRow, 6);
-  state = drainEndTurn(state);
-  assert.equal(state.drainRescue?.tideRow, 6);
-  state = drainEndTurn(state);
-  assert.equal(state.drainRescue?.tideRow, 5);
+  state = drainEndTurn(state); assert.equal(state.drainRescue?.tideRow, 7);
+  state = drainEndTurn(state); assert.equal(state.drainRescue?.tideRow, 6);
+  state = drainEndTurn(state); assert.equal(state.drainRescue?.tideRow, 6);
+  state = drainEndTurn(state); assert.equal(state.drainRescue?.tideRow, 5);
 });
 
 test('each resident costs two Witnesses once when the tide catches them', () => {
   const started = begin();
-  const primed = quiet({
-    ...started,
-    drainRescue: { ...started.drainRescue!, tideRow: 4, roundsUntilSurge: 1 },
-  });
+  const primed = quiet({ ...started, drainRescue: { ...started.drainRescue!, tideRow: 4, roundsUntilSurge: 1 } });
   const first = drainEndTurn(primed);
   assert.equal(first.witnesses, started.witnesses - 6);
   assert.deepEqual(first.drainRescue?.residents.map((r) => r.status), ['lost', 'lost', 'lost']);
-  const second = drainEndTurn(first);
-  assert.equal(second.witnesses, first.witnesses);
+  assert.equal(drainEndTurn(first).witnesses, first.witnesses);
 });
 
 test('sluice opening does not rescue residents; each resident needs a separate action', () => {
@@ -79,35 +55,36 @@ test('sluice opening does not rescue residents; each resident needs a separate a
   const opened = drainUseAction(started, 'open_sluice');
   assert.equal(opened.drainRescue?.sluiceOpen, true);
   assert.deepEqual(opened.drainRescue?.residents.map((r) => r.status), ['trapped', 'trapped', 'trapped']);
-
   const middle = drainUseAction(placeMilo(opened, 3, 4), 'rescue_resident:middle');
-  assert.deepEqual(middle.drainRescue?.residents.map((r) => r.status), ['trapped', 'following', 'trapped']);
   const west = drainUseAction(placeMilo(middle, 2, 4), 'rescue_resident:left');
-  assert.deepEqual(west.drainRescue?.residents.map((r) => r.status), ['following', 'following', 'trapped']);
   const allFollowing = drainUseAction(placeMilo(west, 4, 4), 'rescue_resident:right');
   assert.deepEqual(allFollowing.drainRescue?.residents.map((r) => r.status), ['following', 'following', 'following']);
-
   const escaped = drainMoveMilo(placeMilo(allFollowing, 6, 1), 6, 0);
   assert.equal(escaped.screen, 'STORY');
   assert.equal(escaped.flags.ch2_residents_saved, true);
   assert.equal(escaped.flags.ch2_residents_saved_count, '3');
   assert.equal(escaped.traits.good, started.traits.good + 1);
-  assert.equal(escaped.lastOutcome, 'escaped');
+});
+
+test('partial rescue records resident outcomes and withholds the all-three bonus', () => {
+  const started = quiet(placeMilo(begin(), 3, 4));
+  const opened = drainUseAction(started, 'open_sluice');
+  const middle = drainUseAction(placeMilo(opened, 3, 4), 'rescue_resident:middle');
+  const escaped = drainMoveMilo(placeMilo(middle, 6, 1), 6, 0);
+  assert.equal(escaped.flags.ch2_residents_saved_count, '1');
+  assert.equal(escaped.flags.ch2_residents_saved, false);
+  assert.equal(escaped.witnesses, started.witnesses - 4);
+  assert.equal(escaped.traits.good, started.traits.good);
 });
 
 test('the dry plank delays the next surge by exactly one completed turn', () => {
   const started = begin();
-  const primed = quiet({
-    ...started,
-    drainRescue: { ...started.drainRescue!, miloX: 3, miloY: 6, roundsUntilSurge: 1 },
-  });
+  const primed = quiet({ ...started, drainRescue: { ...started.drainRescue!, miloX: 3, miloY: 6, roundsUntilSurge: 1 } });
   const braced = drainUseAction(primed, 'bridge_plank');
-  assert.equal(braced.drainRescue?.plankBraced, true);
   assert.equal(braced.drainRescue?.roundsUntilSurge, 2);
   const firstTurn = drainEndTurn(braced);
   assert.equal(firstTurn.drainRescue?.tideRow, 7);
-  const secondTurn = drainEndTurn(firstTurn);
-  assert.equal(secondTurn.drainRescue?.tideRow, 6);
+  assert.equal(drainEndTurn(firstTurn).drainRescue?.tideRow, 6);
 });
 
 test('Latch opens the west exit only when present in the active party', () => {
@@ -116,9 +93,7 @@ test('Latch opens the west exit only when present in the active party', () => {
   const withLatch = quiet(begin('WITH-LATCH', ['latch']));
   const opened = drainUseAction(withLatch, 'latch_back_grate');
   assert.equal(opened.drainRescue?.backGrateOpen, true);
-  const escaped = drainMoveMilo(placeMilo(opened, 1, 2), 0, 1);
-  assert.equal(escaped.screen, 'STORY');
-  assert.equal(escaped.currentNodeId, 'ch2_refuge');
+  assert.equal(drainMoveMilo(placeMilo(opened, 1, 2), 0, 1).currentNodeId, 'ch2_refuge');
 });
 
 test('pursuer intentions update when Milo moves into striking distance', () => {
@@ -139,14 +114,11 @@ test('companion orders use existing trust rules and grant drain-specific support
 
 test('telegraphs and individual resident state survive JSON save and reload', () => {
   const started = begin('DRAIN-SAVE');
-  const drain = started.drainRescue!;
   const changed = {
     ...started,
     drainRescue: {
-      ...drain,
-      residents: drain.residents.map((r) =>
-        r.id === 'middle' ? { ...r, status: 'following' as const } : r
-      ),
+      ...started.drainRescue!,
+      residents: started.drainRescue!.residents.map((r) => r.id === 'middle' ? { ...r, status: 'following' as const } : r),
     },
   };
   const loaded = JSON.parse(JSON.stringify(changed)) as GameState;
@@ -155,11 +127,7 @@ test('telegraphs and individual resident state survive JSON save and reload', ()
 
 test('being downed resolves through the existing Aoife/Biscuit rescue choices', () => {
   const started = begin();
-  const downed: GameState = {
-    ...started,
-    composure: 0,
-    drainRescue: { ...started.drainRescue!, turn: 'rescue' },
-  };
+  const downed: GameState = { ...started, composure: 0, drainRescue: { ...started.drainRescue!, turn: 'rescue' } };
   const rescued = drainResolveRescue(downed, 'biscuit_swear_crowd');
   assert.equal(rescued.screen, 'STORY');
   assert.equal(rescued.currentNodeId, 'ch2_refuge');

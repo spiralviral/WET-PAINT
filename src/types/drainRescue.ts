@@ -36,7 +36,7 @@ export interface DrainPursuerState {
 
 export interface DrainRescueLogEntry {
   id: number;
-  actor: 'scene' | 'milo' | 'enemy' | 'resident' | 'tide' | 'system';
+  actor: 'scene' | 'milo' | 'enemy' | 'resident' | 'tide' | 'system' | 'companion';
   text: string;
 }
 

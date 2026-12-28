@@ -205,7 +205,7 @@ Create a distinct encounter identity and configuration using reusable grid primi
 
 1. Define a drain-specific map, terrain and spawn points; do not mutate Koru gallery map.
 2. Place Milo, available companions, pursuers, sluice/grate, exit stairs and three rescue objectives.
-3. Implement tide clock as a deterministic encounter-turn counter. Advance exactly once after every two completed player turns and expose waterline in UI. The one-use dry plank delays the next surge by exactly one completed turn.
+3. Implement tide clock as a deterministic encounter-turn counter. Advance exactly once after every two completed player turns and expose waterline in UI. The one-use dry plank delays the next surge by exactly one completed turn. The one-use dry plank delays the next surge by exactly one completed turn.
 4. Define movement/occupancy constraints for flooded tiles and carried residents. Avoid impossible states where carrier cannot reach exit.
 5. Add an action to open the sluice, then one individual rescue action for each resident. Retain independent trapped/following/saved/lost states.
 6. Apply exactly one −2 Witnesses consequence when a resident is lost. Make penalty idempotent and save-safe.
