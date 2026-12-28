@@ -122,10 +122,13 @@ test('gallery guard condition changes the actual encounter setup', () => {
   const playing = setup('playing_cards').units.filter((unit) => unit.id.startsWith('guard_'));
   assert.equal(asleep.length, 4);
   assert.ok(asleep.every((unit) => unit.status === 'shaken' && unit.offBalance));
+  assert.deepEqual(setup('asleep').enemyIntents?.map((intent) => intent.unitId), ['brant']);
   assert.equal(doubled.length, 4);
   assert.ok(doubled.every((unit) => unit.move === 5 && unit.range === 3));
   assert.deepEqual(doubled.map((unit) => unit.id), ['guard_a', 'guard_b', 'guard_c', 'guard_d']);
+  assert.equal(setup('doubled').enemyIntents?.length, 5);
   assert.ok(playing.every((unit) => unit.offBalance));
+  assert.equal(setup('playing_cards').enemyIntents?.length, 5);
 });
 
 test('Oracle answers are registered, seed-stable, persisted and idempotent', () => {
