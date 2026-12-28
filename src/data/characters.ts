@@ -7,6 +7,7 @@ export interface ProtagonistDef {
   role: string;
   city: string;
   summary: string;
+  heritageNote: string;
   wants: string;
   needs: string;
   skills: Skills;
@@ -16,10 +17,11 @@ export interface ProtagonistDef {
 
 export const PROTAGONIST: ProtagonistDef = {
   id: 'milo',
-  name: 'Milo D’Souza',
+  name: 'Milo D’Souza-Kim',
   age: 34,
   role: 'Painter and sometime sign-writer',
-  city: 'Kajal Bunder',
+  city: 'Veyra Quay',
+  heritageNote: 'D’Souza and Kim family lines; one of many interwoven multi-ancestry lineages in Veyra Quay.',
   summary: 'Sees what has been painted over. Cannot say a plain thing when a better one is available.',
   wants: 'Last night erased.',
   needs: 'To become someone whose word holds.',
@@ -45,6 +47,7 @@ export interface CastProfile {
   name: string;
   role: string;
   note: string;
+  heritageNote: string;
   trustKey?: keyof TrustMap;
   inOpeningSlice: boolean;
 }
@@ -52,53 +55,53 @@ export interface CastProfile {
 export const CAST: CastProfile[] = [
   {
     id: 'nira',
-    name: 'Nira Sawant',
+    name: 'Nira Sawant-Bello',
     role: 'Legal claims worker, 32',
-    note: 'Works claims for flood families. Her brother Kabir is officially twelve years dead. Joins scripted scenes and takes no party slot.',
+    note: 'Works claims for flood families. Her brother Kabir is officially twelve years dead. Joins scripted scenes and takes no party slot.',\n    heritageNote: 'Sawant and Bello family lines; Nira’s family history crosses multiple migration routes.',
     trustKey: 'nira',
     inOpeningSlice: true,
   },
   {
     id: 'kamat',
-    name: 'Harish Kamat',
+    name: 'Harish Kamat-Morales',
     role: 'Night clerk (deceased)',
-    note: 'Found the original register. Dead on the bare floor of 19 Tank Bunder in pale foundry mud.',
+    note: 'Found the original register. Dead on the bare floor of 19 Orison Quay in pale foundry mud.',\n    heritageNote: 'Kamat and Morales family lines; a multi-ancestry Veyran resident.',
     inOpeningSlice: true,
   },
   {
     id: 'more',
-    name: 'Constable More',
-    role: 'Tank Bunder beat',
-    note: 'Senior officer at the door. Follows Deputy Brant’s stamp unless someone gives him a reason not to.',
+    name: 'Civic Warden Teo More-Li',
+    role: 'Orison Quay beat',
+    note: 'Senior officer at the door. Follows Deputy Registrar Elias Brant-Sato’s stamp unless someone gives him a reason not to.',\n    heritageNote: 'More and Li family lines; a multi-ancestry Veyran resident.',
     inOpeningSlice: true,
   },
   {
     id: 'jadhav',
-    name: 'Constable Jadhav',
-    role: 'Junior constable',
-    note: 'Sweating through his khakis. Watches the stairs and counts months to his transfer.',
+    name: 'Civic Warden Amara Jadhav-Rossi',
+    role: 'Junior Civic Warden',
+    note: 'Sweating through his khakis. Watches the stairs and counts months to his transfer.',\n    heritageNote: 'Jadhav and Rossi family lines; a multi-ancestry Veyran resident.',
     inOpeningSlice: true,
   },
   {
     id: 'anu',
-    name: 'Dr. Anu',
+    name: 'Dr. Anu Alvarez-Patel',
     role: 'Milo’s doctor',
-    note: 'Not a fighter. Her missed call sits on the cracked phone screen at 7:00 AM.',
+    note: 'Not a fighter. Her missed call sits on the cracked phone screen at 7:00 AM.',\n    heritageNote: 'Alvarez and Patel family lines; a multi-ancestry Veyran resident.',
     inOpeningSlice: true,
   },
   {
     id: 'kale',
-    name: 'Inspector Irawati Kale',
+    name: 'Inspector Irawati Kale-Mbaye',
     role: 'Companion (Chapter 1)',
-    note: 'Dry and exact. Values evidence and law. Notices if the ledger page goes missing.',
+    note: 'Dry and exact. Values evidence and law. Notices if the ledger page goes missing.',\n    heritageNote: 'Kale and Mbaye family lines; a multi-ancestry Veyran resident.',
     trustKey: 'kale',
     inOpeningSlice: false,
   },
   {
     id: 'philo',
-    name: 'Aunty Philo',
+    name: 'Aunty Philo Mensah-Lobo',
     role: 'Permit room owner (Chapter 1)',
-    note: 'Runs a permit room and every argument in it. Values honesty.',
+    note: 'Runs a licensed night room and every argument in it. Values honesty.',\n    heritageNote: 'Mensah and Lobo family lines; a multi-ancestry Veyran resident.',
     trustKey: 'philo',
     inOpeningSlice: false,
   },
@@ -106,15 +109,15 @@ export const CAST: CastProfile[] = [
     id: 'latch',
     name: 'Latch',
     role: 'Smuggler (Chapter 2)',
-    note: 'Talks too fast. Values loyalty and freedom.',
+    note: 'Talks too fast. Values loyalty and freedom.',\n    heritageNote: 'Ito and Khan family lines; known publicly by the chosen name Latch.',
     trustKey: 'latch',
     inOpeningSlice: false,
   },
   {
     id: 'asha',
-    name: 'Asha Gawde',
+    name: 'Asha Gawde-Diallo',
     role: 'Former pump operator (Chapter 2)',
-    note: 'Values solidarity.',
+    note: 'Values solidarity.',\n    heritageNote: 'Gawde and Diallo family lines; a multi-ancestry Veyran resident.',
     trustKey: 'asha',
     inOpeningSlice: false,
   },
@@ -122,8 +125,48 @@ export const CAST: CastProfile[] = [
     id: 'biscuit',
     name: 'Biscuit',
     role: 'Talking stray (Chapter 2)',
-    note: 'Born from a child’s lie. Values kindness and promises.',
+    note: 'Born from a child’s lie. Values kindness and promises.',\n    heritageNote: 'Not human: a talking stray created by a child’s lie.',
     trustKey: 'biscuit',
+    inOpeningSlice: false,
+  },
+  {
+    id: 'zoya',
+    name: 'Zoya Rahman-Silva',
+    role: 'Trumpeter and eyewitness, 29',
+    note: 'Saw Deputy Registrar Brant-Sato carrying something heavy on the roofline.',
+    heritageNote: 'Rahman and Silva family lines; a multi-ancestry Veyran resident.',
+    inOpeningSlice: true,
+  },
+  {
+    id: 'pillai',
+    name: 'Ilyan Pillai-Nguyen',
+    role: 'Lodger and tenant above the Night Pharmacy Arcade',
+    note: 'Cannot say anything untrue. Pays in exact change.',
+    heritageNote: 'Pillai and Nguyen family lines; an interwoven family identity within the global population.',
+    inOpeningSlice: false,
+  },
+  {
+    id: 'kabir',
+    name: 'Kabir Sawant-Bello',
+    role: 'Map surveyor; Nira’s brother',
+    note: 'Officially twelve years dead. In truth, hiding with the Saltline Terraces survivors.',
+    heritageNote: 'Sawant and Bello family lines; shares Nira’s multi-ancestry family history.',
+    inOpeningSlice: false,
+  },
+  {
+    id: 'sable',
+    name: 'Regional Registrar Prakash Sable-Ng',
+    role: 'Regional Registrar, Global Civic Registry',
+    note: 'Signed the false resident list and uses the Compact’s global record system to make it appear true.',
+    heritageNote: 'Sable and Ng family lines; a multi-ancestry Veyran resident.',
+    inOpeningSlice: false,
+  },
+  {
+    id: 'brant',
+    name: 'Deputy Registrar Elias Brant-Sato',
+    role: 'Deputy Registrar and Civic Police liaison',
+    note: 'Killed Harish Kamat-Morales and controls the local enforcement team.',
+    heritageNote: 'Brant and Sato family lines; a multi-ancestry Veyran resident.',
     inOpeningSlice: false,
   },
 ];

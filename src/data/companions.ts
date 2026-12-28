@@ -39,7 +39,7 @@ export interface CompanionProfile {
 export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   nira: {
     id: 'nira',
-    name: 'Nira Sawant',
+    name: 'Nira Sawant-Bello',
     role: 'Legal claims worker (no slot)',
     personality: 'Sharp, guarded, allergic to bluffing.',
     values: 'Straight truth and clean claims.',
@@ -82,7 +82,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   },
   kale: {
     id: 'kale',
-    name: 'Inspector Kale',
+    name: 'Inspector Kale-Mbaye',
     role: 'Investigate · Shield',
     personality: 'Dry, exact, unimpressed by panic.',
     values: 'Evidence and law.',
@@ -125,7 +125,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   },
   philo: {
     id: 'philo',
-    name: 'Aunty Philo',
+    name: 'Aunty Philo Mensah-Lobo',
     role: 'Calm · Restore Composure',
     personality: 'Blunt, warm-edged, keeps a mental tab.',
     values: 'Honesty.',
@@ -145,7 +145,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
         id: 'philo_lie_for_me',
         label: 'Swear I was sober',
         tone: 'deceptive',
-        detail: 'Tell them Milo stayed dry at her permit room.',
+        detail: 'Tell them Milo stayed dry at her licensed night room.',
         dangerNote: 'Danger: clashes with Philo (values honesty). Refused at Trust 0–2.',
         modes: ['menu', 'grid', 'cards'],
       },
@@ -209,7 +209,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   },
   asha: {
     id: 'asha',
-    name: 'Asha Gawde',
+    name: 'Asha Gawde-Diallo',
     role: 'Heavy hits · Protect',
     personality: 'Steady, plainspoken, stubborn as iron pipe.',
     values: 'Solidarity.',
@@ -333,8 +333,8 @@ export const RESCUE_SCENES: RescueCharacterChoice[] = [
     actor: 'biscuit',
     id: 'biscuit_swear_crowd',
     label: 'Biscuit: Curse out the senior officer in plain human English',
-    detail: 'Biscuit drops on his haunches and recites Brant’s hair-oil smell and three dirty words loud enough to wake the street. Everyone freezes long enough to drag Milo clear.',
-    effectText: 'Biscuit +1 · Zero Debt · Pure Kajal Bunder.',
+    detail: 'Biscuit drops on his haunches and recites Brant-Sato’s hair-oil smell and three dirty words loud enough to wake the street. Everyone freezes long enough to drag Milo clear.',
+    effectText: 'Biscuit +1 · Zero Debt · Pure Veyra Quay.',
     outcome: 'nira_pulled_out',
     trustDelta: { biscuit: 1 },
     lawDelta: 0,

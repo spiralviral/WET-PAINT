@@ -5,7 +5,7 @@ export type CityLocationId =
   | 'philos_bar'
   | 'records_hall'
   | 'rooftop_terrace'
-  | 'salt_chawl_drains';
+  | 'salt_terrace block_drains';
 
 export interface CityLocationDef {
   id: CityLocationId;
@@ -23,7 +23,7 @@ export interface CityLocationDef {
 export const CITY_LOCATIONS: CityLocationDef[] = [
   {
     id: 'tank_bunder',
-    name: '19 Tank Bunder',
+    name: '19 Orison Quay',
     shortRole: 'Room 19 landing · Door lettering',
     dangerNote: 'd6 uncertain check: 1–3 draws watchers / strain (−1 Composure); 4–6 lets you study the wall cleanly (+1 Eye note / +1 Composure).',
     timeFlavor: {
@@ -38,7 +38,7 @@ export const CITY_LOCATIONS: CityLocationDef[] = [
   },
   {
     id: 'philos_bar',
-    name: 'Philo’s Permit Room',
+    name: 'The Lattice Room',
     shortRole: 'Plain talk · Water & rest',
     dangerNote: 'd6 uncertain check: 1–3 means sharp talk and a ledger reminder (+1 Debt); 4–6 earns quiet tea and a breather (+2 Composure).',
     timeFlavor: {
@@ -53,23 +53,23 @@ export const CITY_LOCATIONS: CityLocationDef[] = [
   },
   {
     id: 'records_hall',
-    name: 'Records Hall',
+    name: 'Aster Records Hall',
     shortRole: 'Deeds, stamps & clerk counters',
-    dangerNote: 'd6 uncertain check: 1–3 draws Brant’s clerks (+1 Debt); 4–6 lets you catch a stamped trail (Law +1).',
+    dangerNote: 'd6 uncertain check: 1–3 draws Brant-Sato’s clerks (+1 Debt); 4–6 lets you catch a stamped trail (Law +1).',
     timeFlavor: {
       Morning: 'Brass fans rattle over damp ledger stacks.',
       Afternoon: 'Long queues under leaking fluorescent tubes.',
       Night: 'Night clerks trade wet tea through iron grilles.',
     },
     goodRollText: 'You spot an out-of-sequence docket line before the clerk turns the page.',
-    badRollText: 'A runner writes down your coat colour and nods toward Deputy Brant’s door.',
+    badRollText: 'A runner writes down your coat colour and nods toward Deputy Registrar Elias Brant-Sato’s door.',
     goodEffectLabel: 'Law +1',
     badEffectLabel: 'Debt +1',
   },
   {
     id: 'rooftop_terrace',
-    name: 'Tank Bunder Rooftop',
-    shortRole: 'Water tank · Zoya’s lookout',
+    name: 'Orison Quay Rooftop',
+    shortRole: 'Water tank · Zoya Rahman-Silva’s lookout',
     dangerNote: 'd6 uncertain check: 1–3 leaves you cold and exposed (Self −1); 4–6 steadies your nerves over the rain (+1 Self).',
     timeFlavor: {
       Morning: 'Wet string lights sag over empty plastic chairs.',
@@ -82,8 +82,8 @@ export const CITY_LOCATIONS: CityLocationDef[] = [
     badEffectLabel: 'Self −1',
   },
   {
-    id: 'salt_chawl_drains',
-    name: 'Salt Chawl Storm Drains',
+    id: 'salt_terrace block_drains',
+    name: 'Saltline Terraces Storm Drains',
     shortRole: 'Foundry mud belt · Witnesses',
     dangerNote: 'd6 uncertain check: 1–3 spooks a watcher (−1 witness); 4–6 confirms names still hold (+1 witness note / Asha +1).',
     timeFlavor: {
@@ -115,30 +115,30 @@ export const NIGHT_FACTIONS: NightFactionDef[] = [
     id: 'sable',
     name: 'Registrar Sable',
     goodText: 'Sable misfiles a clerk’s tea memo and delays tonight’s erasure stamp.',
-    badText: 'Sable signs another clean margin line against the Salt Chawls.',
+    badText: 'Sable signs another clean margin line against the Saltline Terraces.',
     goodLabel: 'Witnesses +1',
     badLabel: 'Witnesses −1',
   },
   {
     id: 'brant',
-    name: 'Deputy Brant',
+    name: 'Deputy Registrar Elias Brant-Sato',
     goodText: 'Brant spends the night chasing a wrong stairwell lead across the docks.',
-    badText: 'Brant circulates a fresh whisper tying Milo’s coat to the Tank Bunder door.',
+    badText: 'Brant circulates a fresh whisper tying Milo’s coat to the Orison Quay door.',
     goodLabel: 'Composure +1',
     badLabel: 'Debt +1',
   },
   {
     id: 'lodgers',
     name: 'The Lodgers',
-    goodText: 'Exact change rests on the landing rail above the chemist. Something holds still for you.',
-    badText: 'Two lamps stay unlit above the chemist. Their silence leans heavier on Milo’s lies.',
+    goodText: 'Exact change rests on the landing rail above the night pharmacy. Something holds still for you.',
+    badText: 'Two lamps stay unlit above the night pharmacy. Their silence leans heavier on Milo’s lies.',
     goodLabel: 'Self +1',
     badLabel: 'Composure −1',
   },
   {
     id: 'residents',
-    name: 'Salt Chawl Residents',
-    goodText: 'The chawls pass a dry ledger copy hand to hand before dawn.',
+    name: 'Saltline Terraces Residents',
+    goodText: 'The terrace blocks pass a dry ledger copy hand to hand before dawn.',
     badText: 'Another family shuts their shutters and drops off the headcount.',
     goodLabel: 'Nira +1 · Asha +1',
     badLabel: 'Witnesses −1',

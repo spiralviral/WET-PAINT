@@ -13,7 +13,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch2_station',
     chapter: 2,
     title: 'Chapter 2: He Looked Fine',
-    location: 'Kajal Bunder local platform',
+    location: 'Veyra Quay Loop Line platform',
     timeOfDay: 'Morning',
     clockLabel: '8:10 AM',
     art: 'aftermath',
@@ -26,12 +26,12 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c2s_nar_1',
         kind: 'narration',
-        text: 'A clerk from Registrar Sable’s office raises a brass camera from the bridge steps. The man on the footboard looks like Kabir Sawant, except he never blinks and repeats “I’m fine” to strangers buying tea.',
+        text: 'A clerk from Registrar Sable’s office raises a brass camera from the bridge steps. The man on the footboard looks like Kabir Sawant-Bello, except he never blinks and repeats “I’m fine” to strangers buying tea.',
       },
       {
         id: 'c2s_dia_nira',
         kind: 'dialogue',
-        speaker: 'Nira Sawant',
+        speaker: 'Nira Sawant-Bello',
         text: '“Don’t grab him in front of the cameras,” Nira whispers, gripping her folder dry against her ribs. “Wait — look at his cuffs. That isn’t skin.”',
       },
     ],
@@ -52,7 +52,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'ch2_station_tail',
         label: 'Say nothing and tail him down the footbridge',
-        detail: 'Keep your coat collar up and match his stiff pace toward the chemist lane.',
+        detail: 'Keep your coat collar up and match his stiff pace toward the Night Pharmacy Arcade.',
         dangerNote: 'Safe choice. Steady nerves.',
         effectSummary: 'Self +1 · flag: ch2_station_tailed',
         effects: {
@@ -79,8 +79,8 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
   ch2_pillai: {
     id: 'ch2_pillai',
     chapter: 2,
-    title: 'Chapter 2: Above the Chemist',
-    location: 'Mr. Pillai’s landing',
+    title: 'Chapter 2: Above the Night Pharmacy',
+    location: 'Ilyan Pillai-Nguyen’s landing',
     timeOfDay: 'Afternoon',
     clockLabel: '12:20 PM',
     art: 'philos_bar',
@@ -88,17 +88,17 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c2p_cap_1',
         kind: 'caption',
-        text: 'They rent rooms above the chemist, pay in exact change, and may not be from Earth. Nobody finds this more remarkable than the rent.',
+        text: 'They rent rooms above the night pharmacy, pay in exact change, and may not be from Earth. Nobody finds this more remarkable than the rent.',
       },
       {
         id: 'c2p_nar_1',
         kind: 'narration',
-        text: 'Mr. Pillai sets four exact coins beside a tin of cough drops. He cannot say an untrue thing. Beside the stairwell, Latch counts exit doors with both eyes, and a filthy stray dog watches Milo’s dry palm with yellow suspicion.',
+        text: 'Ilyan Pillai-Nguyen sets four exact coins beside a tin of cough drops. He cannot say an untrue thing. Beside the stairwell, Latch counts exit doors with both eyes, and a filthy stray dog watches Milo’s dry palm with yellow suspicion.',
       },
       {
         id: 'c2p_dia_pillai',
         kind: 'dialogue',
-        speaker: 'Mr. Pillai',
+        speaker: 'Ilyan Pillai-Nguyen',
         text: '“Is he her brother?” “No.” “Is her brother alive?” “Yes. You did not know that when you said it.”',
       },
     ],
@@ -133,10 +133,10 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'ch2_leave_latch_alone',
-        label: 'Keep moving alone toward the flooded orchard',
+        label: 'Keep moving alone toward the Mistral Orchard',
         detail: 'Let Latch keep his stairs to himself and head out before high tide.',
         dangerNote: 'Latch stays wary (−1). You still reach the orchard.',
-        effectSummary: 'Latch −1 · Next: Flooded orchard',
+        effectSummary: 'Latch −1 · Next: Mistral Orchard',
         effects: {
           trust: { latch: -1 },
         },
@@ -149,7 +149,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch2_orchard_mushrooms',
     chapter: 2,
     title: 'Chapter 2: The Flooded Orchard',
-    location: 'Orchard behind the dead mills',
+    location: 'Orchard behind the Ravelin Turbine Yards',
     timeOfDay: 'Night',
     clockLabel: '10:45 PM',
     art: 'zoya_rooftop',
@@ -169,7 +169,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'ch2_decline_mushrooms',
         label: 'Decline and read the flood chart sober (boring choice)',
-        detail: 'Zero penalty. Trace the real chalk watermarks to the storm drains.',
+        detail: 'Zero penalty. Trace the real chalk watermarks to the Saltline Underdrains.',
         dangerNote: 'Safe. Zero Self loss, zero comedown pocket, full route.',
         effectSummary: 'No penalty · Drain route mapped',
         effects: {
@@ -195,7 +195,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch2_grid_chase',
     chapter: 2,
     title: 'Chapter 2: Storm Drain Chase',
-    location: 'Salt Chawl storm drains',
+    location: 'Saltline Underdrains',
     timeOfDay: 'Night',
     clockLabel: '11:40 PM',
     art: 'police_both',
@@ -203,12 +203,12 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c2g_cap_1',
         kind: 'caption',
-        text: 'Brant’s lanterns swing down the culvert. The tide climbs one step every two turns.',
+        text: 'Brant-Sato’s lanterns swing down the culvert. The tide climbs one step every two turns.',
       },
       {
         id: 'c2g_nar_1',
         kind: 'narration',
-        text: 'Three residents sit trapped behind a rusted sluice grate while Deputy Brant’s men seal the upper lane. You can fight it out on the 8×8 grid — or drop the dry plank across the culvert and pull everyone up before the surge lands.',
+        text: 'Three residents sit trapped behind a rusted sluice grate while Deputy Registrar Elias Brant-Sato’s men seal the upper lane. You can fight it out on the 8×8 grid — or drop the dry plank across the culvert and pull everyone up before the surge lands.',
       },
     ],
     choices: [
@@ -254,7 +254,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch2_refuge',
     chapter: 2,
     title: 'Chapter 2: The Refuge',
-    location: 'Dry cistern behind the Salt Chawls',
+    location: 'Dry cistern behind the Saltline Terraces',
     timeOfDay: 'Night',
     clockLabel: '12:30 AM',
     art: 'room19_inside',
@@ -267,12 +267,12 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c2r_nar_1',
         kind: 'narration',
-        text: 'Twelve years off the Register leaves a sharp edge on people. Asha Gawde stands beside the pump crank while twenty-nine names look at Milo’s paint-stained coat and vote on whether to trust him.',
+        text: 'Twelve years off the Register leaves a sharp edge on people. Asha Gawde-Diallo stands beside the pump crank while twenty-nine names look at Milo’s paint-stained coat and vote on whether to trust him.',
       },
       {
         id: 'c2r_dia_kabir',
         kind: 'dialogue',
-        speaker: 'Kabir Sawant',
+        speaker: 'Kabir Sawant-Bello',
         text: '“Don’t look relieved, painter. You told my sister I looked fine before you knew I breathed. Now tell these people what you’re offering.”',
       },
     ],
@@ -294,7 +294,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
         id: 'ch2_refuge_ask_them',
         label: 'Ask what the residents want before promising anything',
         detail: 'Hand the room back to the people who actually live behind the hoardings.',
-        dangerNote: 'Best for solidarity. Earns Asha Gawde.',
+        dangerNote: 'Best for solidarity. Earns Asha Gawde-Diallo.',
         effectSummary: 'Mercy +1 · Asha +2 · Recruits Asha',
         effects: {
           traits: { mercy: 1 },
@@ -317,7 +317,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'ch2_refuge_offer_names',
-        label: 'Offer names to the police in exchange for protection',
+        label: 'Offer names to the Civic Police in exchange for protection',
         detail: 'Hand a partial list to the docket and hope the courts behave.',
         dangerNote: 'Danger: Latch −4, Witnesses −4.',
         effectSummary: 'Law +2 · Latch −4 · Witnesses −4',
@@ -374,8 +374,8 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
   ch2_interlude_philo: {
     id: 'ch2_interlude_philo',
     chapter: 2,
-    title: 'Interlude: Aunty Philo',
-    location: 'Philo’s bar · Before opening',
+    title: 'Interlude: Aunty Philo Mensah-Lobo',
+    location: 'The Lattice Room · Before opening',
     timeOfDay: 'Morning',
     clockLabel: '7:00 AM',
     art: 'philos_bar',
@@ -423,7 +423,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c3b_nar_1',
         kind: 'narration',
-        text: 'The Better Milo sits beside Nira’s kettle with marigolds and steady hands. He has also signed Registrar Sable’s statement claiming nobody lived in the Salt Chawls.',
+        text: 'The Better Milo sits beside Nira’s kettle with marigolds and steady hands. He has also signed Registrar Sable’s statement claiming nobody lived in the Saltline Terraces.',
       },
       {
         id: 'c3b_dia_dm',
@@ -474,8 +474,8 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
   ch3_clinic: {
     id: 'ch3_clinic',
     chapter: 3,
-    title: 'Chapter 3: Dr. Anu’s Clinic',
-    location: 'Municipal clinic · Second floor',
+    title: 'Chapter 3: Dr. Anu Alvarez-Patel’s Clinic',
+    location: 'Civic Health Clinic · Second floor',
     timeOfDay: 'Afternoon',
     clockLabel: '2:15 PM',
     art: 'flat_fan',
@@ -488,14 +488,14 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c3cl_dia_anu',
         kind: 'dialogue',
-        speaker: 'Dr. Anu',
+        speaker: 'Dr. Anu Alvarez-Patel',
         text: '“Some of what goes round at parties can hurt you badly on top of what I prescribe. Don’t guess. Tell me what’s in you.”',
       },
     ],
     choices: [
       {
         id: 'ch3_clinic_honest',
-        label: 'Tell Dr. Anu everything — drink, nights, sleep, and lies',
+        label: 'Tell Dr. Anu Alvarez-Patel everything — drink, nights, sleep, and lies',
         detail: 'Drink water, eat plain dal, sleep an hour on the clinic bench.',
         dangerNote: 'Clears hangovers and comedowns. Sets ch3_slept for Nira’s Ch.4 trust check.',
         effectSummary: 'Honesty +2 · Self +2 · Clears burdens · Rested',
@@ -536,7 +536,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch3_party_mdma',
     chapter: 3,
     title: 'Chapter 3: The Lodgers’ Rent Party',
-    location: 'Closed cinema above the chemist',
+    location: 'Serein Cinema above the night pharmacy',
     timeOfDay: 'Night',
     clockLabel: '11:10 PM',
     art: 'zoya_rooftop',
@@ -549,7 +549,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c3p_nar_1',
         kind: 'narration',
-        text: 'Taken, rose floods the cinema: every hand feels kind, teeth grind, and true things come out too easily. Declined, Milo stands awkward by the speakers and notices a plain fact — the Better Milo never sweats under hot bulbs.',
+        text: 'Taken, rose floods the Serein Cinema: every hand feels kind, teeth grind, and true things come out too easily. Declined, Milo stands awkward by the speakers and notices a plain fact — the Better Milo never sweats under hot bulbs.',
       },
     ],
     choices: [
@@ -582,7 +582,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch3_nira_moment',
     chapter: 3,
     title: 'Chapter 3: By the Lobby Window',
-    location: 'Closed cinema landing',
+    location: 'Serein Cinema landing',
     timeOfDay: 'Night',
     clockLabel: '12:05 AM',
     art: 'zoya_silhouette',
@@ -595,7 +595,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c3n_dia_nira',
         kind: 'dialogue',
-        speaker: 'Nira Sawant',
+        speaker: 'Nira Sawant-Bello',
         text: '“Ask me again when we can both be sure it’s us.”',
       },
     ],
@@ -631,7 +631,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch3_duel_choice',
     chapter: 3,
     title: 'Chapter 3: Argument with the Double',
-    location: 'Stairwell below the cinema',
+    location: 'Stairwell below the Serein Cinema',
     timeOfDay: 'Night',
     clockLabel: '12:40 AM',
     art: 'title',
@@ -644,7 +644,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c3d_nar_1',
         kind: 'narration',
-        text: 'The Better Milo spreads Sable’s blank-chawl statement across the rusted rail. Face him in a full Card Duel — or decide right here what to do with him after breaking his poise.',
+        text: 'The Better Milo spreads Sable’s blank-terrace block statement across the rusted rail. Face him in a full Card Duel — or decide right here what to do with him after breaking his poise.',
       },
     ],
     choices: [
@@ -662,7 +662,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'ch3_double_retract',
         label: 'Leave him alive so he retracts Sable’s statement in writing',
-        detail: 'Harder on pride, safer for every witness in the Salt Chawls.',
+        detail: 'Harder on pride, safer for every witness in the Saltline Terraces.',
         dangerNote: 'Best for witnesses.',
         effectSummary: 'Mercy +2 · Witnesses safe',
         effects: {
@@ -673,7 +673,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'ch3_double_banish',
-        label: 'Tell him to get out of Kajal Bunder now',
+        label: 'Tell him to get out of Veyra Quay now',
         detail: 'Chase the copy out into the rain before dawn.',
         dangerNote: 'No Mercy gain; his statement stays on Sable’s desk.',
         effectSummary: 'Sends double away · Self +1',
@@ -689,7 +689,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch3_confession',
     chapter: 3,
     title: 'Chapter 3: Confession',
-    location: 'Chemist awning · Dawn',
+    location: 'Night Pharmacy awning · Dawn',
     timeOfDay: 'Morning',
     clockLabel: '6:00 AM',
     art: 'room19_door',
@@ -777,12 +777,12 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c4s_nar_1',
         kind: 'narration',
-        text: 'Asha knows the old sluice, Latch the vents, Kale the guard rota, Philo the night porter. Each route cuts straight into Bellhouse.',
+        text: 'Asha knows the old sluice, Latch the vents, Kale the guard rota, Philo the night porter. Each route cuts straight into Koru Bellhouse.',
       },
       {
         id: 'c4s_dia_nira',
         kind: 'dialogue',
-        speaker: 'Nira Sawant',
+        speaker: 'Nira Sawant-Bello',
         text: '“This doesn’t mean I believe you,” she says by the stuck window. “I know. It’s still nice.”',
       },
     ],
@@ -803,10 +803,10 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'ch4_entry_sluice',
-        label: 'Enter Bellhouse through the flooded sluice (Asha’s route)',
+        label: 'Enter Koru Bellhouse through the flooded sluice (Asha’s route)',
         detail: 'Cold water to the knee, straight under the archive lock.',
         dangerNote: 'Sets entry route.',
-        effectSummary: 'Entry: old sluice · Next: Sluice archive',
+        effectSummary: 'Entry: old sluice · Next: Nacre Sluice Archive',
         effects: { flags: { ch4_entry_route: 'sluice' } },
         nextNodeId: 'ch4_sluice_archive',
       },
@@ -815,7 +815,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
         label: 'Enter through the upper vents (Latch’s route)',
         detail: 'Dusty iron shafts overlooking the clerk gallery.',
         dangerNote: 'Sets entry route.',
-        effectSummary: 'Entry: vents · Next: Sluice archive',
+        effectSummary: 'Entry: vents · Next: Nacre Sluice Archive',
         effects: { flags: { ch4_entry_route: 'vents' } },
         nextNodeId: 'ch4_sluice_archive',
       },
@@ -834,19 +834,19 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c4sa_nar_1',
         kind: 'narration',
-        text: 'Floating inside a rusted tin sits the original gate order — stamped and signed by Registrar Prakash Sable twelve years ago.',
+        text: 'Floating inside a rusted tin sits the original gate order — stamped and signed by Regional Registrar Prakash Sable-Ng twelve years ago.',
       },
       {
         id: 'c4sa_dia_asha',
         kind: 'dialogue',
-        speaker: 'Asha Gawde',
+        speaker: 'Asha Gawde-Diallo',
         text: 'Asha reads it. “That’s the hour. That’s my pump. I did it.”',
       },
     ],
     choices: [
       {
         id: 'ch4_asha_kind',
-        label: '“You didn’t know the chawls were full.”',
+        label: '“You didn’t know the terrace blocks were full.”',
         detail: 'Give her the truth Sable hid from her shift sheet.',
         dangerNote: 'Safe. Gains proof_order.',
         effectSummary: 'Mercy +2 · Asha +1 · flag: proof_order',
@@ -858,10 +858,10 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
             id: 'item_proof_order',
             name: 'Signed gate order',
             kind: 'clue',
-            description: 'Sable’s original twelve-year-old order opening the Salt Chawl floodgates.',
+            description: 'Sable’s original twelve-year-old order opening the Saltline Terraces floodgates.',
             droppable: false,
             slots: 1,
-            source: 'Sluice archive',
+            source: 'Nacre Sluice Archive',
           },
         },
         nextNodeId: 'ch4_records_lsd',
@@ -897,8 +897,8 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
   ch4_records_lsd: {
     id: 'ch4_records_lsd',
     chapter: 4,
-    title: 'Chapter 4: The Records Hall',
-    location: 'Bellhouse Records Hall',
+    title: 'Chapter 4: The Aster Records Hall',
+    location: 'Koru Koru Civic Archive',
     timeOfDay: 'Night',
     clockLabel: '11:00 PM',
     art: 'nira_interlude',
@@ -952,7 +952,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c4m_nar_1',
         kind: 'narration',
-        text: 'Harish Kamat hid the true register inside this frame. The painted surface carries Milo’s invented restoration — and refuses to open for a liar.',
+        text: 'Harish Kamat-Morales hid the true register inside this frame. The painted surface carries Milo’s invented restoration — and refuses to open for a liar.',
       },
     ],
     choices: [
@@ -985,8 +985,8 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
   ch4_brant_gallery: {
     id: 'ch4_brant_gallery',
     chapter: 4,
-    title: 'Chapter 4: Deputy Brant',
-    location: 'Bellhouse display gallery',
+    title: 'Chapter 4: Deputy Registrar Elias Brant-Sato',
+    location: 'Koru Bellhouse display gallery',
     timeOfDay: 'Night',
     clockLabel: '12:55 AM',
     art: 'police_stairs',
@@ -994,7 +994,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c4bg_nar_1',
         kind: 'narration',
-        text: 'Deputy Registrar Brant holds the gallery with four guards behind glass display cases. Foundry mud, the early stamp, the ledger page, and Biscuit’s memory of his hair oil all point straight at Harish Kamat’s killer.',
+        text: 'Deputy Registrar Elias Brant-Sato holds the gallery with four guards behind glass display cases. Foundry mud, the early stamp, the ledger page, and Biscuit’s memory of his hair oil all point straight at Harish Kamat-Morales’s killer.',
       },
     ],
     choices: [
@@ -1037,7 +1037,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c4so_nar_1',
         kind: 'narration',
-        text: 'Registrar Prakash Sable pours hot tea with two calm fingers. He offers Milo a clean record, a dry gallery exhibition under his real name, and quiet doors shut forever.',
+        text: 'Regional Registrar Prakash Sable-Ng pours hot tea with two calm fingers. He offers Milo a clean record, a dry gallery exhibition under his real name, and quiet doors shut forever.',
       },
       {
         id: 'c4so_dia_sable',
@@ -1123,7 +1123,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch5_betrayals',
     chapter: 5,
     title: 'Chapter 5: Roll Call',
-    location: 'Bellhouse steps · Before midnight',
+    location: 'Koru Bellhouse steps · Before midnight',
     timeOfDay: 'Night',
     clockLabel: '11:40 PM',
     art: 'title',
@@ -1154,7 +1154,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'ch5_push_past',
-        label: 'Push straight past the crowd toward the bell tower',
+        label: 'Push straight past the crowd toward the Koru Bell Tower',
         detail: 'Don’t stop for explanations while the roll call bell warms up.',
         dangerNote: 'Danger: Mercy −1.',
         effectSummary: 'Mercy −1 · Next: The stairs',
@@ -1170,7 +1170,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch5_stairs',
     chapter: 5,
     title: 'Chapter 5: The Crowd on the Stairs',
-    location: 'Bellhouse stone stairway',
+    location: 'Koru Bellhouse stone stairway',
     timeOfDay: 'Night',
     clockLabel: '11:46 PM',
     art: 'police_both',
@@ -1178,7 +1178,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c5st_nar_1',
         kind: 'narration',
-        text: 'Guards, neighbours, and people who would rather not know jam the wet stone landing. Every Salt Chawl resident brought safely up counts when the roll is read.',
+        text: 'Guards, neighbours, and people who would rather not know jam the wet stone landing. Every Saltline Terraces resident brought safely up counts when the roll is read.',
       },
     ],
     choices: [
@@ -1212,7 +1212,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch5_dmt_pillai',
     chapter: 5,
     title: 'Chapter 5: Behind the Bell',
-    location: 'Belfry ledge · With Mr. Pillai',
+    location: 'Belfry ledge · With Ilyan Pillai-Nguyen',
     timeOfDay: 'Night',
     clockLabel: '11:51 PM',
     art: 'zoya_rooftop',
@@ -1225,7 +1225,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c5d_dia_lodger',
         kind: 'dialogue',
-        speaker: 'Mr. Pillai / The Lodger',
+        speaker: 'Ilyan Pillai-Nguyen / The Lodger',
         text: '“You make things that are not so,” it says. “Would you like to keep one forever?”',
       },
     ],
@@ -1233,7 +1233,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'ch5_ask_ink_sober',
         label: 'Decline the DMT and ask over tea: “Why did you give Sable the ink?”',
-        detail: 'Mr. Pillai answers plainly: any believer can withdraw belief. Sable starts at 7 Resolve.',
+        detail: 'Ilyan Pillai-Nguyen answers plainly: any believer can withdraw belief. Sable starts at 7 Resolve.',
         dangerNote: 'Safe. Zero Self loss, zero comedown pocket, full advantage.',
         effectSummary: 'No penalty · Sable weakened (7 Resolve)',
         effects: {
@@ -1283,7 +1283,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch5_final_fights',
     chapter: 5,
     title: 'Chapter 5: Sable & the Bell',
-    location: 'Bell tower gallery',
+    location: 'Koru Bell Tower gallery',
     timeOfDay: 'Night',
     clockLabel: '11:56 PM',
     art: 'police_roof',
@@ -1378,7 +1378,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch5_interlude_biscuit',
     chapter: 5,
     title: 'Interlude: Biscuit',
-    location: 'Bellhouse bottom step · Midnight',
+    location: 'Koru Bellhouse bottom step · Midnight',
     timeOfDay: 'Night',
     clockLabel: '12:00 AM',
     art: 'aftermath',
@@ -1413,7 +1413,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch5_choose_ending',
     chapter: 5,
     title: 'The Endings, in Order of Checking',
-    location: 'Bellhouse roof · Midnight',
+    location: 'Koru Bellhouse roof · Midnight',
     timeOfDay: 'Night',
     clockLabel: '12:01 AM',
     art: 'lodger_seawall',
@@ -1421,7 +1421,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'ce_nar_1',
         kind: 'narration',
-        text: 'The monsoon drops flat across Kajal Bunder. First count unconfessed lies, adding 1 if Debt is 5 or more. Three or more forces The Better Man.',
+        text: 'The monsoon drops flat across Veyra Quay. First count unconfessed lies, adding 1 if Debt is 5 or more. Three or more forces The Better Man.',
       },
     ],
     choices: [
@@ -1477,7 +1477,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'end_names_read',
     chapter: 5,
     title: 'Ending: Names Read',
-    location: 'Bellhouse steps · Dawn rain',
+    location: 'Koru Bellhouse steps · Dawn rain',
     timeOfDay: 'Morning',
     clockLabel: '5:30 AM',
     art: 'aftermath',
@@ -1522,7 +1522,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'eot_nar_1',
         kind: 'narration',
-        text: 'Inspector Kale’s timestamps hold. A court convicts Registrar Prakash Sable, while Kajal Bunder quietly admits only half of what happened in the Salt Chawls. It isn’t everything. It is on paper.',
+        text: 'Inspector Kale-Mbaye’s timestamps hold. A court convicts Regional Registrar Prakash Sable-Ng, while Veyra Quay quietly admits only half of what happened in the Saltline Terraces. It isn’t everything. It is on paper.',
       },
     ],
     choices: [
@@ -1541,7 +1541,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'end_broken_bell',
     chapter: 5,
     title: 'Ending: Broken Bell',
-    location: 'Over Kajal Bunder · First light',
+    location: 'Over Veyra Quay · First light',
     timeOfDay: 'Morning',
     clockLabel: '5:15 AM',
     art: 'title',
@@ -1649,7 +1649,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'end_lodger_question',
     chapter: 5,
     title: 'The Lodger’s Question',
-    location: 'Kajal Bunder seawall · Sunrise',
+    location: 'Veyra Quay seawall · Sunrise',
     timeOfDay: 'Morning',
     clockLabel: '6:20 AM',
     art: 'lodger_seawall',
@@ -1719,14 +1719,14 @@ export const CHAPTER_2_TO_5_REACTIONS: Record<string, { title: string; text: str
   },
   ch2_decline_mushrooms: {
     title: 'Steady boots, real chart',
-    text: 'You read Asha’s waterproof flood chart under a pocket torch and mark every turn toward the storm drains with zero hangover tax.',
+    text: 'You read Asha’s waterproof flood chart under a pocket torch and mark every turn toward the Saltline Underdrains with zero hangover tax.',
   },
   confess_brother_yes: {
     title: 'The false Kabir dissolves',
     text: 'His painted smile runs gray down his collar into the puddle. One red slot opens in your coat.',
   },
   ch3_take_mdma: {
-    title: 'Rose floods the closed cinema',
+    title: 'Rose floods the Serein Cinema',
     text: 'Warm speakers, sore teeth, true things leaving your mouth too fast. You catch the Better Milo standing dry beneath the bulbs — a hollow low waits tomorrow.',
   },
   ch3_decline_mdma: {
@@ -1747,7 +1747,7 @@ export const CHAPTER_2_TO_5_REACTIONS: Record<string, { title: string; text: str
   },
   confess_mural_yes: {
     title: 'The frame opens clean',
-    text: 'Harish Kamat’s true register drops dry and whole into your hands.',
+    text: 'Harish Kamat-Morales’s true register drops dry and whole into your hands.',
   },
   confess_mural_no: {
     title: 'Canvas ripped open',
@@ -1759,7 +1759,7 @@ export const CHAPTER_2_TO_5_REACTIONS: Record<string, { title: string; text: str
   },
   ch5_ask_ink_sober: {
     title: 'Tea behind the bell',
-    text: 'Mr. Pillai answers straight without leaving the floor. Any believer can withdraw belief — Sable drops to 7 Resolve.',
+    text: 'Ilyan Pillai-Nguyen answers straight without leaving the floor. Any believer can withdraw belief — Sable drops to 7 Resolve.',
   },
   confess_all_kept_here: {
     title: 'Every red pocket emptied',
