@@ -284,7 +284,7 @@ export function CombatView({
             art={artId}
             bleed={bleed}
             bleedIntensity={bleedIntensity}
-            label="Two constables silhouetted in doorway 19"
+            label="Two Civic Wardens silhouetted in doorway 19"
             className="aspect-[16/10] w-full"
           />
 

@@ -79,7 +79,7 @@ export function SummaryView({
             art={ch1Complete ? 'lodger_seawall' : 'aftermath'}
             bleed={bleed}
             bleedIntensity={bleedIntensity}
-            label={ch1Complete ? 'Milo and a Lodger seated on the Kajal Bunder seawall' : 'Milo and Nira stepping into Kajal Bunder monsoon rain'}
+            label={ch1Complete ? 'Milo and a Lodger seated on the Veyra Quay seawall' : 'Milo and Nira stepping into Veyra Quay monsoon rain'}
             className="flex-1 min-h-[280px]"
           />
           <div className="grid grid-cols-2 gap-3">
@@ -160,7 +160,7 @@ export function SummaryView({
                 ))}
               </div>
               <div className="text-xs font-mono pt-1">
-                Seed variations: Zoya’s <strong>{state.variations.zoyaParty}</strong> · police route <strong>{state.variations.policeRoute}</strong> · receipt <strong>{state.variations.receiptDrink}</strong> ({state.variations.receiptPartner})
+                Seed variations: Zoya Rahman-Silva’s <strong>{state.variations.zoyaParty}</strong> · police route <strong>{state.variations.policeRoute}</strong> · receipt <strong>{state.variations.receiptDrink}</strong> ({state.variations.receiptPartner})
               </div>
             </div>
           </div>

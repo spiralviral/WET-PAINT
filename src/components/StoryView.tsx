@@ -77,7 +77,7 @@ export function StoryView({
     }
     if (choice.id === 'ch4_stay_with_nira') {
       if (state.trust.nira < 7) return `Needs Nira Trust 7+ (currently ${state.trust.nira}/10)`;
-      if (!state.flags.ch3_slept) return 'Needs rest at Dr. Anu’s clinic in Ch. 3';
+      if (!state.flags.ch3_slept) return 'Needs rest at Dr. Anu Alvarez-Patel’s clinic in Ch. 3';
     }
     if (node.id === 'ch5_choose_ending' && endingEval) {
       const map: Record<string, string> = {
@@ -115,7 +115,7 @@ export function StoryView({
         return 'Line 30 stays scraped blank beneath twenty-nine dry signatures.';
       }
       if (lineId === 'elq_nira') {
-        return `Nira Sawant (Trust ${state.trust.nira}/10): ${endingEval.niraFinalLine}`;
+        return `Nira Sawant-Bello (Trust ${state.trust.nira}/10): ${endingEval.niraFinalLine}`;
       }
       if (lineId === 'elq_biscuit') {
         return endingEval.biscuitSurvives
@@ -198,13 +198,13 @@ export function StoryView({
           <div className="grid grid-cols-2 gap-3">
             {node.id === 'ch1_flat' ? (
               <>
-                <ClueInsetPanel kind="receipt" label="Philo's bar receipt detail" />
+                <ClueInsetPanel kind="receipt" label="The Lattice Room receipt detail" />
                 <ClueInsetPanel kind="nails" label="Red paint under Milo's nails" />
               </>
             ) : (
               <>
                 <ClueInsetPanel kind="mud" label="Pale foundry mud on shoes" />
-                <ClueInsetPanel kind="stamp" label="Deputy Brant's early red stamp" />
+                <ClueInsetPanel kind="stamp" label="Deputy Registrar Elias Brant-Sato's early red stamp" />
               </>
             )}
           </div>
@@ -223,11 +223,11 @@ export function StoryView({
                 {node.location} · {node.clockLabel}
               </div>
               <p className="font-display text-base font-bold leading-snug">
-                Milo D’Souza ({miloExp})
+                Milo D’Souza-Kim ({miloExp})
               </p>
               <p className="text-sm leading-snug">
                 {node.id === 'ch1_flat'
-                  ? 'Inspect the room or answer Dr. Anu’s call.'
+                  ? 'Inspect the room or answer Dr. Anu Alvarez-Patel’s call.'
                   : 'Read the clues before the uniforms hit the door.'}
               </p>
             </div>
