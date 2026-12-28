@@ -215,7 +215,7 @@ function resolveDrainShortcutOutcomes(state: GameState, source: StoryNode): Stor
 }
 
 function getRefugeResidentSummary(state: GameState): string {
-  const outcomes = readSaltlineResidentOutcomes(state.flags);
+  const outcomes = readSaltlineResidentOutcomes(state.flags, state.variations.chapter2.residentSet);
   const saved = outcomes.filter((outcome) => outcome.status === 'saved');
   const lost = outcomes.filter((outcome) => outcome.status === 'lost');
   if (outcomes.length === 0) {
@@ -232,7 +232,7 @@ function getRefugeResidentSummary(state: GameState): string {
 }
 
 function buildResidentRequestChoices(state: GameState): StoryChoice[] {
-  const outcomes = readSaltlineResidentOutcomes(state.flags);
+  const outcomes = readSaltlineResidentOutcomes(state.flags, state.variations.chapter2.residentSet);
   const saved = outcomes.filter((outcome) => outcome.status === 'saved');
   const pending = saved.filter((outcome) => outcome.response === null);
   const choices: StoryChoice[] = pending.flatMap(({ profile }) => {
@@ -275,7 +275,7 @@ function buildResidentRequestChoices(state: GameState): StoryChoice[] {
 }
 
 function resolveRefugeNode(state: GameState, source: StoryNode): StoryNode {
-  const outcomes = readSaltlineResidentOutcomes(state.flags);
+  const outcomes = readSaltlineResidentOutcomes(state.flags, state.variations.chapter2.residentSet);
   const saved = outcomes.filter((outcome) => outcome.status === 'saved');
   const pending = saved.filter((outcome) => outcome.response === null);
   const lines = source.lines.map((line) => line.id === 'c2r_nar_1'
@@ -288,7 +288,7 @@ function resolveRefugeNode(state: GameState, source: StoryNode): StoryNode {
 }
 
 function resolveRefugeRequestsNode(state: GameState, source: StoryNode): StoryNode {
-  const outcomes = readSaltlineResidentOutcomes(state.flags);
+  const outcomes = readSaltlineResidentOutcomes(state.flags, state.variations.chapter2.residentSet);
   const saved = outcomes.filter((outcome) => outcome.status === 'saved');
   const answered = saved.filter((outcome) => outcome.response !== null);
   const requests = saved.map(({ profile, response }) => {
@@ -309,7 +309,7 @@ function resolveRefugeRequestsNode(state: GameState, source: StoryNode): StoryNo
 }
 
 function resolveChapterFiveResidentCallback(state: GameState, source: StoryNode): StoryNode {
-  const outcomes = readSaltlineResidentOutcomes(state.flags).filter((outcome) => outcome.status === 'saved');
+  const outcomes = readSaltlineResidentOutcomes(state.flags, state.variations.chapter2.residentSet).filter((outcome) => outcome.status === 'saved');
   if (outcomes.length === 0) return source;
   const callbacks = outcomes.map(({ profile, response }) => {
     if (response === 'supported') return profile.stairsSupported;
