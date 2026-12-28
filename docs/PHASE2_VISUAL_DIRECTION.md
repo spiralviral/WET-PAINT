@@ -73,6 +73,22 @@ Coding three scene-specific compositions is still substantial authoring work; a 
 - **Composition:** environmental storytelling first. The location should be recognizable before the viewer inspects the smaller details.
 - **Narrative restraint:** no invented characters, faction insignia, signage, events or evidence.
 
+
+## Optional tools and references
+
+These are aids to composition, research and manual review. They are not WET-PAINT runtime dependencies.
+
+| Tool | Intended use in Phase 2 | Boundary |
+|---|---|---|
+| [Inkarnate](https://inkarnate.com/) | Optional city, interior and location blockouts to test spatial logic before final illustration. | Online-only. Free tier is personal-use; commercial map use requires its Studio licence. Do not extract its individual art assets. |
+| [Dungeon Mapper](https://www.dungeonmapper.io/) | Study encounter-grid layout, fog-of-war reveals, tiled map composition and monochrome exports. | Use as layout reference, not as cinematic scene art or an imported map dependency. |
+| [Auto Roll Tables](https://autorolltables.github.io/) | Study nested tables and map generators for brainstorming environmental details and variation prompts. | Do not copy community table text. Game content stays authored, canon-safe and seeded by the game-owned RNG. |
+| [DocGoblin](https://www.docgoblin.com/) | Search a local PDF/EPUB reference library offline for art direction, game design and sound-design research. | Research only; no automatic book-content import. |
+| [Hero's Diary](https://heros-diary.com/) | Reference compact status-sheet and dated-journal information hierarchy. | D&D 5e product; do not replace WET-PAINT's ledger/state model or copy UI assets. |
+| [Instant Armory](https://trapstreetstudios.com/InstantArmory/) | Reference small equipment-card layout and object presentation. | Recreate with original WET-PAINT art and components; do not reuse its art/templates. |
+
+**Commercial and offline constraints:** Inkarnate is online-only. Its official terms state that commercial use of maps made with its assets is included in the Studio plan, and that commercial rights cover the original map rather than extracting individual Inkarnate assets. Treat any Inkarnate export as a temporary reference unless the correct licence is active and recorded. Dungeon Mapper and other map tools are optional external aids; the shipped game must remain self-contained and offline.
+
 ## Proof assets
 
 | Asset | Story node | Composition requirement |
