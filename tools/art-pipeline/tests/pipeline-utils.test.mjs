@@ -3,7 +3,7 @@ import test from 'node:test';
 import { mkdtemp, mkdir, symlink, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { assertNoSymlinkPath, assertSafeSvg, isWithin } from '../asset-utils.mjs';
+import { assertNoSymlinkPath, assertSafeSvg, ensureSvgViewBox, isWithin } from '../asset-utils.mjs';
 
 test('path containment rejects sibling traversal and accepts nested files', () => {
   const root = path.resolve('/tmp/art-workbench/source');
@@ -12,8 +12,15 @@ test('path containment rejects sibling traversal and accepts nested files', () =
   assert.equal(isWithin(root, root), false);
 });
 
-test('SVG safety accepts a plain VTracer-style SVG', () => {
-  assert.doesNotThrow(() => assertSafeSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0L10 10"/></svg>'));
+test('missing viewBox is derived from intrinsic pixel dimensions', () => {
+  const source = '<svg width="1344px" height="756px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0L1 1"/></svg>';
+  const actual = ensureSvgViewBox(source);
+  assert.match(actual, /viewBox="0 0 1344 756"/);
+  assert.doesNotThrow(() => assertSafeSvg(actual));
+});
+
+test('non-numeric intrinsic dimensions are rejected when no viewBox exists', () => {
+  assert.throws(() => ensureSvgViewBox('<svg width="100%" height="100%"></svg>'), /numeric width/);
 });
 
 test('SVG safety rejects active content and external references', () => {
@@ -26,7 +33,7 @@ test('SVG safety rejects active content and external references', () => {
   ]) assert.throws(() => assertSafeSvg(svg));
 });
 
-test('workbench paths reject symlinks below the allowed root', async () => {
+test('workbench path root and components reject symlinks', async () => {
   const temp = await mkdtemp(path.join(os.tmpdir(), 'wet-paint-art-pipeline-'));
   try {
     const source = path.join(temp, 'source');
@@ -35,6 +42,9 @@ test('workbench paths reject symlinks below the allowed root', async () => {
     await mkdir(outside);
     await symlink(outside, path.join(source, 'linked'));
     await assert.rejects(() => assertNoSymlinkPath(source, path.join(source, 'linked', 'scene.png')), /symbolic link/);
+    const rootLink = path.join(temp, 'root-link');
+    await symlink(source, rootLink);
+    await assert.rejects(() => assertNoSymlinkPath(rootLink, path.join(rootLink, 'scene.png')), /symbolic link/);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

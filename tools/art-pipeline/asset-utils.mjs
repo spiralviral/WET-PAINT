@@ -18,6 +18,8 @@ export async function assertNoSymlinkPath(parent, candidate, label = 'Path') {
   if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) {
     throw new Error(label + ' must be a child of ' + root + '.');
   }
+  const rootStat = await lstat(root);
+  if (rootStat.isSymbolicLink()) throw new Error(label + ' root is a symbolic link: ' + root);
   let current = root;
   for (const segment of relative.split(path.sep)) {
     current = path.join(current, segment);
@@ -29,6 +31,34 @@ export async function assertNoSymlinkPath(parent, candidate, label = 'Path') {
       throw error;
     }
   }
+}
+
+/**
+ * VTracer 1.1.0 may return intrinsic width/height without a viewBox.
+ * Normalize that valid root into a scalable SVG using those dimensions.
+ */
+export function ensureSvgViewBox(svg, label = 'SVG') {
+  const root = svg.match(/<svg\b[^>]*>/i);
+  if (!root) throw new Error(label + ' has no SVG root element.');
+  if (/\bviewBox\s*=/i.test(root[0])) return svg;
+
+  function dimension(name) {
+    const pattern = name === 'width' ? /\bwidth\s*=\s*["']([^"']+)["']/i : /\bheight\s*=\s*["']([^"']+)["']/i;
+    const match = root[0].match(pattern);
+    if (!match) throw new Error(label + ' has no numeric ' + name + ' attribute; cannot create a safe viewBox.');
+    const value = match[1].trim();
+    if (!/^\d+(?:\.\d+)?(?:px)?$/i.test(value)) {
+      throw new Error(label + ' has non-numeric ' + name + ' "' + value + '"; cannot create a safe viewBox.');
+    }
+    const number = Number.parseFloat(value);
+    if (!Number.isFinite(number) || number <= 0) throw new Error(label + ' has invalid ' + name + ' dimension.');
+    return number;
+  }
+
+  const width = dimension('width');
+  const height = dimension('height');
+  const normalizedRoot = root[0].replace(/>$/, ' viewBox="0 0 ' + width + ' ' + height + '">');
+  return svg.replace(root[0], normalizedRoot);
 }
 
 export function assertSafeSvg(svg, label = 'SVG') {

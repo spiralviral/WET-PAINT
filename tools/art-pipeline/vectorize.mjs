@@ -3,26 +3,16 @@ import { createRequire } from 'node:module';
 import { readFile, writeFile, mkdir, access, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assertNoSymlinkPath, isWithin, sha256, assertSafeSvg } from './asset-utils.mjs';
+import { assertNoSymlinkPath, isWithin, sha256, assertSafeSvg, ensureSvgViewBox } from './asset-utils.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SOURCE_ROOT = path.join(ROOT, 'art-workbench/source');
 const OUTPUT_ROOT = path.join(ROOT, 'art-workbench/generated');
 
 const PROFILES = {
-  illustration: {
-    preset: 'poster', hierarchical: 'cutout', mode: 'spline',
-    maxColors: 20, simplify: 1.5, filterSpeckle: 2, optimize: 2,
-  },
-  noir: {
-    preset: 'poster', hierarchical: 'cutout', mode: 'polygon',
-    palette: ['#000000', '#FFFFFF', '#E01616'],
-    simplify: 1.25, filterSpeckle: 2, optimize: 2,
-  },
-  lineart: {
-    preset: 'bw', clustering: 'bw', mode: 'lineart',
-    adaptive: true, simplify: 1.25, filterSpeckle: 1, optimize: 2,
-  },
+  illustration: { preset: 'poster', hierarchical: 'cutout', mode: 'spline', maxColors: 20, simplify: 1.5, filterSpeckle: 2, optimize: 2 },
+  noir: { preset: 'poster', hierarchical: 'cutout', mode: 'polygon', palette: ['#000000', '#FFFFFF', '#E01616'], simplify: 1.25, filterSpeckle: 2, optimize: 2 },
+  lineart: { preset: 'bw', clustering: 'bw', mode: 'lineart', adaptive: true, simplify: 1.25, filterSpeckle: 1, optimize: 2 },
 };
 
 function help() {
@@ -110,9 +100,7 @@ async function main() {
       try {
         await access(filePath);
         throw new Error('Refusing to overwrite ' + path.relative(ROOT, filePath) + '. Use --force explicitly.');
-      } catch (error) {
-        if (error?.code !== 'ENOENT') throw error;
-      }
+      } catch (error) { if (error?.code !== 'ENOENT') throw error; }
     }
   }
 
@@ -124,7 +112,8 @@ async function main() {
   const options = applyOverrides({ ...PROFILES[profile] }, args);
   const sourceBuffer = await readFile(inputPath);
   if (!sourceBuffer.length) throw new Error('Source image is empty.');
-  const svg = vtracer.convertBuffer(sourceBuffer, options);
+  const rawSvg = vtracer.convertBuffer(sourceBuffer, options);
+  const svg = ensureSvgViewBox(rawSvg, 'VTracer output');
   assertSafeSvg(svg, 'VTracer output');
   const svgBuffer = Buffer.from(svg, 'utf8');
   const packageJson = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8'));
