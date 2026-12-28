@@ -109,7 +109,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
       halfStrengthChecked: false,
       inCover: false,
     },
-    {
+    ...(state.party.includes('kale') && state.companionStatus.kale === 'active' ? [{
       id: 'kale',
       name: 'Inspector Diallo',
       team: 'companion',
@@ -129,7 +129,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
       firstFallChecked: false,
       halfStrengthChecked: false,
       inCover: isAdjacentToCover(2, 6),
-    },
+    },] : []),
     ...GALLERY_ENEMY_UNITS.map((u) => ({
       ...u,
       status: 'active' as const,
@@ -168,7 +168,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
       {
         id: 2,
         actor: 'scene',
-        text: `8×8 Koru Bellhouse Gallery set piece. Display cases grant +3 defence cover. ${guardSetup.description} Reach an exit at top or break Ndlovu’s line.`,
+        text: `8×8 Koru Bellhouse Gallery set piece. Deputy Registrar Ndlovu and four guards hold the hall. Display cases grant +3 defence cover. ${guardSetup.description} Reach an exit at top or break Ndlovu’s line.`,
       },
       {
         id: 1,
