@@ -67,17 +67,16 @@ async function advanceStory(page) {
     if (!match || Number(match[1]) >= Number(match[2])) return;
 
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
-    const deadline = Date.now() + 5_000;
-    let advanced = false;
-    while (Date.now() < deadline) {
-      const current = await page.getByText(/Panel \d+\/\d+/).first().innerText().catch(() => '');
-      if (current !== before) {
-        advanced = true;
-        break;
-      }
+    const deadline = Date.now() + 1_000;
+    let current = before;
+    while (Date.now() < deadline && current === before) {
       await delay(50);
+      current = await panel.innerText().catch(() => '');
     }
-    if (!advanced) throw new Error(`Story panel did not advance from ${before}.`);
+    if (current === before) {
+      throw new Error('Story panel click did not advance from ' + before + '.');
+    }
+    process.stdout.write('PHASE7_PANEL: ' + before + ' -> ' + (current || 'choices revealed') + '\n');
   }
 }
 
@@ -108,6 +107,7 @@ async function chooseStory(page, id, labelPattern) {
   await choice.first().waitFor({ state: 'visible', timeout: 15_000 });
   await choice.first().click();
   record(results.choices, { id, label: labelPattern.toString() });
+  process.stdout.write('PHASE7_STORY_CHOICE: ' + id + '\n');
   await delay(140);
   await resolveWarnings(page);
 }
