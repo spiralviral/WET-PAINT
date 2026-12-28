@@ -17,6 +17,7 @@ The central lie is local: Regional Registrar **Marek Okoye** falsifies the Saltl
 - [Saltline resident dossier](docs/SALTLINE_RESIDENT_DOSSIER.md) — nine individually developed rescue residents across the three existing seed sets; provisional histories and objects, playable individual requests, saved relationship responses and Chapter 5 callbacks.
 - [Okoye antagonist position](docs/OKOYE_ANTAGONIST_POSITION.md) — provisional argument map for Order, Peace, Necessity and Grief; clarifies the civic-trust defence and its limits without rewriting canon.
 - [Implementation roadmap](docs/REMAINING_WORK_ROADMAP.md) — dependency-ordered delivery phases, one GitHub commit per completed phase, and final sign-off decisions.
+- [Gameplay integrity and presentation audit](docs/GAMEPLAY_AND_PRESENTATION_AUDIT.md) — the next audit specification for story reachability, combat solvability, saves, fixed-seed/offline operation, testing tools, visual language, chapter-specific weather and audio.
 - [Phase 1 seeded Director implementation](docs/PHASE_1_SEEDED_DIRECTOR.md) — deterministic Chapter 2–4 variations, save migration, Oracle and location snapshot foundation.
 - [Procedural Director design](docs/PROCEDURAL_DIRECTOR.md) — solo-RPG-inspired Oracle, deterministic location details, curated city tables and telegraphed enemy intentions.
 - [2D6 Dungeon design notes](docs/2D6_DESIGN_INSPIRATION.md) — spatial clarity, contextual improvisation, persistent discoveries and curated location procedures.
