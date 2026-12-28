@@ -1,5 +1,5 @@
 import { GALLERY_EXIT_TILES } from '../data/encountersData';
-import type { GridUnitState } from '../types/game';
+import type { GameState, GridUnitState } from '../types/game';
 
 const ACTIVE = new Set(['active', 'shaken']);
 
@@ -40,4 +40,12 @@ export function getGalleryGuardIntent(guard: GridUnitState): string {
     case 'breaker': return 'Cut off Milo’s route through the gallery';
     default: return 'Advance on Milo';
   }
+}
+
+export function shouldGalleryGuardAct(state: GameState, guard: GridUnitState): boolean {
+  return !(
+    state.flags.ch4_guard_condition === 'asleep' &&
+    !state.flags.ch4_gallery_guards_awake &&
+    guard.id.startsWith('guard_')
+  );
 }
