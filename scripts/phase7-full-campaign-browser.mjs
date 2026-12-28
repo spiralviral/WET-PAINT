@@ -226,7 +226,7 @@ async function runCampaign(page) {
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'New Game', exact: true }).click();
   await page.getByRole('heading', { name: 'New Game' }).waitFor({ state: 'visible' });
-  await page.getByRole('button', { name: /Two companions.*Trio/ }).click();
+  await page.getByRole('button', { name: /Two companions/ }).click();
   await page.locator('#seed-input').fill(SEED);
   await page.getByRole('button', { name: 'Begin Chapter 1' }).click();
   await assertChapter(page, 1, 'Room 19');
