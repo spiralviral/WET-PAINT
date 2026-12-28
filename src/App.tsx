@@ -1018,7 +1018,7 @@ export default function App() {
               {/* Zone 3: Single primary action */}
               <button
                 type="button"
-                onClick={() => openSaveLoad('save')
+                onClick={() => openSaveLoad('save')}
                 className="noir-btn min-h-[40px] border-2 border-[#FFFFFF] bg-[#FFFFFF] px-4 py-1.5 text-sm font-black text-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF] whitespace-nowrap shrink-0"
               >
                 Save
