@@ -17,7 +17,7 @@ The central lie is local: Regional Registrar **Marek Okoye** falsifies the Saltl
 - [2D6 Dungeon design notes](docs/2D6_DESIGN_INSPIRATION.md) — spatial clarity, contextual improvisation, persistent discoveries and curated location procedures.
 - [TTRPG tools research](docs/TTRPG_TOOLS_RESEARCH.md) — relevance of the ten surveyed tools and their safe application to WET-PAINT.
 - [Phase 2 artwork evidence](docs/PHASE_2_ARTWORK_EVIDENCE.md) — six location-to-art mappings and passed desktop/mobile/bleed browser review.
-- [Phase 3 drain rescue](docs/PHASE_3_DRAIN_RESCUE.md) — rising-tide encounter, independent resident rescue, companion support and acceptance tests.
+- [Phase 3 drain rescue](docs/PHASE_3_DRAIN_RESCUE.md) — validated rising-tide encounter, individual resident rescue, companion support and test/browser evidence. Phase 1 variation integration is noted as deferred.
 - [Phase 0 name audit](docs/NAME_AUDIT.md) — provisional two-part cast register and source-sweep notes.
 
 Use the world canon for setting terminology and the story bible for plot canon. Internal IDs may retain old tokens for save compatibility; visible names must follow the canon.
