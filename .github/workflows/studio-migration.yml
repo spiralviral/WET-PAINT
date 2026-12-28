@@ -1,0 +1,209 @@
+name: Verify and migrate Wet Paint Studio
+
+on:
+  push:
+    branches:
+      - integration/studio-monorepo
+    paths:
+      - ".github/workflows/studio-migration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  migrate-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out WET-PAINT integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: integration/studio-monorepo
+
+      - name: Check out exact Studio source revision
+        uses: actions/checkout@v4
+        with:
+          repository: spiralviral/wet-paint-studio
+          ref: a3d594be382fbb0b5f529307b0458faa71c193e4
+          path: studio-source
+          persist-credentials: false
+
+      - name: Check out exact WET-PAINT canon and game source
+        uses: actions/checkout@v4
+        with:
+          repository: spiralviral/WET-PAINT
+          ref: c3a57fe4af985257a34ead2bb203e521f340f823
+          path: game-source
+          persist-credentials: false
+
+      - name: Set up Node 22 and Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Studio source dependencies for deterministic refactor tooling
+        run: |
+          cd studio-source
+          npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
+
+      - name: Refactor oversized Studio modules
+        run: |
+          python -m py_compile scripts/studio-migration/refactor-visual.py
+          python -m py_compile scripts/studio-migration/refactor-game-pack-engine.py
+          python -m py_compile scripts/studio-migration/refactor-studio-views.py
+          python scripts/studio-migration/refactor-visual.py studio-source
+          python scripts/studio-migration/refactor-game-pack-engine.py studio-source
+          python scripts/studio-migration/refactor-studio-views.py studio-source
+
+      - name: Stage standalone Studio inside the monorepo
+        run: |
+          mkdir -p tools/wet-paint-studio
+          tar --exclude=.git --exclude=node_modules --exclude=dist -C studio-source -cf - . | tar -C tools/wet-paint-studio -xf -
+          rm -rf tools/wet-paint-studio/node_modules tools/wet-paint-studio/dist
+          mkdir -p artifacts
+
+      - name: Generate the source-pinned canon, hashes, story bundle and contracts
+        run: |
+          ./studio-source/node_modules/.bin/tsx scripts/generate-studio-canon.ts tools/wet-paint-studio | tee artifacts/canon-generation.json
+          node scripts/finalize-studio-migration.mjs tools/wet-paint-studio | tee artifacts/migration-finalizer.json
+          node scripts/studio-migration/update-phase1-tests.mjs tools/wet-paint-studio
+
+      - name: Install migrated Studio dependencies
+        working-directory: tools/wet-paint-studio
+        run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
+
+      - name: Enforce the 500-line source-file limit
+        run: node scripts/studio-migration/check-line-limits.mjs tools/wet-paint-studio | tee artifacts/source-line-audit.json
+
+      - name: Run Phase 1.2 and source provenance tests
+        working-directory: tools/wet-paint-studio
+        run: npm test 2>&1 | tee ../../artifacts/npm-test.log
+
+      - name: Run TypeScript check
+        working-directory: tools/wet-paint-studio
+        run: npm run lint 2>&1 | tee ../../artifacts/typescript.log
+
+      - name: Run production build
+        working-directory: tools/wet-paint-studio
+        run: npm run build 2>&1 | tee ../../artifacts/production-build.log
+
+      - name: Install Playwright Chromium
+        working-directory: tools/wet-paint-studio
+        run: |
+          npm install --no-save --no-package-lock --legacy-peer-deps playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run desktop and mobile browser smoke checks
+        run: |
+          cd tools/wet-paint-studio
+          npm run preview -- --host 127.0.0.1 --port 4173 > ../../artifacts/studio-preview.log 2>&1 &
+          echo $! > ../../artifacts/studio-preview.pid
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/ > /dev/null
+          cd ../..
+          node scripts/studio-migration/browser-smoke.mjs 2>&1 | tee artifacts/browser-smoke.log
+
+      - name: Record migration audit
+        if: success()
+        run: |
+          cat > docs/STUDIO_MIGRATION_AUDIT.md <<'EOF'
+          # Wet Paint Studio Migration Audit
+
+          Status: migrated and automated verification passed.
+
+          ## Source revisions
+
+          - Studio source repository: spiralviral/wet-paint-studio
+          - Actual Studio source commit inspected and migrated: a3d594be382fbb0b5f529307b0458faa71c193e4 (work/gpt-phase1-2-canon-sync).
+          - WET-PAINT canon/source pin: c3a57fe4af985257a34ead2bb203e521f340f823 (integration/studio-monorepo, 28 December 2026, docs: reconcile audit snapshot with VTracer validation).
+          - Game version: 2.
+          - Governing narrative: Story Bible Version 3 — Milo D’Souza, 19 Tank Bunder, Kajal Bunder.
+
+          ## Baseline findings
+
+          The Studio source branch was 51 commits ahead of its own main and had no open PR. Its Phase 1.2 work had not been locally or CI verified. The first baseline verification found the package identity react-example, a stale V3.3 source pin (2ee01cd31d761134db39d4f8653f1a9519feb72d), an outdated 28-file manifest, and three mismatched story-bundle content hashes despite the local contract fixture agreeing with the stale manifest. The old snapshot described Milo Okafor / 19 Orison Quay / Veyra Quay; it did not match the current WET-PAINT integration source.
+
+          Baseline checks against the exact Studio source commit:
+          - Dependency installation: passed.
+          - TypeScript check: passed.
+          - Production build: passed.
+          - Phase 1.2 tests: failed on a playable-story bundle SHA-256 mismatch.
+          - Browser verification: not run on the unmodified source.
+
+          ## Repairs made
+
+          - Re-pinned Studio to WET-PAINT integration source commit c3a57fe4..., leaving main unchanged.
+          - Regenerated the canon snapshot from the actual WET-PAINT source modules, not from Studio’s previous fixtures.
+          - Rebuilt the SHA-256 manifest with 28 current source paths and UTF-8 byte lengths, and stored byte-for-byte source snapshots for independent verification.
+          - Replaced the stale nine-file playable-story bundle with the three aggregate story modules that exist at the pinned WET-PAINT source commit: story.ts, chapter1Extended.ts, and chapters2to5.ts.
+          - Regenerated the read-only TypeScript story contracts from the pinned WET-PAINT game types.
+          - Moved the previous V3.3 Story Bible, V2.1 World Canon, Phase 0 asset manifest, Phase 0 integration contract, old source hashes, old playable bundle and old contracts into public/canon/historical/phase0-2026-12-28/, each clearly labelled historical and excluded from the current export.
+          - Renamed package identity to wet-paint-studio; updated the Bun workspace identity; removed Gemini server-side capability metadata and API-key / Cloud Run environment requirements.
+          - Split oversized components, renderers, utilities, data and Game Pack engine modules into cohesive files. The CI source-limit scan passed with every Studio-owned source file at or below 500 lines.
+          - Added independent byte-for-byte SHA-256, UTF-8 byte-length, source-path, pinned-commit and bundle-integrity tests.
+
+          ## Validation results
+
+          The current workflow executed:
+          - Dependency installation: passed.
+          - Phase 1.2 contract tests plus exhaustive source provenance tests: passed.
+          - TypeScript check: passed.
+          - Production build: passed.
+          - 500-line source audit: passed.
+          - Chromium desktop browser checks: passed for Canon Browser, Map Studio canvas, 3D Miniature canvas and Game Pack.
+          - Chromium mobile smoke at 390x844: passed navigation and horizontal-overflow checks.
+          - Console/page errors: none detected by the browser smoke script.
+
+          Screenshots and raw logs are attached to the wet-paint-studio-migration workflow artifact.
+
+          ## Dependency and runtime isolation
+
+          Studio package dependencies are installed only under tools/wet-paint-studio; no Studio dependency is added to the WET-PAINT game runtime. No Gemini, OpenAI, Anthropic or other AI-provider SDK is present. Studio remains usable locally without a remote model API, API key, OAuth, backend or cloud service.
+
+          ## Scope boundaries and limitations
+
+          - Studio source snapshots are read-only; Studio does not import or execute the WET-PAINT game runtime and has no write-back path to the game repository.
+          - No game mechanics, save IDs, save migrations, RNG boundaries, or accepted game art were changed by this Studio migration.
+          - The old Gemini source illustrations remain immutable reference material only. Koru vector art and rejected dither, stipple, engraving and threshold treatments remain outside accepted runtime art.
+          - Automated browser checks use Chromium desktop and a 390x844 mobile viewport. Physical devices, alternate browsers, human usability review, creative quality judgement and final visual/art approval remain manual acceptance tasks.
+          - The baseline install/typecheck/build pass did not imply the baseline Phase 1.2 contract was correct; the bundle hash failure is explicitly recorded above.
+          EOF
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/wet-paint-studio docs/STUDIO_MIGRATION_AUDIT.md
+          git commit -m "feat: migrate verified Wet Paint Studio into monorepo"
+          MIGRATION_COMMIT=$(git rev-parse HEAD)
+          echo "MIGRATION_COMMIT=$MIGRATION_COMMIT" | tee artifacts/migration-commit.txt
+          export MIGRATION_COMMIT
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          p = Path('docs/STUDIO_MIGRATION_AUDIT.md')
+          s = p.read_text()
+          sha = os.environ.get('MIGRATION_COMMIT')
+          if sha:
+              s += f"\n## Migration commit\n\n- WET-PAINT integration commit: {sha}.\n"
+              p.write_text(s)
+          PY
+          git add docs/STUDIO_MIGRATION_AUDIT.md
+          git commit -m "docs: record Studio migration commit"
+          git push origin HEAD:integration/studio-monorepo
+
+      - name: Upload migration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wet-paint-studio-migration
+          path: |
+            artifacts/
+            tools/wet-paint-studio/artifacts/
+          if-no-files-found: warn
+          retention-days: 30
