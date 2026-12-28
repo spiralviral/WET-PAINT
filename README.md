@@ -15,6 +15,7 @@ The central lie is local: Regional Registrar **Marek Okoye** falsifies the Saltl
 - [Implementation roadmap](docs/REMAINING_WORK_ROADMAP.md) — dependency-ordered delivery phases, one GitHub commit per completed phase, and final sign-off decisions.
 - [Procedural Director design](docs/PROCEDURAL_DIRECTOR.md) — solo-RPG-inspired Oracle, deterministic location details, curated city tables and telegraphed enemy intentions.
 - [2D6 Dungeon design notes](docs/2D6_DESIGN_INSPIRATION.md) — spatial clarity, contextual improvisation, persistent discoveries and curated location procedures.
+- [TTRPG tools research](docs/TTRPG_TOOLS_RESEARCH.md) — relevance of the ten surveyed tools and their safe application to WET-PAINT.
 - [Phase 2 artwork evidence](docs/PHASE_2_ARTWORK_EVIDENCE.md) — six location-to-art mappings and remaining visual acceptance checks.
 - [Phase 0 name audit](docs/NAME_AUDIT.md) — provisional two-part cast register and source-sweep notes.
 

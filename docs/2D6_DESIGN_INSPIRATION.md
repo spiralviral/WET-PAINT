@@ -55,3 +55,8 @@ WET-PAINT is not becoming a dungeon crawler or a tabletop emulation. Do not copy
 ## Phase 2 art requirements derived from this review
 
 Every location composition must make its playable geometry readable at native size and remain legible in the existing 1-bit black/white treatment with restrained red accent. Do not use random runtime art generation. Procedural details, when implemented later, may select only supported overlays or props that preserve the base composition and clue readability.
+
+
+## Related TTRPG tool survey
+
+See [TTRPG_TOOLS_RESEARCH.md](./TTRPG_TOOLS_RESEARCH.md) for a tool-by-tool applicability review and specific Phase 3 implications.
