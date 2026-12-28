@@ -25,8 +25,8 @@ SUPERSAMPLE = 3
 INK = (0, 0, 0)
 PAPER = (255, 255, 255)
 STYLES = {
-    "fine": {"pitch": 2.45, "radius": 0.90, "gamma": 0.88, "seed": 3107},
-    "dense": {"pitch": 2.05, "radius": 0.98, "gamma": 0.92, "seed": 9413},
+    "fine": {"pitch": 3.30, "radius": 1.22, "gamma": 0.90, "seed": 3107},
+    "dense": {"pitch": 2.90, "radius": 1.35, "gamma": 0.95, "seed": 9413},
 }
 
 
@@ -82,7 +82,7 @@ def stipple(image: Image.Image, *, pitch: float, radius: float, gamma: float, se
                 continue
 
             # Slight organic size variance avoids uniform mechanical dots;
-            # all diameters remain below 2.0 source pixels before rasterization.
+            # all diameters remain below 2.75 source pixels before rasterization.
             local_radius = radius * rng.uniform(0.88, 1.12)
             cx = x * SUPERSAMPLE
             cy = y * SUPERSAMPLE
@@ -148,7 +148,7 @@ def main() -> None:
 
     # Equal-size image contact sheets; red is intentionally absent because
     # these neutral source scenes have no canon reason for red pigment.
-    tile_w, tile_h = 480, 270
+    tile_w, tile_h = 672, 378
     label_h, margin, gap = 34, 24, 14
     sheet_w = margin * 2 + tile_w
     sheet_h = margin * 2 + len(SOURCES) * (label_h + tile_h + gap)
