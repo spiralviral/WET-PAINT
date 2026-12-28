@@ -14,9 +14,11 @@ test('protector targets Ndlovu while interceptor pressures the nearest companion
   const aoife = unit('nira', 'companion', 7, 7);
   const protector = unit('guard_a', 'enemy', 1, 2, 'protector');
   const interceptor = unit('guard_c', 'enemy', 1, 4, 'interceptor');
-  const units = [milo, ndlovu, diallo, aoife, protector, interceptor];
+  const breaker = unit('guard_d', 'enemy', 6, 4, 'breaker');
+  const units = [milo, ndlovu, diallo, aoife, protector, interceptor, breaker];
   assert.equal(getGalleryGuardTarget(protector, units)?.id, 'brant');
   assert.equal(getGalleryGuardTarget(interceptor, units)?.id, 'kale');
+  assert.equal(getGalleryGuardTarget(breaker, units)?.id, 'north_exit');
 });
 
 test('each gallery role exposes a distinct authored intent', () => {
