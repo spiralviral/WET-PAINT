@@ -197,7 +197,30 @@ export type ArtId =
   | 'zoya_rooftop'
   | 'zoya_silhouette'
   | 'nira_interlude'
-  | 'lodger_seawall';
+  | 'lodger_seawall'
+  | 'ch2_station'
+  | 'ch2_pillai'
+  | 'ch2_orchard'
+  | 'ch2_drains'
+  | 'ch2_refuge'
+  | 'ch3_breakfast'
+  | 'ch3_clinic'
+  | 'ch3_cinema'
+  | 'ch3_duel'
+  | 'ch4_safehouse'
+  | 'ch4_sluice'
+  | 'ch4_records'
+  | 'ch4_mural'
+  | 'ch4_gallery'
+  | 'ch4_sable_veranda'
+  | 'ch5_steps'
+  | 'ch5_belfry'
+  | 'ch5_bell_roll'
+  | 'end_names_read'
+  | 'end_official_truth'
+  | 'end_broken_bell'
+  | 'end_new_registrar'
+  | 'end_better_man';
 
 export interface StoryLine {
   id: string;
@@ -326,8 +349,23 @@ export interface GridUnitState {
   inCover: boolean;
 }
 
+export interface GridResidentState {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  rescued: boolean;
+  lost: boolean;
+}
+
 export interface GridCombatState {
   encounterId: 'test_grid_gallery';
+  variant?: 'gallery' | 'drain_chase' | 'brant_gallery';
+  waterRow?: number;
+  residents?: GridResidentState[];
+  evidenceCount?: number;
+  brantArrested?: boolean;
+  actionsLeft?: number;
   round: number;
   turn: 'player' | 'enemy' | 'rescue';
   units: GridUnitState[];
@@ -354,6 +392,9 @@ export interface GridCombatState {
 
 export interface CardDuelState {
   encounterId: 'test_card_better_milo';
+  opponentId?: 'better_milo' | 'sable';
+  sableHolds?: number;
+  proofBonusReady?: boolean;
   round: number;
   turn: 'player' | 'enemy' | 'rescue';
   playerResolve: number;

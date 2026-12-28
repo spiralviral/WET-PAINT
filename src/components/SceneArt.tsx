@@ -1,20 +1,23 @@
 import type { ArtId } from '../types/game';
 import type { NightBleedId } from '../game/nightBleed';
+import type { ClueInsetKind } from '../game/sceneProfiles';
+import { ChapterSceneSvg } from './ChapterSceneArt';
 import { DitherCanvas, type DitherSceneMode } from './DitherCanvas';
 
 interface SceneArtProps {
   art: ArtId;
   bleed?: NightBleedId;
   bleedIntensity?: number;
+  rainIntensity?: number;
   className?: string;
   label?: string;
 }
 
 function modeForArt(art: ArtId): DitherSceneMode {
-  if (art === 'title' || art === 'lodger_seawall') return 'sky';
-  if (art === 'flat_fan' || art === 'philos_bar') return 'fan_light';
-  if (art === 'room19_inside' || art === 'room19_door' || art === 'nira_interlude') return 'room_blinds';
-  if (art === 'aftermath' || art === 'zoya_rooftop') return 'aftermath_rain';
+  if (art === 'title' || art === 'lodger_seawall' || art.startsWith('end_')) return 'sky';
+  if (art === 'flat_fan' || art === 'philos_bar' || art === 'ch2_pillai' || art === 'ch3_breakfast' || art === 'ch4_sable_veranda') return 'fan_light';
+  if (art === 'room19_inside' || art === 'room19_door' || art === 'nira_interlude' || art === 'ch4_records' || art === 'ch4_mural' || art === 'ch4_gallery' || art === 'ch2_refuge') return 'room_blinds';
+  if (art === 'aftermath' || art === 'zoya_rooftop' || art === 'ch2_orchard' || art === 'ch5_belfry' || art === 'ch5_bell_roll') return 'aftermath_rain';
   return 'doorway_rain';
 }
 
@@ -26,6 +29,7 @@ export function SceneArt({
   art,
   bleed = 'none',
   bleedIntensity = 0,
+  rainIntensity = 0.4,
   className = '',
   label,
 }: SceneArtProps) {
@@ -430,17 +434,45 @@ export function SceneArt({
             <line x1="0" y1="164" x2="640" y2="164" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="10 6" />
           </>
         )}
+        <ChapterSceneSvg art={art} />
+        {/* Profile-driven diagonal monsoon rain streaks (pure white, compositor-only motion) */}
+        {rainIntensity > 0.18 && (
+          <g
+            className={rainIntensity >= 0.72 ? 'wp-rain-fast' : 'wp-rain-drift'}
+            stroke="#FFFFFF"
+            strokeWidth={rainIntensity >= 0.75 ? '2' : '1.2'}
+            opacity={Math.min(0.85, rainIntensity * 0.8)}
+          >
+            <line x1="80" y1="-20" x2="10" y2="210" />
+            <line x1="210" y1="-20" x2="130" y2="260" />
+            <line x1="360" y1="-20" x2="275" y2="300" />
+            <line x1="510" y1="-20" x2="420" y2="340" />
+            {rainIntensity >= 0.52 && (
+              <>
+                <line x1="145" y1="60" x2="65" y2="370" />
+                <line x1="435" y1="40" x2="355" y2="370" />
+                <line x1="605" y1="-10" x2="525" y2="310" />
+              </>
+            )}
+            {rainIntensity >= 0.8 && (
+              <>
+                <line x1="285" y1="20" x2="195" y2="380" />
+                <line x1="570" y1="80" x2="480" y2="380" />
+              </>
+            )}
+          </g>
+        )}
       </svg>
     </div>
   );
 }
 
-/** Small code-drawn close-up inset panel for comic-page rhythm on clue scenes. */
+/** Small code-drawn close-up inset panel matching each chapter's clues & atmosphere. */
 export function ClueInsetPanel({
   kind,
   label,
 }: {
-  kind: 'nails' | 'receipt' | 'mud' | 'stamp';
+  kind: ClueInsetKind;
   label: string;
 }) {
   return (
@@ -453,7 +485,6 @@ export function ClueInsetPanel({
           <>
             <path d="M58 96 L64 42 C66 26 88 26 90 42 L94 96 Z" fill="#000000" stroke="#FFFFFF" strokeWidth="2.5" />
             <path d="M98 96 L104 34 C106 18 128 18 130 34 L134 96 Z" fill="#000000" stroke="#FFFFFF" strokeWidth="2.5" />
-            {/* RED paint under fingernails */}
             <rect x="69" y="29" width="16" height="8" rx="2" fill="#E01616" />
             <rect x="109" y="21" width="16" height="8" rx="2" fill="#E01616" />
           </>
@@ -478,9 +509,84 @@ export function ClueInsetPanel({
             <rect x="44" y="14" width="132" height="68" fill="#FFFFFF" stroke="#000000" strokeWidth="3.5" />
             <line x1="58" y1="32" x2="122" y2="32" stroke="#000000" strokeWidth="3" />
             <line x1="58" y1="48" x2="112" y2="48" stroke="#000000" strokeWidth="2.5" />
-            {/* Pre-dated RED seal */}
             <circle cx="144" cy="48" r="18" fill="none" stroke="#E01616" strokeWidth="4" />
             <line x1="130" y1="48" x2="158" y2="48" stroke="#E01616" strokeWidth="3" />
+          </>
+        )}
+        {kind === 'ticket' && (
+          <>
+            <rect x="42" y="24" width="136" height="48" fill="#FFFFFF" stroke="#000000" strokeWidth="3.5" />
+            <circle cx="42" cy="48" r="8" fill="#000000" />
+            <circle cx="178" cy="48" r="8" fill="#000000" />
+            <text x="110" y="54" textAnchor="middle" fill="#000000" fontFamily="ui-monospace, monospace" fontSize="16" fontWeight="900">8:10 LOCAL</text>
+            <line x1="62" y1="62" x2="158" y2="62" stroke="#E01616" strokeWidth="3" />
+          </>
+        )}
+        {kind === 'camera' && (
+          <>
+            <rect x="52" y="26" width="116" height="52" fill="#000000" stroke="#FFFFFF" strokeWidth="3" />
+            <circle cx="110" cy="52" r="20" fill="#FFFFFF" stroke="#000000" strokeWidth="4" />
+            <circle cx="110" cy="52" r="8" fill="#000000" />
+            <rect x="138" y="18" width="22" height="10" fill="#FFFFFF" />
+          </>
+        )}
+        {kind === 'coffee' && (
+          <>
+            <rect x="56" y="34" width="38" height="44" fill="#FFFFFF" stroke="#000000" strokeWidth="3" />
+            <rect x="124" y="34" width="38" height="44" fill="#000000" stroke="#FFFFFF" strokeWidth="3" />
+            <line x1="68" y1="24" x2="72" y2="12" stroke="#FFFFFF" strokeWidth="2.5" />
+            <line x1="82" y1="24" x2="86" y2="12" stroke="#FFFFFF" strokeWidth="2.5" />
+          </>
+        )}
+        {kind === 'collar' && (
+          <>
+            <polygon points="48,18 110,64 172,18 158,86 62,86" fill="#FFFFFF" stroke="#000000" strokeWidth="3.5" />
+            <line x1="110" y1="24" x2="110" y2="86" stroke="#E01616" strokeWidth="4" />
+          </>
+        )}
+        {kind === 'gate_key' && (
+          <>
+            <circle cx="72" cy="48" r="18" fill="none" stroke="#FFFFFF" strokeWidth="5" />
+            <line x1="90" y1="48" x2="176" y2="48" stroke="#FFFFFF" strokeWidth="6" />
+            <line x1="152" y1="48" x2="152" y2="68" stroke="#FFFFFF" strokeWidth="5" />
+            <line x1="168" y1="48" x2="168" y2="64" stroke="#E01616" strokeWidth="5" />
+          </>
+        )}
+        {kind === 'mural_tear' && (
+          <>
+            <rect x="34" y="14" width="152" height="68" fill="#FFFFFF" stroke="#000000" strokeWidth="3" />
+            <polygon points="34,14 128,14 96,82 34,82" fill="#000000" />
+            <polyline points="128,14 106,42 122,56 96,82" fill="none" stroke="#E01616" strokeWidth="5" />
+          </>
+        )}
+        {kind === 'bell_clapper' && (
+          <>
+            <path d="M62 72 L78 24 Q110 8 142 24 L158 72 Z" fill="#000000" stroke="#FFFFFF" strokeWidth="3.5" />
+            <circle cx="110" cy="78" r="10" fill="#E01616" />
+          </>
+        )}
+        {kind === 'line30' && (
+          <>
+            <rect x="34" y="14" width="152" height="68" fill="#FFFFFF" stroke="#000000" strokeWidth="3" />
+            <line x1="50" y1="30" x2="168" y2="30" stroke="#000000" strokeWidth="3" />
+            <line x1="50" y1="46" x2="168" y2="46" stroke="#000000" strokeWidth="3" />
+            <text x="50" y="70" fill="#E01616" fontFamily="ui-monospace, monospace" fontSize="14" fontWeight="900">30. ______</text>
+          </>
+        )}
+        {kind === 'dry_boot' && (
+          <>
+            <path d="M44 74 L68 24 L94 24 L94 56 L170 62 L170 76 L44 76 Z" fill="#000000" stroke="#FFFFFF" strokeWidth="3" />
+            <circle cx="186" cy="72" r="5" fill="#FFFFFF" />
+          </>
+        )}
+        {kind === 'bay_water' && (
+          <>
+            <line x1="0" y1="44" x2="220" y2="44" stroke="#FFFFFF" strokeWidth="3" />
+            <g className="wp-tide-ripple" stroke="#FFFFFF" strokeWidth="2">
+              <line x1="20" y1="60" x2="96" y2="60" />
+              <line x1="120" y1="74" x2="196" y2="74" />
+            </g>
+            <circle cx="156" cy="24" r="10" fill="#FFFFFF" />
           </>
         )}
         <rect x="0" y="0" width="220" height="96" fill="none" stroke="#FFFFFF" strokeWidth="2" />

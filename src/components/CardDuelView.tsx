@@ -1,5 +1,10 @@
 import { useState } from 'react';
-import { ASHAMED_TRUTHS, CARD_SCENERY_TRICK, MILO_CARDS } from '../data/encountersData';
+import {
+  ASHAMED_TRUTHS,
+  CARD_SCENERY_TRICK,
+  MILO_CARDS,
+  SABLE_SCENERY_TRICK,
+} from '../data/encountersData';
 import { RESCUE_SCENES, type CompanionId } from '../data/companions';
 import type { NightBleedId } from '../game/nightBleed';
 import type { GameState } from '../types/game';
@@ -69,6 +74,8 @@ export function CardDuelView({
           ? 'steady'
           : 'alert';
 
+  const isSable = duel.opponentId === 'sable';
+  const sceneryTrick = isSable ? SABLE_SCENERY_TRICK : CARD_SCENERY_TRICK;
   const unusedAshamed = ASHAMED_TRUTHS.map((text, idx) => ({ text, idx })).filter(
     (item) => !duel.ashamedUsedIndices.includes(item.idx)
   );
@@ -78,12 +85,16 @@ export function CardDuelView({
       {/* Header */}
       <div className="panel-frame px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-2.5">
-          <h2 className="font-display text-2xl font-black">Card Duel — The Better Milo</h2>
+          <h2 className="font-display text-2xl font-black">
+            {isSable ? 'Card Duel — Registrar Sable' : 'Card Duel — The Better Milo'}
+          </h2>
           <span aria-hidden="true">·</span>
           <span className="font-mono text-sm font-bold tabular-nums">Exchange {duel.round}</span>
         </div>
         <div className="font-mono text-xs font-bold tabular-nums">
           Composure {state.composure}/{state.maxComposure} · Debt {state.debt}
+          {isSable ? ` · Holds ${duel.sableHolds ?? 0}/3 (−1 W on 3rd)` : ''}
+          {duel.proofBonusReady ? ' · Truth hits 6 (Proof)' : ''}
           {duel.silenceActive ? ' · Silence ready' : ''}
         </div>
       </div>
@@ -92,8 +103,8 @@ export function CardDuelView({
       <div className="grid gap-4 md:grid-cols-2">
         <div className="panel-frame p-4 flex items-center gap-4">
           <Portrait
-            who="better_milo"
-            expression={betterExp}
+            who={isSable ? 'sable' : 'better_milo'}
+            expression={isSable ? (duel.enemyResolve <= 3 ? 'shaken' : 'guarded') : betterExp}
             size="lg"
             bleed={bleed}
             bleedIntensity={bleedIntensity}
@@ -107,7 +118,7 @@ export function CardDuelView({
             </div>
             <PipBar value={duel.enemyResolve} max={duel.maxEnemyResolve} red={duel.enemyResolve <= 4} />
             <p className="font-mono text-xs font-bold uppercase">
-              Resolve · {betterExp}
+              Resolve · {isSable ? (duel.enemyResolve <= 3 ? 'shaken' : 'guarded') : betterExp}
             </p>
             {duel.lastEnemyCard && (
               <p className="caption-box-tight px-3 py-1.5 text-xs font-bold">
@@ -209,7 +220,7 @@ export function CardDuelView({
               onClick={onScenery}
               className="noir-btn min-h-[38px] border-2 border-[#FFFFFF] bg-[#000000] px-3.5 py-1 text-xs font-bold text-[#FFFFFF] disabled:opacity-40 hover:bg-[#FFFFFF] hover:text-[#000000]"
             >
-              Scenery (no roll): {CARD_SCENERY_TRICK.label}
+              Scenery (no roll): {sceneryTrick.label}
             </button>
           </div>
 

@@ -1,14 +1,20 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { getDynamicChapter1LineText } from '../data/chapter1Extended';
+import {
+  getActiveCh5Betrayals,
+  getDynamicChapterLineText,
+} from '../data/chapterSeedVariations';
+import type { CompanionId } from '../data/companions';
 import { evaluateEndings } from '../data/endings';
 import { DRY_MONTH_BLOCKED_CHOICES, PLAIN_SPEECH_BLOCKED_CHOICES } from '../data/replayModes';
 import { THIRTIETH_NAME_SCENE } from '../data/thirtiethName';
 import { getDynamicNiraSubtitle } from '../game/alignmentLogic';
 import type { NightBleedId } from '../game/nightBleed';
+import { getSceneAtmosphereProfile } from '../game/sceneProfiles';
 import type { GameState, StoryChoice, StoryNode } from '../types/game';
 import { DiceStrip } from './DiceToast';
-import { Portrait, type MiloExpression, type NiraExpression } from './Portraits';
+import { Portrait, resolvePortraitWho, type MiloExpression, type NiraExpression } from './Portraits';
 import { ClueInsetPanel, SceneArt } from './SceneArt';
 
 interface StoryViewProps {
@@ -17,7 +23,9 @@ interface StoryViewProps {
   bleed: NightBleedId;
   bleedIntensity: number;
   onAdvanceLine: () => void;
+  onRevealAllLines?: () => void;
   onChoose: (choice: StoryChoice) => void;
+  onBetrayalWinBack?: (companionId: CompanionId) => void;
 }
 
 function miloExprForState(state: GameState): MiloExpression {
@@ -51,7 +59,9 @@ export function StoryView({
   bleed,
   bleedIntensity,
   onAdvanceLine,
+  onRevealAllLines,
   onChoose,
+  onBetrayalWinBack,
 }: StoryViewProps) {
   const [focusIdx, setFocusIdx] = useState(0);
   const allLinesVisible = state.seenLineCount >= node.lines.length;
@@ -123,8 +133,11 @@ export function StoryView({
           : 'Biscuit (Trust under 7): As the old lie thins, the stray dog steps back into the rain and vanishes before sunrise.';
       }
     }
-    return getDynamicChapter1LineText(state, lineId, baseText);
+    return getDynamicChapterLineText(state, lineId, getDynamicChapter1LineText(state, lineId, baseText));
   };
+
+  const profile = getSceneAtmosphereProfile(node.id, node.chapter);
+  const betrayals = node.id === 'ch5_betrayals' ? getActiveCh5Betrayals(state) : [];
 
   const miloExp = miloExprForState(state);
   const niraExp = niraExprForState(state);
@@ -190,23 +203,15 @@ export function StoryView({
             art={node.art}
             bleed={bleed}
             bleedIntensity={bleedIntensity}
+            rainIntensity={profile.rainIntensity}
             label={`${node.location} comic panel`}
-            className="aspect-[16/10] w-full"
+            className="aspect-[16/10] w-full wp-panel-reveal"
           />
 
-          {/* Paired detail inset comic panels */}
+          {/* Paired chapter-matched detail inset comic panels */}
           <div className="grid grid-cols-2 gap-3">
-            {node.id === 'ch1_flat' ? (
-              <>
-                <ClueInsetPanel kind="receipt" label="Philo's bar receipt detail" />
-                <ClueInsetPanel kind="nails" label="Red paint under Milo's nails" />
-              </>
-            ) : (
-              <>
-                <ClueInsetPanel kind="mud" label="Pale foundry mud on shoes" />
-                <ClueInsetPanel kind="stamp" label="Deputy Brant's early red stamp" />
-              </>
-            )}
+            <ClueInsetPanel kind={profile.insetPair[0].kind} label={profile.insetPair[0].label} />
+            <ClueInsetPanel kind={profile.insetPair[1].kind} label={profile.insetPair[1].label} />
           </div>
 
           {/* Milo inner voice status panel */}
@@ -320,24 +325,20 @@ export function StoryView({
               }
               if (line.kind === 'dialogue') {
                 const isNira = (line.speaker ?? '').includes('Nira');
+                const who = resolvePortraitWho(line.speaker);
                 return (
                   <div
                     key={line.id}
-                    className={`p-4 flex items-start gap-4 ${isNira ? 'panel-frame-red' : 'panel-frame'}`}
+                    className={`wp-panel-reveal p-4 flex items-start gap-4 ${isNira ? 'panel-frame-red' : 'panel-frame'}`}
                   >
-                    {isNira ? (
-                      <Portrait
-                        who="nira"
-                        expression={niraExp}
-                        size="md"
-                        bleed={bleed}
-                        bleedIntensity={bleedIntensity}
-                      />
-                    ) : (
-                      <div className="flex h-24 w-20 shrink-0 items-center justify-center border-2 border-[#FFFFFF] bg-[#000000] font-display text-3xl font-black text-[#FFFFFF]">
-                        {(line.speaker ?? '?').slice(0, 1)}
-                      </div>
-                    )}
+                    <Portrait
+                      who={who}
+                      expression={isNira ? niraExp : 'guarded'}
+                      size="md"
+                      bleed={bleed}
+                      bleedIntensity={bleedIntensity}
+                      label={`${line.speaker ?? who} portrait`}
+                    />
                     <div className="min-w-0">
                       <p className="font-mono text-xs font-bold uppercase tracking-wide">
                         {line.speaker}
@@ -351,7 +352,7 @@ export function StoryView({
                 );
               }
               return (
-                <div key={line.id} className="border-2 border-[#FFFFFF] bg-[#000000] px-5 py-4">
+                <div key={line.id} className="wp-panel-reveal border-2 border-[#FFFFFF] bg-[#000000] px-5 py-4">
                   <p className="text-[16px] leading-[1.68] text-[#FFFFFF] max-w-[66ch]">
                     {displayText}
                   </p>
@@ -359,6 +360,33 @@ export function StoryView({
               );
             })}
           </div>
+
+          {betrayals.length > 0 && (
+            <div className="panel-frame-red p-4 space-y-3 wp-panel-reveal">
+              <div className="font-mono text-xs font-black uppercase text-[#E01616]">
+                Low-Trust Betrayal Vignettes ({betrayals.length})
+              </div>
+              {betrayals.map((b) => (
+                <div key={b.companionId} className="border-2 border-[#FFFFFF] bg-[#000000] p-3 flex flex-col sm:flex-row sm:items-center gap-3">
+                  <Portrait who={b.companionId} expression="shaken" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="text-sm font-black">{b.headline}</div>
+                    <p className="text-xs leading-snug">{b.line}</p>
+                    <p className="font-mono text-[11px] opacity-90">{b.truthPrompt}</p>
+                  </div>
+                  {onBetrayalWinBack && (
+                    <button
+                      type="button"
+                      onClick={() => onBetrayalWinBack(b.companionId)}
+                      className="noir-btn shrink-0 min-h-[40px] border-2 border-[#FFFFFF] bg-[#FFFFFF] px-3 py-1.5 text-xs font-black text-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF]"
+                    >
+                      Plain Truth (Mouth vs 12)
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
 
           {!allLinesVisible ? (
             <div className="pt-1 flex flex-wrap items-center gap-4">
@@ -370,6 +398,15 @@ export function StoryView({
                 Continue
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
+              {onRevealAllLines && (
+                <button
+                  type="button"
+                  onClick={onRevealAllLines}
+                  className="noir-btn min-h-[40px] border-2 border-[#FFFFFF] bg-[#000000] px-3 py-1.5 font-mono text-xs font-bold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000]"
+                >
+                  Reveal all lines
+                </button>
+              )}
               <span className="font-mono text-xs font-bold">
                 Enter / Space · Panel {state.seenLineCount}/{node.lines.length}
               </span>

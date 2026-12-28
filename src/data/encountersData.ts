@@ -253,3 +253,78 @@ export const CARD_SCENERY_TRICK = {
   detail: 'The room is ninety percent humidity. Real men shine like damp plaster.',
   effectText: 'No roll · −2 Resolve to the Better Milo.',
 };
+
+export const SABLE_CARDS: EnemyCardDef[] = [
+  {
+    id: 'order',
+    label: 'Order',
+    text: '“Without a ledger, every house in Kajal Bunder collapses into a shouting match.”',
+    damage: 2,
+  },
+  {
+    id: 'peace',
+    label: 'Peace',
+    text: '“Twelve dry monsoons. Nobody rioted because nobody had to look beneath the paint.”',
+    damage: 2,
+    special: 'heal_self',
+  },
+  {
+    id: 'necessity',
+    label: 'Necessity',
+    text: '“You think you invented compromise? Look at your own pocket.”',
+    damage: 3,
+  },
+  {
+    id: 'grief',
+    label: 'Grief',
+    text: '“I learned all twenty-nine names by heart. One night I missed one, and slept.”',
+    damage: 3,
+  },
+];
+
+export const SABLE_SCENERY_TRICK = {
+  id: 'ink_secret',
+  label: 'Invoke Pillai’s rule — withdraw your belief aloud',
+  detail: 'Official ink only holds while people agree not to look behind it.',
+  effectText: 'No roll · −2 Resolve to Registrar Sable.',
+};
+
+export const DRAIN_RESIDENTS_BASE: Array<{ id: string; name: string; x: number; y: number }> = [
+  { id: 'res_1', name: 'Meera Joshi', x: 1, y: 5 },
+  { id: 'res_2', name: 'Raju Kulkarni', x: 4, y: 5 },
+  { id: 'res_3', name: 'Tani Parab', x: 6, y: 4 },
+];
+
+export const BRANT_EXTRA_GUARDS: GridUnitDef[] = [
+  {
+    id: 'guard_c',
+    name: 'Guard Patkar',
+    team: 'enemy',
+    x: 2,
+    y: 1,
+    hp: 6,
+    maxHp: 6,
+    nerve: 4,
+    maxNerve: 4,
+    move: 4,
+    range: 2,
+    damageMin: 1,
+    damageMax: 3,
+  },
+  {
+    id: 'guard_d',
+    name: 'Guard Rane',
+    team: 'enemy',
+    x: 6,
+    y: 1,
+    hp: 6,
+    maxHp: 6,
+    nerve: 4,
+    maxNerve: 4,
+    move: 4,
+    range: 2,
+    damageMin: 1,
+    damageMax: 3,
+  },
+];
+

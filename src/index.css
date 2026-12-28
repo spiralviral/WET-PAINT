@@ -185,6 +185,112 @@ body,
   cursor: pointer;
 }
 
+/* Compositor-only comic motion & panel transitions (transform/opacity only) */
+@keyframes wpPanelReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wpInkFlash {
+  0% { opacity: 0.72; }
+  100% { opacity: 0; }
+}
+
+@keyframes wpRainDrift {
+  0% { transform: translate(0, -14%); }
+  100% { transform: translate(-10%, 14%); }
+}
+
+@keyframes wpFanSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes wpBreathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes wpTrainPass {
+  0% { transform: translateX(-28%); }
+  100% { transform: translateX(32%); }
+}
+
+@keyframes wpTideRipple {
+  0%, 100% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+}
+
+@keyframes wpBellSwing {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes wpFlicker {
+  0%, 19%, 22%, 62%, 64%, 100% { opacity: 1; }
+  20%, 63% { opacity: 0.65; }
+}
+
+.wp-panel-reveal {
+  animation: wpPanelReveal 220ms steps(4) both;
+}
+
+.wp-ink-flash {
+  animation: wpInkFlash 260ms steps(3) both;
+  pointer-events: none;
+}
+
+.wp-rain-drift {
+  animation: wpRainDrift 1.4s linear infinite;
+}
+
+.wp-rain-fast {
+  animation: wpRainDrift 0.78s linear infinite;
+}
+
+.wp-fan-sway {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wpFanSway 3.6s ease-in-out infinite;
+}
+
+.wp-breathe {
+  animation: wpBreathe 3.2s ease-in-out infinite;
+}
+
+.wp-train-pass {
+  animation: wpTrainPass 9s linear infinite;
+}
+
+.wp-tide-ripple {
+  animation: wpTideRipple 2.8s ease-in-out infinite;
+}
+
+.wp-bell-swing {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: wpBellSwing 3.4s ease-in-out infinite;
+}
+
+.wp-flicker {
+  animation: wpFlicker 4.5s steps(1) infinite;
+}
+
+[data-reduced-motion="true"] .wp-panel-reveal,
+[data-reduced-motion="true"] .wp-ink-flash,
+[data-reduced-motion="true"] .wp-rain-drift,
+[data-reduced-motion="true"] .wp-rain-fast,
+[data-reduced-motion="true"] .wp-fan-sway,
+[data-reduced-motion="true"] .wp-breathe,
+[data-reduced-motion="true"] .wp-train-pass,
+[data-reduced-motion="true"] .wp-tide-ripple,
+[data-reduced-motion="true"] .wp-bell-swing,
+[data-reduced-motion="true"] .wp-flicker,
+[data-reduced-motion="true"] .noir-btn {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .noir-btn,
   * {
@@ -192,3 +298,4 @@ body,
     animation-duration: 0.01ms !important;
   }
 }
+

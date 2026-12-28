@@ -21,7 +21,12 @@ const SLIDERS: Array<{ channel: VolumeChannel; label: string; hint: string }> = 
   {
     channel: 'rain',
     label: 'Monsoon rain',
-    hint: 'Continuous filtered downpour, gutter wash, and awning drips.',
+    hint: 'Escalates from Ch. 1 drizzle to Ch. 5 gale and sunrise bay wash.',
+  },
+  {
+    channel: 'foley',
+    label: 'Ambience & foley',
+    hint: 'Train horns, exact coins, frogs, clinic hum, bronze bell, thunder & shutters.',
   },
   {
     channel: 'footsteps',
@@ -41,6 +46,7 @@ const MOOD_LABELS: Record<MusicMood, { label: string; detail: string }> = {
 
 export function AudioMixerModal({ onClose }: AudioMixerModalProps) {
   const [muted, setMuted] = useState<boolean>(() => sound.muted);
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() => sound.reducedMotion);
   const [volumes, setVolumes] = useState<VolumeSettings>(() => sound.volumes);
   const [mood, setMood] = useState<MusicMood>(() => sound.mood);
   const [started, setStarted] = useState<boolean>(() => sound.isStarted);
@@ -50,6 +56,7 @@ export function AudioMixerModal({ onClose }: AudioMixerModalProps) {
     setStarted(sound.isStarted);
     return sound.subscribe(() => {
       setMuted(sound.muted);
+      setReducedMotion(sound.reducedMotion);
       setVolumes(sound.volumes);
       setMood(sound.mood);
       setStarted(sound.isStarted);
@@ -107,6 +114,15 @@ export function AudioMixerModal({ onClose }: AudioMixerModalProps) {
               >
                 {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
                 {muted ? 'Unmute' : 'Mute all'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sound.reducedMotion = !reducedMotion;
+                }}
+                className="noir-btn min-h-[40px] border-2 border-[#000000] bg-[#FFFFFF] px-3 py-1.5 text-xs font-bold text-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF]"
+              >
+                {reducedMotion ? 'Motion: Off' : 'Motion: On'}
               </button>
               <button
                 type="button"
@@ -223,6 +239,34 @@ export function AudioMixerModal({ onClose }: AudioMixerModalProps) {
                 className="noir-btn min-h-[40px] border-2 border-[#FFFFFF] bg-[#000000] px-3 py-1.5 text-xs font-bold hover:bg-[#FFFFFF] hover:text-[#000000]"
               >
                 Magic sweep
+              </button>
+              <button
+                type="button"
+                onClick={() => sound.playSceneFoley('train_horn')}
+                className="noir-btn min-h-[40px] border-2 border-[#FFFFFF] bg-[#000000] px-3 py-1.5 text-xs font-bold hover:bg-[#FFFFFF] hover:text-[#000000]"
+              >
+                Train horn
+              </button>
+              <button
+                type="button"
+                onClick={() => sound.playSceneFoley('coins')}
+                className="noir-btn min-h-[40px] border-2 border-[#FFFFFF] bg-[#000000] px-3 py-1.5 text-xs font-bold hover:bg-[#FFFFFF] hover:text-[#000000]"
+              >
+                Exact coins
+              </button>
+              <button
+                type="button"
+                onClick={() => sound.playSceneFoley('bell_toll')}
+                className="noir-btn min-h-[40px] border-2 border-[#FFFFFF] bg-[#000000] px-3 py-1.5 text-xs font-bold hover:bg-[#FFFFFF] hover:text-[#000000]"
+              >
+                Bronze bell
+              </button>
+              <button
+                type="button"
+                onClick={() => sound.playSceneFoley('thunder')}
+                className="noir-btn min-h-[40px] border-2 border-[#FFFFFF] bg-[#000000] px-3 py-1.5 text-xs font-bold hover:bg-[#FFFFFF] hover:text-[#000000]"
+              >
+                Thunder
               </button>
             </div>
           </div>

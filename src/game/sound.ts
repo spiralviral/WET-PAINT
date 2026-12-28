@@ -13,6 +13,7 @@ export type VolumeChannel =
   | 'jazz'
   | 'drone'
   | 'rain'
+  | 'foley'
   | 'footsteps'
   | 'dice'
   | 'hits';
@@ -24,6 +25,7 @@ export const DEFAULT_VOLUMES: VolumeSettings = {
   jazz: 0.65,
   drone: 0.62,
   rain: 0.45,
+  foley: 0.7,
   footsteps: 0.65,
   dice: 0.78,
   hits: 0.78,
@@ -33,6 +35,7 @@ const AUDIO_STORAGE_KEY = 'wet_paint_audio_v1';
 
 interface SavedAudioState {
   muted?: boolean;
+  reducedMotion?: boolean;
   volumes?: Partial<VolumeSettings>;
 }
 
@@ -41,29 +44,31 @@ function clamp01(n: number): number {
   return Math.max(0, Math.min(1, n));
 }
 
-function loadSavedAudio(): { muted: boolean; volumes: VolumeSettings } {
+function loadSavedAudio(): { muted: boolean; reducedMotion: boolean; volumes: VolumeSettings } {
   if (typeof window === 'undefined') {
-    return { muted: false, volumes: { ...DEFAULT_VOLUMES } };
+    return { muted: false, reducedMotion: false, volumes: { ...DEFAULT_VOLUMES } };
   }
   try {
     const raw = window.localStorage.getItem(AUDIO_STORAGE_KEY);
-    if (!raw) return { muted: false, volumes: { ...DEFAULT_VOLUMES } };
+    if (!raw) return { muted: false, reducedMotion: false, volumes: { ...DEFAULT_VOLUMES } };
     const parsed = JSON.parse(raw) as SavedAudioState;
     const v = parsed.volumes ?? {};
     return {
       muted: Boolean(parsed.muted),
+      reducedMotion: Boolean(parsed.reducedMotion),
       volumes: {
         master: clamp01(v.master ?? DEFAULT_VOLUMES.master),
         jazz: clamp01(v.jazz ?? DEFAULT_VOLUMES.jazz),
         drone: clamp01(v.drone ?? DEFAULT_VOLUMES.drone),
         rain: clamp01(v.rain ?? DEFAULT_VOLUMES.rain),
+        foley: clamp01(v.foley ?? DEFAULT_VOLUMES.foley),
         footsteps: clamp01(v.footsteps ?? DEFAULT_VOLUMES.footsteps),
         dice: clamp01(v.dice ?? DEFAULT_VOLUMES.dice),
         hits: clamp01(v.hits ?? DEFAULT_VOLUMES.hits),
       },
     };
   } catch {
-    return { muted: false, volumes: { ...DEFAULT_VOLUMES } };
+    return { muted: false, reducedMotion: false, volumes: { ...DEFAULT_VOLUMES } };
   }
 }
 
@@ -216,10 +221,17 @@ export class SoundEngine {
   private started = false;
   private listeners = new Set<() => void>();
 
+  private _reducedMotion = false;
+  private _rainScale = 0.42;
+
   constructor() {
     const saved = loadSavedAudio();
     this._muted = saved.muted;
+    this._reducedMotion = saved.reducedMotion;
     this._volumes = saved.volumes;
+    if (typeof document !== 'undefined' && this._reducedMotion) {
+      document.documentElement.dataset.reducedMotion = 'true';
+    }
   }
 
   public subscribe(fn: () => void): () => void {
@@ -236,11 +248,28 @@ export class SoundEngine {
     try {
       window.localStorage.setItem(
         AUDIO_STORAGE_KEY,
-        JSON.stringify({ muted: this._muted, volumes: this._volumes })
+        JSON.stringify({
+          muted: this._muted,
+          reducedMotion: this._reducedMotion,
+          volumes: this._volumes,
+        })
       );
     } catch {
       // Ignore storage quota errors
     }
+  }
+
+  public get reducedMotion(): boolean {
+    return this._reducedMotion;
+  }
+
+  public set reducedMotion(val: boolean) {
+    this._reducedMotion = val;
+    if (typeof document !== 'undefined') {
+      document.documentElement.dataset.reducedMotion = val ? 'true' : 'false';
+    }
+    this.persist();
+    this.emit();
   }
 
   public get muted(): boolean {
@@ -307,6 +336,20 @@ export class SoundEngine {
       this.applyMood(mood, fadeSeconds);
     }
     if (changed) this.emit();
+  }
+
+  /** Scales the continuous monsoon rain bed cleanly from the active scene profile. */
+  public setWeatherIntensity(intensity: number, fadeSeconds = 1.6): void {
+    this._rainScale = Math.max(0.14, Math.min(1.5, intensity * 1.35));
+    if (this.ctx && this.rainGain) {
+      const now = this.ctx.currentTime;
+      this.rainGain.gain.cancelScheduledValues(now);
+      this.rainGain.gain.setTargetAtTime(
+        this._volumes.rain * 0.24 * this._rainScale,
+        now,
+        Math.max(0.08, fadeSeconds * 0.35)
+      );
+    }
   }
 
   private ensureContext(): AudioContext | null {
@@ -384,7 +427,11 @@ export class SoundEngine {
     this.masterGain.gain.setTargetAtTime(masterTarget, now, Math.max(0.02, rampSeconds * 0.33));
 
     this.rainGain.gain.cancelScheduledValues(now);
-    this.rainGain.gain.setTargetAtTime(this._volumes.rain * 0.22, now, Math.max(0.02, rampSeconds * 0.33));
+    this.rainGain.gain.setTargetAtTime(
+      this._volumes.rain * 0.24 * this._rainScale,
+      now,
+      Math.max(0.02, rampSeconds * 0.33)
+    );
 
     const isJazz = this._mood === 'jazz';
     const jazzTarget = isJazz ? this._volumes.jazz * 0.8 : 0;
@@ -1067,6 +1114,187 @@ export class SoundEngine {
   public save(): void {
     this.ensureStarted();
     this.tone(290, 390, 0.09, 'sine', 0.05);
+  }
+
+  /** Event-driven procedural chapter foley cues (strictly decoupled from gameplay RNG). */
+  public playSceneFoley(
+    cue:
+      | 'train_horn'
+      | 'coins'
+      | 'frogs'
+      | 'clinic_hum'
+      | 'shutter'
+      | 'brush_tear'
+      | 'teacup'
+      | 'stamp'
+      | 'bolt'
+      | 'bell_toll'
+      | 'water_slosh'
+      | 'thunder'
+  ): void {
+    this.ensureStarted();
+    const ctx = this.ensureContext();
+    if (!ctx || !this.sfxGain || this._muted || this._volumes.foley <= 0.01) return;
+    const vol = this._volumes.foley;
+    const now = ctx.currentTime;
+
+    if (cue === 'train_horn') {
+      [196, 246.94].forEach((freq) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now);
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 620;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.065 * vol, now + 0.14);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+        osc.connect(lp);
+        lp.connect(g);
+        g.connect(this.sfxGain!);
+        if (this.reverbSend) g.connect(this.reverbSend);
+        osc.start(now);
+        osc.stop(now + 1.2);
+      });
+    } else if (cue === 'coins') {
+      [0, 0.09, 0.21].forEach((dt, i) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(2480 + i * 310, now + dt);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.07 * vol, now + dt);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dt + 0.18);
+        osc.connect(g);
+        g.connect(this.sfxGain!);
+        osc.start(now + dt);
+        osc.stop(now + dt + 0.2);
+      });
+    } else if (cue === 'frogs') {
+      [0, 0.34].forEach((dt) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(145, now + dt);
+        osc.frequency.linearRampToValueAtTime(175, now + dt + 0.09);
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 320;
+        bp.Q.value = 4;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.08 * vol, now + dt);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dt + 0.14);
+        osc.connect(bp);
+        bp.connect(g);
+        g.connect(this.sfxGain!);
+        osc.start(now + dt);
+        osc.stop(now + dt + 0.16);
+      });
+    } else if (cue === 'clinic_hum') {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = 120;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.045 * vol, now + 0.18);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.0);
+      osc.connect(g);
+      g.connect(this.sfxGain);
+      osc.start(now);
+      osc.stop(now + 1.05);
+    } else if (cue === 'shutter') {
+      if (this.noiseBuffer) {
+        [0, 0.055].forEach((dt, i) => {
+          const src = ctx.createBufferSource();
+          src.buffer = this.noiseBuffer!;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = i === 0 ? 2200 : 1400;
+          bp.Q.value = 3;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.18 * vol, now + dt);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dt + 0.03);
+          src.connect(bp);
+          bp.connect(g);
+          g.connect(this.sfxGain!);
+          src.start(now + dt, 0.1, 0.04);
+        });
+      }
+    } else if (cue === 'brush_tear' || cue === 'water_slosh') {
+      if (this.noiseBuffer) {
+        const src = ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(cue === 'brush_tear' ? 950 : 480, now);
+        bp.frequency.exponentialRampToValueAtTime(cue === 'brush_tear' ? 2400 : 1100, now + 0.24);
+        bp.Q.value = 1.4;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.14 * vol, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(this.sfxGain);
+        src.start(now, Math.random() * 0.4, 0.38);
+      }
+    } else if (cue === 'teacup') {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(3420, now);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.065 * vol, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+      osc.connect(g);
+      g.connect(this.sfxGain);
+      osc.start(now);
+      osc.stop(now + 0.24);
+    } else if (cue === 'stamp' || cue === 'bolt') {
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(cue === 'stamp' ? 140 : 210, now);
+      osc.frequency.exponentialRampToValueAtTime(48, now + 0.14);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.22 * vol, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+      osc.connect(g);
+      g.connect(this.sfxGain);
+      osc.start(now);
+      osc.stop(now + 0.18);
+    } else if (cue === 'bell_toll') {
+      [146.83, 293.66, 349.23, 587.33].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        const g = ctx.createGain();
+        const peak = (0.14 / (idx + 1)) * vol;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(peak, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 2.6 - idx * 0.3);
+        osc.connect(g);
+        g.connect(this.sfxGain!);
+        if (this.reverbSend) g.connect(this.reverbSend);
+        osc.start(now);
+        osc.stop(now + 2.7);
+      });
+    } else if (cue === 'thunder') {
+      if (this.noiseBuffer) {
+        const src = ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(190, now);
+        lp.frequency.exponentialRampToValueAtTime(58, now + 2.2);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.32 * vol, now + 0.18);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+        src.connect(lp);
+        lp.connect(g);
+        g.connect(this.sfxGain);
+        if (this.reverbSend) g.connect(this.reverbSend);
+        src.start(now, 0, 2.35);
+      }
+    }
   }
 }
 

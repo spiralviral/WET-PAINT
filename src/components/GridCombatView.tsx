@@ -23,6 +23,7 @@ interface GridCombatViewProps {
   onEndTurn: () => void;
   onBargain: (accept: boolean) => void;
   onRescue: (choiceId: string) => void;
+  onArrestBrant?: () => void;
 }
 
 export function GridCombatView({
@@ -36,6 +37,7 @@ export function GridCombatView({
   onEndTurn,
   onBargain,
   onRescue,
+  onArrestBrant,
 }: GridCombatViewProps) {
   const grid = state.gridCombat;
   if (!grid) return null;
@@ -46,12 +48,19 @@ export function GridCombatView({
   const liveEnemies = grid.units.filter((u) => u.team === 'enemy' && (u.status === 'active' || u.status === 'shaken'));
   const coverLabelAt = (x: number, y: number) => GALLERY_COVER_TILES.find((c) => c.x === x && c.y === y)?.label;
 
+  const variantTitle =
+    grid.variant === 'drain_chase'
+      ? 'Salt Chawl Storm Drains — Rising Tide'
+      : grid.variant === 'brant_gallery'
+        ? 'Brant Display Gallery — 4 Guards'
+        : 'Bellhouse Gallery — 8×8 Tactics';
+
   return (
     <div className="mx-auto w-full max-w-6xl space-y-4 px-5 py-5">
       {/* Header strip */}
       <div className="panel-frame px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-2.5">
-          <h2 className="font-display text-2xl font-black">Bellhouse Gallery — 8×8 Tactics</h2>
+          <h2 className="font-display text-2xl font-black">{variantTitle}</h2>
           <span aria-hidden="true">·</span>
           <span className="font-mono text-sm font-bold tabular-nums">Round {grid.round}</span>
           <span aria-hidden="true">·</span>
@@ -61,6 +70,12 @@ export function GridCombatView({
         </div>
         <div className="font-mono text-xs font-bold tabular-nums">
           Cover +{COVER_DEFENSE_BONUS} DEF · Mood {grid.mood.mood} ({grid.mood.total})
+          {grid.variant === 'drain_chase' && typeof grid.waterRow === 'number'
+            ? ` · Tide Row ${grid.waterRow + 1}`
+            : ''}
+          {grid.variant === 'brant_gallery'
+            ? ` · Proof ${grid.evidenceCount ?? 0}/4`
+            : ''}
           {grid.breakerCut ? ' · Lights cut' : ''}
         </div>
       </div>
@@ -81,7 +96,17 @@ export function GridCombatView({
                   const inAttackRange =
                     Boolean(unit && unit.team === 'enemy' && milo && !grid.hasActed && manhattan(milo.x, milo.y, x, y) <= milo.range);
 
-                  let cellClass = 'border border-[#FFFFFF] bg-[#000000] text-[#FFFFFF]';
+                  const resident = grid.residents?.find(
+                    (r) => !r.rescued && !r.lost && r.x === x && r.y === y
+                  );
+                  const flooded =
+                    grid.variant === 'drain_chase' &&
+                    typeof grid.waterRow === 'number' &&
+                    y >= grid.waterRow;
+
+                  let cellClass = flooded
+                    ? 'border border-[#FFFFFF] dither-25 bg-[#000000] text-[#FFFFFF]'
+                    : 'border border-[#FFFFFF] bg-[#000000] text-[#FFFFFF]';
                   if (cover) cellClass = 'border-2 border-[#FFFFFF] dither-50 text-[#000000]';
                   else if (exit) cellClass = 'border-2 border-[#E01616] bg-[#000000] text-[#FFFFFF]';
                   else if (canMoveHere) cellClass = 'border-2 border-[#FFFFFF] bg-[#FFFFFF] text-[#000000]';
@@ -94,6 +119,8 @@ export function GridCombatView({
                     cellClass = 'border-[3px] border-[#FFFFFF] bg-[#FFFFFF] text-[#000000]';
                   } else if (unit?.team === 'companion') {
                     cellClass = 'border-[3px] border-[#FFFFFF] dither-25 text-[#FFFFFF]';
+                  } else if (resident) {
+                    cellClass = 'border-2 border-[#FFFFFF] bg-[#FFFFFF] text-[#000000]';
                   }
 
                   return (
@@ -108,15 +135,19 @@ export function GridCombatView({
                           onMove(x, y);
                         }
                       }}
-                      className={`noir-btn aspect-square min-h-[42px] w-full flex flex-col items-center justify-center p-0.5 text-center font-mono leading-tight ${cellClass}`}
+                      className={`noir-btn aspect-square min-h-[44px] w-full flex flex-col items-center justify-center p-0.5 text-center font-mono leading-tight ${cellClass}`}
                       title={
                         unit
                           ? `${unit.name} (${unit.hp}/${unit.maxHp} HP${unit.inCover ? ', +3 cover' : ''})`
-                          : cover
-                            ? `${coverLabelAt(x, y)} (+${COVER_DEFENSE_BONUS} DEF cover)`
-                            : exit
-                              ? 'North Exit — step here to escape'
-                              : `(${x + 1}, ${y + 1})`
+                          : resident
+                            ? `${resident.name} — move nearby to escort north`
+                            : cover
+                              ? `${coverLabelAt(x, y)} (+${COVER_DEFENSE_BONUS} DEF cover)`
+                              : exit
+                                ? 'North Exit — step here to escape'
+                                : flooded
+                                  ? 'Rising monsoon water'
+                                  : `(${x + 1}, ${y + 1})`
                       }
                     >
                       {unit ? (
@@ -128,6 +159,11 @@ export function GridCombatView({
                             {unit.hp}hp{unit.inCover ? '·C' : ''}
                           </span>
                         </>
+                      ) : resident ? (
+                        <>
+                          <span className="text-[10px] font-black uppercase">CIV</span>
+                          <span className="text-[9px] font-bold">{resident.name.split(' ')[0].slice(0, 5)}</span>
+                        </>
                       ) : cover ? (
                         <span className="bg-[#FFFFFF] text-[#000000] px-1 text-[9px] font-black uppercase">
                           +3C
@@ -138,7 +174,7 @@ export function GridCombatView({
                         </span>
                       ) : (
                         <span className="text-[9px] font-bold opacity-80">
-                          {canMoveHere ? '·' : ''}
+                          {flooded ? '~' : canMoveHere ? '·' : ''}
                         </span>
                       )}
                     </button>
@@ -147,8 +183,18 @@ export function GridCombatView({
               )}
             </div>
             <p className="mt-3 font-mono text-xs font-bold">
-              White square = reachable move (4) · +3C = display case cover (+3 defence) · Red = enemy (click in range to strike) · EXIT = escape north.
+              White = reachable (4) · +3C = cover (+3 def) · Red = enemy · EXIT = escape north
+              {grid.variant === 'drain_chase' ? ' · CIV = resident to escort · ~ = rising flood row' : ''}
             </p>
+            {grid.variant === 'drain_chase' && grid.residents && (
+              <div className="mt-2 flex flex-wrap gap-3 border-t border-[#FFFFFF] pt-2 font-mono text-xs font-bold">
+                {grid.residents.map((r) => (
+                  <span key={r.id}>
+                    {r.name}: {r.rescued ? 'SAFE' : r.lost ? 'LOST (−2 W)' : `Row ${r.y + 1}`}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           <AnimatedDie roll={state.latestRoll} seed={state.seed} rollCount={state.rng.rollCount} />
@@ -223,6 +269,22 @@ export function GridCombatView({
                     End Turn
                   </button>
                 </div>
+
+                {grid.variant === 'brant_gallery' && onArrestBrant && (
+                  <button
+                    type="button"
+                    disabled={(grid.evidenceCount ?? 0) < 2}
+                    onClick={onArrestBrant}
+                    className="noir-btn w-full border-2 border-[#FFFFFF] bg-[#FFFFFF] p-2.5 text-left text-[#000000] disabled:opacity-40 hover:bg-[#000000] hover:text-[#FFFFFF]"
+                  >
+                    <div className="text-xs font-black uppercase">
+                      Kale: Arrest Brant with Evidence ({grid.evidenceCount ?? 0}/4 proof)
+                    </div>
+                    <p className="mt-0.5 font-mono text-[11px]">
+                      Needs 2+ proofs (mud, stamp, ledger, Biscuit). Law +2 · Ends gallery cleanly.
+                    </p>
+                  </button>
+                )}
 
                 {/* Enemy attack buttons */}
                 <div className="space-y-2">

@@ -16,7 +16,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Kajal Bunder local platform',
     timeOfDay: 'Morning',
     clockLabel: '8:10 AM',
-    art: 'aftermath',
+    art: 'ch2_station',
     lines: [
       {
         id: 'c2s_cap_1',
@@ -83,7 +83,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Mr. Pillai’s landing',
     timeOfDay: 'Afternoon',
     clockLabel: '12:20 PM',
-    art: 'philos_bar',
+    art: 'ch2_pillai',
     lines: [
       {
         id: 'c2p_cap_1',
@@ -152,7 +152,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Orchard behind the dead mills',
     timeOfDay: 'Night',
     clockLabel: '10:45 PM',
-    art: 'zoya_rooftop',
+    art: 'ch2_orchard',
     lines: [
       {
         id: 'c2m_cap_1',
@@ -198,7 +198,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Salt Chawl storm drains',
     timeOfDay: 'Night',
     clockLabel: '11:40 PM',
-    art: 'police_both',
+    art: 'ch2_drains',
     lines: [
       {
         id: 'c2g_cap_1',
@@ -257,7 +257,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Dry cistern behind the Salt Chawls',
     timeOfDay: 'Night',
     clockLabel: '12:30 AM',
-    art: 'room19_inside',
+    art: 'ch2_refuge',
     lines: [
       {
         id: 'c2r_cap_1',
@@ -413,7 +413,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Nira’s breakfast table',
     timeOfDay: 'Morning',
     clockLabel: '8:30 AM',
-    art: 'flat_fan',
+    art: 'ch3_breakfast',
     lines: [
       {
         id: 'c3b_cap_1',
@@ -478,7 +478,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Municipal clinic · Second floor',
     timeOfDay: 'Afternoon',
     clockLabel: '2:15 PM',
-    art: 'flat_fan',
+    art: 'ch3_clinic',
     lines: [
       {
         id: 'c3cl_cap_1',
@@ -539,7 +539,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Closed cinema above the chemist',
     timeOfDay: 'Night',
     clockLabel: '11:10 PM',
-    art: 'zoya_rooftop',
+    art: 'ch3_cinema',
     lines: [
       {
         id: 'c3p_cap_1',
@@ -585,7 +585,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Closed cinema landing',
     timeOfDay: 'Night',
     clockLabel: '12:05 AM',
-    art: 'zoya_silhouette',
+    art: 'ch3_cinema',
     lines: [
       {
         id: 'c3n_nar_1',
@@ -634,7 +634,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Stairwell below the cinema',
     timeOfDay: 'Night',
     clockLabel: '12:40 AM',
-    art: 'title',
+    art: 'ch3_duel',
     lines: [
       {
         id: 'c3d_cap_1',
@@ -767,7 +767,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Upper loft above the dry pump',
     timeOfDay: 'Morning',
     clockLabel: '9:00 AM',
-    art: 'zoya_silhouette',
+    art: 'ch4_safehouse',
     lines: [
       {
         id: 'c4s_cap_1',
@@ -829,7 +829,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Flooded archive · Knee deep',
     timeOfDay: 'Afternoon',
     clockLabel: '3:00 PM',
-    art: 'room19_inside',
+    art: 'ch4_sluice',
     lines: [
       {
         id: 'c4sa_nar_1',
@@ -901,7 +901,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Bellhouse Records Hall',
     timeOfDay: 'Night',
     clockLabel: '11:00 PM',
-    art: 'nira_interlude',
+    art: 'ch4_records',
     lines: [
       {
         id: 'c4l_cap_1',
@@ -947,7 +947,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Gallery mural frame',
     timeOfDay: 'Night',
     clockLabel: '12:15 AM',
-    art: 'room19_door',
+    art: 'ch4_mural',
     lines: [
       {
         id: 'c4m_nar_1',
@@ -989,7 +989,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Bellhouse display gallery',
     timeOfDay: 'Night',
     clockLabel: '12:55 AM',
-    art: 'police_stairs',
+    art: 'ch4_gallery',
     lines: [
       {
         id: 'c4bg_nar_1',
@@ -1032,7 +1032,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Registrar’s veranda · Tea service',
     timeOfDay: 'Morning',
     clockLabel: '5:45 AM',
-    art: 'lodger_seawall',
+    art: 'ch4_sable_veranda',
     lines: [
       {
         id: 'c4so_nar_1',
@@ -1126,7 +1126,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Bellhouse steps · Before midnight',
     timeOfDay: 'Night',
     clockLabel: '11:40 PM',
-    art: 'title',
+    art: 'ch5_steps',
     lines: [
       {
         id: 'c5b_cap_1',
@@ -1173,7 +1173,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Bellhouse stone stairway',
     timeOfDay: 'Night',
     clockLabel: '11:46 PM',
-    art: 'police_both',
+    art: 'ch5_steps',
     lines: [
       {
         id: 'c5st_nar_1',
@@ -1215,7 +1215,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Belfry ledge · With Mr. Pillai',
     timeOfDay: 'Night',
     clockLabel: '11:51 PM',
-    art: 'zoya_rooftop',
+    art: 'ch5_belfry',
     lines: [
       {
         id: 'c5d_cap_1',
@@ -1286,7 +1286,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Bell tower gallery',
     timeOfDay: 'Night',
     clockLabel: '11:56 PM',
-    art: 'police_roof',
+    art: 'ch5_bell_roll',
     lines: [
       {
         id: 'c5ff_nar_1',
@@ -1333,7 +1333,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Belfry rail · 11:59 PM',
     timeOfDay: 'Night',
     clockLabel: '11:59 PM',
-    art: 'room19_door',
+    art: 'ch5_bell_roll',
     lines: [
       {
         id: 'c5lc_cap_1',
@@ -1480,7 +1480,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Bellhouse steps · Dawn rain',
     timeOfDay: 'Morning',
     clockLabel: '5:30 AM',
-    art: 'aftermath',
+    art: 'end_names_read',
     lines: [
       {
         id: 'enr_cap_1',
@@ -1512,7 +1512,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Sessions court · Morning',
     timeOfDay: 'Morning',
     clockLabel: '9:00 AM',
-    art: 'nira_interlude',
+    art: 'end_official_truth',
     lines: [
       {
         id: 'eot_cap_1',
@@ -1544,7 +1544,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Over Kajal Bunder · First light',
     timeOfDay: 'Morning',
     clockLabel: '5:15 AM',
-    art: 'title',
+    art: 'end_broken_bell',
     lines: [
       {
         id: 'ebb_cap_1',
@@ -1576,7 +1576,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Registrar’s desk · Rain outside',
     timeOfDay: 'Morning',
     clockLabel: '8:00 AM',
-    art: 'philos_bar',
+    art: 'end_new_registrar',
     lines: [
       {
         id: 'enreg_cap_1',
@@ -1608,7 +1608,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     location: 'Nira’s doorway · Reflected in wet glass',
     timeOfDay: 'Morning',
     clockLabel: '7:30 AM',
-    art: 'zoya_silhouette',
+    art: 'end_better_man',
     lines: [
       {
         id: 'ebm_cap_1',

@@ -37,6 +37,7 @@ import {
 import {
   applyStoryChoice,
   createNewGame,
+  getEffectiveSkill,
   getPocketSlotsUsed,
   removePocketItem,
   resolveBargain,
@@ -55,6 +56,7 @@ import {
   cardBargain,
   cardGiveOrder,
   cardUseScenery,
+  gridArrestBrant,
   gridAttackEnemy,
   gridBargain,
   gridEndTurn,
@@ -67,16 +69,19 @@ import {
   startGridGalleryEncounter,
 } from './game/extraCombatEngine';
 import type { CanvasId } from './data/canvases';
+import { CH5_BETRAYAL_VIGNETTES } from './data/chapterSeedVariations';
 import type { CityLocationId } from './data/cityTime';
 import type { RelicId } from './data/relics';
 import type { RumourId } from './data/rumours';
 import { paintCanvas, useCanvas } from './game/canvasesLogic';
+import { buildChapterFixture } from './game/chapterFixtures';
 import { visitCityLocation } from './game/cityTimeLogic';
 import { NIGHT_BLEEDS, type NightBleedId } from './game/nightBleed';
 import { rechargeRelic, useRelic } from './game/relicsLogic';
 import { confessRumour, repeatRumour } from './game/rumoursLogic';
+import { getSceneAtmosphereProfile } from './game/sceneProfiles';
 import { discoverThirtiethClue, restoreThirtiethName } from './game/thirtiethNameLogic';
-import { getTodaysRainSeed } from './game/rng';
+import { getTodaysRainSeed, rollDie } from './game/rng';
 import { sound, type MusicMood } from './game/sound';
 import { deleteSlot, listSaveSlots, loadFromSlot, saveToSlot } from './game/storage';
 import type {
@@ -174,46 +179,58 @@ export default function App() {
     };
   }, []);
 
-  // Crossfade Web Audio bed smoothly whenever the scene, encounter, or colour bleed shifts
+  // Track last story node that played an entry foley cue so re-renders never spam audio
+  const lastFoleyNodeRef = useRef<string | null>(null);
+
+  // Crossfade Web Audio bed, monsoon intensity, and chapter entry foley deterministically
   useEffect(() => {
     let mood: MusicMood = 'jazz';
+    let rainIntensity = 0.34;
+    let entryFoley: ReturnType<typeof getSceneAtmosphereProfile>['entryFoley'] = undefined;
+    let foleyKey: string | null = null;
+
     if (activeBleed !== 'none') {
       mood = 'magic';
+      rainIntensity = 0.55;
     } else if (!game) {
       mood = 'jazz';
-    } else if (
-      game.pendingWarning ||
-      game.screen === 'COMBAT' ||
-      game.screen === 'GRID_COMBAT' ||
-      game.screen === 'CARD_DUEL'
-    ) {
-      mood = 'dread';
-    } else if (game.screen === 'SUMMARY') {
-      mood = 'investigation';
-    } else if (game.screen === 'STORY') {
+      rainIntensity = 0.34;
+    } else {
+      const profile = getSceneAtmosphereProfile(game.currentNodeId, game.chapter);
       if (
-        game.currentNodeId === 'ch1_room19' ||
-        game.currentNodeId === 'ch4_sluice_archive' ||
-        game.currentNodeId === 'ch4_records_lsd'
-      ) {
-        mood = 'investigation';
-      } else if (
-        game.currentNodeId.includes('confession') ||
-        game.currentNodeId.includes('interlude') ||
-        game.currentNodeId.startsWith('ch5_') ||
-        game.currentNodeId.startsWith('end_')
+        game.pendingWarning ||
+        game.screen === 'COMBAT' ||
+        game.screen === 'GRID_COMBAT' ||
+        game.screen === 'CARD_DUEL'
       ) {
         mood = 'dread';
-      } else {
-        mood = 'jazz';
+        rainIntensity = Math.max(profile.rainIntensity, 0.72);
+      } else if (game.screen === 'SUMMARY') {
+        mood = 'investigation';
+        rainIntensity = 0.3;
+      } else if (game.screen === 'STORY') {
+        mood = profile.mood;
+        rainIntensity = profile.rainIntensity;
+        entryFoley = profile.entryFoley;
+        foleyKey = game.currentNodeId;
       }
     }
-    sound.setSceneMood(mood, 1.8);
-  }, [activeBleed, game?.screen, game?.currentNodeId, Boolean(game?.pendingWarning)]);
 
-  // Persist last ending lie for the next Second Draft run when Chapter 1 completes
+    sound.setSceneMood(mood, 1.8);
+    sound.setWeatherIntensity(rainIntensity, 1.4);
+    if (foleyKey && entryFoley && lastFoleyNodeRef.current !== foleyKey) {
+      lastFoleyNodeRef.current = foleyKey;
+      sound.playSceneFoley(entryFoley);
+    } else if (!game) {
+      lastFoleyNodeRef.current = null;
+    }
+  }, [activeBleed, game?.screen, game?.currentNodeId, game?.chapter, Boolean(game?.pendingWarning)]);
+
+  // Persist last ending lie for the next Second Draft run when Chapter 1 or the full game completes
   useEffect(() => {
-    if (!game || game.screen !== 'SUMMARY' || !game.flags.ch1_complete) return;
+    if (!game) return;
+    const isComplete = Boolean(game.flags.ch1_complete || game.flags.game_complete);
+    if (!isComplete || (game.screen !== 'SUMMARY' && !game.currentNodeId.startsWith('end_'))) return;
     const unconfessed = FIVE_LIES.find((l) => !game.flags[l.flag]);
     const validLieIds: Array<LastRunMeta['lieId']> = [
       'room19',
@@ -229,11 +246,22 @@ export default function App() {
     const evalEnd = evaluateEndings(game);
     saveLastRunMeta({
       lieId,
-      endingLabel: evalEnd.forcedEnding === 'better_man' ? 'The Better Man' : 'Open Ending',
+      endingLabel:
+        evalEnd.forcedEnding === 'better_man' || game.currentNodeId === 'end_better_man'
+          ? 'The Better Man'
+          : game.currentNodeId === 'end_names_read'
+            ? 'The Names Read Out'
+            : game.currentNodeId === 'end_official_truth'
+              ? 'The Official Truth'
+              : game.currentNodeId === 'end_broken_bell'
+                ? 'The Broken Bell'
+                : game.currentNodeId === 'end_new_registrar'
+                  ? 'The New Registrar'
+                  : 'Open Ending',
       seed: game.seed,
       savedAt: new Date().toISOString(),
     });
-  }, [game?.screen, game?.flags.ch1_complete, game?.seed]);
+  }, [game?.screen, game?.currentNodeId, game?.flags.ch1_complete, game?.flags.game_complete, game?.seed]);
 
   const hasAnySave = slots.some((s) => s.exists);
 
@@ -444,9 +472,13 @@ export default function App() {
         if (!prev) return prev;
         const prevScars = prev.scars.length;
         const next = applyStoryChoice(prev, choice);
-        if (choice.id === 'ch2_start_grid_fight' || choice.id === 'ch4_start_grid_brant') {
+        if (choice.id === 'ch2_start_grid_fight') {
           sound.dice();
-          return startGridGalleryEncounter(next);
+          return startGridGalleryEncounter(next, 'drain_chase');
+        }
+        if (choice.id === 'ch4_start_grid_brant') {
+          sound.dice();
+          return startGridGalleryEncounter(next, 'brant_gallery');
         }
         if (choice.id === 'ch3_start_card_duel') {
           sound.dice();
@@ -478,6 +510,72 @@ export default function App() {
       return {
         ...prev,
         seenLineCount: Math.min(node.lines.length, prev.seenLineCount + 1),
+      };
+    });
+  }, []);
+
+  const handleRevealAllLines = useCallback(() => {
+    sound.click();
+    setGame((prev) => {
+      if (!prev) return prev;
+      const node = OPENING_NODES[prev.currentNodeId];
+      if (!node) return prev;
+      return {
+        ...prev,
+        seenLineCount: node.lines.length,
+      };
+    });
+  }, []);
+
+  const handleBetrayalWinBack = useCallback((companionId: CompanionId) => {
+    sound.dice();
+    setGame((prev) => {
+      if (!prev || companionId === 'nira') return prev;
+      const vignette = CH5_BETRAYAL_VIGNETTES[companionId];
+      if (!vignette) return prev;
+      const mouth = getEffectiveSkill(prev, 'mouth');
+      const rolled = rollDie(prev.rng, 20);
+      const total = rolled.value + mouth;
+      const success = total >= 12;
+      const entry = {
+        id: prev.nextRollId,
+        label: `Plain truth — ${vignette.name}`,
+        die: 'd20' as const,
+        rolls: [rolled.value],
+        modifier: mouth,
+        modifierLabel: 'Mouth',
+        target: 12,
+        total,
+        outcome: success ? 'Won back at Trust 3.' : `${vignette.name} turned away.`,
+        atScene: prev.location,
+      };
+      if (success) sound.success();
+      else sound.hit();
+      return {
+        ...prev,
+        rng: rolled.rng,
+        latestRoll: entry,
+        rollLog: [entry, ...prev.rollLog].slice(0, 40),
+        nextRollId: prev.nextRollId + 1,
+        trust: {
+          ...prev.trust,
+          [companionId]: success ? Math.max(3, prev.trust[companionId] ?? 0) : (prev.trust[companionId] ?? 0),
+        },
+        companionStatus: {
+          ...prev.companionStatus,
+          [companionId]: success ? 'active' : 'left',
+        },
+        lastReaction: success
+          ? {
+              title: `${vignette.name} stays`,
+              text: vignette.winBackNote,
+              effectLine: `${vignette.name} Trust raised to ${Math.max(3, prev.trust[companionId] ?? 0)}.`,
+            }
+          : {
+              title: `${vignette.name} turns away`,
+              text: `${vignette.name} shakes their head and disappears into the bellhouse crowd.`,
+              effectLine: `${vignette.name} left the bellhouse.`,
+            },
       };
     });
   }, []);
@@ -621,6 +719,11 @@ export default function App() {
   const handleGridBargain = useCallback((accept: boolean) => {
     sound.click();
     setGame((prev) => (prev ? gridBargain(prev, accept) : prev));
+  }, []);
+
+  const handleGridArrestBrant = useCallback(() => {
+    sound.success();
+    setGame((prev) => (prev ? gridArrestBrant(prev) : prev));
   }, []);
 
   const handlePlayCard = useCallback(
@@ -790,54 +893,23 @@ export default function App() {
 
   const handleJumpChapter1Scene = useCallback(
     (target: Chapter1JumpTarget) => {
-      const seed =
-        replayMode === 'todays_rain'
-          ? getTodaysRainSeed()
-          : seedInput.trim() || getTodaysRainSeed();
-      const base = createNewGame(seed, partyMode, starterParty, replayMode);
-      setModal(null);
-      setSeedInput(base.seed);
-      if (target === 'ch1_police_fight') {
-        sound.dice();
-        setGame(startPoliceEncounter(base));
-        return;
-      }
-      if (target === 'ch1_summary') {
-        sound.success();
-        setGame({
-          ...base,
-          screen: 'SUMMARY',
-          lastOutcome: 'talked_down',
-          summaryNote: 'Chapter 1 summary preview opened from Chapter Select.',
-        });
-        return;
-      }
-      const node = OPENING_NODES[target] ?? OPENING_NODES.ch1_flat;
-      const chTitles: Record<number, string> = {
-        1: 'Room 19',
-        2: 'He Looked Fine',
-        3: 'Ninety Days',
-        4: 'Underpainting',
-        5: 'Roll Call',
-      };
-      sound.footsteps(3, target === 'ch1_room19' ? 'stairs' : 'wet');
-      setGame({
-        ...base,
-        screen: 'STORY',
-        chapter: node.chapter,
-        chapterTitle: chTitles[node.chapter] ?? 'Room 19',
-        day: node.chapter,
-        currentNodeId: node.id,
-        location: node.location,
-        timeOfDay: node.timeOfDay,
-        clockLabel: node.clockLabel,
-        seenLineCount: node.lines.length,
-        flags: {
-          ...base.flags,
-          ...(target === 'ch1_philos_bar' ? { room_photos: true, ledger_page: true } : {}),
-          ...(node.chapter >= 5 ? { proof_order: true, register: 'whole' } : {}),
-        },
+      const next = buildChapterFixture(target, {
+        seedInput,
+        partyMode,
+        starterParty,
+        replayMode,
       });
+      setModal(null);
+      setSeedInput(next.seed);
+      lastFoleyNodeRef.current = null;
+      if (next.screen === 'COMBAT' || next.screen === 'GRID_COMBAT' || next.screen === 'CARD_DUEL') {
+        sound.dice();
+      } else if (next.screen === 'SUMMARY') {
+        sound.success();
+      } else {
+        sound.footsteps(3, next.currentNodeId === 'ch1_room19' ? 'stairs' : 'wet');
+      }
+      setGame(next);
     },
     [seedInput, partyMode, starterParty, replayMode]
   );
@@ -1036,7 +1108,9 @@ export default function App() {
                 bleed={activeBleed}
                 bleedIntensity={bleedIntensity}
                 onAdvanceLine={handleAdvanceLine}
+                onRevealAllLines={handleRevealAllLines}
                 onChoose={handleStoryChoice}
+                onBetrayalWinBack={handleBetrayalWinBack}
               />
             )}
 
@@ -1070,6 +1144,7 @@ export default function App() {
                 onEndTurn={handleGridEndTurn}
                 onBargain={handleGridBargain}
                 onRescue={handleUniversalRescue}
+                onArrestBrant={handleGridArrestBrant}
               />
             )}
 

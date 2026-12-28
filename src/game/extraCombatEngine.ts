@@ -1,8 +1,10 @@
 import {
   ASHAMED_TRUTHS,
   BETTER_MILO_CARDS,
+  BRANT_EXTRA_GUARDS,
   CARD_SCENERY_TRICK,
   COVER_DEFENSE_BONUS,
+  DRAIN_RESIDENTS_BASE,
   GALLERY_COVER_TILES,
   GALLERY_ENEMY_UNITS,
   GALLERY_EXIT_TILES,
@@ -10,6 +12,8 @@ import {
   GRID_MOVE_RANGE,
   GRID_SIZE,
   MILO_CARDS,
+  SABLE_CARDS,
+  SABLE_SCENERY_TRICK,
 } from '../data/encountersData';
 import { RESCUE_SCENES, type CompanionId } from '../data/companions';
 import { OUTCOME_COPY } from '../data/encounters';
@@ -79,13 +83,29 @@ export function getReachableTiles(grid: GridCombatState, unitId: string): Array<
   return result;
 }
 
-export function startGridGalleryEncounter(input: GameState): GameState {
+export function startGridGalleryEncounter(
+  input: GameState,
+  variant: 'gallery' | 'drain_chase' | 'brant_gallery' = 'gallery'
+): GameState {
   let state = input;
   const repMod = getReputationMod(state);
   const moodD = roll2d6(state.rng);
   state = { ...state, rng: moodD.rng };
   const moodTotal = moodD.total + repMod;
   const moodInfo = moodFromTotal(moodTotal);
+
+  const evidenceCount =
+    (state.flags.room_mud_seen ? 1 : 0) +
+    (state.flags.room_stamp_seen ? 1 : 0) +
+    (state.flags.ledger_page ? 1 : 0) +
+    (state.trust.biscuit >= 6 ? 1 : 0);
+
+  const enemyDefs =
+    variant === 'brant_gallery'
+      ? [...GALLERY_ENEMY_UNITS, ...BRANT_EXTRA_GUARDS]
+      : GALLERY_ENEMY_UNITS;
+
+  const nervePenalty = variant === 'brant_gallery' ? Math.min(2, Math.floor(evidenceCount / 2)) : 0;
 
   const units: GridUnitState[] = [
     {
@@ -129,8 +149,9 @@ export function startGridGalleryEncounter(input: GameState): GameState {
       halfStrengthChecked: false,
       inCover: isAdjacentToCover(2, 6),
     },
-    ...GALLERY_ENEMY_UNITS.map((u) => ({
+    ...enemyDefs.map((u) => ({
       ...u,
+      nerve: Math.max(1, u.nerve - nervePenalty),
       status: 'active' as const,
       offBalance: false,
       firstFallChecked: false,
@@ -139,8 +160,25 @@ export function startGridGalleryEncounter(input: GameState): GameState {
     })),
   ];
 
+  const residents =
+    variant === 'drain_chase'
+      ? DRAIN_RESIDENTS_BASE.map((r) => ({ ...r, rescued: false, lost: false }))
+      : undefined;
+
+  const introText =
+    variant === 'drain_chase'
+      ? 'Ch. 2 Storm Drain Chase (8×8): The tide rises 1 row every 2 turns. Step near residents to escort them north to the stairs — each lost resident costs Witnesses −2.'
+      : variant === 'brant_gallery'
+        ? `Ch. 4 Brant Gallery (8×8): Brant holds the hall with 4 guards. Evidence leverage: ${evidenceCount}/4${nervePenalty > 0 ? ` (−${nervePenalty} starting enemy nerve)` : ''}${evidenceCount >= 2 ? ' · Kale can arrest Brant cleanly!' : ''}.`
+        : '8×8 Bellhouse Gallery set piece. Display cases grant +3 defence cover. Reach an exit at top or break Brant’s line.';
+
   const grid: GridCombatState = {
     encounterId: 'test_grid_gallery',
+    variant,
+    waterRow: variant === 'drain_chase' ? 7 : undefined,
+    residents,
+    evidenceCount: variant === 'brant_gallery' ? evidenceCount : undefined,
+    brantArrested: false,
     round: 1,
     turn: 'player',
     units,
@@ -166,7 +204,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
       {
         id: 2,
         actor: 'scene',
-        text: '8×8 Bellhouse Gallery set piece. Display cases grant +3 defence cover. Reach an exit at top or break Brant’s line.',
+        text: introText,
       },
       {
         id: 1,
@@ -180,15 +218,20 @@ export function startGridGalleryEncounter(input: GameState): GameState {
   state = {
     ...state,
     screen: 'GRID_COMBAT',
-    location: 'Bellhouse Gallery (8×8)',
-    clockLabel: '11:20 PM',
+    location:
+      variant === 'drain_chase'
+        ? 'Salt Chawl Storm Drains (8×8)'
+        : variant === 'brant_gallery'
+          ? 'Brant Display Gallery (8×8)'
+          : 'Bellhouse Gallery (8×8)',
+    clockLabel: variant === 'drain_chase' ? '11:40 PM' : variant === 'brant_gallery' ? '12:55 AM' : '11:20 PM',
     gridCombat: grid,
     combat: null,
     cardDuel: null,
   };
 
   return logRoll(state, {
-    label: 'Gallery mood check',
+    label: variant === 'drain_chase' ? 'Drain chase mood' : 'Gallery mood check',
     die: '2d6',
     rolls: [...moodD.rolls],
     modifier: repMod,
@@ -196,6 +239,37 @@ export function startGridGalleryEncounter(input: GameState): GameState {
     total: moodTotal,
     outcome: moodInfo.mood,
   });
+}
+
+export function gridArrestBrant(input: GameState): GameState {
+  if (!input.gridCombat || input.gridCombat.variant !== 'brant_gallery') return input;
+  const ev = input.gridCombat.evidenceCount ?? 0;
+  if (ev < 2) {
+    return {
+      ...input,
+      gridCombat: pushGridLog(
+        input.gridCombat,
+        'system',
+        `Kale needs at least 2 proofs (currently ${ev}/4) to cuff Brant cleanly.`
+      ),
+    };
+  }
+  const state = applyEffects(input, {
+    traits: { law: 2 },
+    trust: { kale: 1 },
+    flags: { brant_arrested: true },
+  });
+  return finishGrid(
+    {
+      ...state,
+      gridCombat: pushGridLog(
+        { ...state.gridCombat!, brantArrested: true },
+        'companion',
+        'Kale slams the cuffs over Brant’s wrist using the foundry mud, stamp, and ledger proof. The four guards step aside.'
+      ),
+    },
+    'talked_down'
+  );
 }
 
 function pushGridLog(grid: GridCombatState, actor: GridCombatState['log'][number]['actor'], text: string): GridCombatState {
@@ -315,10 +389,26 @@ export function gridMoveMilo(input: GameState, x: number, y: number): GameState 
   const units = grid.units.map((u) =>
     u.id === 'milo' ? { ...u, x, y, inCover } : u
   );
+  let residents = grid.residents ? grid.residents.map((r) => ({ ...r })) : undefined;
+  let rescueNotes: string[] = [];
+  if (residents) {
+    for (const r of residents) {
+      if (r.rescued || r.lost) continue;
+      if (manhattan(x, y, r.x, r.y) <= 2) {
+        r.y = Math.max(0, r.y - 2);
+        if (r.y === 0) {
+          r.rescued = true;
+          rescueNotes.push(`${r.name} reaches the stairs safely!`);
+        } else {
+          rescueNotes.push(`${r.name} climbs toward row ${r.y + 1}.`);
+        }
+      }
+    }
+  }
   let nextGrid = pushGridLog(
-    { ...grid, units, hasMoved: true },
+    { ...grid, units, residents, hasMoved: true },
     'milo',
-    `Milo moves to (${x + 1},${y + 1})${inCover ? ' beside cover (+3 defence)' : ''}.`
+    `Milo moves to (${x + 1},${y + 1})${inCover ? ' beside cover (+3 defence)' : ''}.${rescueNotes.length > 0 ? ` ${rescueNotes.join(' ')}` : ''}`
   );
 
   if (isExitTile(x, y)) {
@@ -644,17 +734,37 @@ export function gridEndTurn(input: GameState): GameState {
     }
   }
 
+  // Ch. 2 rising tide advances 1 row every 2 turns
+  let nextWaterRow = grid.waterRow;
+  let nextResidents = grid.residents ? grid.residents.map((r) => ({ ...r })) : undefined;
+  if (grid.variant === 'drain_chase' && typeof grid.waterRow === 'number' && grid.round % 2 === 0) {
+    nextWaterRow = Math.max(1, grid.waterRow - 1);
+    grid = pushGridLog(grid, 'scene', `The monsoon tide surges up to row ${nextWaterRow + 1}!`);
+    if (nextResidents) {
+      for (const r of nextResidents) {
+        if (r.rescued || r.lost) continue;
+        if (r.y >= nextWaterRow) {
+          r.lost = true;
+          state = applyEffects(state, { witnesses: -2 });
+          grid = pushGridLog(grid, 'scene', `${r.name} is swept back by the culvert surge (Witnesses −2).`);
+        }
+      }
+    }
+  }
+
   return {
     ...state,
     gridCombat: {
       ...grid,
       units,
+      waterRow: nextWaterRow,
+      residents: nextResidents,
       shieldActive: false,
       round: grid.round + 1,
       hasMoved: false,
       hasActed: false,
-      ...({ actionsLeft: state.partyMode === 'three' ? 2 : 1 } as Partial<GridCombatState>),
-    } as GridCombatState,
+      actionsLeft: state.partyMode === 'three' ? 2 : 1,
+    },
   };
 }
 
@@ -668,8 +778,12 @@ export function startCardDuelEncounter(
 ): GameState {
   const isSable = opponent === 'sable';
   const sableStartResolve = isSable && input.flags.sable_secret_known ? 7 : 10;
+  const proofBonusReady = isSable && (Boolean(input.flags.proof_order) || input.flags.register === 'whole');
   const duel: CardDuelState = {
     encounterId: 'test_card_better_milo',
+    opponentId: opponent,
+    sableHolds: 0,
+    proofBonusReady,
     round: 1,
     turn: 'player',
     playerResolve: 10,
@@ -694,8 +808,8 @@ export function startCardDuelEncounter(
         actor: 'enemy',
         text: isSable
           ? sableStartResolve === 7
-            ? '“You spoke with Mr. Pillai,” Sable murmurs, pouring tea. “Then you already know belief runs both ways.” (Starts at 7 Resolve.)'
-            : '“Tell them,” Sable says calmly, “and nobody trusts a deed, a court or a birth certificate again.”'
+            ? `“You spoke with Mr. Pillai,” Sable murmurs, pouring tea. “Then you already know belief runs both ways.” (Starts at 7 Resolve${proofBonusReady ? ' · Proof-backed Truth deals 6 dmg' : ''}.)`
+            : `“Tell them,” Sable says calmly, “and nobody trusts a deed, a court or a birth certificate again.”${proofBonusReady ? ' (Proof-backed Truth deals 6 dmg.)' : ''}`
           : '“I’m not your enemy,” the Better Milo says, holding flowers. “I’m what you told her.”',
       },
     ],
@@ -783,11 +897,13 @@ function runBetterMiloReply(input: GameState, lieHealBonus: boolean): GameState 
     }
   }
 
-  const cardPick = pickOne(state.rng, BETTER_MILO_CARDS);
+  const isSable = duel.opponentId === 'sable';
+  const deck = isSable ? SABLE_CARDS : BETTER_MILO_CARDS;
+  const cardPick = pickOne(state.rng, deck);
   state = { ...state, rng: cardPick.rng };
   const card = cardPick.value;
 
-  const healed = lieHealBonus || card.special === 'heal_self';
+  const healed = (!isSable && lieHealBonus) || card.special === 'heal_self';
   if (healed) {
     duel = {
       ...duel,
@@ -811,12 +927,23 @@ function runBetterMiloReply(input: GameState, lieHealBonus: boolean): GameState 
     duel = pushCardLog(
       duel,
       'enemy',
-      `Better Milo plays “${card.label}” — ${card.text} (−${dmgTaken} Resolve${healed ? ', +1 Resolve to him' : ''}).`
+      `${duel.enemyName} plays “${card.label}” — ${card.text} (−${dmgTaken} Resolve${healed ? ', +1 Resolve' : ''}).`
     );
+  }
+
+  // Every 3rd turn Sable holds without breaking costs Witnesses −1
+  let nextSableHolds = duel.sableHolds ?? 0;
+  if (isSable) {
+    nextSableHolds += 1;
+    if (nextSableHolds % 3 === 0) {
+      state = applyEffects(state, { witnesses: -1 });
+      duel = pushCardLog(duel, 'scene', 'Sable stalls the crowd another minute. One witness turns back down the stairs (Witnesses −1).');
+    }
   }
 
   duel = {
     ...duel,
+    sableHolds: nextSableHolds,
     round: duel.round + 1,
     lastEnemyCard: {
       label: card.label,
@@ -853,13 +980,18 @@ export function playCardDuelCard(
   if (cardId === 'truth') {
     const isAshamed =
       typeof ashamedIndex === 'number' && !duel.ashamedUsedIndices.includes(ashamedIndex);
-    const dmg = isAshamed ? 6 : 3;
-    const text = isAshamed ? ASHAMED_TRUTHS[ashamedIndex!] : 'You state a plain unflattering fact without polishing it.';
+    const proofDouble = duel.opponentId === 'sable' && Boolean(duel.proofBonusReady);
+    const dmg = isAshamed || proofDouble ? 6 : 3;
+    const text = isAshamed
+      ? ASHAMED_TRUTHS[ashamedIndex!]
+      : proofDouble
+        ? 'You lay the signed floodgate order / Register straight across the table.'
+        : 'You state a plain unflattering fact without polishing it.';
     duel = {
       ...duel,
       enemyResolve: Math.max(0, duel.enemyResolve - dmg),
       ashamedUsedIndices: isAshamed ? [...duel.ashamedUsedIndices, ashamedIndex!] : duel.ashamedUsedIndices,
-      lastPlayerCard: isAshamed ? 'Ashamed Truth' : 'Truth',
+      lastPlayerCard: isAshamed ? 'Ashamed Truth' : proofDouble ? 'Proof Truth' : 'Truth',
     };
     if (state.composure > 0) {
       const nextComp = Math.max(0, state.composure - 1);
@@ -931,6 +1063,7 @@ export function playCardDuelCard(
 export function cardUseScenery(input: GameState): GameState {
   if (!input.cardDuel || input.cardDuel.sceneryUsed) return input;
   let duel = input.cardDuel;
+  const trick = duel.opponentId === 'sable' ? SABLE_SCENERY_TRICK : CARD_SCENERY_TRICK;
   duel = pushCardLog(
     {
       ...duel,
@@ -938,7 +1071,7 @@ export function cardUseScenery(input: GameState): GameState {
       enemyResolve: Math.max(0, duel.enemyResolve - 2),
     },
     'scene',
-    `No roll: ${CARD_SCENERY_TRICK.label}. ${CARD_SCENERY_TRICK.effectText}`
+    `No roll: ${trick.label}. ${trick.effectText}`
   );
   if (duel.enemyResolve <= 0) return finishCardDuel({ ...input, cardDuel: duel }, 'talked_down');
   return { ...input, cardDuel: duel };
