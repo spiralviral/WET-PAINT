@@ -7,7 +7,7 @@ export function getThirtiethCluesFound(state: GameState): Record<ThirtiethClueId
     state.thirtiethClues?.school_photo ||
       state.flags.drain_route_mapped ||
       (state.cityMovesLog ?? []).some(
-        (m) => m.title.includes('Salt Chawl') || m.title.includes('Records Hall')
+        (m) => m.title.includes('Saltline Terraces') || m.title.includes('Records Hall')
       )
   );
   const autoFlood = Boolean(
@@ -19,7 +19,7 @@ export function getThirtiethCluesFound(state: GameState): Record<ThirtiethClueId
     state.thirtiethClues?.childhood_name ||
       state.flags.philo_tab_truth ||
       state.currentNodeId === 'ch1_philos_bar' ||
-      (state.cityMovesLog ?? []).some((m) => m.title.includes('Philo'))
+      (state.cityMovesLog ?? []).some((m) => m.title.includes('Mina'))
   );
   return {
     school_photo: autoSchool,
@@ -76,8 +76,8 @@ export function restoreThirtiethName(input: GameState): GameState {
     ...state,
     flags: { ...state.flags, thirtieth_name_restored: true },
     lastReaction: {
-      title: 'Line 30 restored: Milo D’Souza',
-      text: 'He grew up in the Salt Chawls and lied about it for so long that it stopped being true. Writing it back opens the final scene in every ending except The Better Man.',
+      title: 'Line 30 restored: Milo Okafor',
+      text: 'He grew up in the Saltline Terraces and lied about it for so long that it stopped being true. Writing it back opens the final scene in every ending except The Better Man.',
       effectLine: 'Witnesses +1 · Honesty +1 · Last scene unlocked.',
     },
   };

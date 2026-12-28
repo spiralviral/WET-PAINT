@@ -1,5 +1,61 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "spiralviral/WET-PAINT",
-  "assets": []
+  "assets": [],
+  "sceneTargets": [
+    {
+      "id": "saltline-underdrains",
+      "title": "Saltline Underdrains",
+      "storyArtId": "saltline_underdrains",
+      "chapter": 2,
+      "status": "unproduced",
+      "aspectRatio": "16:9",
+      "description": "Flooded underdrain network and inhabited refuge beneath the Saltline Terraces."
+    },
+    {
+      "id": "nacre-sluice-archive",
+      "title": "Nacre Sluice Archive",
+      "storyArtId": "nacre_sluice_archive",
+      "chapter": 4,
+      "status": "unproduced",
+      "aspectRatio": "16:9",
+      "description": "Municipal record vault threaded through an old sluice and flood-control architecture."
+    },
+    {
+      "id": "koru-bell-tower",
+      "title": "Koru Bell Tower",
+      "storyArtId": "koru_bell_tower",
+      "chapter": 5,
+      "status": "unproduced",
+      "aspectRatio": "16:9",
+      "description": "Weathered bellhouse above the harbour, visible over Veyra Quay."
+    },
+    {
+      "id": "mistral-orchard",
+      "title": "Mistral Orchard",
+      "storyArtId": "mistral_orchard",
+      "chapter": 2,
+      "status": "unproduced",
+      "aspectRatio": "16:9",
+      "description": "Rain-dark orchard and derelict growing sheds at the edge of the city."
+    },
+    {
+      "id": "nacre-clinic",
+      "title": "Nacre Clinic",
+      "storyArtId": "nacre_clinic",
+      "chapter": 3,
+      "status": "unproduced",
+      "aspectRatio": "16:9",
+      "description": "Small coastal clinic with a fluorescent interior and wet street frontage."
+    },
+    {
+      "id": "serein-cinema",
+      "title": "Serein Cinema",
+      "storyArtId": "serein_cinema",
+      "chapter": 3,
+      "status": "unproduced",
+      "aspectRatio": "16:9",
+      "description": "Old neighbourhood cinema and roofline in the port district."
+    }
+  ]
 }

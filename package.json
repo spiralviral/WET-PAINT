@@ -11,7 +11,8 @@
     "lint": "tsc --noEmit",
     "art:vectorize": "node tools/art-pipeline/vectorize.mjs",
     "art:promote": "node tools/art-pipeline/promote.mjs",
-    "art:validate": "node tools/art-pipeline/validate.mjs"
+    "art:validate": "node tools/art-pipeline/validate.mjs",
+    "test": "tsx --test src/game/*.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

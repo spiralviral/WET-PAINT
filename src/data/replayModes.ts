@@ -106,7 +106,7 @@ export const SECOND_DRAFT_LIE_COPY: Record<LastRunMeta['lieId'], { title: string
     effect: 'Debt +1 · Witnesses +1 · Door 19 starts painted solid in your name.',
   },
   brother: {
-    title: 'Your brother really left Kajal Bunder',
+    title: 'Your brother really left Veyra Quay',
     effect: 'Debt +1 · Self −1 · His dry shoes still sit by the landing.',
   },
   sober: {
@@ -119,6 +119,6 @@ export const SECOND_DRAFT_LIE_COPY: Record<LastRunMeta['lieId'], { title: string
   },
   disappear: {
     title: 'You really are not the kind who disappears',
-    effect: 'Nira +1 · Debt +1 · The Lodgers remember your promise word for word.',
+    effect: 'Aoife +1 · Debt +1 · The Lodgers remember your promise word for word.',
   },
 };

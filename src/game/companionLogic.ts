@@ -60,7 +60,7 @@ export function evaluateCompanionOrder(
         sharedMove: false,
         reason:
           status === 'betrayed'
-            ? `${profile.name} broke ties and went to Sable. Win them back with a costly truth in the Journal.`
+            ? `${profile.name} broke ties and went to Okoye. Win them back with a costly truth in the Journal.`
             : `${profile.name} walked out earlier. Win them back with a costly truth in the Journal.`,
         trustAtTime: trust,
       },
@@ -232,12 +232,12 @@ export function evaluateCompanionOrder(
     shieldGranted = true;
     composureGain = 1;
     nerveDrop = 1;
-    reason = 'Kale sets a clean line and takes the brunt of the push.';
+    reason = 'Diallo sets a clean line and takes the brunt of the push.';
   } else if (companionId === 'philo') {
     composureGain = 2;
     nerveDrop = 1;
     resolveDrop = 1;
-    reason = 'Philo lowers her voice until the whole room calms down.';
+    reason = 'Mina lowers her voice until the whole room calms down.';
   } else if (companionId === 'latch') {
     nerveDrop = 2;
     resolveDrop = 1;
@@ -246,7 +246,7 @@ export function evaluateCompanionOrder(
     enemyDamage = 2;
     shieldGranted = true;
     resolveDrop = 2;
-    reason = 'Asha steps forward heavy and flat-footed.';
+    reason = 'Yuki steps forward heavy and flat-footed.';
   } else if (companionId === 'biscuit') {
     nerveDrop = 2;
     resolveDrop = 2;
@@ -254,7 +254,7 @@ export function evaluateCompanionOrder(
   } else if (companionId === 'nira') {
     nerveDrop = 2;
     resolveDrop = 2;
-    reason = 'Nira reads the exact line from the stamped file aloud.';
+    reason = 'Aoife reads the exact line from the stamped file aloud.';
   }
 
   if (composureGain > 0) {
