@@ -89,19 +89,19 @@ async function screenshot(page, name) {
 async function finishPoliceEncounter(page) {
   await page.getByRole('heading', { name: 'The police arrive' }).waitFor({ state: 'visible' });
   await screenshot(page, 'phase7-campaign-ch1-police');
-  await page.getByRole('button', { name: /4\\. Scene \\/ Item/ }).click();
+  await page.getByRole('button', { name: /Scene.*Item/ }).click();
   await page.getByRole('button', { name: /Bang the pipe and shout for the floor/ }).click();
 
   for (let attempt = 0; attempt < 6; attempt += 1) {
     const combatHeading = page.getByRole('heading', { name: 'The police arrive' });
     if (await combatHeading.count() === 0) break;
-    const refuseBargain = page.getByRole('button', { name: /2\\. Refuse/ });
+    const refuseBargain = page.getByRole('button', { name: /2. Refuse/ });
     if (await refuseBargain.count()) {
       await refuseBargain.click();
       await delay(180);
       continue;
     }
-    const lookMenu = page.getByRole('button', { name: /3\\. Look/ });
+    const lookMenu = page.getByRole('button', { name: /3. Look/ });
     await lookMenu.waitFor({ state: 'visible', timeout: 15_000 });
     await lookMenu.click();
     const studyLead = page.getByRole('button', { name: /Study Civic Warden Rafael Zhang/ });
@@ -114,7 +114,7 @@ async function finishPoliceEncounter(page) {
 
     const stillInCombat = page.getByRole('heading', { name: 'The police arrive' });
     if (await stillInCombat.count() === 0) break;
-    const talkMenu = page.getByRole('button', { name: /2\\. Talk/ });
+    const talkMenu = page.getByRole('button', { name: /2. Talk/ });
     await talkMenu.waitFor({ state: 'visible', timeout: 15_000 });
     await talkMenu.click();
     await page.getByRole('button', { name: /Point out Ndlovu.s early Civic Police stamp/ })
@@ -211,9 +211,9 @@ async function resolveBetrayalScenes(page) {
 
 async function finishOkoyeDuel(page) {
   await page.getByRole('heading', { name: /Card Duel — Marek Okoye/ }).waitFor({ state: 'visible', timeout: 15_000 });
-  await page.getByText(/7\\/7|7\\/10/).first().waitFor({ state: 'visible', timeout: 15_000 });
+  await page.getByText(/7.7|7.10/).first().waitFor({ state: 'visible', timeout: 15_000 });
   await screenshot(page, 'phase7-campaign-ch5-okoye-duel');
-  await page.getByRole('button', { name: /Scenery \\(no roll\\): Point to the names waiting beneath the bell/ })
+  await page.getByRole('button', { name: /Scenery.*Point to the names waiting beneath the bell/ })
     .click();
   await page.getByRole('button', { name: /^Truth/ }).click();
   await page.getByRole('heading', { name: /Card Duel — Marek Okoye/ })
@@ -226,13 +226,13 @@ async function runCampaign(page) {
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'New Game', exact: true }).click();
   await page.getByRole('heading', { name: 'New Game' }).waitFor({ state: 'visible' });
-  await page.getByRole('button', { name: /Two companions \\(Trio\\)/ }).click();
+  await page.getByRole('button', { name: /Two companions.*Trio/ }).click();
   await page.locator('#seed-input').fill(SEED);
   await page.getByRole('button', { name: 'Begin Chapter 1' }).click();
   await assertChapter(page, 1, 'Room 19');
   await screenshot(page, 'phase7-campaign-ch1-opening');
 
-  await chooseStory(page, 'anu_call', /Call Dr\\. Noor Oliveira back and say what happened/);
+  await chooseStory(page, 'anu_call', /Call Dr. Noor Oliveira back and say what happened/);
   await chooseStory(page, 'clue_stamp', /Check the Civic Police file tucked by the wall/);
   await chooseStory(page, 'act_photo', /Photograph everything first/);
   await finishPoliceEncounter(page);
@@ -259,7 +259,7 @@ async function runCampaign(page) {
   await screenshot(page, 'phase7-campaign-ch3-opening');
 
   await chooseStory(page, 'ch3_ask_remembers', /Ask plainly what he remembers before last Friday/);
-  await chooseStory(page, 'ch3_clinic_honest', /Tell Dr\\. Noor Oliveira everything/);
+  await chooseStory(page, 'ch3_clinic_honest', /Tell Dr. Noor Oliveira everything/);
   await chooseStory(page, 'ch3_decline_mdma', /Decline and stand by the speakers sober/);
   await chooseStory(page, 'ch3_nira_stop', /Stop right there and fetch her a glass of water/);
   await chooseStory(page, 'ch3_double_retract', /Leave him alive so he retracts Okoye.s statement in writing/);
