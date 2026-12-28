@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { GameState, GridUnitState } from '../types/game';
-import { getGalleryGuardIntent, getGalleryGuardTarget, shouldGalleryGuardAct, buildGalleryEnemyIntents } from './galleryTactics';
+import { getGalleryGuardIntent, getGalleryGuardTarget, shouldGalleryGuardAct, buildGalleryEnemyIntents, intentStillTargetsMilo } from './galleryTactics';
 
 function unit(id: string, team: GridUnitState['team'], x: number, y: number, role?: GridUnitState['role']): GridUnitState {
   return { id, name: id, team, x, y, role, hp: 5, maxHp: 5, nerve: 4, maxNerve: 4, move: 4, range: 2, damageMin: 1, damageMax: 2, status: 'active', offBalance: false, firstFallChecked: false, halfStrengthChecked: false, inCover: false };
@@ -71,4 +71,17 @@ test('persisted intents distinguish interception, exit blocking and ordinary adv
   assert.equal(intents.find((intent) => intent.unitId === 'guard_c')?.action, 'intercept');
   assert.equal(intents.find((intent) => intent.unitId === 'guard_d')?.action, 'block_exit');
   assert.equal(intents.find((intent) => intent.unitId === 'guard_a')?.action, 'advance');
+});
+
+test('telegraphed attacks only connect if Milo remains on the announced tile', () => {
+  const intent = {
+    unitId: 'brant',
+    targetId: 'milo',
+    targetX: 3,
+    targetY: 7,
+    action: 'attack' as const,
+    description: 'Ndlovu attacks Milo at (4, 8).',
+  };
+  assert.equal(intentStillTargetsMilo(intent, { x: 3, y: 7 }), true);
+  assert.equal(intentStillTargetsMilo(intent, { x: 4, y: 7 }), false);
 });
