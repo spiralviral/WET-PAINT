@@ -98,3 +98,13 @@ export function intentStillTargetsMilo(
 ): boolean {
   return intent.targetId !== 'milo' || (intent.targetX === milo.x && intent.targetY === milo.y);
 }
+
+export function shouldGalleryGuardAdvance(
+  guard: Pick<GridUnitState, 'role'>,
+  distanceToTarget: number,
+  attackRange: number
+): boolean {
+  return guard.role === 'protector' || guard.role === 'breaker'
+    ? distanceToTarget > 0
+    : distanceToTarget > attackRange;
+}
