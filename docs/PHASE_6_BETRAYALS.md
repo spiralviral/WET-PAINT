@@ -1,6 +1,6 @@
 # WET-PAINT — Phase 6: Chapter 5 Companion Betrayals
 
-**Status:** Implementation submitted; verification pending.
+**Status:** **Complete and validated** on December 28, 2026. GitHub Actions run #111 (`52322363432`) passed all required checks.
 **Branch:** `work/ch2-5-completion`
 
 ## Canonical event order
@@ -31,8 +31,16 @@ Only companions at Trust 2 or lower and not already departed/betrayed enter the 
 - Saving after any warning or event retains the active warning, remaining warning queue, current betrayal, completed events and response choices.
 - Duplicate/out-of-order event resolution is ignored; an event cannot depart a companion twice.
 
-## Verification targets
+## Verification results
 
-- Unit tests: Trust 2/1/0, Aoife exclusion, existing warning preservation, multiple warnings, both warning responses, all five event order, save/reload, duplicate protection, prior departures, and win-back success/failure.
-- Browser smoke: warning-first sequence followed by Diallo and Mina vignettes, desktop/mobile, no console errors or horizontal overflow.
-- CI results and screenshot artifact will be recorded after validation.
+- TypeScript check: passed.
+- Automated game rules: **66 passed, 0 failed**.
+- Production build: passed.
+- Chapter 2 drain desktop/mobile smoke: passed.
+- Chapter 4 gallery desktop/mobile smoke: passed.
+- Chapter 5 Okoye desktop/mobile smoke: passed.
+- Phase 6 betrayal desktop/mobile smoke: passed. It verified that the mandatory Trust 1 warning is first, a warning choice does not cancel the Chapter 5 confrontation, Diallo’s distinct vignette appears next, the next event is Mina, and there are no browser errors or horizontal mobile overflow.
+- Workflow: [GitHub Actions run #111](https://github.com/spiralviral/WET-PAINT/actions/runs/52322363432).
+- Screenshot artifact: `wet-paint-browser-review` (ID `18060958099`).
+
+The artwork-only Phase 2 visual review was skipped as expected because Phase 6 did not change artwork.
