@@ -29,7 +29,7 @@ import { buildGalleryEnemyIntents, getGalleryGuardTarget, intentStillTargetsMilo
 import { applyEffects, getEffectiveSkill, getReputationMod, triggerScarRoll } from './engine';
 import { pickOne, roll2d6, rollDie } from './rng';
 
-import { checkGridNerve, finishGrid, getReachableTiles, isAdjacentToCover, isExitTile, logRoll, manhattan, pushGridLog, wakeGalleryGuards } from './galleryGridSupport';
+import { checkGridNerve, finishGrid, getReachableTiles, isAdjacentToCover, isExitTile, logRoll, manhattan, pushGridLog, refreshGalleryEnemyIntents, wakeGalleryGuards } from './galleryGridSupport';
 export function startGridGalleryEncounter(input: GameState): GameState {
   let state = input;
   const repMod = getReputationMod(state);
@@ -53,7 +53,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
       range: 2,
       damageMin: 2,
       damageMax: 4,
-      status: 'active',
+      status: 'active' as const,
       offBalance: false,
       firstFallChecked: false,
       halfStrengthChecked: false,
@@ -62,8 +62,8 @@ export function startGridGalleryEncounter(input: GameState): GameState {
     ...(state.party.includes('kale') && state.companionStatus.kale === 'active' ? [{
       id: 'kale',
       name: 'Inspector Diallo',
-      team: 'companion',
-      companionId: 'kale',
+      team: 'companion' as const,
+      companionId: 'kale' as const,
       x: 2,
       y: 6,
       hp: 8,
