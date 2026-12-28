@@ -55,13 +55,13 @@ All new and extracted modules are below 500 lines. No dependencies or lockfiles 
 
 ## Verification
 
-GitHub Actions run #76 (52307680770):
+GitHub Actions run #102 (52308993655):
 
 - TypeScript check passed.
-- 40 automated tests passed.
+- 41 automated tests passed.
 - Production build passed.
 - Existing Chapter 2 drain desktop/mobile browser smoke passed.
 - Chapter 4 gallery desktop/mobile browser smoke passed: 64 board tiles, Ndlovu plus four guards, five saved tactical intentions, no browser errors, no horizontal overflow.
-- Browser screenshots uploaded as workflow artifact wet-paint-browser-review (artifact ID 18055287633).
+- Browser screenshots uploaded as workflow artifact wet-paint-browser-review (artifact ID 18056071845).
 
 The gallery browser review is also available through scripts/phase4-gallery-browser.mjs and gallery-review.html.
