@@ -283,9 +283,44 @@ export const BETTER_MILO_CARDS: EnemyCardDef[] = [
   },
 ];
 
+export const OKOYE_CARDS: EnemyCardDef[] = [
+  {
+    id: 'order',
+    label: 'Order',
+    text: '“A deed is how a stranger proves a room is theirs. Without a record, who is allowed to belong?”',
+    damage: 2,
+  },
+  {
+    id: 'peace',
+    label: 'Peace',
+    text: '“The city will ask which records can be trusted. Fear will not wait for the answer.”',
+    damage: 1,
+  },
+  {
+    id: 'necessity',
+    label: 'Necessity',
+    text: '“You have proved what I signed. You have not made its correction painless.”',
+    damage: 3,
+  },
+  {
+    id: 'grief',
+    label: 'Grief',
+    text: '“I knew their names. I said them every night for a year. Then one night I missed one, and slept.”',
+    damage: 2,
+    special: 'heal_self',
+  },
+];
+
 export const CARD_SCENERY_TRICK = {
   id: 'never_sweats',
   label: 'Point at his dry collar — he never sweats',
   detail: 'The room is ninety percent humidity. Real men shine like damp plaster.',
   effectText: 'No roll · −2 Resolve to the Better Milo.',
+};
+
+export const OKOYE_SCENERY_TRICK = {
+  id: 'bell_roll_call',
+  label: 'Point to the names waiting beneath the bell',
+  detail: 'The roll continues below. The names are not an abstraction while people wait to hear them.',
+  effectText: 'No roll · −2 Resolve to Okoye.',
 };

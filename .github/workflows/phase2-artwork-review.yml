@@ -51,6 +51,9 @@ jobs:
       - name: Run Chapter 4 gallery browser smoke
         run: node scripts/phase4-gallery-browser.mjs
 
+      - name: Run Chapter 5 Okoye duel browser smoke
+        run: node scripts/phase5-duel-browser.mjs
+
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -60,5 +63,6 @@ jobs:
             artifacts/phase2-artwork-*.png
             artifacts/phase3-drain-*.png
             artifacts/phase4-gallery-*.png
+            artifacts/phase5-okoye-*.png
           if-no-files-found: warn
           retention-days: 14

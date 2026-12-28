@@ -2,6 +2,8 @@ import {
   YUKIMED_TRUTHS,
   BETTER_MILO_CARDS,
   CARD_SCENERY_TRICK,
+  OKOYE_CARDS,
+  OKOYE_SCENERY_TRICK,
   COVER_DEFENSE_BONUS,
   GALLERY_COVER_TILES,
   GALLERY_ENEMY_UNITS,
@@ -28,6 +30,7 @@ import { prepareGalleryGuardSetup } from './galleryGuardSetup';
 import { buildGalleryEnemyIntents, getGalleryGuardTarget, intentStillTargetsMilo, shouldGalleryGuardAct } from './galleryTactics';
 import { applyEffects, getEffectiveSkill, getReputationMod, triggerScarRoll } from './engine';
 import { pickOne, roll2d6, rollDie } from './rng';
+import { getCompletedEnemyTurns, hasOkoyeTruthProof, isOkoyeDuel } from './cardDuelRules';
 
 function logRoll(state: GameState, entry: Omit<RollLogEntry, 'id' | 'atScene'>): GameState {
   const full: RollLogEntry = {
@@ -55,6 +58,8 @@ export function startCardDuelEncounter(
   const sableStartResolve = isOkoye && input.flags.sable_secret_known ? 7 : 10;
   const duel: CardDuelState = {
     encounterId: 'test_card_better_milo',
+    opponent: isOkoye ? 'okoye' : 'better_milo',
+    completedEnemyTurns: 0,
     round: 1,
     turn: 'player',
     playerResolve: 10,
@@ -222,6 +227,97 @@ function runBetterMiloReply(input: GameState, lieHealBonus: boolean): GameState 
   return { ...state, cardDuel: duel };
 }
 
+
+function runOkoyeReply(input: GameState): GameState {
+  let state = input;
+  if (!state.cardDuel || state.screen !== 'CARD_DUEL') return state;
+  let duel = state.cardDuel;
+  if (duel.enemyResolve <= 0) return finishCardDuel(state, 'talked_down');
+
+  // Keep the existing half-Resolve bargain check, but give Okoye his own offer.
+  if (duel.enemyResolve <= 5 && !duel.bargainOffer && duel.round >= 2) {
+    const pick = roll2d6(state.rng);
+    state = { ...state, rng: pick.rng };
+    if (pick.total >= 9) {
+      duel = {
+        ...duel,
+        bargainOffer: {
+          active: true,
+          enemyName: duel.enemyName,
+          prompt: '“Let me put the corrected list before the court quietly. There is no need to make the whole Registry answer for this room.”',
+          costText: 'Ends the duel with a quiet correction offer. Law −1 · Debt +1.',
+        },
+      };
+      duel = pushCardLog(duel, 'enemy', `Okoye tests the room's patience (2d6: ${pick.total}) and offers a quiet correction.`);
+    }
+  }
+
+  const completedBefore = getCompletedEnemyTurns(duel);
+  const card = OKOYE_CARDS[completedBefore % OKOYE_CARDS.length];
+  const healed = card.special === 'heal_self';
+  if (healed) {
+    duel = { ...duel, enemyResolve: Math.min(duel.maxEnemyResolve, duel.enemyResolve + 1) };
+  }
+
+  const wasSilence = duel.silenceActive;
+  const wasShield = duel.shieldActive;
+  const dmgTaken = wasSilence || wasShield ? 0 : card.damage;
+  if (dmgTaken === 0) {
+    duel = pushCardLog(
+      { ...duel, silenceActive: false, shieldActive: false },
+      'milo',
+      `Your ${wasSilence ? 'Silence' : 'companion guard'} blocks “${card.label}” completely.`
+    );
+  } else {
+    duel = {
+      ...duel,
+      playerResolve: Math.max(0, duel.playerResolve - dmgTaken),
+    };
+    duel = pushCardLog(
+      duel,
+      'enemy',
+      `Okoye plays “${card.label}” — ${card.text} (−${dmgTaken} Resolve${healed ? ', +1 Resolve to him' : ''}).`
+    );
+  }
+
+  const completedEnemyTurns = completedBefore + 1;
+  duel = {
+    ...duel,
+    round: duel.round + 1,
+    completedEnemyTurns,
+    lastEnemyCard: {
+      label: card.label,
+      text: card.text,
+      damage: dmgTaken,
+      healed,
+    },
+  };
+
+  // One witness is lost after every third completed reply, even when the reply is blocked.
+  if (completedEnemyTurns % 3 === 0) {
+    const witnessesBefore = state.witnesses;
+    state = { ...state, witnesses: Math.max(0, witnessesBefore - 1) };
+    duel = pushCardLog(
+      duel,
+      'system',
+      witnessesBefore > 0
+        ? `The roll call continues below. One witness is lost (turn ${completedEnemyTurns}); ${state.witnesses} remain.`
+        : 'The third turn passes, but no further witness remains to be lost.'
+    );
+  }
+
+  if (duel.playerResolve <= 0) {
+    duel = pushCardLog(duel, 'system', 'Milo’s Resolve breaks. Aoife or Biscuit steps into the argument.');
+    return { ...state, cardDuel: { ...duel, turn: 'rescue', miloDowned: true } };
+  }
+  return { ...state, cardDuel: duel };
+}
+
+function runCardDuelReply(input: GameState, lieHealBonus: boolean): GameState {
+  if (input.cardDuel && isOkoyeDuel(input.cardDuel)) return runOkoyeReply(input);
+  return runBetterMiloReply(input, lieHealBonus);
+}
+
 export function playCardDuelCard(
   input: GameState,
   cardId: 'truth' | 'lie' | 'bluff' | 'threat' | 'silence',
@@ -234,17 +330,25 @@ export function playCardDuelCard(
   let state = input;
   let duel = state.cardDuel!;
   let lieHeal = false;
+  const isOkoye = isOkoyeDuel(duel);
 
   if (cardId === 'truth') {
     const isYukimed =
-      typeof ashamedIndex === 'number' && !duel.ashamedUsedIndices.includes(ashamedIndex);
-    const dmg = isYukimed ? 6 : 3;
-    const text = isYukimed ? YUKIMED_TRUTHS[ashamedIndex!] : 'You state a plain unflattering fact without polishing it.';
+      !isOkoye && typeof ashamedIndex === 'number' && !duel.ashamedUsedIndices.includes(ashamedIndex);
+    const proofBacked = isOkoye && hasOkoyeTruthProof(state);
+    const dmg = isOkoye ? (proofBacked ? 6 : 3) : isYukimed ? 6 : 3;
+    const text = isYukimed
+      ? YUKIMED_TRUTHS[ashamedIndex!]
+      : isOkoye
+        ? proofBacked
+          ? 'The signed gate order and the whole true register identify this specific false entry.'
+          : 'You state what you know, but the signed order and whole register are not both in hand.'
+        : 'You state a plain unflattering fact without polishing it.';
     duel = {
       ...duel,
       enemyResolve: Math.max(0, duel.enemyResolve - dmg),
       ashamedUsedIndices: isYukimed ? [...duel.ashamedUsedIndices, ashamedIndex!] : duel.ashamedUsedIndices,
-      lastPlayerCard: isYukimed ? 'Yukimed Truth' : 'Truth',
+      lastPlayerCard: isOkoye && proofBacked ? 'Proof-backed Truth' : isYukimed ? 'Yukimed Truth' : 'Truth',
     };
     if (state.composure > 0) {
       const nextComp = Math.max(0, state.composure - 1);
@@ -254,9 +358,9 @@ export function playCardDuelCard(
         duel = state.cardDuel!;
       }
     }
-    duel = pushCardLog(duel, 'milo', `${isYukimed ? 'Yukimed Truth' : 'Truth'}: “${text}” (−${dmg} double Resolve, −1 Composure).`);
+    duel = pushCardLog(duel, 'milo', `${isOkoye && proofBacked ? 'Proof-backed Truth' : isYukimed ? 'Yukimed Truth' : 'Truth'}: “${text}” (−${dmg} Resolve, −1 Composure).`);
   } else if (cardId === 'lie') {
-    lieHeal = true;
+    lieHeal = !isOkoye;
     state = applyEffects(state, { debt: 1 });
     duel = {
       ...duel,
@@ -264,7 +368,13 @@ export function playCardDuelCard(
       lieCountAgainstDouble: duel.lieCountAgainstDouble + 1,
       lastPlayerCard: 'Lie',
     };
-    duel = pushCardLog(duel, 'milo', 'Lie: It bites for 4 Resolve — adds +1 Debt and feeds the double (+1 Resolve on reply).');
+    duel = pushCardLog(
+      duel,
+      'milo',
+      isOkoye
+        ? 'Lie: It bites for 4 Resolve and adds +1 Debt. Okoye does not recover Resolve from it.'
+        : 'Lie: It bites for 4 Resolve — adds +1 Debt and feeds the double (+1 Resolve on reply).'
+    );
   } else if (cardId === 'bluff') {
     const d20 = rollDie(state.rng, 20);
     state = { ...state, rng: d20.rng };
@@ -272,7 +382,7 @@ export function playCardDuelCard(
     const total = d20.value + mouth;
     const success = total >= 12;
     state = logRoll(state, {
-      label: 'Card Bluff vs Better Milo',
+      label: isOkoye ? 'Card Bluff vs Marek Okoye' : 'Card Bluff vs Better Milo',
       die: 'd20',
       rolls: [d20.value],
       modifier: mouth,
@@ -310,12 +420,13 @@ export function playCardDuelCard(
     duel = pushCardLog(duel, 'milo', 'Silence: You shut your mouth and wait. Next incoming card is blocked.');
   }
 
-  return runBetterMiloReply({ ...state, cardDuel: duel }, lieHeal);
+  return runCardDuelReply({ ...state, cardDuel: duel }, lieHeal);
 }
 
 export function cardUseScenery(input: GameState): GameState {
   if (!input.cardDuel || input.cardDuel.sceneryUsed) return input;
   let duel = input.cardDuel;
+  const scenery = isOkoyeDuel(duel) ? OKOYE_SCENERY_TRICK : CARD_SCENERY_TRICK;
   duel = pushCardLog(
     {
       ...duel,
@@ -323,7 +434,7 @@ export function cardUseScenery(input: GameState): GameState {
       enemyResolve: Math.max(0, duel.enemyResolve - 2),
     },
     'scene',
-    `No roll: ${CARD_SCENERY_TRICK.label}. ${CARD_SCENERY_TRICK.effectText}`
+    `No roll: ${scenery.label}. ${scenery.effectText}`
   );
   if (duel.enemyResolve <= 0) return finishCardDuel({ ...input, cardDuel: duel }, 'talked_down');
   return { ...input, cardDuel: duel };
@@ -365,7 +476,11 @@ export function cardBargain(input: GameState, accept: boolean): GameState {
   return {
     ...state,
     cardDuel: {
-      ...pushCardLog(state.cardDuel!, 'milo', 'You refuse the Better Milo’s quiet exit.'),
+      ...pushCardLog(
+        state.cardDuel!,
+        'milo',
+        isOkoyeDuel(state.cardDuel!) ? 'You refuse Okoye’s quiet correction.' : 'You refuse the Better Milo’s quiet exit.'
+      ),
       bargainOffer: null,
     },
   };

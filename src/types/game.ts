@@ -368,6 +368,8 @@ export interface GridCombatState {
 
 export interface CardDuelState {
   encounterId: 'test_card_better_milo';
+  opponent?: 'better_milo' | 'okoye';
+  completedEnemyTurns?: number;
   round: number;
   turn: 'player' | 'enemy' | 'rescue';
   playerResolve: number;
