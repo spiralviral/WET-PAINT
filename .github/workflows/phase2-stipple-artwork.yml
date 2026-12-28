@@ -1,13 +1,6 @@
 name: Phase 2 tiny stipple artwork
 
 on:
-  push:
-    branches:
-      - work/gpt-visual-audio
-    paths:
-      - "artifacts/phase2-gemini-source/**"
-      - "scripts/phase2-stipple-artwork.py"
-      - ".github/workflows/phase2-stipple-artwork.yml"
   workflow_dispatch:
 
 permissions:
