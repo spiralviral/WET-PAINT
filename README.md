@@ -12,6 +12,7 @@ The central lie is local: Regional Registrar **Marek Okoye** falsifies the Saltl
 
 - [World canon](docs/WORLD_CANON.md) — global government, mixed-ancestry population rules, two-part names, fictional geography and visual direction.
 - [Story bible — Version 3.2](public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md) — premise, plot, chapters, mechanics and endings.
+- [Campaign thematic framework](docs/CAMPAIGN_THEMATIC_FRAMEWORK.md) — six-step campaign design constraint, working seed question, stakeholder lenses and opening-hour test; subordinate to the story bible.
 - [Implementation roadmap](docs/REMAINING_WORK_ROADMAP.md) — dependency-ordered delivery phases, one GitHub commit per completed phase, and final sign-off decisions.
 - [Procedural Director design](docs/PROCEDURAL_DIRECTOR.md) — solo-RPG-inspired Oracle, deterministic location details, curated city tables and telegraphed enemy intentions.
 - [2D6 Dungeon design notes](docs/2D6_DESIGN_INSPIRATION.md) — spatial clarity, contextual improvisation, persistent discoveries and curated location procedures.
@@ -20,7 +21,7 @@ The central lie is local: Regional Registrar **Marek Okoye** falsifies the Saltl
 - [Phase 3 drain rescue](docs/PHASE_3_DRAIN_RESCUE.md) — validated rising-tide encounter, individual resident rescue, companion support and test/browser evidence. Phase 1 variation integration is noted as deferred.
 - [Phase 0 name audit](docs/NAME_AUDIT.md) — provisional two-part cast register and source-sweep notes.
 
-Use the world canon for setting terminology and the story bible for plot canon. Internal IDs may retain old tokens for save compatibility; visible names must follow the canon.
+Use the world canon for setting terminology and the story bible for plot canon. The campaign thematic framework guides interpretation and new narrative design; it cannot override either. Internal IDs may retain old tokens for save compatibility; visible names must follow the canon.
 
 ## Run locally
 
