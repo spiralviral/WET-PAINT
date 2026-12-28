@@ -25,8 +25,8 @@ SUPERSAMPLE = 3
 INK = (0, 0, 0)
 PAPER = (255, 255, 255)
 STYLES = {
-    "fine": {"pitch": 1.82, "radius": 0.78, "gamma": 0.78, "seed": 3107},
-    "dense": {"pitch": 1.56, "radius": 0.91, "gamma": 0.86, "seed": 9413},
+    "fine": {"pitch": 2.45, "radius": 0.90, "gamma": 0.88, "seed": 3107},
+    "dense": {"pitch": 2.05, "radius": 0.98, "gamma": 0.92, "seed": 9413},
 }
 
 
@@ -82,7 +82,7 @@ def stipple(image: Image.Image, *, pitch: float, radius: float, gamma: float, se
                 continue
 
             # Slight organic size variance avoids uniform mechanical dots;
-            # all dimensions remain sub-2.2 source pixels before rasterization.
+            # all diameters remain below 2.0 source pixels before rasterization.
             local_radius = radius * rng.uniform(0.88, 1.12)
             cx = x * SUPERSAMPLE
             cy = y * SUPERSAMPLE
@@ -171,7 +171,7 @@ def main() -> None:
     )
     (output / "README.md").write_text(
         "# Phase 2 tiny stipple review\n\n"
-        "Two code-generated micro-stipple densities are provided for each source scene. "
+        "Two code-generated micro-stipple densities are provided for each source scene. Fine uses slightly wider spacing; dense packs more tiny dots into dark passages. "
         "The source images are immutable; output files preserve native 1344x756 dimensions. "
         "Dots are placed on a deterministic, jittered hex-like lattice, with local dot density "
         "controlled by source-image darkness. The outputs use strict black and white only.\n\n"
