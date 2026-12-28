@@ -29,7 +29,7 @@ import { buildGalleryEnemyIntents, getGalleryGuardTarget, intentStillTargetsMilo
 import { applyEffects, getEffectiveSkill, getReputationMod, triggerScarRoll } from './engine';
 import { pickOne, roll2d6, rollDie } from './rng';
 
-function logRoll(state: GameState, entry: Omit<RollLogEntry, 'id' | 'atScene'>): GameState {
+export function logRoll(state: GameState, entry: Omit<RollLogEntry, 'id' | 'atScene'>): GameState {
   const full: RollLogEntry = {
     ...entry,
     id: state.nextRollId,
@@ -81,7 +81,7 @@ export function getReachableTiles(grid: GridCombatState, unitId: string): Array<
   return result;
 }
 
-function pushGridLog(grid: GridCombatState, actor: GridCombatState['log'][number]['actor'], text: string): GridCombatState {
+export function pushGridLog(grid: GridCombatState, actor: GridCombatState['log'][number]['actor'], text: string): GridCombatState {
   return {
     ...grid,
     log: [{ id: grid.nextEntryId, actor, text }, ...grid.log],
@@ -104,7 +104,7 @@ function refreshGalleryEnemyIntents(state: GameState): GameState {
   };
 }
 
-function wakeGalleryGuards(state: GameState): GameState {
+export function wakeGalleryGuards(state: GameState): GameState {
   if (!state.gridCombat) return state;
   if (state.flags.ch4_guard_condition !== 'asleep' || state.flags.ch4_gallery_guards_awake) {
     return refreshGalleryEnemyIntents(state);
@@ -117,7 +117,7 @@ function wakeGalleryGuards(state: GameState): GameState {
   });
 }
 
-function finishGrid(state: GameState, outcome: CombatOutcome): GameState {
+export function finishGrid(state: GameState, outcome: CombatOutcome): GameState {
   const copy = OUTCOME_COPY[outcome];
   const returnId = typeof state.flags.story_return_node === 'string' ? state.flags.story_return_node : null;
   if (!state.flags.is_test_encounter && returnId) {
@@ -152,7 +152,7 @@ function finishGrid(state: GameState, outcome: CombatOutcome): GameState {
   };
 }
 
-function checkGridNerve(input: GameState, firstFallNow: boolean): GameState {
+export function checkGridNerve(input: GameState, firstFallNow: boolean): GameState {
   let state = input;
   if (!state.gridCombat) return state;
   let grid = state.gridCombat;
