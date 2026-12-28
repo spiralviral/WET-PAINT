@@ -6,11 +6,14 @@ import {
   GRID_SIZE,
 } from '../data/encountersData';
 import { getReachableTiles, isCoverTile, isExitTile, manhattan } from '../game/extraCombatEngine';
+import { buildGalleryEnemyIntents } from '../game/galleryTactics';
 import type { NightBleedId } from '../game/nightBleed';
 import type { GameState } from '../types/game';
 import { AnimatedDie } from './AnimatedDie';
 import { CompanionOrderPanel } from './CompanionOrderPanel';
 import { Portrait } from './Portraits';
+import { DrainRescueView } from './DrainRescueView';
+
 
 interface GridCombatViewProps {
   state: GameState;
@@ -37,8 +40,27 @@ export function GridCombatView({
   onBargain,
   onRescue,
 }: GridCombatViewProps) {
+  if (state.drainRescue) {
+    return (
+      <DrainRescueView
+        state={state}
+        onMove={onMove}
+        onAttack={onAttack}
+        onAction={onScenery}
+        onOrder={onOrder}
+        onEndTurn={onEndTurn}
+        onRescue={onRescue}
+      />
+    );
+  }
+
   const grid = state.gridCombat;
   if (!grid) return null;
+  const enemyIntents = grid.enemyIntents ?? buildGalleryEnemyIntents(
+    grid.units,
+    typeof state.flags.ch4_guard_condition === 'string' ? state.flags.ch4_guard_condition : undefined,
+    Boolean(state.flags.ch4_gallery_guards_awake)
+  );
 
   const milo = grid.units.find((u) => u.id === 'milo');
   const reachable = !grid.hasMoved && grid.turn === 'player' ? getReachableTiles(grid, 'milo') : [];
@@ -51,7 +73,7 @@ export function GridCombatView({
       {/* Header strip */}
       <div className="panel-frame px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-2.5">
-          <h2 className="font-display text-2xl font-black">Bellhouse Gallery — 8×8 Tactics</h2>
+          <h2 className="font-display text-2xl font-black">Koru Bellhouse Gallery — 8×8 Tactics</h2>
           <span aria-hidden="true">·</span>
           <span className="font-mono text-sm font-bold tabular-nums">Round {grid.round}</span>
           <span aria-hidden="true">·</span>
@@ -62,6 +84,18 @@ export function GridCombatView({
         <div className="font-mono text-xs font-bold tabular-nums">
           Cover +{COVER_DEFENSE_BONUS} DEF · Mood {grid.mood.mood} ({grid.mood.total})
           {grid.breakerCut ? ' · Lights cut' : ''}
+        </div>
+      </div>
+
+      <div className="panel-frame px-4 py-3">
+        <p className="font-mono text-[11px] font-black uppercase tracking-wide">Next guard intentions · saved encounter state</p>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          {enemyIntents.map((intent) => (
+            <p key={intent.unitId} className="text-xs leading-snug">{intent.description}</p>
+          ))}
+          {enemyIntents.length === 0 && (
+            <p className="text-xs">No guard actions are telegraphed. The watch is inactive or has stood down.</p>
+          )}
         </div>
       </div>
 
@@ -183,7 +217,7 @@ export function GridCombatView({
             </div>
           )}
 
-          {/* Rescue scene as Nira OR Biscuit */}
+          {/* Rescue scene as Aoife OR Biscuit */}
           {grid.turn === 'rescue' && (
             <div className="panel-frame-red p-4 space-y-3">
               <div className="flex items-center gap-3">
@@ -191,7 +225,7 @@ export function GridCombatView({
                 <Portrait who="biscuit" expression="barking" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
                 <div>
                   <h3 className="font-display text-xl font-black">Milo is down</h3>
-                  <p className="text-xs">Run the rescue scene as Nira or Biscuit.</p>
+                  <p className="text-xs">Run the rescue scene as Aoife or Biscuit.</p>
                 </div>
               </div>
               <div className="space-y-2">
@@ -277,7 +311,7 @@ export function GridCombatView({
               <CompanionOrderPanel
                 mode="grid"
                 trust={state.trust}
-                activeIds={['kale', 'nira', 'latch', 'biscuit']}
+                activeIds={state.party.filter((id): id is CompanionId => state.companionStatus[id] === 'active')}
                 feedback={grid.lastCompanionFeedback}
                 disabled={grid.hasActed}
                 onGiveOrder={onOrder}

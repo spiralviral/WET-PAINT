@@ -2,24 +2,24 @@ import {
   COMEDOWN_BURDENS,
   COMPANION_CHOICE_COMMENTS,
   COMPANION_CONFRONT_LINES,
-  COMPANION_WARNING_SCENES,
   FIVE_LIES,
   PARTY_MODE_META,
   RECRUITABLE_COMPANIONS,
 } from '../data/alignmentAndJournal';
 import { COMPANION_PROFILES, type CompanionId } from '../data/companions';
-import { DIFFICULTY, TRAIT_MAX, TRAIT_MIN, TRUST_MAX, TRUST_MIN } from '../data/rules';
+import { DIFFICULTY, TRAIT_MAX, TRAIT_MIN } from '../data/rules';
 import type {
   ChoiceEffect,
   CompanionComment,
   GameState,
   PartyMode,
   RollLogEntry,
-  TrustMap,
 } from '../types/game';
 import { addPocketItem, getEffectiveSkill } from './engine';
 import { rechargeRelic } from './relicsLogic';
 import { pickOne, rollDie } from './rng';
+import { applySingleTrustDelta, resolveWarningChoice, triggerWarningOrConsequence } from './companionWarningEngine';
+export { applySingleTrustDelta, resolveWarningChoice, triggerWarningOrConsequence };
 
 function clamp(n: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, n));
@@ -36,176 +36,6 @@ function logRollLocal(state: GameState, entry: Omit<RollLogEntry, 'id' | 'atScen
     latestRoll: full,
     rollLog: [full, ...state.rollLog].slice(0, 40),
     nextRollId: state.nextRollId + 1,
-  };
-}
-
-/**
- * Applies a trust change while enforcing story.md rules:
- * - In 'two' party mode, trust gains and losses for active party companions are doubled.
- * - NEVER jump straight to leaving/betraying without first firing a warning scene at Trust 1.
- */
-export function applySingleTrustDelta(
-  input: GameState,
-  companionId: CompanionId,
-  rawDelta: number,
-  reason: string
-): GameState {
-  if (rawDelta === 0) return input;
-  const inParty = input.party.includes(companionId);
-  const multiplier = input.partyMode === 'two' && inParty && companionId !== 'nira' ? 2 : 1;
-  const delta = rawDelta * multiplier;
-
-  const oldVal = input.trust[companionId];
-  const rawNext = clamp(oldVal + delta, TRUST_MIN, TRUST_MAX);
-  const currentStatus = input.companionStatus[companionId] ?? 'active';
-  const alreadyWarned = Boolean(input.companionWarned[companionId]);
-
-  let finalVal = rawNext;
-  let nextStatus = currentStatus;
-  let nextWarned = alreadyWarned;
-  let pendingWarning = input.pendingWarning;
-
-  if (delta < 0 && currentStatus !== 'left' && currentStatus !== 'betrayed') {
-    if (rawNext <= 1 && !alreadyWarned) {
-      // Mandatory warning scene before anyone leaves or betrays!
-      finalVal = 1;
-      nextStatus = 'warned';
-      nextWarned = true;
-      const def = COMPANION_WARNING_SCENES[companionId];
-      if (!pendingWarning) {
-        pendingWarning = {
-          companionId,
-          kind: def.kind,
-          title: def.title,
-          line: def.line,
-          secretHint: def.secretHint,
-          trust: 1,
-          reason,
-          promiseLabel: def.promiseLabel,
-          dismissLabel: def.dismissLabel,
-        };
-      }
-    } else if (rawNext === 0 && alreadyWarned) {
-      finalVal = 0;
-      nextStatus = COMPANION_WARNING_SCENES[companionId].kind === 'betray' ? 'betrayed' : 'left';
-    }
-  } else if (delta > 0 && rawNext >= 2 && currentStatus === 'warned') {
-    nextStatus = 'active';
-  }
-
-  const nextTrust: TrustMap = { ...input.trust, [companionId]: finalVal };
-  const nextParty =
-    nextStatus === 'left' || nextStatus === 'betrayed'
-      ? input.party.filter((id) => id !== companionId)
-      : input.party;
-
-  return {
-    ...input,
-    trust: nextTrust,
-    party: nextParty,
-    companionStatus: { ...input.companionStatus, [companionId]: nextStatus },
-    companionWarned: { ...input.companionWarned, [companionId]: nextWarned },
-    pendingWarning,
-  };
-}
-
-/**
- * Triggers a manual/scripted confrontation or warning when a companion hits a story boundary
- * (e.g., lying twice to Philo or exposing Kale), always preserving the warning-first rule.
- */
-export function triggerWarningOrConsequence(
-  input: GameState,
-  companionId: CompanionId,
-  reason: string
-): GameState {
-  const warned = Boolean(input.companionWarned[companionId]);
-  const def = COMPANION_WARNING_SCENES[companionId];
-  if (!warned) {
-    return {
-      ...input,
-      trust: { ...input.trust, [companionId]: Math.min(input.trust[companionId], 1) },
-      companionStatus: { ...input.companionStatus, [companionId]: 'warned' },
-      companionWarned: { ...input.companionWarned, [companionId]: true },
-      pendingWarning: {
-        companionId,
-        kind: def.kind,
-        title: def.title,
-        line: def.line,
-        secretHint: def.secretHint,
-        trust: Math.min(input.trust[companionId], 1),
-        reason,
-        promiseLabel: def.promiseLabel,
-        dismissLabel: def.dismissLabel,
-      },
-    };
-  }
-  const endStatus = def.kind === 'betray' ? 'betrayed' : 'left';
-  return {
-    ...input,
-    trust: { ...input.trust, [companionId]: 0 },
-    party: input.party.filter((id) => id !== companionId),
-    companionStatus: { ...input.companionStatus, [companionId]: endStatus },
-    lastReaction: {
-      title: `${COMPANION_PROFILES[companionId].name} ${endStatus === 'betrayed' ? 'betrayed you' : 'left'}`,
-      text: reason,
-    },
-  };
-}
-
-export function resolveWarningChoice(
-  input: GameState,
-  companionId: CompanionId,
-  choice: 'promise' | 'dismiss'
-): GameState {
-  const warning = input.pendingWarning;
-  if (!warning || warning.companionId !== companionId) return input;
-  const profile = COMPANION_PROFILES[companionId];
-
-  if (choice === 'promise') {
-    const traitBonus: Record<CompanionId, keyof GameState['traits']> = {
-      nira: 'honesty',
-      kale: 'law',
-      philo: 'honesty',
-      latch: 'good',
-      asha: 'mercy',
-      biscuit: 'good',
-    };
-    const key = traitBonus[companionId];
-    return {
-      ...input,
-      pendingWarning: null,
-      traits: {
-        ...input.traits,
-        [key]: clamp(input.traits[key] + 1, TRAIT_MIN, TRAIT_MAX),
-      },
-      trust: {
-        ...input.trust,
-        [companionId]: Math.max(2, input.trust[companionId]),
-      },
-      companionStatus: { ...input.companionStatus, [companionId]: 'active' },
-      lastReaction: {
-        title: `${profile.name} stays — for now`,
-        text: `You met their warning head-on. Trust nudged to ${Math.max(2, input.trust[companionId])}/10.`,
-        effectLine: `${key.toUpperCase()} +1 · Warning honoured`,
-      },
-    };
-  }
-
-  const endStatus = warning.kind === 'betray' ? 'betrayed' : 'left';
-  return {
-    ...input,
-    pendingWarning: null,
-    trust: { ...input.trust, [companionId]: 0 },
-    party: input.party.filter((id) => id !== companionId),
-    companionStatus: { ...input.companionStatus, [companionId]: endStatus },
-    lastReaction: {
-      title: `${profile.name} ${endStatus === 'betrayed' ? 'turned away to Sable' : 'walked out'}`,
-      text:
-        endStatus === 'betrayed'
-          ? 'You ignored the warning. You can still try to win them back with a costly truth in the Journal.'
-          : 'You brushed them off after the warning. You can still confront them plainly in the Journal.',
-      effectLine: `Trust 0/10 · Status: ${endStatus}`,
-    },
   };
 }
 
@@ -285,9 +115,9 @@ export function confessLie(input: GameState, lieId: string): GameState {
     }
   }
 
-  // Part 3 Relics: confessing recharges Pillai's coin (and Nira's swab when honest to her)
+  // Part 3 Relics: confessing recharges Nguyen's coin (and Aoife's swab when honest to her)
   state = rechargeRelic(state, 'pillai_coin', `Confessed: ${def.shortTitle}`);
-  state = rechargeRelic(state, 'solvent_swab', `Told Nira the truth about ${def.shortTitle}`);
+  state = rechargeRelic(state, 'solvent_swab', `Told Aoife the truth about ${def.shortTitle}`);
 
   return {
     ...state,
@@ -387,7 +217,7 @@ export function setPartyMode(input: GameState, mode: PartyMode): GameState {
 }
 
 export function togglePartyMember(input: GameState, companionId: CompanionId): GameState {
-  if (companionId === 'nira') return input; // Nira takes no slot
+  if (companionId === 'nira') return input; // Aoife takes no slot
   const status = input.companionStatus[companionId];
   if (status === 'left' || status === 'betrayed') return input;
 
@@ -471,7 +301,7 @@ export function maybeApplyThreePartyObjection(input: GameState, choiceLabel: str
   };
 }
 
-/** Collects short reactive comments from Nira and active party companions for a choice. */
+/** Collects short reactive comments from Aoife and active party companions for a choice. */
 export function buildChoiceComments(
   state: GameState,
   effects?: ChoiceEffect
@@ -519,8 +349,8 @@ export function buildChoiceComments(
   return comments.slice(0, 3);
 }
 
-/** Shifts dialogue slightly based on Nira's trust or Milo's Honesty/Law. */
-export function getDynamicNiraSubtitle(state: GameState): string {
+/** Shifts dialogue slightly based on Aoife's trust or Milo's Honesty/Law. */
+export function getDynamicAoifeSubtitle(state: GameState): string {
   const n = state.trust.nira;
   const status = state.companionStatus.nira;
   if (status === 'left' || status === 'betrayed') return 'Stepped back from the file';

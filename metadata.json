@@ -1,6 +1,6 @@
 {
   "name": "Wet Paint",
-  "description": "A single-player, turn-based noir fantasy RPG set in Kajal Bunder. Offline playable with seeded randomness, Ten Pockets, Scars, and 3 save slots.",
+  "description": "A single-player, turn-based noir fantasy RPG set in Veyra Quay. Offline playable with seeded randomness, Ten Pockets, Scars, and 3 save slots.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

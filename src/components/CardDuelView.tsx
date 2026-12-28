@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { ASHAMED_TRUTHS, CARD_SCENERY_TRICK, MILO_CARDS } from '../data/encountersData';
+import { YUKIMED_TRUTHS, CARD_SCENERY_TRICK, MILO_CARDS, OKOYE_CARDS, OKOYE_SCENERY_TRICK } from '../data/encountersData';
 import { RESCUE_SCENES, type CompanionId } from '../data/companions';
 import type { NightBleedId } from '../game/nightBleed';
 import type { GameState } from '../types/game';
 import { AnimatedDie } from './AnimatedDie';
 import { CompanionOrderPanel } from './CompanionOrderPanel';
 import { Portrait, type BetterMiloExpression, type MiloExpression } from './Portraits';
+import { getCompletedEnemyTurns, getOkoyeWitnessCountdown, hasOkoyeTruthProof, isOkoyeDuel } from '../game/cardDuelRules';
 
 interface CardDuelViewProps {
   state: GameState;
@@ -48,8 +49,14 @@ export function CardDuelView({
   onRescue,
 }: CardDuelViewProps) {
   const duel = state.cardDuel;
-  const [selectedAshamed, setSelectedAshamed] = useState<number | undefined>(undefined);
+  const [selectedYukimed, setSelectedYukimed] = useState<number | undefined>(undefined);
   if (!duel) return null;
+
+  const isOkoye = isOkoyeDuel(duel);
+  const proofBacked = isOkoye && hasOkoyeTruthProof(state);
+  const completedEnemyTurns = getCompletedEnemyTurns(duel);
+  const nextOkoyeCard = OKOYE_CARDS[completedEnemyTurns % OKOYE_CARDS.length];
+  const witnessesUntilLoss = getOkoyeWitnessCountdown(duel);
 
   const betterExp: BetterMiloExpression =
     duel.enemyResolve <= 3
@@ -69,7 +76,7 @@ export function CardDuelView({
           ? 'steady'
           : 'alert';
 
-  const unusedAshamed = ASHAMED_TRUTHS.map((text, idx) => ({ text, idx })).filter(
+  const unusedYukimed = YUKIMED_TRUTHS.map((text, idx) => ({ text, idx })).filter(
     (item) => !duel.ashamedUsedIndices.includes(item.idx)
   );
 
@@ -78,26 +85,39 @@ export function CardDuelView({
       {/* Header */}
       <div className="panel-frame px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-2.5">
-          <h2 className="font-display text-2xl font-black">Card Duel — The Better Milo</h2>
+          <h2 className="font-display text-2xl font-black">Card Duel — {isOkoye ? 'Marek Okoye' : 'The Better Milo'}</h2>
           <span aria-hidden="true">·</span>
           <span className="font-mono text-sm font-bold tabular-nums">Exchange {duel.round}</span>
         </div>
         <div className="font-mono text-xs font-bold tabular-nums">
           Composure {state.composure}/{state.maxComposure} · Debt {state.debt}
           {duel.silenceActive ? ' · Silence ready' : ''}
+          {isOkoye ? ` · Witnesses ${state.witnesses} · next loss in ${witnessesUntilLoss} Okoye replies` : ''}
         </div>
       </div>
 
       {/* Opponent vs Player Duel Strip */}
       <div className="grid gap-4 md:grid-cols-2">
         <div className="panel-frame p-4 flex items-center gap-4">
-          <Portrait
-            who="better_milo"
-            expression={betterExp}
-            size="lg"
-            bleed={bleed}
-            bleedIntensity={bleedIntensity}
-          />
+          {isOkoye ? (
+            <div
+              role="img"
+              aria-label="Marek Okoye, Regional Registrar"
+              className="h-28 w-28 shrink-0 border-[3px] border-[#FFFFFF] bg-[#000000] flex flex-col items-center justify-center"
+            >
+              <span className="font-mono text-[10px] font-black tracking-[0.2em]">GCR</span>
+              <span className="font-display text-5xl font-black leading-none">MO</span>
+              <span className="mt-1 font-mono text-[9px] font-bold">REGISTRAR</span>
+            </div>
+          ) : (
+            <Portrait
+              who="better_milo"
+              expression={betterExp}
+              size="lg"
+              bleed={bleed}
+              bleedIntensity={bleedIntensity}
+            />
+          )}
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex justify-between items-baseline">
               <h3 className="font-display text-xl font-bold">{duel.enemyName}</h3>
@@ -107,7 +127,7 @@ export function CardDuelView({
             </div>
             <PipBar value={duel.enemyResolve} max={duel.maxEnemyResolve} red={duel.enemyResolve <= 4} />
             <p className="font-mono text-xs font-bold uppercase">
-              Resolve · {betterExp}
+              {isOkoye ? 'Global Civic Registry · Regional Registrar' : `Resolve · ${betterExp}`}
             </p>
             {duel.lastEnemyCard && (
               <p className="caption-box-tight px-3 py-1.5 text-xs font-bold">
@@ -127,7 +147,7 @@ export function CardDuelView({
           />
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex justify-between items-baseline">
-              <h3 className="font-display text-xl font-bold">Milo D’Souza</h3>
+              <h3 className="font-display text-xl font-bold">Milo Okafor</h3>
               <span className="font-mono text-sm font-black tabular-nums">
                 {duel.playerResolve}/{duel.maxPlayerResolve}
               </span>
@@ -137,11 +157,30 @@ export function CardDuelView({
               Resolve · {miloExp}
             </p>
             <p className="text-xs leading-snug">
-              Lies hurt him for 4 Resolve but add +1 Debt and feed him +1 Resolve. Ashamed Truth deals double (6).
+              {isOkoye
+                ? 'Truth deals 6 Resolve only with the signed gate order and whole true register. Lie adds Debt but does not restore Okoye’s Resolve.'
+                : 'Lies hurt him for 4 Resolve but add +1 Debt and feed him +1 Resolve. Yukimed Truth deals double (6).'}
             </p>
           </div>
         </div>
       </div>
+
+      {isOkoye && (
+        <section className="panel-frame p-4 space-y-2" aria-label="Okoye argument and witness pressure">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-xs font-black uppercase">Okoye’s argument deck</span>
+            <span className="font-mono text-xs font-bold">Turn {completedEnemyTurns} completed</span>
+          </div>
+          <p className="font-display text-lg font-black">Order → Peace → Necessity → Grief</p>
+          <p className="text-sm"><strong>Next argument: {nextOkoyeCard.label}.</strong> {nextOkoyeCard.text}</p>
+          <p className="font-mono text-xs font-bold">
+            {proofBacked ? 'Proof condition met: signed gate order + whole true register.' : 'Proof condition incomplete: Truth remains at 3 Resolve damage.'}
+          </p>
+          <p className="font-mono text-xs font-bold">
+            One Witness is lost after every third completed Okoye reply. Next loss in {witnessesUntilLoss} {witnessesUntilLoss === 1 ? 'reply' : 'replies'}.
+          </p>
+        </section>
+      )}
 
       {/* Bargain banner */}
       {duel.bargainOffer?.active && (
@@ -178,7 +217,7 @@ export function CardDuelView({
             <Portrait who="biscuit" expression="barking" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
             <div>
               <h3 className="font-display text-2xl font-black">Resolve broken</h3>
-              <p className="text-sm">Run the short rescue scene as Nira or Biscuit.</p>
+              <p className="text-sm">Run the short rescue scene as Aoife or Biscuit.</p>
             </div>
           </div>
           <div className="grid gap-2.5 sm:grid-cols-2">
@@ -209,23 +248,23 @@ export function CardDuelView({
               onClick={onScenery}
               className="noir-btn min-h-[38px] border-2 border-[#FFFFFF] bg-[#000000] px-3.5 py-1 text-xs font-bold text-[#FFFFFF] disabled:opacity-40 hover:bg-[#FFFFFF] hover:text-[#000000]"
             >
-              Scenery (no roll): {CARD_SCENERY_TRICK.label}
+              Scenery (no roll): {isOkoye ? OKOYE_SCENERY_TRICK.label : CARD_SCENERY_TRICK.label}
             </button>
           </div>
 
-          {unusedAshamed.length > 0 && (
+          {!isOkoye && unusedYukimed.length > 0 && (
             <div className="border-2 border-[#FFFFFF] p-3 space-y-2">
               <div className="font-mono text-xs font-bold">
                 Optional ashamed truth for double Truth damage (6 Resolve):
               </div>
               <div className="flex flex-wrap gap-2">
-                {unusedAshamed.map((item) => (
+                {unusedYukimed.map((item) => (
                   <button
                     key={item.idx}
                     type="button"
-                    onClick={() => setSelectedAshamed((prev) => (prev === item.idx ? undefined : item.idx))}
+                    onClick={() => setSelectedYukimed((prev) => (prev === item.idx ? undefined : item.idx))}
                     className={`noir-btn border px-3 py-1.5 text-xs font-bold text-left ${
-                      selectedAshamed === item.idx
+                      selectedYukimed === item.idx
                         ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#000000]'
                         : 'border-[#FFFFFF] bg-[#000000] text-[#FFFFFF]'
                     }`}
@@ -243,8 +282,10 @@ export function CardDuelView({
               const blockedByPlainSpeech =
                 state.replayMode === 'plain_speech' && (card.id === 'lie' || card.id === 'bluff');
               const displayDmg =
-                card.id === 'truth' && typeof selectedAshamed === 'number'
-                  ? 6
+                card.id === 'truth'
+                  ? isOkoye
+                    ? proofBacked ? 6 : 3
+                    : typeof selectedYukimed === 'number' ? 6 : card.damage
                   : card.damage;
               return (
                 <button
@@ -253,8 +294,8 @@ export function CardDuelView({
                   disabled={blockedByPlainSpeech}
                   onClick={() => {
                     if (blockedByPlainSpeech) return;
-                    onPlayCard(card.id, card.id === 'truth' ? selectedAshamed : undefined);
-                    if (card.id === 'truth') setSelectedAshamed(undefined);
+                    onPlayCard(card.id, card.id === 'truth' ? selectedYukimed : undefined);
+                    if (card.id === 'truth') setSelectedYukimed(undefined);
                   }}
                   className={`noir-btn min-h-[146px] flex flex-col justify-between border-[3px] p-3.5 text-left ${
                     blockedByPlainSpeech
@@ -274,13 +315,21 @@ export function CardDuelView({
                     <p className="mt-2 font-mono text-xs font-bold leading-snug">
                       {blockedByPlainSpeech
                         ? 'Locked by Plain Speech'
-                        : card.id === 'truth' && typeof selectedAshamed === 'number'
-                          ? '6 dmg (Ashamed Truth!) · −1 Composure'
-                          : card.costText}
+                        : card.id === 'truth' && isOkoye
+                          ? proofBacked ? '6 dmg (proof-backed) · −1 Composure' : '3 dmg (proof incomplete) · −1 Composure'
+                          : card.id === 'truth' && typeof selectedYukimed === 'number'
+                            ? '6 dmg (Yukimed Truth!) · −1 Composure'
+                            : card.id === 'lie' && isOkoye
+                              ? '4 dmg · +1 Debt · no Resolve recovery for Okoye'
+                              : card.costText}
                     </p>
                   </div>
                   <p className="mt-2 text-[11px] font-bold leading-snug">
-                    {blockedByPlainSpeech ? 'No lies or bluffs in this mode.' : card.dangerNote}
+                    {blockedByPlainSpeech
+                      ? 'No lies or bluffs in this mode.'
+                      : isOkoye && card.id === 'lie'
+                        ? 'Debt rises; Okoye does not regain Resolve.'
+                        : card.dangerNote}
                   </p>
                 </button>
               );

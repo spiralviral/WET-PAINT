@@ -4,11 +4,11 @@ import { getDynamicChapter1LineText } from '../data/chapter1Extended';
 import { evaluateEndings } from '../data/endings';
 import { DRY_MONTH_BLOCKED_CHOICES, PLAIN_SPEECH_BLOCKED_CHOICES } from '../data/replayModes';
 import { THIRTIETH_NAME_SCENE } from '../data/thirtiethName';
-import { getDynamicNiraSubtitle } from '../game/alignmentLogic';
+import { getDynamicAoifeSubtitle } from '../game/alignmentLogic';
 import type { NightBleedId } from '../game/nightBleed';
 import type { GameState, StoryChoice, StoryNode } from '../types/game';
 import { DiceStrip } from './DiceToast';
-import { Portrait, type MiloExpression, type NiraExpression } from './Portraits';
+import { Portrait, type MiloExpression, type AoifeExpression } from './Portraits';
 import { ClueInsetPanel, SceneArt } from './SceneArt';
 
 interface StoryViewProps {
@@ -28,7 +28,7 @@ function miloExprForState(state: GameState): MiloExpression {
   return 'hungover';
 }
 
-function niraExprForState(state: GameState): NiraExpression {
+function niraExprForState(state: GameState): AoifeExpression {
   if (state.flags.ledger_page) return 'angry';
   if (state.flags.room_photos || state.flags.shirt_used_on_body) return 'soft';
   if (state.currentNodeId === 'ch1_room19') return 'searching';
@@ -69,6 +69,16 @@ export function StoryView({
     : null;
 
   const getLockReason = (choice: StoryChoice): string | null => {
+    if (choice.requiresPartyMember) {
+      const member = choice.requiresPartyMember;
+      if (!state.party.includes(member) || state.companionStatus[member] !== 'active') {
+        return `Needs active companion: ${member}`;
+      }
+    }
+    if (choice.requiresFlags) {
+      const missing = choice.requiresFlags.filter((flag) => !state.flags[flag]);
+      if (missing.length > 0) return `Needs evidence: ${missing.join(', ')}`;
+    }
     if (state.replayMode === 'plain_speech' && PLAIN_SPEECH_BLOCKED_CHOICES.has(choice.id)) {
       return 'Locked by Plain Speech';
     }
@@ -76,8 +86,8 @@ export function StoryView({
       return 'Locked by Dry Month';
     }
     if (choice.id === 'ch4_stay_with_nira') {
-      if (state.trust.nira < 7) return `Needs Nira Trust 7+ (currently ${state.trust.nira}/10)`;
-      if (!state.flags.ch3_slept) return 'Needs rest at Dr. Anu’s clinic in Ch. 3';
+      if (state.trust.nira < 7) return `Needs Aoife Trust 7+ (currently ${state.trust.nira}/10)`;
+      if (!state.flags.ch3_slept) return 'Needs rest at Dr. Noor Oliveira’s clinic in Ch. 3';
     }
     if (node.id === 'ch5_choose_ending' && endingEval) {
       const map: Record<string, string> = {
@@ -115,7 +125,7 @@ export function StoryView({
         return 'Line 30 stays scraped blank beneath twenty-nine dry signatures.';
       }
       if (lineId === 'elq_nira') {
-        return `Nira Sawant (Trust ${state.trust.nira}/10): ${endingEval.niraFinalLine}`;
+        return `Aoife Mensah (Trust ${state.trust.nira}/10): ${endingEval.niraFinalLine}`;
       }
       if (lineId === 'elq_biscuit') {
         return endingEval.biscuitSurvives
@@ -198,13 +208,13 @@ export function StoryView({
           <div className="grid grid-cols-2 gap-3">
             {node.id === 'ch1_flat' ? (
               <>
-                <ClueInsetPanel kind="receipt" label="Philo's bar receipt detail" />
+                <ClueInsetPanel kind="receipt" label="The Lattice Room receipt detail" />
                 <ClueInsetPanel kind="nails" label="Red paint under Milo's nails" />
               </>
             ) : (
               <>
                 <ClueInsetPanel kind="mud" label="Pale foundry mud on shoes" />
-                <ClueInsetPanel kind="stamp" label="Deputy Brant's early red stamp" />
+                <ClueInsetPanel kind="stamp" label="Deputy Registrar Elias Ndlovu's early red stamp" />
               </>
             )}
           </div>
@@ -223,11 +233,11 @@ export function StoryView({
                 {node.location} · {node.clockLabel}
               </div>
               <p className="font-display text-base font-bold leading-snug">
-                Milo D’Souza ({miloExp})
+                Milo Okafor ({miloExp})
               </p>
               <p className="text-sm leading-snug">
                 {node.id === 'ch1_flat'
-                  ? 'Inspect the room or answer Dr. Anu’s call.'
+                  ? 'Inspect the room or answer Dr. Noor Oliveira’s call.'
                   : 'Read the clues before the uniforms hit the door.'}
               </p>
             </div>
@@ -319,13 +329,13 @@ export function StoryView({
                 );
               }
               if (line.kind === 'dialogue') {
-                const isNira = (line.speaker ?? '').includes('Nira');
+                const isAoife = (line.speaker ?? '').includes('Aoife');
                 return (
                   <div
                     key={line.id}
-                    className={`p-4 flex items-start gap-4 ${isNira ? 'panel-frame-red' : 'panel-frame'}`}
+                    className={`p-4 flex items-start gap-4 ${isAoife ? 'panel-frame-red' : 'panel-frame'}`}
                   >
-                    {isNira ? (
+                    {isAoife ? (
                       <Portrait
                         who="nira"
                         expression={niraExp}
@@ -341,7 +351,7 @@ export function StoryView({
                     <div className="min-w-0">
                       <p className="font-mono text-xs font-bold uppercase tracking-wide">
                         {line.speaker}
-                        {isNira ? ` (${niraExp}) · ${getDynamicNiraSubtitle(state)}` : ''}
+                        {isAoife ? ` (${niraExp}) · ${getDynamicAoifeSubtitle(state)}` : ''}
                       </p>
                       <p className="mt-1.5 font-display text-[18px] leading-relaxed font-bold">
                         {displayText}

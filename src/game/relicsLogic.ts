@@ -83,7 +83,7 @@ export function useRelic(input: GameState, relicId: RelicId): GameState {
       lastReaction: {
         title: `${def.name}: underpainting revealed`,
         text: def.useText,
-        effectLine: 'Recharges when Milo tells Nira something true.',
+        effectLine: 'Recharges when Milo tells Aoife something true.',
       },
     };
     return pushRelicLog(state, relicId, 'Underpainting revealed', def.useText);
@@ -110,7 +110,7 @@ export function useRelic(input: GameState, relicId: RelicId): GameState {
           ),
         },
       };
-      effectLine = 'Lead constable nerve −2 (forced plain answer). Recharges on confession.';
+      effectLine = 'Lead Civic Warden nerve −2 (forced plain answer). Recharges on confession.';
     }
     state = {
       ...state,
@@ -131,7 +131,7 @@ export function useRelic(input: GameState, relicId: RelicId): GameState {
     state = logRoll(
       { ...state, composure: nextComp },
       {
-        label: 'Philo’s bar rag',
+        label: 'The Lattice Room rag',
         die: 'd6',
         rolls: [d.value],
         total: d.value,
@@ -143,7 +143,7 @@ export function useRelic(input: GameState, relicId: RelicId): GameState {
       lastReaction: {
         title: `${def.name}: +${gained} Composure (d6: ${d.value})`,
         text: def.useText,
-        effectLine: `Composure ${nextComp}/${state.maxComposure}. Recharges when he rests at Philo’s bar.`,
+        effectLine: `Composure ${nextComp}/${state.maxComposure}. Recharges when he rests at The Lattice Room.`,
       },
     };
     return pushRelicLog(

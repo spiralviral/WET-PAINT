@@ -41,10 +41,10 @@ import {
   Portrait,
   type BetterMiloExpression,
   type BiscuitExpression,
-  type JadhavExpression,
+  type PetrovExpression,
   type MiloExpression,
   type MoreExpression,
-  type NiraExpression,
+  type AoifeExpression,
 } from './Portraits';
 
 interface SideLedgerModalProps {
@@ -86,9 +86,9 @@ type TabId =
 
 const ALL_CHARACTERS: CompanionId[] = ['nira', 'kale', 'philo', 'latch', 'asha', 'biscuit'];
 const MILO_EXPS: MiloExpression[] = ['hungover', 'alert', 'lying', 'hurt', 'steady'];
-const NIRA_EXPS: NiraExpression[] = ['guarded', 'angry', 'searching', 'soft'];
+const AOIFE_EXPS: AoifeExpression[] = ['guarded', 'angry', 'searching', 'soft'];
 const MORE_EXPS: MoreExpression[] = ['stern', 'suspicious', 'shaken', 'struck'];
-const JADHAV_EXPS: JadhavExpression[] = ['tense', 'nervous', 'shaken', 'resigned'];
+const PETROV_EXPS: PetrovExpression[] = ['tense', 'nervous', 'shaken', 'resigned'];
 const BISCUIT_EXPS: BiscuitExpression[] = ['alert', 'smug', 'barking', 'sad'];
 const BETTER_EXPS: BetterMiloExpression[] = ['composed', 'smug', 'shaken', 'cracked'];
 
@@ -147,9 +147,9 @@ export function SideLedgerModal({
 }: SideLedgerModalProps) {
   const [tab, setTab] = useState<TabId>('attitudes');
   const [miloExp, setMiloExp] = useState<MiloExpression>('hungover');
-  const [niraExp, setNiraExp] = useState<NiraExpression>('guarded');
+  const [niraExp, setAoifeExp] = useState<AoifeExpression>('guarded');
   const [moreExp, setMoreExp] = useState<MoreExpression>('stern');
-  const [jadhavExp, setJadhavExp] = useState<JadhavExpression>('tense');
+  const [jadhavExp, setPetrovExp] = useState<PetrovExpression>('tense');
   const [biscuitExp, setBiscuitExp] = useState<BiscuitExpression>('smug');
   const [betterExp, setBetterExp] = useState<BetterMiloExpression>('composed');
 
@@ -331,9 +331,9 @@ export function SideLedgerModal({
                             {COMPANION_WARNING_SCENES[cid].secretHint}
                           </div>
                         )}
-                        {cid === 'philo' && state.liesCountToPhilo > 0 && (
+                        {cid === 'philo' && state.liesCountToMina > 0 && (
                           <div className="font-mono">
-                            Lies told around Philo: {state.liesCountToPhilo}/2 before door shuts.
+                            Lies told around Mina: {state.liesCountToMina}/2 before door shuts.
                           </div>
                         )}
                       </div>
@@ -623,7 +623,7 @@ export function SideLedgerModal({
                   Part 3 · Relics
                 </div>
                 <p className="text-sm">
-                  Four things in Kajal Bunder carry a debt or a truth inside them. Each holds one charge at a time and recharges only when Milo pays its price.
+                  Four things in Veyra Quay carry a debt or a truth inside them. Each holds one charge at a time and recharges only when Milo pays its price.
                 </p>
                 <p className="font-mono text-xs pt-1">
                   Charged: {chargedRelics}/4 · Underpainting seen: {state.flags.underpainting_seen ? 'Yes' : 'No'} · Drain route mapped: {state.flags.drain_route_mapped ? 'Yes' : 'No'}
@@ -707,7 +707,7 @@ export function SideLedgerModal({
                             onClick={() =>
                               onRechargeRelic(
                                 'kabir_pencil',
-                                'Returned a loose keepsake to its owner in Kajal Bunder.'
+                                'Returned a loose keepsake to its owner in Veyra Quay.'
                               )
                             }
                             className="noir-btn min-h-[40px] border-2 border-[#FFFFFF] bg-[#000000] px-3 py-1.5 text-xs font-bold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000]"
@@ -1106,7 +1106,7 @@ export function SideLedgerModal({
                   Part 3 · The Thirtieth Name
                 </div>
                 <p className="text-sm">
-                  The witness register lists <strong>29 names</strong>. Below them, line 30 has been scraped off. Three optional clues reveal it was <strong>Milo</strong>. He grew up in the Salt Chawls and lied about it for so long that it stopped being true.
+                  The witness register lists <strong>29 names</strong>. Below them, line 30 has been scraped off. Three optional clues reveal it was <strong>Milo</strong>. He grew up in the Saltline Terraces and lied about it for so long that it stopped being true.
                 </p>
                 <p className="font-mono text-xs pt-1">
                   Clues found: {clues30Count}/3 · Line 30 status:{' '}
@@ -1127,7 +1127,7 @@ export function SideLedgerModal({
                 <div className="flex justify-between pt-1 font-bold">
                   <span className={name30Restored ? 'text-[#FFFFFF]' : 'text-[#E01616]'}>
                     {name30Restored
-                      ? '30. Milo D’Souza (Salt Chawl 3)'
+                      ? '30. Milo Okafor (Saltline Terraces 3)'
                       : '30. [scraped off with razor blade]'}
                   </span>
                   <span className={name30Restored ? 'text-[#FFFFFF]' : 'text-[#E01616]'}>
@@ -1163,7 +1163,7 @@ export function SideLedgerModal({
                         </div>
                         <p className="font-mono text-[11px]">{clue.whereFound}</p>
                         <p className="text-xs leading-relaxed">
-                          {found ? clue.text : 'Explore Kajal Bunder or inspect this clue directly to record it.'}
+                          {found ? clue.text : 'Explore Veyra Quay or inspect this clue directly to record it.'}
                         </p>
                       </div>
                       {!found && (
@@ -1244,7 +1244,7 @@ export function SideLedgerModal({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="font-bold text-base">
-                      Active Roster ({state.party.length}/{activePartyMeta.maxSlots} slots · Nira takes no slot)
+                      Active Roster ({state.party.length}/{activePartyMeta.maxSlots} slots · Aoife takes no slot)
                     </h3>
                     <p className="text-xs">
                       Toggle companions into or out of Milo’s active crew. Anyone left or betrayed cannot be added until won back.
@@ -1330,7 +1330,7 @@ export function SideLedgerModal({
                   <div className="flex items-center gap-4">
                     <Portrait who="milo" expression={miloExp} size="lg" bleed={activeBleed} bleedIntensity={bleedIntensity} />
                     <div>
-                      <h4 className="font-display text-xl font-bold">Milo D’Souza</h4>
+                      <h4 className="font-display text-xl font-bold">Milo Okafor</h4>
                       <p className="text-xs font-mono uppercase mt-1">{miloExp}</p>
                     </div>
                   </div>
@@ -1354,16 +1354,16 @@ export function SideLedgerModal({
                   <div className="flex items-center gap-4">
                     <Portrait who="nira" expression={niraExp} size="lg" bleed={activeBleed} bleedIntensity={bleedIntensity} />
                     <div>
-                      <h4 className="font-display text-xl font-bold">Nira Sawant</h4>
+                      <h4 className="font-display text-xl font-bold">Aoife Mensah</h4>
                       <p className="text-xs font-mono uppercase mt-1">{niraExp}</p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {NIRA_EXPS.map((exp) => (
+                    {AOIFE_EXPS.map((exp) => (
                       <button
                         key={exp}
                         type="button"
-                        onClick={() => setNiraExp(exp)}
+                        onClick={() => setAoifeExp(exp)}
                         className={`noir-btn border px-2.5 py-1 text-xs font-mono capitalize ${
                           niraExp === exp ? 'border-[#E01616] bg-[#E01616] text-[#FFFFFF] font-bold' : 'border-[#FFFFFF] bg-[#000000] text-[#FFFFFF]'
                         }`}
@@ -1426,7 +1426,7 @@ export function SideLedgerModal({
                   <div className="flex items-center gap-4">
                     <Portrait who="more" expression={moreExp} size="lg" bleed={activeBleed} bleedIntensity={bleedIntensity} />
                     <div>
-                      <h4 className="font-display text-xl font-bold">Constable More</h4>
+                      <h4 className="font-display text-xl font-bold">Civic Warden Rafael Zhang</h4>
                       <p className="text-xs font-mono uppercase mt-1">{moreExp}</p>
                     </div>
                   </div>
@@ -1450,16 +1450,16 @@ export function SideLedgerModal({
                   <div className="flex items-center gap-4">
                     <Portrait who="jadhav" expression={jadhavExp} size="lg" bleed={activeBleed} bleedIntensity={bleedIntensity} />
                     <div>
-                      <h4 className="font-display text-xl font-bold">Constable Jadhav</h4>
+                      <h4 className="font-display text-xl font-bold">Civic Warden Samir Petrov</h4>
                       <p className="text-xs font-mono uppercase mt-1">{jadhavExp}</p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {JADHAV_EXPS.map((exp) => (
+                    {PETROV_EXPS.map((exp) => (
                       <button
                         key={exp}
                         type="button"
-                        onClick={() => setJadhavExp(exp)}
+                        onClick={() => setPetrovExp(exp)}
                         className={`noir-btn border px-2.5 py-1 text-xs font-mono capitalize ${
                           jadhavExp === exp ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#000000] font-bold' : 'border-[#FFFFFF] bg-[#000000] text-[#FFFFFF]'
                         }`}
@@ -1506,7 +1506,7 @@ export function SideLedgerModal({
               </div>
 
               <div>
-                <h3 className="text-base font-bold mb-2">Kajal Bunder Rules</h3>
+                <h3 className="text-base font-bold mb-2">Veyra Quay Rules</h3>
                 <ol className="list-decimal pl-5 space-y-1.5">
                   {CITY_RULES.map((rule) => (
                     <li key={rule}>{rule}</li>

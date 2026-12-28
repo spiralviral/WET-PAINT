@@ -18,6 +18,7 @@ import { SummaryView } from './components/SummaryView';
 import { TitleScreen } from './components/TitleScreen';
 import { TutorialModal } from './components/TutorialModal';
 import { WarningSceneModal } from './components/WarningSceneModal';
+import { Chapter5BetrayalHost } from './components/Chapter5BetrayalHost';
 import { FIVE_LIES, PARTY_MODE_META } from './data/alignmentAndJournal';
 import type { CompanionId } from './data/companions';
 import { evaluateEndings } from './data/endings';
@@ -42,7 +43,7 @@ import {
   resolveBargain,
   resolveEnemyTurn,
   resolveMenuCompanionOrder,
-  resolveNiraTurn,
+  resolveAoifeTurn,
   resolvePlayerLook,
   resolvePlayerRun,
   resolvePlayerStrike,
@@ -66,6 +67,15 @@ import {
   startCardDuelEncounter,
   startGridGalleryEncounter,
 } from './game/extraCombatEngine';
+import {
+  drainAttackPursuer,
+  drainEndTurn,
+  drainMoveMilo,
+  drainResolveRescue,
+  drainUseAction,
+  startDrainRescueEncounter,
+} from './game/drainRescueEngine';
+import { drainGiveOrder } from './game/drainRescueCompanions';
 import type { CanvasId } from './data/canvases';
 import type { CityLocationId } from './data/cityTime';
 import type { RelicId } from './data/relics';
@@ -77,6 +87,7 @@ import { rechargeRelic, useRelic } from './game/relicsLogic';
 import { confessRumour, repeatRumour } from './game/rumoursLogic';
 import { discoverThirtiethClue, restoreThirtiethName } from './game/thirtiethNameLogic';
 import { getTodaysRainSeed } from './game/rng';
+import { resolveSeededStoryNode, seededGuardCondition } from './game/seedVariationResolver';
 import { sound, type MusicMood } from './game/sound';
 import { deleteSlot, listSaveSlots, loadFromSlot, saveToSlot } from './game/storage';
 import type {
@@ -378,7 +389,7 @@ export default function App() {
       const timer = window.setTimeout(() => {
         setGame((prev) => {
           if (!prev || prev.screen !== 'COMBAT' || prev.combat?.turn !== 'nira') return prev;
-          const next = resolveNiraTurn(prev);
+          const next = resolveAoifeTurn(prev);
           if (next.screen === 'SUMMARY') sound.success();
           return next;
         });
@@ -444,9 +455,14 @@ export default function App() {
         if (!prev) return prev;
         const prevScars = prev.scars.length;
         const next = applyStoryChoice(prev, choice);
-        if (choice.id === 'ch2_start_grid_fight' || choice.id === 'ch4_start_grid_brant') {
+        if (choice.id === 'ch2_start_grid_fight') {
           sound.dice();
-          return startGridGalleryEncounter(next);
+          return startDrainRescueEncounter(next);
+        }
+        if (choice.id === 'ch4_start_grid_brant') {
+          sound.dice();
+          const configured = { ...next, flags: { ...next.flags, ch4_guard_condition: seededGuardCondition(prev) } };
+          return startGridGalleryEncounter(configured);
         }
         if (choice.id === 'ch3_start_card_duel') {
           sound.dice();
@@ -549,7 +565,7 @@ export default function App() {
 
   const handleUniversalRescue = useCallback((choiceId: string) => {
     sound.success();
-    setGame((prev) => (prev ? resolveUniversalRescue(prev, choiceId) : prev));
+    setGame((prev) => (prev ? (prev.drainRescue ? drainResolveRescue(prev, choiceId) : resolveUniversalRescue(prev, choiceId)) : prev));
   }, []);
 
   const handleMenuOrder = useCallback((companionId: CompanionId, orderId: string) => {
@@ -568,7 +584,7 @@ export default function App() {
     sound.footsteps(2, 'bar');
     setGame((prev) => {
       if (!prev) return prev;
-      const next = gridMoveMilo(prev, x, y);
+      const next = prev.drainRescue ? drainMoveMilo(prev, x, y) : gridMoveMilo(prev, x, y);
       if (next.screen === 'SUMMARY') sound.success();
       return next;
     });
@@ -578,7 +594,7 @@ export default function App() {
     sound.hit();
     setGame((prev) => {
       if (!prev) return prev;
-      const next = gridAttackEnemy(prev, enemyId);
+      const next = prev.drainRescue ? drainAttackPursuer(prev, enemyId) : gridAttackEnemy(prev, enemyId);
       if (next.screen === 'SUMMARY') sound.success();
       return next;
     });
@@ -588,7 +604,7 @@ export default function App() {
     sound.click();
     setGame((prev) => {
       if (!prev) return prev;
-      const next = gridUseScenery(prev, trickId);
+      const next = prev.drainRescue ? drainUseAction(prev, trickId) : gridUseScenery(prev, trickId);
       if (next.screen === 'SUMMARY') sound.success();
       return next;
     });
@@ -599,7 +615,7 @@ export default function App() {
     setGame((prev) => {
       if (!prev) return prev;
       const prevScars = prev.scars.length;
-      const next = gridGiveOrder(prev, companionId, orderId);
+      const next = prev.drainRescue ? drainGiveOrder(prev, companionId, orderId) : gridGiveOrder(prev, companionId, orderId);
       if (next.scars.length > prevScars) sound.scar();
       else if (next.screen === 'SUMMARY') sound.success();
       return next;
@@ -611,7 +627,7 @@ export default function App() {
     setGame((prev) => {
       if (!prev) return prev;
       const prevScars = prev.scars.length;
-      const next = gridEndTurn(prev);
+      const next = prev.drainRescue ? drainEndTurn(prev) : gridEndTurn(prev);
       if (next.scars.length > prevScars) sound.scar();
       else if (next.screen === 'SUMMARY') sound.success();
       return next;
@@ -842,6 +858,13 @@ export default function App() {
     [seedInput, partyMode, starterParty, replayMode]
   );
 
+  const activeStoryNode = game && game.screen === 'STORY' && OPENING_NODES[game.currentNodeId]
+    ? resolveSeededStoryNode(game, OPENING_NODES[game.currentNodeId])
+    : null;
+  const activeStoryState = game && activeStoryNode
+    ? { ...game, location: activeStoryNode.location, timeOfDay: activeStoryNode.timeOfDay, clockLabel: activeStoryNode.clockLabel }
+    : null;
+
   const pocketsUsed = game ? getPocketSlotsUsed(game.pockets) : 0;
   const slotsLeft = game ? 3 - Math.min(2, game.cityDaySlotsUsed ?? 0) : 3;
   const bleedSpec = NIGHT_BLEEDS[activeBleed];
@@ -909,7 +932,7 @@ export default function App() {
         <>
           {/* Clean 3-zone comic masthead bar */}
           <header className="sticky top-0 z-30 border-b-[3px] border-[#FFFFFF] bg-[#000000]">
-            <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-5 py-3">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2 sm:flex-nowrap sm:gap-8 sm:px-5 sm:py-3">
               {/* Zone 1: Wordmark */}
               <button
                 type="button"
@@ -924,7 +947,7 @@ export default function App() {
               </button>
 
               {/* Zone 2: Clean single-line links */}
-              <nav className="flex items-center gap-6 text-sm font-bold text-[#FFFFFF]" aria-label="Game controls">
+              <nav className="order-3 flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-bold text-[#FFFFFF] sm:order-none sm:w-auto sm:justify-start sm:gap-6 sm:text-sm" aria-label="Game controls">
                 <button
                   type="button"
                   onClick={() => setModal({ kind: 'city' })}
@@ -1008,7 +1031,7 @@ export default function App() {
           <div className="border-b-2 border-[#FFFFFF] bg-[#000000]">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-2 font-mono text-xs font-bold tabular-nums">
               <span>
-                Ch. {game.chapter}: {game.chapterTitle} · Day {game.day} ({game.timeOfDay}, {game.clockLabel})
+                Ch. {game.chapter}: {game.chapterTitle} · Day {game.day} ({activeStoryNode?.timeOfDay ?? game.timeOfDay}, {activeStoryNode?.clockLabel ?? game.clockLabel})
                 {game.replayMode && game.replayMode !== 'standard'
                   ? ` · ${(REPLAY_MODES.find((r) => r.id === game.replayMode)?.label ?? game.replayMode).toUpperCase()}`
                   : ''}
@@ -1029,10 +1052,10 @@ export default function App() {
           )}
 
           <main className="flex-1 dither-12">
-            {game.screen === 'STORY' && OPENING_NODES[game.currentNodeId] && (
+            {game.screen === 'STORY' && activeStoryNode && activeStoryState && (
               <StoryView
-                state={game}
-                node={OPENING_NODES[game.currentNodeId]}
+                state={activeStoryState}
+                node={activeStoryNode}
                 bleed={activeBleed}
                 bleedIntensity={bleedIntensity}
                 onAdvanceLine={handleAdvanceLine}
@@ -1054,7 +1077,7 @@ export default function App() {
                 onRun={handleRun}
                 onBargain={handleBargain}
                 onOrder={handleMenuOrder}
-                onNiraRescue={handleUniversalRescue}
+                onAoifeRescue={handleUniversalRescue}
               />
             )}
 
@@ -1171,11 +1194,16 @@ export default function App() {
         />
       )}
 
+      <Chapter5BetrayalHost state={game} setGame={setGame} />
+
       {game?.pendingWarning && (
         <WarningSceneModal
           warning={game.pendingWarning}
           bleed={activeBleed}
           bleedIntensity={bleedIntensity}
+          chapter5ConfrontationFollows={Boolean(
+            game.chapter5Betrayals?.queue.some((id) => id === game.pendingWarning?.companionId)
+          )}
           onResolve={handleResolveWarning}
         />
       )}

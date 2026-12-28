@@ -1,6 +1,7 @@
 import { GAME_VERSION } from '../data/rules';
 import { OPENING_NODES } from '../data/story';
 import type { GameState, SaveSlotRecord, SaveSlotSummary } from '../types/game';
+import { migrateGameState } from './saveMigrations';
 
 const STORAGE_KEY = 'wet_paint_saves_v1';
 export const SAVE_SLOTS: readonly (1 | 2 | 3)[] = [1, 2, 3];
@@ -77,7 +78,7 @@ export function loadFromSlot(slot: 1 | 2 | 3): GameState | null {
   const store = readStore();
   const record = store[String(slot) as '1' | '2' | '3'];
   if (!record || !record.state) return null;
-  const loaded = record.state;
+  const loaded = migrateGameState(record.state);
   return {
     ...loaded,
     partyMode: loaded.partyMode ?? 'two',
@@ -100,6 +101,7 @@ export function loadFromSlot(slot: 1 | 2 | 3): GameState | null {
     },
     liesCountToPhilo: loaded.liesCountToPhilo ?? 0,
     pendingWarning: loaded.pendingWarning ?? null,
+    pendingWarningQueue: Array.isArray(loaded.pendingWarningQueue) ? loaded.pendingWarningQueue : [],
     recentComments: loaded.recentComments ?? [],
     objectionNote: loaded.objectionNote ?? null,
     majorChoicesMade: loaded.majorChoicesMade ?? 0,
@@ -130,6 +132,7 @@ export function loadFromSlot(slot: 1 | 2 | 3): GameState | null {
         ? loaded.currentNodeId
         : 'ch1_flat',
     gridCombat: loaded.gridCombat ?? null,
+    drainRescue: loaded.drainRescue ?? null,
     cardDuel: loaded.cardDuel ?? null,
     lastOutcome: loaded.lastOutcome ?? null,
     combat: loaded.combat ? { ...loaded.combat, busy: false } : null,

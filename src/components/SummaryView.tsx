@@ -79,7 +79,7 @@ export function SummaryView({
             art={ch1Complete ? 'lodger_seawall' : 'aftermath'}
             bleed={bleed}
             bleedIntensity={bleedIntensity}
-            label={ch1Complete ? 'Milo and a Lodger seated on the Kajal Bunder seawall' : 'Milo and Nira stepping into Kajal Bunder monsoon rain'}
+            label={ch1Complete ? 'Milo and a Lodger seated on the Veyra Quay seawall' : 'Milo and Aoife stepping into Veyra Quay monsoon rain'}
             className="flex-1 min-h-[280px]"
           />
           <div className="grid grid-cols-2 gap-3">
@@ -93,7 +93,7 @@ export function SummaryView({
             <div className="panel-frame-red p-3 flex items-center gap-3">
               <Portrait who="nira" expression={niraEndExp} size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
               <div className="font-mono text-xs font-bold">
-                <div>Nira</div>
+                <div>Aoife</div>
                 <div className="uppercase">{niraEndExp}</div>
               </div>
             </div>
@@ -122,7 +122,7 @@ export function SummaryView({
                   ? selectedEndingDef.lastImage
                   : ch1Complete
                     ? state.flags.room_confessed
-                      ? 'You told Nira there was never a studio. Door 19 thins under the monsoon. One red pocket opens.'
+                      ? 'You told Aoife there was never a studio. Door 19 thins under the monsoon. One red pocket opens.'
                       : 'Door 19 stays stubbornly real behind you. The first lie keeps its slot in your coat.'
                     : copy.caption}
               </p>
@@ -160,7 +160,7 @@ export function SummaryView({
                 ))}
               </div>
               <div className="text-xs font-mono pt-1">
-                Seed variations: Zoya’s <strong>{state.variations.zoyaParty}</strong> · police route <strong>{state.variations.policeRoute}</strong> · receipt <strong>{state.variations.receiptDrink}</strong> ({state.variations.receiptPartner})
+                Seed variations: Lena Haddad’s <strong>{state.variations.zoyaParty}</strong> · police route <strong>{state.variations.policeRoute}</strong> · receipt <strong>{state.variations.receiptDrink}</strong> ({state.variations.receiptPartner})
               </div>
             </div>
           </div>
@@ -215,7 +215,7 @@ export function SummaryView({
                   : `Earned options open so far: ${endingEval.availableEndings.map((e) => e.title).join(', ')}.`}
               </p>
               <p className="text-xs font-mono">
-                Nira’s ending line (Trust {state.trust.nira}/10): {endingEval.niraFinalLine}
+                Aoife’s ending line (Trust {state.trust.nira}/10): {endingEval.niraFinalLine}
               </p>
               <p className="text-xs font-mono">
                 Biscuit survives (Trust {state.trust.biscuit}/10, needs 7+): {endingEval.biscuitSurvives ? 'Yes' : 'Not yet'}

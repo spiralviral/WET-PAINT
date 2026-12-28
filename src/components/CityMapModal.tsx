@@ -33,10 +33,10 @@ export function CityMapModal({
         <div className="flex items-start justify-between gap-4 border-b-2 border-[#FFFFFF] p-5">
           <div>
             <h2 id="city-time-title" className="font-display text-3xl font-black tracking-tight">
-              Kajal Bunder — Day {state.day} ({currentTime})
+              Veyra Quay · Meridian Compact — Day {state.day} ({currentTime})
             </h2>
             <p className="mt-1 font-mono text-xs tabular-nums">
-              3 time slots per day · 5 places worth going · After Night, Sable, Brant, the Lodgers & the residents each move (d6: 1–3 against, 4–6 for).
+              3 time slots per day · 5 charter locations worth visiting · After Night, Okoye, Ndlovu, the Lodgers & the residents each move (d6: 1–3 against, 4–6 for).
             </p>
           </div>
           <button
@@ -123,7 +123,7 @@ export function CityMapModal({
             </div>
           )}
 
-          {/* 5 Kajal Bunder Locations */}
+          {/* 5 Veyra Quay Locations */}
           <div className="grid gap-3 md:grid-cols-2">
             {CITY_LOCATIONS.map((loc) => {
               const seenToday = visitedToday.includes(loc.id);

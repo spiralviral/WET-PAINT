@@ -19,7 +19,7 @@ export const NIGHT_BLEEDS: Record<NightBleedId, NightBleedSpec> = {
     chapter: 'Default',
     color: '#E01616',
     palette: ['#E01616'],
-    note: 'Pure black, pure white, and one accent red reserved for blood, magic, Nira, and lies.',
+    note: 'Pure black, pure white, and one accent red reserved for blood, magic, Aoife, and lies.',
     warpStrength: 0,
     durationMs: 0,
   },

@@ -2,18 +2,18 @@ import type { NightBleedId } from '../game/nightBleed';
 import { DitherCanvas } from './DitherCanvas';
 
 export type MiloExpression = 'hungover' | 'alert' | 'lying' | 'hurt' | 'steady';
-export type NiraExpression = 'guarded' | 'angry' | 'searching' | 'soft';
+export type AoifeExpression = 'guarded' | 'angry' | 'searching' | 'soft';
 export type MoreExpression = 'stern' | 'suspicious' | 'shaken' | 'struck';
-export type JadhavExpression = 'tense' | 'nervous' | 'shaken' | 'resigned';
+export type PetrovExpression = 'tense' | 'nervous' | 'shaken' | 'resigned';
 export type BiscuitExpression = 'alert' | 'smug' | 'barking' | 'sad';
 export type BetterMiloExpression = 'composed' | 'smug' | 'shaken' | 'cracked';
 
 export type PortraitWho = 'milo' | 'nira' | 'more' | 'jadhav' | 'biscuit' | 'better_milo';
 export type AnyExpression =
   | MiloExpression
-  | NiraExpression
+  | AoifeExpression
   | MoreExpression
-  | JadhavExpression
+  | PetrovExpression
   | BiscuitExpression
   | BetterMiloExpression;
 
@@ -35,7 +35,7 @@ const SIZE_MAP = {
 /**
  * Original 1-bit hard-boiled noir comic portraits.
  * Pure #000000 ink, #FFFFFF rim light & paper, SVG stipple midtones,
- * and #E01616 red strictly for blood, magic, Nira ("the girl"), and lies.
+ * and #E01616 red strictly for blood, magic, Aoife ("the girl"), and lies.
  */
 export function Portrait({
   who,
@@ -94,9 +94,9 @@ export function Portrait({
         <polygon points="0,78 100,66 100,72 0,84" fill="#000000" />
 
         {who === 'milo' && <MiloSvg expression={exp as MiloExpression} />}
-        {who === 'nira' && <NiraSvg expression={exp as NiraExpression} />}
+        {who === 'nira' && <AoifeSvg expression={exp as AoifeExpression} />}
         {who === 'more' && <MoreSvg expression={exp as MoreExpression} />}
-        {who === 'jadhav' && <JadhavSvg expression={exp as JadhavExpression} />}
+        {who === 'jadhav' && <PetrovSvg expression={exp as PetrovExpression} />}
         {who === 'biscuit' && <BiscuitSvg expression={exp as BiscuitExpression} />}
         {who === 'better_milo' && <BetterMiloSvg expression={exp as BetterMiloExpression} />}
       </svg>
@@ -104,7 +104,7 @@ export function Portrait({
   );
 }
 
-/** 1. MILO D'SOUZA — 34, gaunt angular jaw, unruly swept hair, open work collar. 5 expressions. */
+/** 1. MILO OKAFOR — 34, gaunt angular jaw, unruly swept hair, open work collar. 5 expressions. */
 function MiloSvg({ expression }: { expression: MiloExpression }) {
   return (
     <>
@@ -229,8 +229,8 @@ function MiloSvg({ expression }: { expression: MiloExpression }) {
   );
 }
 
-/** 2. NIRA SAWANT — 32, sharp bob clipped back, high collar, signature RED earring/collar slash ("the girl"). 4 expressions. */
-function NiraSvg({ expression }: { expression: NiraExpression }) {
+/** 2. AOIFE MENSAH — 32, sharp bob clipped back, high collar, signature RED earring/collar slash ("the girl"). 4 expressions. */
+function AoifeSvg({ expression }: { expression: AoifeExpression }) {
   return (
     <>
       {/* Structured jacket shoulders */}
@@ -238,7 +238,7 @@ function NiraSvg({ expression }: { expression: NiraExpression }) {
       <polyline points="18,75 37,68 42,68" fill="none" stroke="#FFFFFF" strokeWidth="2.5" />
       {/* High crisp white shirt collar */}
       <polygon points="39,68 50,82 61,68 57,63 43,63" fill="#FFFFFF" stroke="#000000" strokeWidth="2" />
-      {/* Signature ACCENT RED for Nira ("the girl") */}
+      {/* Signature ACCENT RED for Aoife ("the girl") */}
       <polygon points="46,72 54,72 51,92 49,92" fill="#E01616" />
 
       {/* Hair back silhouette: crisp sharp bob */}
@@ -310,7 +310,7 @@ function NiraSvg({ expression }: { expression: NiraExpression }) {
   );
 }
 
-/** 3. CONSTABLE MORE — heavy square jaw, handlebar moustache, low peaked cap. 4 expressions. */
+/** 3. CIVIC WARDEN RAFAEL ZHANG — heavy square jaw, handlebar moustache, low peaked cap. 4 expressions. */
 function MoreSvg({ expression }: { expression: MoreExpression }) {
   const capOffset = expression === 'shaken' ? -4 : expression === 'struck' ? 3 : 0;
   return (
@@ -405,8 +405,8 @@ function MoreSvg({ expression }: { expression: MoreExpression }) {
   );
 }
 
-/** 4. CONSTABLE JADHAV — leaner junior officer, oversized cap, thin neck, alert ears. 4 expressions. */
-function JadhavSvg({ expression }: { expression: JadhavExpression }) {
+/** 4. CIVIC WARDEN SAMIR PETROV — leaner junior officer, oversized cap, thin neck, alert ears. 4 expressions. */
+function PetrovSvg({ expression }: { expression: PetrovExpression }) {
   return (
     <>
       <path d="M14 100 L22 76 L39 70 L61 70 L78 76 L86 100 Z" fill="#000000" />
