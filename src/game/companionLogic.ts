@@ -60,7 +60,7 @@ export function evaluateCompanionOrder(
         sharedMove: false,
         reason:
           status === 'betrayed'
-            ? `${profile.name} broke ties and went to Sable. Win them back with a costly truth in the Journal.`
+            ? `${profile.name} broke ties and went to Sable-Ng. Win them back with a costly truth in the Journal.`
             : `${profile.name} walked out earlier. Win them back with a costly truth in the Journal.`,
         trustAtTime: trust,
       },
@@ -232,7 +232,7 @@ export function evaluateCompanionOrder(
     shieldGranted = true;
     composureGain = 1;
     nerveDrop = 1;
-    reason = 'Kale sets a clean line and takes the brunt of the push.';
+    reason = 'Kale-Mbaye sets a clean line and takes the brunt of the push.';
   } else if (companionId === 'philo') {
     composureGain = 2;
     nerveDrop = 1;

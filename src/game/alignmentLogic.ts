@@ -111,7 +111,7 @@ export function applySingleTrustDelta(
 
 /**
  * Triggers a manual/scripted confrontation or warning when a companion hits a story boundary
- * (e.g., lying twice to Philo or exposing Kale), always preserving the warning-first rule.
+ * (e.g., lying twice to Philo or exposing Kale-Mbaye), always preserving the warning-first rule.
  */
 export function triggerWarningOrConsequence(
   input: GameState,
@@ -199,7 +199,7 @@ export function resolveWarningChoice(
     party: input.party.filter((id) => id !== companionId),
     companionStatus: { ...input.companionStatus, [companionId]: endStatus },
     lastReaction: {
-      title: `${profile.name} ${endStatus === 'betrayed' ? 'turned away to Sable' : 'walked out'}`,
+      title: `${profile.name} ${endStatus === 'betrayed' ? 'turned away to Sable-Ng' : 'walked out'}`,
       text:
         endStatus === 'betrayed'
           ? 'You ignored the warning. You can still try to win them back with a costly truth in the Journal.'
@@ -285,7 +285,7 @@ export function confessLie(input: GameState, lieId: string): GameState {
     }
   }
 
-  // Part 3 Relics: confessing recharges Pillai's coin (and Nira's swab when honest to her)
+  // Part 3 Relics: confessing recharges Pillai-Nguyen's coin (and Nira's swab when honest to her)
   state = rechargeRelic(state, 'pillai_coin', `Confessed: ${def.shortTitle}`);
   state = rechargeRelic(state, 'solvent_swab', `Told Nira the truth about ${def.shortTitle}`);
 

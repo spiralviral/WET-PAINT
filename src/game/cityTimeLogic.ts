@@ -31,7 +31,7 @@ function pushCityLog(state: GameState, entry: Omit<CityMoveEntry, 'id'>): GameSt
 }
 
 /**
- * Runs the end-of-day Night Moves for Sable, Brant, the Lodgers, and the residents.
+ * Runs the end-of-day Night Moves for Sable-Ng, Brant-Sato, the Lodgers, and the residents.
  * Uses the exact Part 3 d6 rule: 1–3 goes against Milo, 4–6 goes for him.
  */
 export function runNightMoves(input: GameState, visitedToday: string[]): GameState {
@@ -111,7 +111,7 @@ export function runNightMoves(input: GameState, visitedToday: string[]): GameSta
 }
 
 /**
- * Visits one of the 5 Kajal Bunder places.
+ * Visits one of the 5 Veyra Quay places.
  * Costs 1 of the 3 day slots (Morning, Afternoon, Night).
  * Uncertain event rolled on a seeded d6: 1–3 against Milo, 4–6 for Milo.
  * Visiting during Night completes the day and triggers all 4 night faction moves.
@@ -146,7 +146,7 @@ export function visitCityLocation(input: GameState, locationId: CityLocationId):
       state,
       good ? { composure: 2, trust: { philo: 1 } } : { debt: 1 }
     );
-    state = rechargeRelic(state, 'philo_rag', 'Rested at Philo’s permit room');
+    state = rechargeRelic(state, 'philo_rag', 'Rested at The Lattice Room');
   } else if (locationId === 'records_hall') {
     state = applyEffects(state, good ? { traits: { law: 1 } } : { debt: 1 });
   } else if (locationId === 'rooftop_terrace') {

@@ -407,7 +407,7 @@ export function applyEffects(input: GameState, effects?: ChoiceEffect): GameStat
       state = triggerWarningOrConsequence(
         state,
         'philo',
-        'You lied twice around Aunty Philo. She warns that her permit-room door is shutting.'
+        'You lied twice around Aunty Philo Mensah-Lobo. She warns that her licensed-room door is shutting.'
       );
     }
   }
@@ -484,7 +484,7 @@ export function startPoliceEncounter(input: GameState): GameState {
     {
       id: 2,
       actor: 'scene',
-      text: `${routeDescription(route)} Two uniforms crowd the threshold of 19 Tank Bunder.`,
+      text: `${routeDescription(route)} Two uniforms crowd the threshold of 19 Orison Quay.`,
     },
     {
       id: 1,
@@ -507,7 +507,7 @@ export function startPoliceEncounter(input: GameState): GameState {
     initialLog.unshift({
       id: 3,
       actor: 'scene',
-      text: 'The painted face lingers behind your eyes — both constables hesitate before crossing the sill (−2 nerve, off balance).',
+      text: 'The painted face lingers behind your eyes — both Civic Wardens hesitate before crossing the sill (−2 nerve, off balance).',
     });
   }
 
@@ -554,7 +554,7 @@ export function startPoliceEncounter(input: GameState): GameState {
   return {
     ...state,
     screen: 'COMBAT',
-    location: '19 Tank Bunder · Doorway',
+    location: '19 Orison Quay · Doorway',
     clockLabel: '7:48 AM',
     combat,
     playSteps: state.playSteps + 1,
@@ -580,10 +580,10 @@ export function applyStoryChoice(input: GameState, choice: StoryChoice): GameSta
       };
     }
     if (choice.id === 'zoya_tell_nira_plain') {
-      state = rechargeRelic(state, 'solvent_swab', 'Told Nira the plain fact about Zoya');
+      state = rechargeRelic(state, 'solvent_swab', 'Told Nira the plain fact about Zoya Rahman-Silva');
     }
     if (choice.id === 'kale_give_ledger') {
-      state = rechargeRelic(state, 'kabir_pencil', 'Returned the torn ledger page to Inspector Kale');
+      state = rechargeRelic(state, 'kabir_pencil', 'Returned the torn ledger page to Inspector Kale-Mbaye');
     }
     if (choice.addItemOnInspect) {
       state = addPocketItem(state, choice.addItemOnInspect);
@@ -644,7 +644,7 @@ export function applyStoryChoice(input: GameState, choice: StoryChoice): GameSta
     }
   }
 
-  // Dr. Anu's clinic clears hangover and comedown burdens
+  // Dr. Anu Alvarez-Patel's clinic clears hangover and comedown burdens
   if (choice.id === 'ch3_clinic_honest') {
     state = {
       ...state,
@@ -798,7 +798,7 @@ function finishCombat(state: GameState, outcome: CombatOutcome): GameState {
     lastReaction: {
       title: copy.headline,
       text: copy.caption,
-      effectLine: 'Chapter 1 continues: Philo’s permit room',
+      effectLine: 'Chapter 1 continues: The Lattice Room',
     },
     summaryNote: copy.caption,
   };
@@ -1036,7 +1036,7 @@ export function resolvePlayerTalk(input: GameState, talkId: string): GameState {
     combat = pushCombatLog(
       combat,
       'milo',
-      `${opt.detail} (${total} vs ${opt.baseTarget}) — Both constables lose nerve.`
+      `${opt.detail} (${total} vs ${opt.baseTarget}) — Both Civic Wardens lose nerve.`
     );
     state = { ...state, combat: { ...combat, enemies, menu: 'root', turn: 'nira', busy: true } };
     state = runNerveChecks(state, firstFallNow);
@@ -1120,7 +1120,7 @@ export function resolveSceneTrick(input: GameState, trickId: string): GameState 
     combat = pushCombatLog(
       combat,
       'scene',
-      'No roll needed: You kick the rain bucket across the sill. Water and turpentine flood the doorway; the lead constable slips off balance.'
+      'No roll needed: You kick the rain bucket across the sill. Water and turpentine flood the doorway; the lead Civic Warden slips off balance.'
     );
   } else if (trickId === 'door_latch') {
     combat = {
@@ -1145,7 +1145,7 @@ export function resolveSceneTrick(input: GameState, trickId: string): GameState 
     combat = pushCombatLog(
       combat,
       'scene',
-      'No roll needed: You rattle the iron pipe and shout up the shaft. Doors crack open two floors up. Neither constable wants witnesses.'
+      'No roll needed: You rattle the iron pipe and shout up the shaft. Doors crack open two floors up. Neither Civic Warden wants witnesses.'
     );
   }
 
@@ -1180,7 +1180,7 @@ export function resolveUsePocketItem(input: GameState, itemId: string): GameStat
     combat = pushCombatLog(
       combat,
       'milo',
-      'You shove the phone screen into the doorway light. Brant’s wet stamp sits clear as daylight. (−2 nerve to both)'
+      'You shove the phone screen into the doorway light. Brant-Sato’s wet stamp sits clear as daylight. (−2 nerve to both)'
     );
   } else if (item.id === 'item_ledger_page') {
     const more = enemies.find((e) => e.id === 'more');
@@ -1201,7 +1201,7 @@ export function resolveUsePocketItem(input: GameState, itemId: string): GameStat
     combat = pushCombatLog(
       combat,
       'milo',
-      `You tap Philo’s bar receipt against your knuckles: ${state.variations.receiptDrink}, ${state.variations.receiptPartner}. You prove you were across town until late. (+2 Composure)`
+      `You tap The Lattice Room receipt against your knuckles: ${state.variations.receiptDrink}, ${state.variations.receiptPartner}. You prove you were across town until late. (+2 Composure)`
     );
   }
 
@@ -1269,7 +1269,7 @@ export function resolvePlayerRun(input: GameState): GameState {
   };
 }
 
-/** Computer-controlled companion turn: Nira Sawant acts automatically. */
+/** Computer-controlled companion turn: Nira Sawant-Bello acts automatically. */
 export function resolveNiraTurn(input: GameState): GameState {
   if (!input.combat || input.screen !== 'COMBAT') return input;
   let state = input;
@@ -1293,7 +1293,7 @@ export function resolveNiraTurn(input: GameState): GameState {
     combat = pushCombatLog(
       combat,
       'nira',
-      `Nira reads the timestamp off Brant’s folder aloud, slow and flat. ${lead.name} blinks hard. (−1 nerve)`
+      `Nira reads the timestamp off Brant-Sato’s folder aloud, slow and flat. ${lead.name} blinks hard. (−1 nerve)`
     );
   } else if (state.flags.ledger_page) {
     lead.offBalance = true;
