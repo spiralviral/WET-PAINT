@@ -60,10 +60,24 @@ async function waitForServer(url = BASE_URL, timeoutMs = 60_000) {
 
 async function advanceStory(page) {
   for (let count = 0; count < 24; count += 1) {
-    const continueButton = page.getByRole('button', { name: 'Continue', exact: true });
-    if (await continueButton.count() === 0 || !(await continueButton.first().isVisible())) break;
-    await continueButton.first().click();
-    await delay(40);
+    const panel = page.getByText(/Panel \d+\/\d+/).first();
+    if (!(await panel.count())) return;
+    const before = await panel.innerText();
+    const match = before.match(/Panel (\d+)\/(\d+)/);
+    if (!match || Number(match[1]) >= Number(match[2])) return;
+
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    const deadline = Date.now() + 5_000;
+    let advanced = false;
+    while (Date.now() < deadline) {
+      const current = await page.getByText(/Panel \d+\/\d+/).first().innerText().catch(() => '');
+      if (current && current !== before) {
+        advanced = true;
+        break;
+      }
+      await delay(50);
+    }
+    if (!advanced) throw new Error(`Story panel did not advance from ${before}.`);
   }
 }
 
