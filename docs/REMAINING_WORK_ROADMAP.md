@@ -260,7 +260,7 @@ See `docs/PHASE_3_DRAIN_RESCUE.md`. Implementation is separated into `drainRescu
 
 1. Split gallery encounter from Chapter 2 drain configuration while retaining shared movement, cover and turn utilities.
 2. Define canonical guard placement and gallery geometry; keep evidence frame/mural outside combat path.
-3. Extend Phase 1's gallery guard setup resolver for the full encounter: asleep guards begin shaken, a doubled watch adds two guards, and card-playing guards begin distracted/off balance. Later Phase 4 work can add telegraphed patrol/intent behaviour.
+3. Extend Phase 1's gallery guard setup resolver for the full encounter: asleep guards begin shaken, a doubled watch increases the existing guards’ movement/range without adding enemy units, and card-playing guards begin distracted/off balance. Later Phase 4 work can add telegraphed patrol/intent behaviour.
 4. Implement display-case cover and breaker as gallery-only scenery interactions.
 5. Make defeat, arrest and talk-down three distinct outcomes. Arrest must verify Sofia Diallo's required context and legal evidence; talk-down must verify ledger/page proof.
 6. Preserve foundry mud, early Civic Police stamp, true ledger and Biscuit hair-oil memory evidence paths.

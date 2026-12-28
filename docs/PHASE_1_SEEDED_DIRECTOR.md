@@ -22,7 +22,7 @@ The game stores all new variation dimensions in `GameState.variations` at new-ga
 
 The canonical node registry is never mutated. The App resolves a display copy, retaining the existing node IDs, line IDs and return flow.
 
-The gallery guard setup is data-driven: **asleep** starts the two guards shaken and off balance; **doubled** adds two guards to the gallery; **playing cards** starts the two guards distracted and off balance. This is setup variation only; Phase 4 will add the full role/intent AI and evidence-aware resolution.
+The gallery guard setup is data-driven: **asleep** starts the two guards shaken and off balance; **doubled** increases the existing guards’ movement and range to represent overlapping patrol coverage without adding enemy units; **playing cards** starts the two guards distracted and off balance. This is setup variation only; Phase 4 will add the full role/intent AI and evidence-aware resolution.
 
 ## RNG and save compatibility
 

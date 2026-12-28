@@ -26,18 +26,12 @@ export function prepareGalleryGuardSetup(state: GameState, source: GridUnitState
     };
   }
   if (condition === 'doubled') {
-    const first = guards[0];
-    const second = guards[1];
-    if (first && second) {
-      return {
-        units: [
-          ...source,
-          { ...first, id: 'guard_c', name: 'Guard Mira Okafor', x: 2, y: 3, inCover: false },
-          { ...second, id: 'guard_d', name: 'Guard Ivo Costa', x: 5, y: 3, inCover: false },
-        ],
-        description: 'The watch has doubled: two additional guards enter the gallery.',
-      };
-    }
+    return {
+      units: source.map((unit) => guards.some((guard) => guard.id === unit.id)
+        ? { ...unit, move: Math.min(6, unit.move + 1), range: Math.min(4, unit.range + 1) }
+        : unit),
+      description: 'The overlap shift is doubled: the existing guards cover a wider lane and close distance faster.',
+    };
   }
   return { units: source, description: 'The gallery watch holds its usual positions.' };
 }
