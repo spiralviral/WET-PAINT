@@ -1,6 +1,6 @@
 # WET-PAINT — Saltline Resident Dossier
 
-**Status:** Provisional character-development draft. The profiles below are proposals for the nine names already present in the Chapter 2 seed data; they are not yet story-bible canon.  
+**Status:** Provisional character-development and playable-content draft. The nine existing Chapter 2 labels now have authored request/reaction data in the working branch; profile histories and naming questions remain subject to story-bible review.  
 **Authority:** Story bible Version 3.3 remains authoritative. This dossier develops the existing Saltline survivors without changing the flood, the false roll, the required proof, the five chapter plots or the endings.  
 **Implementation boundary:** No gameplay, seed selection, resident-slot ID, rescue coordinate, Witness penalty or save format is changed by this document.
 
@@ -240,7 +240,22 @@ The existing encounter has three stable slots and saves a count, not an authored
 
 Any persistence change must be versioned, save-safe and separately tested. The present task does not authorise a change to the state schema.
 
-## 6. Writing and design constraints
+## 6. Playable implementation record
+
+The working branch now has a playable Chapter 2 resident pass. The dossier's profile text remains provisional, but these mechanics are implemented:
+
+- The drain encounter records each selected resident's name, role, stable slot and saved/lost status in the existing persisted story flags when it resolves.
+- The safe-plank and rush shortcuts also record deterministic resident outcomes. The rush path records the right/third slot as the one left behind, matching the existing choice wording.
+- The refuge summary names the people who arrived and explicitly excludes those who did not. It does not turn lost residents into people who are present for the refuge vote.
+- Choosing “Ask what the residents want” opens a separate request scene. Each saved resident has two distinct options: back their request or set it aside. The response and a small resident-specific relationship marker are saved in flags.
+- The player may return to the group with requests unanswered. An unanswered request is not treated as agreement. Once every saved resident has an answer, the request option is removed from the refuge hub.
+- The Chapter 5 stair scene reflects the saved residents' response: backed, set aside, or unanswered. Residents who were lost are not shown on the steps.
+- Older full-rescue saves can recover the three names from the saved Chapter 2 resident-set variation. Older partial-rescue saves do not record which particular people survived, so the new content does not invent identities for them.
+- No new dependency, central state field, save version or migration was added. The existing rescue movement, turn count, tide cadence, Witness deductions, exits and companion support remain unchanged.
+
+Implementation files include `src/data/saltlineResidents.ts`, `src/game/seedVariationResolver.ts`, `src/game/drainRescueEngine.ts`, and the Chapter 2 node data. Automated coverage is in `src/game/saltlineResidents.test.ts` and the expanded `src/game/drainRescueEngine.test.ts`. Current CI is still the authority for validation; do not mark this playable pass release-verified until the workflow and manual campaign playthrough have passed.
+
+## 7. Writing and design constraints
 
 - Residents are adults with ordinary lives, not a symbolic chorus.
 - They can disagree with Milo, Aoife, Idris and each other without becoming hostile or ungrateful.
@@ -253,9 +268,9 @@ Any persistence change must be versioned, save-safe and separately tested. The p
 - Keep Mina Park distinct from Aunty Mina Alvarez.
 - No resident exists only to teach Milo a lesson, validate his theory or reward a good choice.
 
-## 7. Acceptance criteria for a future playable pass
+## 8. Acceptance criteria for the playable pass
 
-A future implementation of these profiles should not be called complete until:
+The playable pass should not be called release-ready until:
 
 - Every existing resident label has one approved profile and a reviewed name.
 - All three seed sets have been tested through the normal Chapter 2 flow.
