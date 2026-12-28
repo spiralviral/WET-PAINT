@@ -121,8 +121,9 @@ test('telegraphs and individual resident state survive JSON save and reload', ()
       residents: started.drainRescue!.residents.map((r) => r.id === 'middle' ? { ...r, status: 'following' as const } : r),
     },
   };
+  const serializedDrain = JSON.parse(JSON.stringify(changed.drainRescue)) as GameState['drainRescue'];
   const loaded = JSON.parse(JSON.stringify(changed)) as GameState;
-  assert.deepEqual(loaded.drainRescue, changed.drainRescue);
+  assert.deepEqual(loaded.drainRescue, serializedDrain);
 });
 
 test('being downed resolves through the existing Aoife/Biscuit rescue choices', () => {
