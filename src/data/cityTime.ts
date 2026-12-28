@@ -23,7 +23,7 @@ export interface CityLocationDef {
 export const CITY_LOCATIONS: CityLocationDef[] = [
   {
     id: 'tank_bunder',
-    name: '19 Orison Quay',
+    name: 'Room 19 · Orison Quay',
     shortRole: 'Room 19 landing · Door lettering',
     dangerNote: 'd6 uncertain check: 1–3 draws watchers / strain (−1 Composure); 4–6 lets you study the wall cleanly (+1 Eye note / +1 Composure).',
     timeFlavor: {
@@ -68,7 +68,7 @@ export const CITY_LOCATIONS: CityLocationDef[] = [
   },
   {
     id: 'rooftop_terrace',
-    name: 'Orison Quay Rooftop',
+    name: 'Orison Quay roofline',
     shortRole: 'Water tank · Zoya Rahman-Silva’s lookout',
     dangerNote: 'd6 uncertain check: 1–3 leaves you cold and exposed (Self −1); 4–6 steadies your nerves over the rain (+1 Self).',
     timeFlavor: {
@@ -113,7 +113,7 @@ export interface NightFactionDef {
 export const NIGHT_FACTIONS: NightFactionDef[] = [
   {
     id: 'sable',
-    name: 'Registrar Sable',
+    name: 'Regional Registrar Prakash Sable-Ng',
     goodText: 'Sable misfiles a clerk’s tea memo and delays tonight’s erasure stamp.',
     badText: 'Sable signs another clean margin line against the Saltline Terraces.',
     goodLabel: 'Witnesses +1',

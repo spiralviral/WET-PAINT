@@ -61,20 +61,20 @@ export const ENCOUNTER_DEFS: Record<EncounterDef['id'], EncounterDef> = {
     id: 'ch1_police_fight',
     mode: 'menu',
     title: 'The Police Arrive',
-    subtitle: 'Menu scuffle · 19 Tank Bunder',
-    location: '19 Tank Bunder · Doorway',
+    subtitle: 'Menu scuffle · 19 Orison Quay',
+    location: '19 Orison Quay · Doorway',
     clockLabel: '7:48 AM',
-    summary: 'Strike (always lands), Talk, Look, Scene / Item, or Run against Constables More and Jadhav.',
+    summary: 'Strike (always lands), Talk, Look, Scene / Item, or Run against Civic Wardens More and Jadhav.',
     sceneryTip: 'Rain bucket, jammed door latch, and pipe-knocking work without a roll.',
   },
   test_grid_gallery: {
     id: 'test_grid_gallery',
     mode: 'grid',
-    title: 'Bellhouse Gallery',
+    title: 'Koru Koru Bellhouse Gallery',
     subtitle: '8×8 grid tactics · Cover +3 defence',
-    location: 'Bellhouse Gallery',
+    location: 'Koru Koru Bellhouse Gallery',
     clockLabel: '11:20 PM',
-    summary: 'Test set-piece: 8×8 floor, move 4, display cases grant +3 defence. Deputy Brant and two guards hold the exits.',
+    summary: 'Test set-piece: 8×8 floor, move 4, display cases grant +3 defence. Deputy Registrar Elias Brant-Sato and two guards hold the exits.',
     sceneryTip: 'Cut the gallery breaker or topple a display case with no roll.',
   },
   test_card_better_milo: {
@@ -93,7 +93,7 @@ export const GRID_SIZE = 8;
 export const GRID_MOVE_RANGE = 4;
 export const COVER_DEFENSE_BONUS = 3;
 
-/** 8×8 Bellhouse Gallery set piece map with display cases as cover (+3 defence). */
+/** 8×8 Koru Koru Bellhouse Gallery set piece map with display cases as cover (+3 defence). */
 export const GALLERY_COVER_TILES: Array<{ x: number; y: number; label: string }> = [
   { x: 2, y: 2, label: 'Case' },
   { x: 5, y: 2, label: 'Case' },
@@ -111,7 +111,7 @@ export const GALLERY_EXIT_TILES: Array<{ x: number; y: number }> = [
 export const GALLERY_ENEMY_UNITS: GridUnitDef[] = [
   {
     id: 'brant',
-    name: 'Deputy Brant',
+    name: 'Deputy Registrar Elias Brant-Sato',
     team: 'enemy',
     x: 4,
     y: 1,
@@ -126,7 +126,7 @@ export const GALLERY_ENEMY_UNITS: GridUnitDef[] = [
   },
   {
     id: 'guard_a',
-    name: 'Guard Naik',
+    name: 'Guard Amari Naik-Mensah',
     team: 'enemy',
     x: 1,
     y: 2,
@@ -141,7 +141,7 @@ export const GALLERY_ENEMY_UNITS: GridUnitDef[] = [
   },
   {
     id: 'guard_b',
-    name: 'Guard Sawle',
+    name: 'Guard Luca Sawle-Ito',
     team: 'enemy',
     x: 6,
     y: 2,
@@ -161,7 +161,7 @@ export const GALLERY_SCENERY_TRICKS = [
     id: 'breaker_switch',
     label: 'Kill the gallery light breaker',
     detail: 'Drop half the hall into hard solid shadow.',
-    effectText: 'No roll · −2 nerve to all guards & blinds Brant’s next shot.',
+    effectText: 'No roll · −2 nerve to all guards & blinds Brant-Sato’s next shot.',
   },
   {
     id: 'topple_case',
@@ -214,7 +214,7 @@ export const MILO_CARDS: CardDef[] = [
 ];
 
 export const ASHAMED_TRUTHS = [
-  'I painted over the Salt Chawl hoardings and never asked who lived behind them.',
+  'I painted over the Saltline Terraces hoardings and never asked who lived behind them.',
   'I haven’t been off the drink at all. Not even one full week.',
   'I kept talking last night because silence scares me more than lying.',
 ];

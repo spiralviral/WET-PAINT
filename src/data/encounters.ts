@@ -33,7 +33,7 @@ export interface NiraRescueChoiceDef {
 export const POLICE_ENEMIES: () => EnemyState[] = () => [
   {
     id: 'more',
-    name: 'Constable More',
+    name: 'Civic Warden Teo More-Li',
     role: 'Senior beat officer',
     hp: 8,
     maxHp: 8,
@@ -43,15 +43,15 @@ export const POLICE_ENEMIES: () => EnemyState[] = () => [
     damageMax: 4,
     status: 'active',
     weaknessRevealed: false,
-    weaknessText: 'He noticed Brant’s stamp hour is impossible. Press the paperwork and his nerve cracks.',
+    weaknessText: 'He noticed Brant-Sato’s stamp hour is impossible. Press the paperwork and his nerve cracks.',
     firstFallChecked: false,
     halfStrengthChecked: false,
     offBalance: false,
   },
   {
     id: 'jadhav',
-    name: 'Constable Jadhav',
-    role: 'Junior constable',
+    name: 'Civic Warden Amara Jadhav-Rossi',
+    role: 'Junior Civic Warden',
     hp: 6,
     maxHp: 6,
     nerve: 5,
@@ -74,7 +74,7 @@ export const SCENE_TRICKS: SceneTrickDef[] = [
     label: 'Kick the rain bucket across the sill',
     detail: 'Slop stale monsoon water and turpentine over the threshold boards.',
     dangerNote: 'No roll. Clever scene use.',
-    effectText: 'Throws lead constable off balance (−2 nerve) and gives +2 to Run.',
+    effectText: 'Throws lead Civic Warden off balance (−2 nerve) and gives +2 to Run.',
   },
   {
     id: 'door_latch',
@@ -86,16 +86,16 @@ export const SCENE_TRICKS: SceneTrickDef[] = [
   {
     id: 'wake_neighbours',
     label: 'Bang the pipe and shout for the floor',
-    detail: 'Bring chawl ears to the landing. Nobody hides a body with ten doors open.',
+    detail: 'Bring terrace block ears to the landing. Nobody hides a body with ten doors open.',
     dangerNote: 'No roll. Clever scene use.',
-    effectText: 'Drops nerve of every active constable by 2.',
+    effectText: 'Drops nerve of every active Civic Warden by 2.',
   },
 ];
 
 export const TALK_OPTIONS: TalkOptionDef[] = [
   {
     id: 'talk_stamp',
-    label: 'Point out Brant’s early police stamp',
+    label: 'Point out Brant-Sato’s early Civic Police stamp',
     detail: '“This file was stamped before anyone dialled. Want your name under it?”',
     dangerNote: 'Roll: d20 + Mouth vs 12. Failure costs enemy swing.',
     baseTarget: 12,
@@ -104,7 +104,7 @@ export const TALK_OPTIONS: TalkOptionDef[] = [
   {
     id: 'talk_shift',
     label: 'Remind them this room isn’t on any map',
-    detail: '“Check the municipal book. No 19 Tank Bunder. You can’t log a body in nowhere.”',
+    detail: '“Check the Compact civic ledger. No 19 Orison Quay. You can’t log a body in nowhere.”',
     dangerNote: 'Roll: d20 + Mouth vs 12. Failure leaves you exposed.',
     baseTarget: 12,
   },
@@ -162,7 +162,7 @@ export const OUTCOME_COPY: Record<
   escaped: {
     headline: 'Rain on the landing',
     caption: 'We hit the iron stairs two at a time while someone’s kettle whistled upstairs. Nobody chased past the wet step.',
-    note: 'Clean getaway down into Kajal Bunder.',
+    note: 'Clean getaway down into Veyra Quay.',
   },
   enemies_fled: {
     headline: 'Their nerve gave out first',

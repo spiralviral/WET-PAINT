@@ -7,12 +7,12 @@ export const SEED_POOLS = {
   zoyaParty: ['wedding', 'wake', 'film wrap'] as const,
   policeRoute: ['stairs', 'roof', 'both'] as const,
   receiptDrink: ['three cheap rums and soda', 'two warm whiskies', 'a double gin and lime', 'four quarters of country cane'],
-  receiptPartner: ['Lobo the sign-painter', 'a clerk who forgot his surname', 'Suresh from the dock gate', 'nobody willing to sign clear'],
+  receiptPartner: ['Inez Lobo-Kim, the sign-painter', 'a clerk who forgot his surname', 'Dara Imani-Costa from the dock gate', 'nobody willing to sign clear'],
 };
 
 export function routeDescription(route: PoliceRoute): string {
   if (route === 'stairs') {
-    return 'Heavy boots climb the iron stairwell below. Both constables come up the front way.';
+    return 'Heavy boots climb the iron stairwell below. Both Civic Wardens come up the front way.';
   }
   if (route === 'roof') {
     return 'Sheet metal pops on the roof terrace. They dropped down from the water tank.';
@@ -33,7 +33,7 @@ export const OPENING_NODES: Record<string, StoryNode> = {
       {
         id: 'cap_1',
         kind: 'caption',
-        text: 'My tongue is an ashtray left out in the rain. The fan turns. It does not help. Somewhere in last night there is a woman, and in front of her a man is talking. Big hands. Big plans. A studio on Tank Bunder. I would like to meet this man. I would like to break his jaw.',
+        text: 'My tongue is an ashtray left out in the rain. The fan turns. It does not help. Somewhere in last night there is a woman, and in front of her a man is talking. Big hands. Big plans. A studio on Orison Quay. I would like to meet this man. I would like to break his jaw.',
       },
       {
         id: 'cap_2',
@@ -41,29 +41,34 @@ export const OPENING_NODES: Record<string, StoryNode> = {
         text: 'Seven in the morning. The city is already sweating. My phone is at four percent and so am I.',
       },
       {
+        id: 'global_context',
+        kind: 'narration',
+        text: 'The Meridian Compact governs the whole world. There are no national lines left on the forms, only ports, districts, and one Global Civic Registry. Every family in Veyra Quay carries more than one migration route in its history; nobody here comes from a single place.',
+      },
+      {
         id: 'msg_1',
         kind: 'message',
-        speaker: 'Nira Sawant',
-        text: 'You said your studio was at 19 Tank Bunder. I’m here. There’s a dead man in it. Your name is on the door.',
+        speaker: 'Nira Sawant-Bello',
+        text: 'You said your studio was at 19 Orison Quay. I’m here. There’s a dead man in it. Your name is on the door.',
       },
       {
         id: 'nar_1',
         kind: 'narration',
-        text: 'I have never had a studio. I have a damp mattress, a tin of primer, and a cracked screen showing a missed call from Dr. Anu.',
+        text: 'I have never had a studio. I have a damp mattress, a tin of primer, and a cracked screen showing a missed call from Dr. Anu Alvarez-Patel.',
       },
     ],
     choices: [
       {
         id: 'inspect_receipt',
         label: 'Check the crumpled receipt beside the bed',
-        detail: 'Philo’s permit room. See what last night cost.',
+        detail: 'The Lattice Room. See what last night cost.',
         dangerNote: 'Adds 1 object to your pockets (if you keep it). No roll.',
         effectSummary: 'Reveals bar receipt · +1 pocket object',
         isInspect: true,
         setFlagOnInspect: 'flat_receipt_found',
         addItemOnInspect: OPENING_ITEMS.bar_receipt,
         inspectText:
-          'Damp paper from Philo’s permit room. You tucked it in your coat so you would remember what you ordered—and who was sitting across from you.',
+          'Damp paper from The Lattice Room. You tucked it in your coat so you would remember what you ordered—and who was sitting across from you.',
       },
       {
         id: 'inspect_nails',
@@ -89,7 +94,7 @@ export const OPENING_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'anu_call',
-        label: 'Call Dr. Anu back and say what happened',
+        label: 'Call Dr. Anu Alvarez-Patel back and say what happened',
         detail: 'Tell her you drank, barely slept, and got a message about a body.',
         dangerNote: 'Safe choice. Honesty helps you stay steady.',
         effectSummary: 'Honesty +1 · Self +1 · flag: anu_called',
@@ -101,7 +106,7 @@ export const OPENING_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'anu_text',
-        label: 'Text Dr. Anu “all fine”',
+        label: 'Text Dr. Anu Alvarez-Patel “all fine”',
         detail: 'Two plain words that aren’t true.',
         dangerNote: 'Danger: Honesty −1. Adds 1 Burden to Ten Pockets.',
         effectSummary: 'Honesty −1 · Burden: “All fine” text',
@@ -129,7 +134,7 @@ export const OPENING_NODES: Record<string, StoryNode> = {
     id: 'ch1_room19',
     chapter: 1,
     title: 'Chapter 1: Room 19',
-    location: '19 Tank Bunder',
+    location: '19 Orison Quay',
     timeOfDay: 'Morning',
     clockLabel: '7:40 AM',
     art: 'room19_inside',
@@ -142,12 +147,12 @@ export const OPENING_NODES: Record<string, StoryNode> = {
       {
         id: 'r_nar_1',
         kind: 'narration',
-        text: 'The door is real. My name is painted across it in my own brush lettering, neat as a bill of sale. Inside are bare boards, no history, and the night clerk Harish Kamat lying flat on his back.',
+        text: 'The door is real. My name is painted across it in my own brush lettering, neat as a bill of sale. Inside are bare boards, no history, and the night clerk Harish Kamat-Morales lying flat on his back.',
       },
       {
         id: 'r_dia_1',
         kind: 'dialogue',
-        speaker: 'Nira Sawant',
+        speaker: 'Nira Sawant-Bello',
         text: '“You said north light,” Nira says. “There’s no window.”',
       },
       {
@@ -166,7 +171,7 @@ export const OPENING_NODES: Record<string, StoryNode> = {
         isInspect: true,
         setFlagOnInspect: 'room_mud_seen',
         inspectText:
-          'Pale foundry mud packed into the welts of Kamat’s shoes. Not rain silt from Tank Bunder. That clay comes from the old drain belt behind the Salt Chawls.',
+          'Pale foundry mud packed into the welts of Kamat’s shoes. Not rain silt from Orison Quay. That clay comes from the old drain belt behind the Saltline Terraces.',
       },
       {
         id: 'clue_ledger',
@@ -181,14 +186,14 @@ export const OPENING_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'clue_stamp',
-        label: 'Check the police file tucked by the wall',
+        label: 'Check the Civic Police file tucked by the wall',
         detail: 'Someone started paperwork before you arrived.',
-        dangerNote: 'No roll. Gives leverage against the constables.',
-        effectSummary: 'Clue: early Deputy Brant stamp',
+        dangerNote: 'No roll. Gives leverage against the Civic Wardens.',
+        effectSummary: 'Clue: early Deputy Registrar Elias Brant-Sato stamp',
         isInspect: true,
         setFlagOnInspect: 'room_stamp_seen',
         inspectText:
-          'A thin police file already stamped by Deputy Registrar Brant before anyone made a call. The ink on the hour is still glossy.',
+          'A thin Civic Police file already stamped by Deputy Registrar Elias Brant-Sato before anyone made a call. The ink on the hour is still glossy.',
       },
       {
         id: 'act_photo',
@@ -220,7 +225,7 @@ export const OPENING_NODES: Record<string, StoryNode> = {
       {
         id: 'act_cover_body',
         label: 'Cover the body with your shirt',
-        detail: 'Give Harish Kamat a plain decency before the doors burst.',
+        detail: 'Give Harish Kamat-Morales a plain decency before the doors burst.',
         dangerNote: 'No roll. Nira remembers.',
         effectSummary: 'Good +1 · Mercy +1 · Nira +1',
         effects: {
@@ -239,7 +244,7 @@ export const OPENING_NODES: Record<string, StoryNode> = {
 export const REACTION_COPY: Record<string, { title: string; text: string }> = {
   anu_call: {
     title: 'She picks up on the second ring',
-    text: '“Don’t hang up and don’t invent a story,” Dr. Anu says. “Drink water. Call me before you touch anything else tonight.” Your pulse slows a notch.',
+    text: '“Don’t hang up and don’t invent a story,” Dr. Anu Alvarez-Patel says. “Drink water. Call me before you touch anything else tonight.” Your pulse slows a notch.',
   },
   anu_text: {
     title: 'Sent: “all fine”',
@@ -251,15 +256,15 @@ export const REACTION_COPY: Record<string, { title: string; text: string }> = {
   },
   act_photo: {
     title: 'Three frames before the screen dims',
-    text: 'Mud, red ink, Brant’s early stamp. Nira nods once. “Good. Now nobody can say we moved it.” Then we hear them arriving.',
+    text: 'Mud, red ink, Brant-Sato’s early stamp. Nira nods once. “Good. Now nobody can say we moved it.” Then we hear them arriving.',
   },
   act_pocket_ledger: {
     title: 'Red ink against your ribs',
-    text: 'You slide the ledger page inside your coat. Nira stares hard at the empty spot on the floorboards. “Inspector Kale won’t like that.” Then we hear them arriving.',
+    text: 'You slide the ledger page inside your coat. Nira stares hard at the empty spot on the floorboards. “Inspector Kale-Mbaye won’t like that.” Then we hear them arriving.',
   },
   act_cover_body: {
     title: 'Cotton over a stranger’s eyes',
-    text: 'You pull your shirt over Harish Kamat’s face. The air smells of primer and monsoon salt. Nira says nothing, which from her is high praise. Then we hear them arriving.',
+    text: 'You pull your shirt over Harish Kamat-Morales’s face. The air smells of primer and monsoon salt. Nira says nothing, which from her is high praise. Then we hear them arriving.',
   },
   ...CHAPTER_1_EXTENDED_REACTIONS,
   ...CHAPTER_2_TO_5_REACTIONS,
