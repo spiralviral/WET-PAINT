@@ -208,6 +208,15 @@ function pushGridLog(grid: GridCombatState, actor: GridCombatState['log'][number
   };
 }
 
+function wakeGalleryGuards(state: GameState): GameState {
+  if (state.flags.ch4_guard_condition !== 'asleep' || state.flags.ch4_gallery_guards_awake || !state.gridCombat) return state;
+  return {
+    ...state,
+    flags: { ...state.flags, ch4_gallery_guards_awake: true },
+    gridCombat: pushGridLog(state.gridCombat, 'enemy', 'The noise carries through the gallery. All four guards wake and take their positions.'),
+  };
+}
+
 function finishGrid(state: GameState, outcome: CombatOutcome): GameState {
   const copy = OUTCOME_COPY[outcome];
   const returnId = typeof state.flags.story_return_node === 'string' ? state.flags.story_return_node : null;
@@ -409,6 +418,7 @@ export function gridAttackEnemy(input: GameState, enemyId: string): GameState {
       ...( { actionsLeft: nextActionsLeft } as Partial<GridCombatState> ),
     } as GridCombatState,
   };
+  state = wakeGalleryGuards(state);
   state = checkGridNerve(state, firstFallNow);
   return state;
 }
@@ -450,7 +460,7 @@ export function gridUseScenery(input: GameState, trickId: string): GameState {
     'scene',
     `No roll: ${def.label}. ${def.effectText}`
   );
-  return checkGridNerve({ ...input, gridCombat: nextGrid }, false);
+  return checkGridNerve(wakeGalleryGuards({ ...input, gridCombat: nextGrid }), false);
 }
 
 export function gridGiveOrder(input: GameState, companionId: CompanionId, orderId: string): GameState {
@@ -490,7 +500,7 @@ export function gridGiveOrder(input: GameState, companionId: CompanionId, orderI
       : `${res.feedback.companionName} REFUSED (${res.feedback.orderLabel}): ${res.feedback.reason}`
   );
 
-  return checkGridNerve({ ...state, gridCombat: grid }, firstFallNow);
+  return checkGridNerve(wakeGalleryGuards({ ...state, gridCombat: grid }), firstFallNow);
 }
 
 export function gridBargain(input: GameState, accept: boolean): GameState {
@@ -556,7 +566,10 @@ export function gridEndTurn(input: GameState): GameState {
   }
 
   // Enemies step toward Milo (preferring adjacent cover) and fire/strike if in range
-  const enemies = units.filter((u) => u.team === 'enemy' && (u.status === 'active' || u.status === 'shaken'));
+  const enemies = units.filter((u) =>
+    u.team === 'enemy' && (u.status === 'active' || u.status === 'shaken') &&
+    !(state.flags.ch4_guard_condition === 'asleep' && !state.flags.ch4_gallery_guards_awake && u.id.startsWith('guard_'))
+  );
   let blockedUsed = grid.shieldActive;
 
   for (const e of enemies) {
