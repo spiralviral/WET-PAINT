@@ -25,7 +25,7 @@ import type {
 } from '../types/game';
 import { evaluateCompanionOrder } from './companionLogic';
 import { prepareGalleryGuardSetup } from './galleryGuardSetup';
-import { getGalleryGuardTarget } from './galleryTactics';
+import { getGalleryGuardTarget, shouldGalleryGuardAct } from './galleryTactics';
 import { applyEffects, getEffectiveSkill, getReputationMod, triggerScarRoll } from './engine';
 import { pickOne, roll2d6, rollDie } from './rng';
 
@@ -568,8 +568,7 @@ export function gridEndTurn(input: GameState): GameState {
 
   // Enemies step toward Milo (preferring adjacent cover) and fire/strike if in range
   const enemies = units.filter((u) =>
-    u.team === 'enemy' && (u.status === 'active' || u.status === 'shaken') &&
-    !(state.flags.ch4_guard_condition === 'asleep' && !state.flags.ch4_gallery_guards_awake && u.id.startsWith('guard_'))
+    u.team === 'enemy' && (u.status === 'active' || u.status === 'shaken') && shouldGalleryGuardAct(state, u)
   );
   let blockedUsed = grid.shieldActive;
 
