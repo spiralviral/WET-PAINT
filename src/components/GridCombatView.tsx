@@ -6,6 +6,7 @@ import {
   GRID_SIZE,
 } from '../data/encountersData';
 import { getReachableTiles, isCoverTile, isExitTile, manhattan } from '../game/extraCombatEngine';
+import { buildGalleryEnemyIntents } from '../game/galleryTactics';
 import type { NightBleedId } from '../game/nightBleed';
 import type { GameState } from '../types/game';
 import { AnimatedDie } from './AnimatedDie';
@@ -55,6 +56,11 @@ export function GridCombatView({
 
   const grid = state.gridCombat;
   if (!grid) return null;
+  const enemyIntents = grid.enemyIntents ?? buildGalleryEnemyIntents(
+    grid.units,
+    typeof state.flags.ch4_guard_condition === 'string' ? state.flags.ch4_guard_condition : undefined,
+    Boolean(state.flags.ch4_gallery_guards_awake)
+  );
 
   const milo = grid.units.find((u) => u.id === 'milo');
   const reachable = !grid.hasMoved && grid.turn === 'player' ? getReachableTiles(grid, 'milo') : [];
@@ -84,10 +90,10 @@ export function GridCombatView({
       <div className="panel-frame px-4 py-3">
         <p className="font-mono text-[11px] font-black uppercase tracking-wide">Next guard intentions · saved encounter state</p>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {(grid.enemyIntents ?? []).map((intent) => (
+          {enemyIntents.map((intent) => (
             <p key={intent.unitId} className="text-xs leading-snug">{intent.description}</p>
           ))}
-          {(grid.enemyIntents ?? []).length === 0 && (
+          {enemyIntents.length === 0 && (
             <p className="text-xs">No guard actions are telegraphed. The watch is inactive or has stood down.</p>
           )}
         </div>
