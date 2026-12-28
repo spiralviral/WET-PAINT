@@ -82,3 +82,19 @@ The Studio candidate has three over-limit source files and they are not eligible
 - `src/lib/gamePackEngine.ts`: 1,122 lines. Separate manifest/hash/export utilities, ChangeSet parsing and validation/diff logic, and accepted-operation application/reporting. Keep any public import facade small and backwards-compatible with the existing test/UI imports.
 
 These are architectural extraction requirements, not permission to reduce functionality. Preserve existing APIs or update all consumers and tests atomically. The 499-line Studio test file is currently within the limit; extend it only by splitting it first. The checked game candidates are at or below 500 lines, but their exact counts must remain in the integration audit.
+
+
+## 10. VTracer integration decision update — 29 December 2026
+
+The local art pipeline has been selectively integrated and technically validated on `integration/studio-monorepo` (validation head `1f2465b7ffaee51a81164812f85755fcf75d4b08`; [Actions run #4](https://github.com/spiralviral/WET-PAINT/actions/runs/52397958802)).
+
+- Keep `@visioncortex/vtracer@1.1.0` isolated under `tools/art-pipeline/`, with its own committed npm lockfile. Root scripts expose only CLI entry points.
+- Require immutable source files and SHA-256 provenance, vectorization metadata, safe SVG output, path/symlink containment and explicit overwrite flags.
+- Treat `art-workbench/generated/` as unapproved staging; it is ignored by Git and excluded from the shipped game.
+- Treat `public/assets/art/manifest.json` as a provenance/approval registry only. It does not drive automatic renderer replacement.
+- Permit `--test-only` promotion solely for a `test-` asset ID and require `art:validate -- --allow-test-assets` to accept it. Strict validation rejects test-only entries.
+- Runtime asset mapping remains a second explicit change after real artwork approval.
+
+The Saltline Underdrains source conversion passed determinism and validation checks but its 1.59 MB / 7,371-path / 1,139-group output visually flattened the original painterly atmosphere. It is rejected as runtime art and was not promoted into the committed manifest. The production manifest remains empty. Koru vector artwork and rejected stipple, dither, engraving and threshold experiments remain excluded.
+
+The earlier audit's statement that the VTracer package had no lockfile and had not been run is superseded by this validation update. The tool itself is now integrated and verified; this does not close the separate game or Studio workstreams or approve any generated artwork.

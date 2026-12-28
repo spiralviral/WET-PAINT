@@ -179,3 +179,60 @@ A targeted line-count check was performed on 14 representative new/refactored ca
 Selected game candidate files checked in the same pass were within the limit: `drainRescueEngine.ts` 500 lines, `LegacySceneArt.tsx` 491, `cardDuelEngine.ts` 489, `seedVariationResolver.ts` 333 and `phase7ReleaseCandidate.test.ts` 307. The chapter aggregator is 17 lines and the refactored `extraCombatEngine.ts` is 58 lines.
 
 This was a targeted sample, not a full line-count audit of every added or modified source file across all branches. Complete that audit as part of each port. Treat 500 as the maximum inclusive count: files at 500 lines must not be expanded.
+
+
+## 11. VTracer integration and execution evidence — 29 December 2026
+
+This section supersedes the pre-execution VTracer status in §4 and the corresponding “not performed” statements in the initial audit ledger for this workstream only. The gameplay and Studio status elsewhere in this document is unchanged.
+
+**Integrated on:** `integration/studio-monorepo`  
+**Latest validated integration head at this update:** `1f2465b7ffaee51a81164812f85755fcf75d4b08`  
+**Source reviewed:** `tools/local-art-pipeline` at `b8e94111ec27d33e584fe768840ba982d509af6f` (draft PR #2; 14 commits ahead of main, 0 behind).  
+**Validation workflow:** [Run #4 — Validate local art pipeline](https://github.com/spiralviral/WET-PAINT/actions/runs/52397958802), completed successfully on the integration head above.  
+**Evidence artifact:** [wet-paint-art-pipeline-validation](https://github.com/spiralviral/WET-PAINT/actions/runs/52397958802/artifacts/18093720957).
+
+### Integrated files and boundaries
+
+The selectively ported implementation includes `tools/art-pipeline/{vectorize,promote,validate,asset-utils}.mjs`, the isolated package manifest and committed `package-lock.json`, a five-test safety suite, the source/generated workbench README files, root CLI wrappers, root/tool documentation, a candidate preview helper and a dedicated CI workflow.
+
+The root package gained only the `art:vectorize`, `art:promote` and `art:validate` command wrappers. `@visioncortex/vtracer@1.1.0` exists only in `tools/art-pipeline/`; it is absent from the game runtime dependency list and is not imported by game source. The isolated tool lockfile was generated from an actual install, committed, and subsequently verified by `npm ci --prefix tools/art-pipeline`.
+
+No game scene renderer was changed. `public/assets/art/manifest.json` remains empty. `art-workbench/generated/` is Git-ignored except for its README. No generated SVG, source image or accepted runtime asset was added to the commit.
+
+### Exact workflow verification
+
+The successful Actions run used Node 22 on Ubuntu 26.04 and executed:
+
+| Command / operation | Result |
+|---|---|
+| `npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund` | Passed — root game dependencies |
+| `npm ci --prefix tools/art-pipeline --no-audit --no-fund` | Passed — isolated VTracer install from committed lockfile |
+| `npm test --prefix tools/art-pipeline` | Passed — 5 tests, 5 passed, 0 failed |
+| `npm run art:validate` | Passed — empty approved manifest validated |
+| `npm run art:vectorize` on Saltline Underdrains original, profile `illustration` | Passed |
+| Same conversion repeated with identical options | Passed — byte-for-byte identical SVG output |
+| Source SHA-256 before/after conversion | Identical — `62b855ba68e4817eb5377451d37b9a047a833650f124898dedcc583e95b095d4` |
+| Candidate structural inspection | Passed — 1,589,819 bytes, 7,371 paths, 1,139 groups, `viewBox="0 0 1344 756"` |
+| Playwright/Chromium preview render | Passed — 1344 × 756 candidate preview generated |
+| Explicit temporary promotion with `--test-only` | Passed — test asset recorded as `validation-test-only` |
+| `npm run art:validate -- --allow-test-assets` | Passed — 1 temporary test entry validated |
+| Remove test SVG and manifest entry; strict `npm run art:validate` | Passed — 0 approved runtime assets remain |
+| `npm run build` | Passed — production bundle built successfully (365 ms in runner log) |
+
+The tested source was the original Saltline Underdrains PNG from immutable reference commit `2ee01cd31d761134db39d4f8653f1a9519feb72d`. Its original bytes were copied into the temporary CI workbench and hash-checked before and after conversion. The source itself was not changed.
+
+### Candidate review disposition
+
+The CI artifact contains the original PNG, the SVG candidate, metadata sidecar, and a browser-rendered PNG preview. Inspection showed that the output retains the broad composition but produces a dense monochrome/grey trace, flattening painterly atmosphere and soft tonal separation. At 1.59 MB and 7,371 paths, this is a technical vectorization proof, not a stronger scene illustration.
+
+**Disposition: reject as runtime artwork; retain only as validation evidence.** The candidate was never normally promoted, never mapped to a scene, and does not appear in the committed asset manifest. This is an explicit production rejection, not a failure of the local conversion tool.
+
+### Defects discovered and repaired
+
+1. VTracer 1.1.0 returned SVG dimensions without a `viewBox`. The vectorizer now derives the viewBox from valid intrinsic numeric width/height; the unit suite covers this and rejects nonnumeric dimensions.
+2. Promotion argument parsing originally rejected `--help`; this was corrected.
+3. Temporary CI validation promotion now has an explicit `validation-test-only` approval marker, a required `test-` asset ID, and strict validation rejects it by default.
+4. Source, candidate, public asset and manifest paths now reject symlink escapes. Promotion writes through temporary files and rolls back a newly copied asset if manifest writing fails.
+5. The first Playwright install collided with the current Vite/esbuild peer graph because it omitted the repository's `--legacy-peer-deps` mode; the workflow command was corrected. The final workflow passed.
+
+The VTracer tool integration and technical validation are complete. **Runtime art approval, any renderer mapping, and all game/Studio integration gates remain separate and outstanding.** The rejected Koru vector and rejected stipple, dither, engraving and threshold experiments remain excluded.

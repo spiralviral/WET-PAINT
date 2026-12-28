@@ -12,7 +12,7 @@ npm test --prefix tools/art-pipeline
 npm run art:validate
 ```
 
-The first install creates `tools/art-pipeline/package-lock.json`; commit that lockfile when updating the pipeline version. Use `npm ci --prefix tools/art-pipeline` once the lockfile is present. No Rust compiler, .NET runtime, server, API key or external conversion service is needed.
+The committed `tools/art-pipeline/package-lock.json` pins the isolated dependency graph. Use `npm ci --prefix tools/art-pipeline` for reproducible installs. When deliberately updating VTracer, change the manifest and regenerate/commit the lockfile together. No Rust compiler, .NET runtime, server, API key or external conversion service is needed.
 
 ## 1. Preserve the original
 
@@ -67,3 +67,10 @@ The validator checks IDs, registration, asset paths, symlink boundaries, SVG saf
 - Existing hand-authored SVG illustrations remain authoritative until a replacement is individually reviewed and deliberately wired into a scene renderer.
 - Do not promote Koru vector art or rejected stipple, dither, engraving or threshold experiments.
 - Painterly atmosphere, gradients, fine texture and grain may remain raster. Use SVG for separable shapes and objects, not as an automatic replacement for a full illustration.
+
+
+## Verified execution record
+
+The integration workflow `Validate local art pipeline` passed on 29 December 2026: [run #4](https://github.com/spiralviral/WET-PAINT/actions/runs/52397958802). It completed the isolated `npm ci`, 5/5 safety tests, strict validation, two identical `illustration` conversions of the original 1344 × 756 Saltline Underdrains PNG, source-hash comparison, candidate preview render, temporary test-only promotion, validation after promotion, test cleanup, final strict validation and WET-PAINT production build.
+
+The deterministic candidate output was 1,589,819 bytes with 7,371 paths and 1,139 groups. Inspection found that this trace loses the source's soft painterly atmosphere; **it is not approved runtime art**. The SVG and preview are retained in the downloadable CI evidence artifact only. The source SHA-256 remained unchanged and the committed runtime asset manifest remains empty.

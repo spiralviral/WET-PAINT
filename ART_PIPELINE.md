@@ -27,3 +27,10 @@ The manifest at `public/assets/art/manifest.json` is an approval/provenance regi
 ## Reproducibility
 
 The validation workflow installs the isolated package, vectorizes the original Saltline Underdrains reference PNG twice with identical profile/options, compares output hashes, checks the source hash before/after, creates a raster preview, tests explicit temporary promotion, validates the manifest, removes the temporary test asset, runs strict validation and builds the game.
+
+
+## Recorded technical validation and asset disposition
+
+On 29 December 2026, [integration workflow run #4](https://github.com/spiralviral/WET-PAINT/actions/runs/52397958802) passed dependency install, pipeline safety tests, source preservation, repeated real-image vectorization with identical output hashes, browser preview render, temporary promotion and post-promotion validation, strict cleanup validation, and the WET-PAINT production build.
+
+The Saltline Underdrains `illustration` trace produced a 1,589,819-byte SVG (7,371 paths / 1,139 groups). Visual inspection found it too dense and tonally flattened relative to the original painterly raster. It was rejected for runtime use. No production asset was promoted and the committed manifest remains empty.

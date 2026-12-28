@@ -72,7 +72,7 @@ Rules during the port:
 
 ## Stage 4 — Validate and integrate the local VTracer pipeline
 
-**Status: pending · independent of Studio, but requires Stage 0 baseline**
+**Status: complete for isolated tool integration and technical validation; runtime art promotion remains deferred**
 
 1. Port PR #2's `tools/art-pipeline/`, `art-workbench/` and root command wrappers as a separate, reviewable tool integration.
 2. Keep `@visioncortex/vtracer` inside the art-pipeline subpackage. Add and commit a reproducible subpackage lockfile after confirming the intended npm install path.
@@ -83,7 +83,7 @@ Rules during the port:
 7. Promote only after an explicit human review decision. Promotion and renderer integration are separate steps.
 8. Run `art:validate` and the game production build after any approved asset is promoted.
 
-**Exit criteria:** reproducible local conversion, passing validation and explicit per-asset approval. No generated image is runtime art by default.
+**Technical exit achieved:** isolated install from committed lockfile; 5/5 tool safety tests; initial and post-promotion validation; deterministic real-image conversion; browser preview render; test-only promotion and cleanup; strict validation; production game build. The sample Saltline trace was inspected and rejected as runtime art. Per-asset human approval and renderer mapping remain separate pending decisions. No generated image is runtime art by default.
 
 ## Stage 5 — Cross-project regression and integration verification
 
@@ -159,7 +159,7 @@ Stage 6 — release candidate / sign-off
 
 ## Current execution status
 
-Only Stage 0 is complete. No game, Studio or art-pipeline source was ported by this audit. No tests, builds, browser checks or image conversions were executed in this environment. The next engineering work should begin by resolving the Story Bible Version 3 versus Version 3.3 source mismatch, not by copying either old source branch wholesale.
+Stages 0 and 4 are complete: the audit foundation is in place, and the isolated VTracer authoring tool is integrated and has passed its CI install, safety tests, real-image conversion/reproducibility, browser preview, temporary promotion/cleanup, strict validation and WET-PAINT production build. The Saltline SVG output was rejected as runtime art and remains only in the temporary CI evidence artifact. Stages 1–3 remain pending: reconcile the Story Bible Version 3 versus Version 3.3 source mismatch before porting the game implementation, and migrate Studio only after source authority and the known 500-line extractions are addressed. Stage 5 and Stage 6 remain open.
 
 
 ## Mandatory source-size gate for Stage 3
