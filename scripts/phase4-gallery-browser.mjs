@@ -22,7 +22,7 @@ async function openGallery(page) {
   if (await cells.count() !== 64) throw new Error('Gallery board must render exactly 64 tiles.');
   await page.getByText('Next guard intentions · saved encounter state').waitFor({ state: 'visible' });
   await page.getByText(/Deputy Registrar Elias Ndlovu: Press Milo directly/).waitFor({ state: 'visible' });
-  await page.getByText(/Guard Tomas Adeyemi: Protect Ndlovu and hold his flank/).waitFor({ state: 'visible' });
+  await page.getByText(/Guard Tomas Adeyemi: Take display-case cover on Ndlovu’s flank/).waitFor({ state: 'visible' });
   await page.getByText(/Guard Amina Volkov: Circle toward Milo’s exposed side/).waitFor({ state: 'visible' });
   await page.getByText(/Guard Ivo Mensah: Intercept an active companion/).waitFor({ state: 'visible' });
   await page.getByText(/Guard Leena Das: Cut off Milo’s route through the gallery/).waitFor({ state: 'visible' });
