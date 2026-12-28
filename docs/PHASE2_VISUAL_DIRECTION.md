@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Phase 2 establishes the visual language with three scene-specific proofs before scaling to the remaining scene artwork. These assets use authored SVG rather than generated raster illustrations. They are vector artwork: editable, resolution-independent, local/offline, and deterministic.
+Phase 2 establishes the visual language with three scene-specific proofs before scaling to the remaining scene artwork. The current three files are **authored vector composition proofs**, not final visual acceptance. They establish spatial staging and canonical scene elements while a better offline illustration pipeline is evaluated. They remain editable, resolution-independent, local/offline and deterministic.
 
 ## Cost and production decision
 
@@ -21,6 +21,47 @@ The selected approach is a shared vector-production method:
 - The base palette is grayscale. Red is withheld unless the narrative specifically justifies it.
 
 The first three assets establish the composition standard. Later work can extract repeated surface techniques into focused reusable SVG symbols or React modules. Do not create one generic layout and merely change the scene objects.
+
+## Production pipeline decision — hybrid source art plus offline dithering
+
+The long-term production default is **not** 23 individually hand-coded SVGs and not 23 unrelated generated images. Use a hybrid pipeline:
+
+1. **Scene source:** construct location geometry from reusable modular assets in Blender (culvert sections, pipes, gates, shelves, record tables, stone courses, stair flights, railings, bell assemblies and windows). Use authored vector compositions where 3D adds no value. Source geometry must be scene-specific; do not reuse a generic room and swap labels.
+2. **Material and lighting pass:** use a deliberately limited grayscale material set, strong silhouettes, motivated light, and separate material roughness/texture. Keep narrative red as a separate authored accent layer, not a general light source.
+3. **High-resolution render:** render a lossless PNG at 2× delivery resolution (3840 × 2160 for a 1920 × 1080 panel). Use deterministic camera, lighting and scene settings. Blender supports headless rendering from a saved `.blend` file, so the same scene can be rebuilt without a GUI.
+4. **Pre-dither sizing:** resize/downscale to the exact final pixel dimensions **before** dithering. Never resize a dithered final down, because that softens the pattern and can cause moiré.
+5. **Batch dither:** produce a comparison set using Atkinson, Floyd–Steinberg and ordered Bayer. Choose per image/material; do not impose one algorithm if it damages water, paper, masonry or faces. A restrained gray intermediate may remain only where the visual direction approves it; the base identity stays black/white with narrative red handled separately.
+6. **Final export:** lossless PNG, checked at 100% and at actual in-game size. Preserve alpha where the asset needs transparency. Generate contact sheets and record source scene, render settings, dither method, strength, palette and output dimensions in a manifest.
+
+### Tool evaluation
+
+- **Blender:** preferred candidate for reusable architectural source scenes and reproducible camera/render setup. Its official manual documents background rendering with `blender -b file.blend -f <frame>`; it does not need to run in the shipped game.
+- **didder:** preferred first CLI candidate for batch experiments. It supports Bayer and clustered-dot ordered dithering, Atkinson and several error-diffusion methods, custom palettes, grayscale conversion, pre-dither downscaling, lossless PNG output and alpha preservation. It is GPL-3.0, so use it as a separate local authoring tool for now; do not bundle its executable into the shipped game or add it as an application/runtime dependency without a licensing review.
+- **makew0rld/dither library:** MPL-2.0 and suitable for a future native pipeline only if we have a clear reason to integrate it directly. It is not required for Phase 2.
+- **sprite_ditherer:** useful as a reference for the render → dither → pack workflow, but it is a narrow hand-pose/Playdate pipeline, not a reusable WET-PAINT scene renderer.
+- **hitherdither:** a viable Pillow experiment, but it adds a Python environment requirement; do not add it to the app stack merely to avoid a CLI.
+
+Example local experiment (not a project dependency):
+
+```bash
+didder -i source-3840x2160.png -o test-atkinson.png \
+  --palette "black white" --grayscale --downscale 2 \
+  edm --serpentine Atkinson
+
+didder -i source-3840x2160.png -o test-bayer.png \
+  --palette "black white" --grayscale --downscale 2 \
+  bayer 4x4
+
+didder -i source-3840x2160.png -o test-fs.png \
+  --palette "black white" --grayscale --downscale 2 \
+  edm --serpentine FloydSteinberg
+```
+
+The source render is 3840 × 2160; `--downscale 2` makes the dither operation happen at 1920 × 1080. Do not downscale the dithered output afterwards. Test dither strength and brightness/contrast per source rather than applying the same aggressive settings to all three scenes.
+
+### Token and production economics
+
+Coding three scene-specific compositions is still substantial authoring work; a long SVG also consumes text tokens. It is not inherently cheaper in tokens than asking an image model for a single image. The advantage is amortisation: one reusable geometry/material/render/dither pipeline can serve many scenes and revisions, while each final image stays local, reproducible and editable. AI image generation spends image-generation capacity per output; the pipeline instead spends effort on reusable tools and scene source assets. We should compare actual result quality and revision time after one rendered 3D proof before committing all 23 panels to this method.
 
 ## Shared visual direction
 
@@ -46,12 +87,14 @@ The existing `SceneArt` prop contract is unchanged. These three existing `ArtId`
 
 ## Acceptance checklist
 
-- [x] Three separate 16:9 SVG proofs created.
-- [x] All assets are local and deterministic.
-- [x] Scene-specific focal hierarchy and architecture.
+- [x] Three separate 16:9 vector composition proofs created.
+- [x] All current proof assets are local and deterministic.
 - [x] Existing `ArtId` and `SceneArt` contracts preserved.
+- [x] Offline 3D-to-dither pipeline researched; no runtime dependency added.
 - [ ] Browser preview at the actual story-panel aspect ratio reviewed.
+- [ ] One reusable 3D scene kit and one full render → dither proof benchmarked against the vector proofs.
+- [ ] Dither algorithm and strength selected using a three-method contact sheet.
 - [ ] Visual review accepts composition, surface quality and canon fidelity.
 - [ ] No scene-wide expansion until the proofs are accepted.
 
-**Status:** implementation draft complete; Phase 2 visual acceptance remains open pending rendered review.
+**Status:** vector composition draft implemented; hybrid render/dither pipeline selected for a benchmark; Phase 2 visual acceptance remains open.
