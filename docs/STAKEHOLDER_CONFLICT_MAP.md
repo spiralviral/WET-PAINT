@@ -9,7 +9,7 @@ The campaign framework identifies competing stakeholder lenses but deliberately 
 
 A **stakeholder** is a person, community or institution whose interests, sources of truth and exposure to harm differ from another's. It does not imply that the stakeholders belong to an organisation, coordinate their actions, share one opinion or have an established leader.
 
-The aim is not to give every character a speech about the theme. Their positions should emerge through what they protect, what evidence they trust, what they withhold, and what they ask the player to risk.
+The aim is not to give every character a speech about the theme. Their positions should emerge through what they protect, what evidence they trust, what they withhold, and what they ask the player to risk. The nine Chapter 2 rescue residents are developed individually in [the provisional Saltline resident dossier](SALTLINE_RESIDENT_DOSSIER.md); those profiles are proposals, not established canon.
 
 ## 1. Fixed story ground
 
