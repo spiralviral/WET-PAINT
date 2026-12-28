@@ -112,6 +112,29 @@ async function chooseStory(page, id, labelPattern) {
   await resolveWarnings(page);
 }
 
+async function answerResidentRequests(page) {
+  await chooseStory(page, 'ch2_refuge_ask_them', /Ask what the residents want before promising anything/);
+  for (let index = 0; index < 3; index += 1) {
+    await resolveWarnings(page);
+    await advanceStory(page);
+    const support = page.getByRole('button', { name: /^Back .+:/ });
+    if (!(await support.count())) break;
+    const label = await support.first().innerText();
+    await support.first().click();
+    record(results.choices, { id: `resident-request-${index + 1}`, label });
+    process.stdout.write('PHASE7_RESIDENT_REQUEST: ' + label.split('\n')[0] + '\\n');
+    await delay(140);
+  }
+  await resolveWarnings(page);
+  await advanceStory(page);
+  const returnChoice = page.getByRole('button', { name: /^Return to Idris and the group/ });
+  await returnChoice.waitFor({ state: 'visible', timeout: 15_000 });
+  await returnChoice.click();
+  record(results.choices, { id: 'ch2_refuge_requests_return', label: 'Return to Idris and the group' });
+  await delay(140);
+  await resolveWarnings(page);
+}
+
 async function assertChapter(page, chapter, title) {
   await page.getByText(new RegExp(`Ch\\. ${chapter}:`)).first().waitFor({ state: 'visible', timeout: 15_000 });
   if (title) {
@@ -295,6 +318,7 @@ async function runCampaign(page) {
   await chooseStory(page, 'ch2_decline_mushrooms', /Decline and read the flood chart sober/);
   await chooseStory(page, 'ch2_start_grid_fight', /Open the sluice and run the rising-tide rescue/);
   await finishDrainRescue(page);
+  await answerResidentRequests(page);
   await chooseStory(page, 'ch2_refuge_offer_names', /Offer names to the Civic Police in exchange for protection/);
   await chooseStory(page, 'confess_brother_yes', /Confess: “I never saw your brother/);
   await chooseStory(page, 'start_chapter_3', /Continue to Chapter 3: Ninety Days/);
