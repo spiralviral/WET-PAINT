@@ -6,15 +6,15 @@ A single-player, turn-based noir-fantasy RPG about a painter, a false civic reco
 
 The game takes place in **Veyra Quay**, a mixed-population charter port governed by the **Meridian Compact**, the sole global government. The Compact’s **Global Civic Registry** stores worldwide identity, residence, land and witness records. Every human person and population in the setting is mixed-ancestry; there are no mono-racial populations or national “types”.
 
-The story’s central lie is local: Regional Registrar Prakash Sable-Ng falsifies the Saltline Terraces resident roll, and the global system repeats it.
+The central lie is local: Regional Registrar **Marek Okoye** falsifies the Saltline Terraces resident roll, and the global system repeats it. Every named human character uses a two-part given-name/family-name combination drawn from different global naming traditions. Names do not define a character’s race or full ancestry.
 
 ## Canonical references
 
-- [World canon](docs/WORLD_CANON.md) — governing reference for global government, mixed-ancestry population rules, full character names, fictional place names and visual direction.
-- [Story bible — Version 3.1](public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md) — source for premise, plot, chapters, mechanics and endings.
-- [Remaining-work roadmap](docs/REMAINING_WORK_ROADMAP.md) — phased plan for unfinished Chapter 2–5 artwork, encounters, betrayals and seeded variations.
+- [World canon](docs/WORLD_CANON.md) — global government, mixed-ancestry population rules, two-part names, fictional geography and visual direction.
+- [Story bible — Version 3.2](public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md) — premise, plot, chapters, mechanics and endings.
+- [Implementation roadmap](docs/REMAINING_WORK_ROADMAP.md) — dependency-ordered delivery phases and final sign-off decisions.
 
-When a naming or setting discrepancy appears, use docs/WORLD_CANON.md for world terminology and the Version 3 story bible for plot canon. Do not silently reintroduce the superseded Kajal Bunder / Tank Bunder / Salt Chawls labels.
+Use the world canon for setting terminology and the story bible for plot canon. Internal IDs may retain old tokens for save compatibility; visible names must follow the canon.
 
 ## Run locally
 
@@ -33,7 +33,5 @@ The development server uses Vite on port 3000. Production checks:
 - src/data/ — character, chapter, encounter, rules, location and story data.
 - src/game/ — deterministic story/combat logic, save handling and supporting systems.
 - src/components/ — story, combat, map, journal, portrait and menu interfaces.
-- public/assets/aistudio/ — canonical story bible source.
+- public/assets/aistudio/ — canonical story bible.
 - docs/ — world canon and implementation roadmap.
-
-Internal IDs may preserve legacy tokens for save compatibility; visible labels must use canonical world names.
