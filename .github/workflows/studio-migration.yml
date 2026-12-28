@@ -95,7 +95,7 @@ jobs:
         working-directory: tools/wet-paint-studio
         run: |
           npm install --no-save --no-package-lock --legacy-peer-deps playwright
-          npx playwright install --with-deps chromium
+          npx playwright install chromium --only-shell
 
       - name: Run desktop and mobile browser smoke checks
         run: |
