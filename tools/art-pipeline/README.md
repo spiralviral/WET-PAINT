@@ -7,7 +7,7 @@ This is an authoring tool, not a game runtime dependency. The only production de
 From the repository root:
 
 ```bash
-npm install --prefix tools/art-pipeline
+npm ci --prefix tools/art-pipeline
 npm test --prefix tools/art-pipeline
 npm run art:validate
 ```

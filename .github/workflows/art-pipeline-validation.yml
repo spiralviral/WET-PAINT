@@ -36,8 +36,8 @@ jobs:
       - name: Install game dependencies
         run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
 
-      - name: Install isolated VTracer dependency and create tool lockfile
-        run: npm install --prefix tools/art-pipeline --no-audit --no-fund
+      - name: Install isolated VTracer dependency from committed lockfile
+        run: npm ci --prefix tools/art-pipeline --no-audit --no-fund
 
       - name: Test pipeline safety helpers
         run: npm test --prefix tools/art-pipeline
