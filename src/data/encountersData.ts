@@ -24,6 +24,7 @@ export interface GridUnitDef {
   range: number;
   damageMin: number;
   damageMax: number;
+  role?: 'commander' | 'protector' | 'flanker' | 'interceptor' | 'breaker';
 }
 
 export interface CardDef {
@@ -113,6 +114,7 @@ export const GALLERY_ENEMY_UNITS: GridUnitDef[] = [
     id: 'brant',
     name: 'Deputy Registrar Elias Ndlovu',
     team: 'enemy',
+    role: 'commander',
     x: 4,
     y: 1,
     hp: 9,
@@ -128,6 +130,7 @@ export const GALLERY_ENEMY_UNITS: GridUnitDef[] = [
     id: 'guard_a',
     name: 'Guard Tomas Adeyemi',
     team: 'enemy',
+    role: 'protector',
     x: 1,
     y: 2,
     hp: 6,
@@ -143,8 +146,41 @@ export const GALLERY_ENEMY_UNITS: GridUnitDef[] = [
     id: 'guard_b',
     name: 'Guard Amina Volkov',
     team: 'enemy',
+    role: 'flanker',
     x: 6,
     y: 2,
+    hp: 6,
+    maxHp: 6,
+    nerve: 4,
+    maxNerve: 4,
+    move: 4,
+    range: 2,
+    damageMin: 1,
+    damageMax: 3,
+  },
+  {
+    id: 'guard_c',
+    name: 'Guard Ivo Mensah',
+    team: 'enemy',
+    role: 'interceptor',
+    x: 1,
+    y: 4,
+    hp: 6,
+    maxHp: 6,
+    nerve: 4,
+    maxNerve: 4,
+    move: 4,
+    range: 2,
+    damageMin: 1,
+    damageMax: 3,
+  },
+  {
+    id: 'guard_d',
+    name: 'Guard Leena Das',
+    team: 'enemy',
+    role: 'breaker',
+    x: 6,
+    y: 4,
     hp: 6,
     maxHp: 6,
     nerve: 4,
