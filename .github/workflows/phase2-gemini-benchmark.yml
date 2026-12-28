@@ -24,7 +24,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
 
       - name: Install isolated image-processing tool
         run: python -m pip install "Pillow==11.1.0"
