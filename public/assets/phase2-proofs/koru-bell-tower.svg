@@ -1,82 +1,86 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
 <title id="title">Koru Bell Tower</title>
-<desc id="desc">A towering bell chamber with a massive suspended bell, long rope, ascending stone stairs, multiple landings and the city visible through high openings.</desc>
+<desc id="desc">An immense bell hangs inside a narrow stone tower. A switchback stair climbs around the chamber toward the bell, with the rain-dark city visible through tall lancet openings.</desc>
 <defs>
-  <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#efefea"/><stop offset=".28" stop-color="#8b8b86"/><stop offset="1" stop-color="#191a19"/></linearGradient>
-  <linearGradient id="window" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#bcbcb6"/><stop offset="1" stop-color="#4e4e4b"/></linearGradient>
-  <pattern id="stoneCut" width="34" height="24" patternUnits="userSpaceOnUse"><path d="M0 0H34M0 0V24" fill="none" stroke="#111" stroke-width="1.2" opacity=".4"/><path d="M8 7L16 2M22 18L30 12" stroke="#eee" stroke-width="1" opacity=".22"/></pattern>
-  <pattern id="grain" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1" fill="#111" opacity=".45"/><circle cx="14" cy="13" r=".8" fill="#fff" opacity=".44"/></pattern>
-  <pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M-4 16L16 -4M4 20L20 4" stroke="#111" stroke-width="1.2" opacity=".48"/></pattern>
+  <pattern id="stoneLines" width="220" height="112" patternUnits="userSpaceOnUse">
+    <path d="M0 0H220M0 56H220M0 112H220M74 0V56M174 56V112" fill="none" stroke="#111" stroke-width="2" opacity=".28"/>
+  </pattern>
+  <clipPath id="leftWindow"><path d="M78 420V170Q210 -12 342 170V420Z"/></clipPath>
+  <clipPath id="rightWindow"><path d="M1258 420V170Q1390 -12 1522 170V420Z"/></clipPath>
 </defs>
-<rect width="1600" height="900" fill="#070707"/>
-<!-- Tower shaft: severe vertical stone planes -->
-<path d="M0 0H1600V900H0Z" fill="url(#stone)"/>
-<path d="M0 0H450L630 900H0Z" fill="#171817"/>
-<path d="M1600 0H1150L970 900H1600Z" fill="#111"/>
-<path d="M450 0H1150L970 900H630Z" fill="#9b9b95"/>
-<path d="M450 0H1150L970 900H630Z" fill="url(#stoneCut)" opacity=".7"/>
-<path d="M0 0L450 0 630 900M1600 0L1150 0 970 900" fill="none" stroke="#efefea" stroke-width="9"/>
-<!-- Tall city openings on the left and right, showing Veyra Quay -->
-<g>
-  <path d="M60 90H360V470H60Z" fill="#050505" stroke="#ddd" stroke-width="12"/>
-  <path d="M88 118H332V442H88Z" fill="url(#window)"/>
-  <path d="M88 355L128 315 170 336 205 278 248 320 288 260 332 296V442H88Z" fill="#171817"/>
-  <path d="M88 385L132 355 166 368 216 326 250 354 332 322" fill="none" stroke="#eee" stroke-width="5"/>
-  <path d="M210 118V442M88 274H332" stroke="#070707" stroke-width="14"/>
-  <path d="M1240 80H1535V470H1240Z" fill="#050505" stroke="#ddd" stroke-width="12"/>
-  <path d="M1268 108H1507V442H1268Z" fill="url(#window)"/>
-  <path d="M1268 342L1310 300 1344 318 1392 260 1430 306 1468 246 1507 286V442H1268Z" fill="#171817"/>
-  <path d="M1268 376L1320 348 1360 364 1400 322 1450 348 1507 320" fill="none" stroke="#eee" stroke-width="5"/>
-  <path d="M1385 108V442M1268 270H1507" stroke="#070707" stroke-width="14"/>
+<rect width="1600" height="900" fill="#fff"/>
+<!-- Tower walls frame a narrow, open vertical shaft. -->
+<path d="M0 0H390L510 900H0ZM1600 0H1210L1090 900H1600Z" fill="#080808"/>
+<path d="M390 0H1210L1090 900H510Z" fill="#f5f5f0"/>
+<path d="M390 0H1210L1090 900H510Z" fill="url(#stoneLines)" opacity=".55"/>
+<path d="M390 0L510 900M1210 0L1090 900" stroke="#080808" stroke-width="18" fill="none"/>
+<!-- Tall lancet windows frame the distant city. -->
+<path d="M78 420V170Q210 -12 342 170V420Z M1258 420V170Q1390 -12 1522 170V420Z" fill="#fff" stroke="#080808" stroke-width="15"/>
+<g clip-path="url(#leftWindow)">
+ <path d="M75 355L120 310 155 335 185 270 220 320 255 250 285 305 350 275V430H75Z" fill="#080808"/>
+ <path d="M75 382L130 345 166 365 215 320 260 345 350 315" fill="none" stroke="#080808" stroke-width="5"/>
+ <path d="M110 400V350M150 400V365M290 400V340" stroke="#fff" stroke-width="4"/>
 </g>
-<!-- Upper timber and iron bell frame -->
-<g stroke="#080808">
-  <path d="M350 120L1250 120M300 180L1300 180" stroke-width="28"/>
-  <path d="M380 0V250M1220 0V250" stroke-width="30"/>
-  <path d="M350 120L600 320M1250 120L1000 320" stroke-width="24"/>
-  <path d="M350 120L600 320M1250 120L1000 320" stroke="#ddd" stroke-width="4" fill="none"/>
+<g clip-path="url(#rightWindow)">
+ <path d="M1250 350L1300 300 1338 330 1370 258 1410 312 1450 244 1480 290 1530 270V430H1250Z" fill="#080808"/>
+ <path d="M1250 382L1310 342 1350 365 1400 315 1450 344 1530 310" fill="none" stroke="#080808" stroke-width="5"/>
+ <path d="M1290 400V350M1340 400V365M1480 400V330" stroke="#fff" stroke-width="4"/>
 </g>
-<!-- Bell: massive, close, and unmistakably physical -->
-<g>
-  <path d="M650 115Q800 40 950 115L1000 175 970 205H630L600 175Z" fill="#111" stroke="#e8e8e2" stroke-width="9"/>
-  <path d="M640 185Q800 220 960 185L1000 410Q975 500 800 525Q625 500 600 410Z" fill="#222321" stroke="#e8e8e2" stroke-width="12"/>
-  <path d="M640 215Q800 250 960 215L975 392Q800 455 625 392Z" fill="url(#hatch)" opacity=".75"/>
-  <path d="M620 410Q800 490 980 410" fill="none" stroke="#eee" stroke-width="9"/>
-  <path d="M600 175Q800 205 1000 175M600 410Q800 500 1000 410" fill="none" stroke="#666" stroke-width="8"/>
-  <path d="M800 515V576" stroke="#eee" stroke-width="18"/>
-  <path d="M770 572Q800 600 830 572" fill="#080808" stroke="#ddd" stroke-width="7"/>
-  <path d="M800 110V516" stroke="#050505" stroke-width="8" opacity=".55"/>
-  <ellipse cx="800" cy="198" rx="70" ry="14" fill="#eee" opacity=".22"/>
+<g stroke="#080808" stroke-width="13" fill="none">
+ <path d="M210 155V420M1390 155V420M80 420H342M1260 420H1522"/>
 </g>
-<!-- Rope descending through the chamber, a central vertical line -->
-<path d="M800 596C790 650 815 700 800 760S792 840 800 900" fill="none" stroke="#080808" stroke-width="18"/>
-<path d="M796 596C786 650 811 700 796 760S788 840 796 900" fill="none" stroke="#ddd" stroke-width="3"/>
-<!-- Massive stair system wrapping around the chamber -->
-<g>
-  <path d="M0 810L540 610 720 640 180 900H0Z" fill="#0a0a0a" stroke="#eee" stroke-width="9"/>
-  <path d="M0 810L540 610 720 640 180 900" fill="url(#hatch)"/>
-  <g stroke="#eee" stroke-width="5"><path d="M70 784L224 854M140 758L294 825M210 732L364 798M280 706L434 770M350 680L504 742M420 654L574 716M490 628L644 690"/></g>
-  <path d="M1600 760L1120 540 940 570 1420 900H1600Z" fill="#070707" stroke="#eee" stroke-width="9"/>
-  <path d="M1600 760L1120 540 940 570 1420 900" fill="url(#hatch)"/>
-  <g stroke="#eee" stroke-width="5"><path d="M1530 735L1385 817M1460 704L1315 785M1390 673L1245 755M1320 642L1175 725M1250 611L1105 695M1180 580L1035 665M1110 550L965 635"/></g>
-  <path d="M0 810L540 610 720 640M1600 760L1120 540 940 570" fill="none" stroke="#aaa" stroke-width="16"/>
-</g>
-<!-- Intermediate landings and iron railings show the height of the climb -->
+<!-- Bell frame: heavy beams, visible braces and iron joints. -->
 <g fill="none" stroke="#080808">
-  <path d="M0 555L360 420 650 470M1600 510L1240 380 950 435" stroke-width="22"/>
-  <path d="M0 535L360 400 650 450M1600 490L1240 360 950 415" stroke="#eee" stroke-width="6"/>
-  <path d="M100 515V575M170 488V548M240 462V522M310 436V496M380 432V492M450 445V505M1150 395V455M1220 370V430M1290 386V446M1360 412V472M1430 438V498M1500 465V525" stroke-width="8"/>
-  <path d="M0 600L370 455 650 505M1600 555L1230 410 950 460" stroke-width="8"/>
+ <path d="M430 115H1170M470 170H1130" stroke-width="28"/>
+ <path d="M500 0V235M1100 0V235" stroke-width="24"/>
+ <path d="M430 115L650 280M1170 115L950 280" stroke-width="20"/>
+ <path d="M430 115L650 280M1170 115L950 280" stroke="#fff" stroke-width="4"/>
+ <path d="M480 170L500 190M1120 170L1100 190" stroke-width="14"/>
 </g>
-<!-- Small solitary figure on a high landing for scale -->
-<g transform="translate(1120 354)" fill="#080808" stroke="#e7e7e1" stroke-width="4">
-  <circle cx="0" cy="0" r="19"/><path d="M-24 27Q0 12 24 27L31 100H-31Z"/><path d="M-17 98L-24 155M17 98L24 155" fill="none" stroke-width="12"/><path d="M-20 45L-54 82M20 45L53 75" fill="none" stroke-width="10"/>
+<!-- Dominant bell, with a limited number of structural seams. -->
+<g>
+ <path d="M695 180Q800 105 905 180L932 222H668Z" fill="#080808"/>
+ <path d="M680 222Q800 250 920 222L960 470Q942 555 800 578Q658 555 640 470Z" fill="#080808" stroke="#080808" stroke-width="16"/>
+ <path d="M702 245Q800 267 898 245L925 455Q800 510 675 455Z" fill="#f5f5f0"/>
+ <path d="M702 245Q800 267 898 245L925 455Q800 510 675 455Z" fill="#080808"/>
+ <path d="M680 222Q800 252 920 222M645 466Q800 535 955 466" fill="none" stroke="#fff" stroke-width="9"/>
+ <path d="M800 210V548" stroke="#fff" stroke-width="5" opacity=".8"/>
+ <path d="M800 570V625M770 624Q800 655 830 624" fill="none" stroke="#080808" stroke-width="15"/>
 </g>
-<!-- Scars, chipped stone and hard ink shadows -->
-<g fill="none" stroke="#080808" opacity=".7">
-  <path d="M30 60L90 42 110 70 168 55M1420 520L1480 498 1518 530 1570 515M420 300L480 276 505 302M1090 690L1150 665 1178 694" stroke-width="5"/>
-  <path d="M50 120L65 220M1535 90L1518 210M515 0L548 110M1075 0L1055 112" stroke-width="3"/>
+<!-- Bell rope falls through the central void. -->
+<path d="M800 655C790 710 810 760 800 820V900" fill="none" stroke="#080808" stroke-width="11"/>
+<path d="M796 655C786 710 806 760 796 820V900" fill="none" stroke="#fff" stroke-width="2"/>
+<!-- Upper bridges and railings. -->
+<g fill="#080808" stroke="#080808" stroke-width="10">
+ <path d="M0 520L400 370L565 410L165 570Z"/>
+ <path d="M1600 500L1200 350L1035 390L1435 550Z"/>
 </g>
-<rect width="1600" height="900" fill="url(#grain)" opacity=".22"/>
-<rect x="14" y="14" width="1572" height="872" fill="none" stroke="#e8e8e2" stroke-width="5" opacity=".65"/>
+<g fill="none" stroke="#fff" stroke-width="7">
+ <path d="M55 500L405 370M1545 480L1195 350"/>
+ <path d="M110 478V540M180 450V512M250 425V486M320 398V460M1280 382V444M1350 408V470M1420 435V497M1490 460V522"/>
+</g>
+<!-- Lower switchback flights: clear treads, risers and handrails. -->
+<path d="M0 900V790L435 620L560 670L180 900Z" fill="#080808"/>
+<path d="M0 790L435 620L560 670M35 760L440 600" fill="none" stroke="#fff" stroke-width="8"/>
+<g stroke="#fff" stroke-width="7">
+ <path d="M28 810L95 838M88 786L155 814M148 762L215 790M208 738L275 766M268 714L335 742M328 690L395 718M388 666L455 694"/>
+ <path d="M35 760V825M115 728V790M195 697V760M275 665V730M355 634V700"/>
+</g>
+<path d="M1600 900V770L1165 590L1040 640L1420 900Z" fill="#080808"/>
+<path d="M1600 770L1165 590L1040 640M1565 740L1160 570" fill="none" stroke="#fff" stroke-width="8"/>
+<g stroke="#fff" stroke-width="7">
+ <path d="M1570 790L1503 818M1510 766L1443 794M1450 742L1383 770M1390 718L1323 746M1330 694L1263 722M1270 670L1203 698M1210 646L1143 674"/>
+ <path d="M1565 740V805M1485 708V770M1405 676V740M1325 644V710M1245 612V678"/>
+</g>
+<!-- A solitary watcher gives scale to the bell and climb. -->
+<g transform="translate(1125 315)" fill="#080808">
+ <circle cx="0" cy="0" r="16"/>
+ <path d="M-22 25Q0 12 22 25L28 90H-28Z"/>
+ <path d="M-14 88L-22 137H-9L0 98L10 137H23L14 88Z"/>
+ <path d="M-18 38L-46 72L-38 80L-7 55M18 38L46 65L39 74L8 55"/>
+</g>
+<path d="M1080 460H1170" stroke="#080808" stroke-width="7"/>
+<!-- Restrained print-plate border. -->
+<rect x="18" y="18" width="1564" height="864" fill="none" stroke="#080808" stroke-width="5"/>
+<path d="M18 58H55M18 18V55M1545 18H1582V55M18 845V882H55M1545 882H1582V845" fill="none" stroke="#080808" stroke-width="5"/>
 </svg>
