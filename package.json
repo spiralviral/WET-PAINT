@@ -8,7 +8,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "art:vectorize": "node tools/art-pipeline/vectorize.mjs",
+    "art:promote": "node tools/art-pipeline/promote.mjs",
+    "art:validate": "node tools/art-pipeline/validate.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
