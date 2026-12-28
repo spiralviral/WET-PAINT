@@ -120,11 +120,11 @@ test('gallery guard condition changes the actual encounter setup', () => {
   const asleep = setup('asleep').units.filter((unit) => unit.id.startsWith('guard_'));
   const doubled = setup('doubled').units.filter((unit) => unit.id.startsWith('guard_'));
   const playing = setup('playing_cards').units.filter((unit) => unit.id.startsWith('guard_'));
-  assert.equal(asleep.length, 2);
+  assert.equal(asleep.length, 4);
   assert.ok(asleep.every((unit) => unit.status === 'shaken' && unit.offBalance));
-  assert.equal(doubled.length, 2);
+  assert.equal(doubled.length, 4);
   assert.ok(doubled.every((unit) => unit.move === 5 && unit.range === 3));
-  assert.ok(doubled.every((unit) => unit.id === 'guard_a' || unit.id === 'guard_b'));
+  assert.deepEqual(doubled.map((unit) => unit.id), ['guard_a', 'guard_b', 'guard_c', 'guard_d']);
   assert.ok(playing.every((unit) => unit.offBalance));
 });
 
