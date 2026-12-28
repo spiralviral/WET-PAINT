@@ -182,7 +182,75 @@ The interface must enforce:
 5. Reduced-motion/accessibility settings and mute/volume controls are respected.
 6. The current `MusicMood` and volume-channel values remain backward compatible unless both agents approve a migration.
 
-The exact `SceneAudioProfile` / cue union is to be settled before Phase 4 coding. Phase 0 does not claim a scene-aware audio API already exists.
+The shared audio profile shape for Phase 4 is:
+
+```ts
+type WeatherBedId =
+  | 'none'
+  | 'drizzle'
+  | 'downpour'
+  | 'gale'
+  | 'interior_rain'
+  | 'cistern_drip'
+  | 'sunrise_air';
+
+type AmbientLayerId =
+  | 'city_traffic'
+  | 'ceiling_fan'
+  | 'rail_movement'
+  | 'orchard_night'
+  | 'sluice_water'
+  | 'pump_machinery'
+  | 'cistern_drip'
+  | 'clinic_ventilation'
+  | 'cinema_room'
+  | 'harbour_wind'
+  | 'archive_resonance'
+  | 'gallery_room'
+  | 'crowd'
+  | 'bell_mechanism'
+  | 'seawall_wind';
+
+type SceneFoleyCue =
+  | 'train_horn'
+  | 'shutter'
+  | 'coins'
+  | 'frogs'
+  | 'water_slosh'
+  | 'pump_start'
+  | 'clinic_door'
+  | 'projector_start'
+  | 'paper_tear'
+  | 'teacup'
+  | 'stamp'
+  | 'bolt'
+  | 'bell_toll'
+  | 'rope_strain'
+  | 'thunder';
+
+interface SceneAudioProfile {
+  mood: MusicMood;
+  weather: { bed: WeatherBedId; intensity01: number };
+  ambience: ReadonlyArray<{ id: AmbientLayerId; intensity01: number }>;
+  entryFoley?: readonly SceneFoleyCue[];
+}
+```
+
+Target public extension (all backward-compatible with the existing API):
+
+```ts
+sound.applySceneProfile(profile: SceneAudioProfile, sceneEntryKey: string): void;
+sound.setWeatherIntensity(intensity01: number, fadeSeconds?: number): void;
+sound.setAmbienceLayers(
+  layers: ReadonlyArray<{ id: AmbientLayerId; intensity01: number }>,
+  fadeSeconds?: number
+): void;
+sound.playSceneFoley(cue: SceneFoleyCue, eventKey: string): void;
+```
+
+`sceneEntryKey` and `eventKey` are stable event identifiers used to prevent duplicate cues when React effects re-run. AI Studio sends calls only on real scene entry / game-event resolution; GPT owns the audio implementation and its local persistence details.
+
+These are agreed target interfaces, not code already present in the frozen baseline. Phase 0 does not claim scene-aware audio functionality is implemented.
 
 ## 6. Determinism, canon and quality rules
 
