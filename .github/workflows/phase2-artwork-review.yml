@@ -48,6 +48,9 @@ jobs:
       - name: Run Chapter 2 drain browser smoke
         run: node scripts/phase3-drain-browser.mjs
 
+      - name: Run Chapter 4 gallery browser smoke
+        run: node scripts/phase4-gallery-browser.mjs
+
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -56,5 +59,6 @@ jobs:
           path: |
             artifacts/phase2-artwork-*.png
             artifacts/phase3-drain-*.png
+            artifacts/phase4-gallery-*.png
           if-no-files-found: warn
           retention-days: 14
