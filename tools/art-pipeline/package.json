@@ -1,0 +1,9 @@
+{
+  "name": "wet-paint-art-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "Local-only WET-PAINT artwork vectorisation and asset promotion tools",
+  "dependencies": {
+    "@visioncortex/vtracer": "1.1.0"
+  }
+}
