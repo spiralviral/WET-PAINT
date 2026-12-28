@@ -9,7 +9,7 @@ The gallery roster is Deputy Registrar Elias Ndlovu plus four guards. Existing g
 | Unit | Tactical role | Behaviour |
 |---|---|---|
 | Ndlovu | Commander | Advances on Milo and telegraphs direct attacks. |
-| Guard Tomas Adeyemi | Protector | Closes on Ndlovu's position and holds his flank. |
+| Guard Tomas Adeyemi | Protector | Moves into display-case cover on Ndlovu's flank and holds that tile. |
 | Guard Amina Volkov | Flanker | Uses a different movement priority to circle toward Milo. |
 | Guard Ivo Mensah | Interceptor | Pressures the nearest active grid companion; falls back to Milo if none is deployed. |
 | Guard Leena Das | Breaker | Moves to block the north exit nearest Milo. |
@@ -58,7 +58,7 @@ All new and extracted modules are below 500 lines. No dependencies or lockfiles 
 GitHub Actions run #76 (52307680770):
 
 - TypeScript check passed.
-- 39 automated tests passed.
+- 40 automated tests passed.
 - Production build passed.
 - Existing Chapter 2 drain desktop/mobile browser smoke passed.
 - Chapter 4 gallery desktop/mobile browser smoke passed: 64 board tiles, Ndlovu plus four guards, five saved tactical intentions, no browser errors, no horizontal overflow.
