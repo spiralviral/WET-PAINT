@@ -1,4 +1,4 @@
-import { GALLERY_EXIT_TILES } from '../data/encountersData';
+import { GALLERY_COVER_TILES, GALLERY_EXIT_TILES } from '../data/encountersData';
 import type { GameState, GalleryEnemyIntent, GridUnitState } from '../types/game';
 
 const ACTIVE = new Set(['active', 'shaken']);
@@ -15,7 +15,12 @@ export function getGalleryGuardTarget(
   const milo = units.find((unit) => unit.id === 'milo');
   if (!milo) return null;
   if (guard.role === 'protector') {
-    return units.find((unit) => unit.id === 'brant' && ACTIVE.has(unit.status)) ?? milo;
+    const ndlovu = units.find((unit) => unit.id === 'brant' && ACTIVE.has(unit.status));
+    if (!ndlovu) return milo;
+    const cover = [...GALLERY_COVER_TILES].sort((a, b) =>
+      Math.abs(ndlovu.x - a.x) + Math.abs(ndlovu.y - a.y) - Math.abs(ndlovu.x - b.x) - Math.abs(ndlovu.y - b.y)
+    )[0];
+    return cover ? { id: `cover_${cover.x}_${cover.y}`, x: cover.x, y: cover.y } : ndlovu;
   }
   if (guard.role === 'breaker') {
     const exit = [...GALLERY_EXIT_TILES].sort((a, b) =>
@@ -34,7 +39,7 @@ export function getGalleryGuardTarget(
 export function getGalleryGuardIntent(guard: GridUnitState): string {
   switch (guard.role) {
     case 'commander': return 'Press Milo directly';
-    case 'protector': return 'Protect Ndlovu and hold his flank';
+    case 'protector': return 'Take display-case cover on Ndlovu’s flank';
     case 'flanker': return 'Circle toward Milo’s exposed side';
     case 'interceptor': return 'Intercept an active companion';
     case 'breaker': return 'Cut off Milo’s route through the gallery';
@@ -66,7 +71,7 @@ export function buildGalleryEnemyIntents(
       if (!target) return [];
       const distanceToTarget = Math.abs(unit.x - target.x) + Math.abs(unit.y - target.y);
       let action: GalleryEnemyIntent['action'] = distanceToTarget <= unit.range ? 'attack' : 'advance';
-      if (unit.role === 'protector') action = target.id === 'brant' && distanceToTarget <= 1 ? 'hold' : 'advance';
+      if (unit.role === 'protector') action = target.id.startsWith('cover_') && distanceToTarget <= 1 ? 'hold' : 'advance';
       if (unit.role === 'interceptor' && target.id !== 'milo') action = 'intercept';
       if (unit.role === 'breaker' && target.id === 'north_exit') action = 'block_exit';
       const actionText = {
