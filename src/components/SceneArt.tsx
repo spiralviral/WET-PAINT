@@ -3,6 +3,8 @@ import type { NightBleedId } from '../game/nightBleed';
 import { LegacySceneArt } from './LegacySceneArt';
 import { LocationSceneArt } from './sceneArt/LocationSceneArt';
 
+export { ClueInsetPanel } from './LegacySceneArt';
+
 interface SceneArtProps {
   art: ArtId;
   bleed?: NightBleedId;

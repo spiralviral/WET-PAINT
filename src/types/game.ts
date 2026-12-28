@@ -416,6 +416,7 @@ export interface GameState {
   companionStatus: Record<string, CompanionStatus>;
   companionWarned: Record<string, boolean>;
   liesCountToPhilo: number;
+  liesCountToMina: number;
   pendingWarning: PendingWarningScene | null;
   recentComments: CompanionComment[];
   objectionNote: string | null;
