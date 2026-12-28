@@ -1,0 +1,41 @@
+name: Phase 2 source-art dither benchmark
+
+on:
+  push:
+    branches:
+      - work/gpt-visual-audio
+    paths:
+      - "artifacts/phase2-gemini-source/**"
+      - "scripts/phase2-artwork-benchmark.py"
+      - ".github/workflows/phase2-gemini-benchmark.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source-art branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install isolated image-processing tool
+        run: python -m pip install "Pillow==11.1.0"
+
+      - name: Generate dither comparison
+        run: python scripts/phase2-artwork-benchmark.py
+
+      - name: Upload comparison sheets and full-size variants
+        uses: actions/upload-artifact@v4
+        with:
+          name: wet-paint-phase2-dither-benchmark
+          path: artifacts/phase2-gemini-benchmark/
+          if-no-files-found: error
+          retention-days: 30
