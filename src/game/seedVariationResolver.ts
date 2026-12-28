@@ -164,6 +164,9 @@ export function resolveSeededStoryNode(state: GameState, source: StoryNode): Sto
   if (source.id === 'ch4_brant_gallery') {
     node = replaceLine(node, 'c4bg_nar_1', `Deputy Registrar Elias Ndlovu holds the gallery. ${GUARDS[v.chapter4.guardCondition]} Foundry mud, the early stamp, the ledger page, and Biscuit’s memory of his hair oil all point straight at Pavel Costa’s killer.`);
   }
+  if (source.id === 'ch2_refuge') node = resolveRefugeNode(state, node);
+  if (source.id === 'ch2_refuge_requests') node = resolveRefugeRequestsNode(state, node);
+  if (source.id === 'ch5_stairs') node = resolveChapterFiveResidentCallback(state, node);
   return node;
 }
 
