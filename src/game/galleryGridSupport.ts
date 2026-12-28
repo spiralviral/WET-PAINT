@@ -89,7 +89,7 @@ export function pushGridLog(grid: GridCombatState, actor: GridCombatState['log']
   };
 }
 
-function refreshGalleryEnemyIntents(state: GameState): GameState {
+export function refreshGalleryEnemyIntents(state: GameState): GameState {
   if (!state.gridCombat) return state;
   return {
     ...state,
