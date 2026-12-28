@@ -57,6 +57,7 @@ jobs:
           mkdir -p art-workbench/source art-workbench/generated artifacts
           cp reference-art/artifacts/phase2-gemini-source/saltline-underdrains.png art-workbench/source/saltline-underdrains.png
           sha256sum art-workbench/source/saltline-underdrains.png | tee artifacts/source-before.sha256
+          cp art-workbench/source/saltline-underdrains.png artifacts/saltline-underdrains-original.png
 
       - name: Vectorize representative original artwork twice
         run: |
@@ -84,7 +85,7 @@ jobs:
 
       - name: Install temporary browser for candidate preview
         run: |
-          npm install --no-save --no-package-lock --no-audit --no-fund playwright
+          npm install --legacy-peer-deps --no-save --no-package-lock --no-audit --no-fund playwright
           npx playwright install --with-deps chromium
 
       - name: Render candidate preview for visual inspection
