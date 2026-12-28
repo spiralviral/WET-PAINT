@@ -44,4 +44,4 @@ Dungeon Scrawl and Inkarnate informed tactical-map readability, not imported ass
 
 `src/game/drainRescueEngine.test.ts` covers deterministic setup without main-RNG advancement, two-turn tide cadence, one-time resident penalties, sluice opening, three independent rescue actions, full and partial rescue, plank timing, Latch's conditional exit, telegraphed intent updates, companion support, JSON save/reload and the existing downed-rescue path.
 
-The branch workflow runs `npm test`, type-check, production build and the Phase 2 desktop/mobile/bleed browser regression.
+The branch workflow runs `npm test`, type-check and production build; the Phase 2 desktop/mobile/bleed screenshot matrix runs for Phase 2 commits or manual dispatch. The Phase 3 browser smoke mounts the real encounter component and verifies the 64-tile board, sluice opening, a separate resident-rescue action, optional plank/Latch actions, desktop/mobile layouts, no browser errors and no mobile horizontal overflow. It records desktop/mobile encounter screenshots.

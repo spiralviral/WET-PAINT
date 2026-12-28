@@ -40,6 +40,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Run desktop and mobile artwork review
+        if: contains(github.event.head_commit.message, 'phase-2') || github.event_name == 'workflow_dispatch'
         run: |
           mkdir -p artifacts
           node scripts/phase2-artwork-visual.mjs

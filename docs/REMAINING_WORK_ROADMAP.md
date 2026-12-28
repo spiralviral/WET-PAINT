@@ -2,7 +2,7 @@
 
 **Baseline:** `main` at the start of the current PR  
 **Working branch:** `work/ch2-5-completion`  
-**Status:** Phase 0 canon is committed. Phase 2 artwork and desktop/mobile browser verification are complete. Phase 3's dedicated rising-tide encounter is integrated; its 11 rules tests pass, and desktop/mobile browser smoke verification is now part of CI.  
+**Status:** Phase 0 canon is committed. Phase 2 artwork and desktop/mobile browser verification are complete. Phase 3's dedicated rising-tide encounter is integrated; its 11 rules tests pass, and desktop/mobile browser smoke verification is in CI. The Phase 2 screenshot matrix is reserved for Phase 2 changes/manual dispatch.  
 **Delivery rule:** Complete phases in order. Each phase ends with a reviewable commit and evidence. Do not merge or release before Phase 8 sign-off.
 
 ## Project operating contract
