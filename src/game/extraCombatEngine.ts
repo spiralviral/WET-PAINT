@@ -25,6 +25,7 @@ import type {
 } from '../types/game';
 import { evaluateCompanionOrder } from './companionLogic';
 import { prepareGalleryGuardSetup } from './galleryGuardSetup';
+import { getGalleryGuardTarget } from './galleryTactics';
 import { applyEffects, getEffectiveSkill, getReputationMod, triggerScarRoll } from './engine';
 import { pickOne, roll2d6, rollDie } from './rng';
 
@@ -575,16 +576,17 @@ export function gridEndTurn(input: GameState): GameState {
   for (const e of enemies) {
     const miloRef = units.find((u) => u.id === 'milo');
     if (!miloRef) break;
-    let dist = manhattan(e.x, e.y, miloRef.x, miloRef.y);
-    if (dist > e.range) {
-      // Simple step closer along axis (orthogonal preferred for clean Manhattan movement)
-      const dx = Math.sign(miloRef.x - e.x);
-      const dy = Math.sign(miloRef.y - e.y);
-      const candidates = [
-        { x: e.x + dx, y: e.y },
-        { x: e.x, y: e.y + dy },
-        { x: e.x + dx, y: e.y + dy },
-      ];
+    const movementTarget = getGalleryGuardTarget(e, units) ?? miloRef;
+    let targetDistance = manhattan(e.x, e.y, movementTarget.x, movementTarget.y);
+    if (e.role === 'protector' && movementTarget.id === 'brant' && targetDistance <= 1) {
+      targetDistance = 0;
+    }
+    if (targetDistance > e.range) {
+      const dx = Math.sign(movementTarget.x - e.x);
+      const dy = Math.sign(movementTarget.y - e.y);
+      const candidates = e.role === 'flanker'
+        ? [{ x: e.x, y: e.y + dy }, { x: e.x + dx, y: e.y }, { x: e.x + dx, y: e.y + dy }]
+        : [{ x: e.x + dx, y: e.y }, { x: e.x, y: e.y + dy }, { x: e.x + dx, y: e.y + dy }];
       for (const c of candidates) {
         if (
           c.x >= 0 && c.x < GRID_SIZE && c.y >= 0 && c.y < GRID_SIZE &&
@@ -597,10 +599,11 @@ export function gridEndTurn(input: GameState): GameState {
           break;
         }
       }
-      dist = manhattan(e.x, e.y, milo.x, milo.y);
+      targetDistance = manhattan(e.x, e.y, movementTarget.x, movementTarget.y);
     }
 
-    if (dist <= e.range) {
+    const attackDistance = manhattan(e.x, e.y, miloRef.x, miloRef.y);
+    if (attackDistance <= e.range) {
       if (blockedUsed) {
         blockedUsed = false;
         grid = pushGridLog(grid, 'companion', `Companion shield blocks ${e.name}’s swing!`);
