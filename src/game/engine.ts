@@ -239,6 +239,7 @@ export function createNewGame(
       asha: false,
       biscuit: false,
     },
+    liesCountToPhilo: 0,
     liesCountToMina: 0,
     pendingWarning: null,
     recentComments: [],
