@@ -931,7 +931,7 @@ export default function App() {
         <>
           {/* Clean 3-zone comic masthead bar */}
           <header className="sticky top-0 z-30 border-b-[3px] border-[#FFFFFF] bg-[#000000]">
-            <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-5 py-3">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2 sm:flex-nowrap sm:gap-8 sm:px-5 sm:py-3">
               {/* Zone 1: Wordmark */}
               <button
                 type="button"
@@ -946,7 +946,7 @@ export default function App() {
               </button>
 
               {/* Zone 2: Clean single-line links */}
-              <nav className="flex items-center gap-6 text-sm font-bold text-[#FFFFFF]" aria-label="Game controls">
+              <nav className="order-3 flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-bold text-[#FFFFFF] sm:order-none sm:w-auto sm:justify-start sm:gap-6 sm:text-sm" aria-label="Game controls">
                 <button
                   type="button"
                   onClick={() => setModal({ kind: 'city' })}
@@ -1018,7 +1018,7 @@ export default function App() {
               {/* Zone 3: Single primary action */}
               <button
                 type="button"
-                onClick={() => openSaveLoad('save')}
+                onClick={() => openSaveLoad('save')
                 className="noir-btn min-h-[40px] border-2 border-[#FFFFFF] bg-[#FFFFFF] px-4 py-1.5 text-sm font-black text-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF] whitespace-nowrap shrink-0"
               >
                 Save
