@@ -66,9 +66,9 @@ export function buildGalleryEnemyIntents(
       if (!target) return [];
       const distanceToTarget = Math.abs(unit.x - target.x) + Math.abs(unit.y - target.y);
       let action: GalleryEnemyIntent['action'] = distanceToTarget <= unit.range ? 'attack' : 'advance';
-      if (unit.role === 'protector' && target.id === 'brant' && distanceToTarget <= 1) action = 'hold';
-      if (unit.role === 'interceptor') action = 'intercept';
-      if (unit.role === 'breaker') action = 'block_exit';
+      if (unit.role === 'protector') action = target.id === 'brant' && distanceToTarget <= 1 ? 'hold' : 'advance';
+      if (unit.role === 'interceptor' && target.id !== 'milo') action = 'intercept';
+      if (unit.role === 'breaker' && target.id === 'north_exit') action = 'block_exit';
       const actionText = {
         advance: 'advance toward',
         hold: 'hold beside',
