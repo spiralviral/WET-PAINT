@@ -71,7 +71,7 @@ async function advanceStory(page) {
     let advanced = false;
     while (Date.now() < deadline) {
       const current = await page.getByText(/Panel \d+\/\d+/).first().innerText().catch(() => '');
-      if (current && current !== before) {
+      if (current !== before) {
         advanced = true;
         break;
       }
