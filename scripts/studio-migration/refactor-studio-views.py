@@ -141,7 +141,7 @@ s=s.replace("""import type {
   WikiNote,
 } from './types/wetpaint';""","import type { CharacterRecord, StudioToolId, StudioWorkspace, WikiNote } from './types/wetpaint';")
 for name in ['MapStudio','DiceLab','EncounterBuilder','CharacterStudio','MiniatureStudio','PixelCardStudio','RulebookPress','CampaignWiki','NameForge']:
-    s=re.sub(rf"import \\{{ {name} \\}} from './components/{name}';\\n",'',s)
+    s=s.replace(f"import {{ {name} }} from './components/{name}';\\n", '')
 s=s.replace("import { CanonOverview, type PrimaryViewId } from './components/CanonOverview';",
 "import { CanonOverview, type PrimaryViewId } from './components/CanonOverview';\nimport { LegacyToolRouter } from './components/LegacyToolRouter';")
 p.write_text(s)
