@@ -12,6 +12,7 @@ import { AnimatedDie } from './AnimatedDie';
 import { CompanionOrderPanel } from './CompanionOrderPanel';
 import { Portrait } from './Portraits';
 import { DrainRescueView } from './DrainRescueView';
+import { getGalleryGuardIntent } from '../game/galleryTactics';
 
 interface GridCombatViewProps {
   state: GameState;
@@ -77,6 +78,17 @@ export function GridCombatView({
         <div className="font-mono text-xs font-bold tabular-nums">
           Cover +{COVER_DEFENSE_BONUS} DEF · Mood {grid.mood.mood} ({grid.mood.total})
           {grid.breakerCut ? ' · Lights cut' : ''}
+        </div>
+      </div>
+
+      <div className="panel-frame px-4 py-3">
+        <p className="font-mono text-[11px] font-black uppercase tracking-wide">Gallery watch · tactical roles</p>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          {liveEnemies.map((enemy) => (
+            <p key={enemy.id} className="text-xs leading-snug">
+              <strong className="font-mono uppercase">{enemy.name}:</strong> {getGalleryGuardIntent(enemy)}
+            </p>
+          ))}
         </div>
       </div>
 
