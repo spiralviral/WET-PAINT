@@ -25,7 +25,7 @@ import type {
 } from '../types/game';
 import { evaluateCompanionOrder } from './companionLogic';
 import { prepareGalleryGuardSetup } from './galleryGuardSetup';
-import { buildGalleryEnemyIntents, getGalleryGuardTarget, shouldGalleryGuardAct } from './galleryTactics';
+import { buildGalleryEnemyIntents, getGalleryGuardTarget, intentStillTargetsMilo, shouldGalleryGuardAct } from './galleryTactics';
 import { applyEffects, getEffectiveSkill, getReputationMod, triggerScarRoll } from './engine';
 import { pickOne, roll2d6, rollDie } from './rng';
 
@@ -630,8 +630,7 @@ export function gridEndTurn(input: GameState): GameState {
 
     const attackDistance = manhattan(e.x, e.y, miloRef.x, miloRef.y);
     const announcedAttack = intent ? intent.action === 'attack' : attackDistance <= e.range;
-    const targetStayedPut = !intent || intent.targetId !== 'milo' ||
-      (miloRef.x === intent.targetX && miloRef.y === intent.targetY);
+    const targetStayedPut = !intent || intentStillTargetsMilo(intent, miloRef);
     if (announcedAttack && targetStayedPut && attackDistance <= e.range) {
       if (blockedUsed) {
         blockedUsed = false;
@@ -688,6 +687,8 @@ export function gridEndTurn(input: GameState): GameState {
       } else {
         grid = pushGridLog(grid, 'enemy', `${e.name} misses Milo${milo.inCover ? ' behind cover (+3 def)' : ''} (${d20.value} vs ${target}).`);
       }
+    } else if (announcedAttack && !targetStayedPut) {
+      grid = pushGridLog(grid, 'milo', `Milo slips the telegraphed strike from ${e.name} by leaving the announced tile.`);
     }
   }
 
