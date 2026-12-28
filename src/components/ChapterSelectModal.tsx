@@ -52,9 +52,9 @@ const LATER_CHAPTERS: Array<{
   {
     title: 'Chapter 2: He Looked Fine',
     scenes: [
-      { id: 'ch2_station', title: '1. 8:10 Local Platform', note: 'Smiling false Kabir & Sable’s camera.' },
+      { id: 'ch2_station', title: '1. Aster Station · 8:10 Loop Line', note: 'Smiling false Kabir & Sable’s camera.' },
       { id: 'ch2_pillai', title: '2. Above the Night Pharmacy', note: 'Ilyan Pillai-Nguyen, Latch, and Biscuit.' },
-      { id: 'ch2_orchard_mushrooms', title: '3. Flooded Orchard (Mushrooms)', note: 'Moss-green night OR sober chart.' },
+      { id: 'ch2_orchard_mushrooms', title: '3. Mistral Orchard (Mushrooms)', note: 'Moss-green night OR sober chart.' },
       { id: 'ch2_refuge', title: '4. The Refuge', note: 'Real Kabir, Asha Gawde-Diallo, and Confession.' },
     ],
   },
@@ -71,8 +71,8 @@ const LATER_CHAPTERS: Array<{
     title: 'Chapter 4: Underpainting',
     scenes: [
       { id: 'ch4_safehouse', title: '1. Safehouse & Koru Bellhouse Entry', note: 'Consent-first Nira scene (Trust 7+ & rested).' },
-      { id: 'ch4_sluice_archive', title: '2. Sluice Archive', note: 'Gate order & Asha’s secret.' },
-      { id: 'ch4_records_lsd', title: '3. Records Hall (LSD)', note: 'Electric blue OR sober low lamp.' },
+      { id: 'ch4_sluice_archive', title: '2. Nacre Sluice Archive', note: 'Gate order & Asha’s secret.' },
+      { id: 'ch4_records_lsd', title: '3. Aster Records Hall (LSD)', note: 'Electric blue OR sober low lamp.' },
       { id: 'ch4_mural_confession', title: '4. Mural Confession & Brant', note: 'Whole vs damaged register + 8×8 grid.' },
       { id: 'ch4_sable_offer', title: '5. Sable’s Offer', note: 'Tea, clean record & Sable’s interlude.' },
     ],

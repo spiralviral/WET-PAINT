@@ -198,7 +198,7 @@ If Zoya Rahman-Silva is clear-headed and wants to, and Milo does too, they can g
 
 Recruit Latch here, who knows the drains and wants a promise that no one will be told. Biscuit joins if Milo is kind to him with nothing to gain.
 
-**3. The night: mushrooms, in the Mistral Orchard behind the mills.** Taken, moss green: the ground breathes, Milo’s stomach turns, and he laughs at a frog until he is crying about Kabir, then about himself. He sees where water once stood on every wall, a route to the drains. Declined, Asha’s old flood chart or Latch gives the same route.
+**3. The night: mushrooms, in the Mistral Orchard behind the Ravelin Turbine Yards.** Taken, moss green: the ground breathes, Milo’s stomach turns, and he laughs at a frog until he is crying about Kabir, then about himself. He sees where water once stood on every wall, a route to the drains. Declined, Asha’s old flood chart or Latch gives the same route.
 
 **4. Fight: grid chase.** Brant-Sato’s men hunt the drains as the tide rises one row every two turns. Goal: get three residents to the stairs. Each one lost lowers witnesses by 2.
 
@@ -211,7 +211,7 @@ Recruit Latch here, who knows the drains and wants a promise that no one will be
 
 **Confession:** tell Nira you never saw her brother, you only wanted her to stop looking like that. Honesty+2 Mercy+1. The false Kabir runs like wet paint (flag: brother\_confessed).
 
-**Seed variations:** the chase begins at the station, market or mill. Ilyan Pillai-Nguyen sells, repairs or queues. Three different residents need carrying.
+**Seed variations:** the chase begins at Aster Station, Orison Market or the Ravelin Turbine Yards. Ilyan Pillai-Nguyen is selling cough drops, repairing a broken arcade sign or queueing at the pharmacy counter. Three different residents need carrying.
 
 **Interlude, Aunty Philo Mensah-Lobo:** “Rule of the house. No fighting, no singing after one, no promises. People think the last one’s a joke. I’ve mopped up after a promise.”
 
@@ -227,7 +227,7 @@ Recruit Latch here, who knows the drains and wants a promise that no one will be
 - Ask what he remembers. Self+1 (he remembers nothing before last Friday)
 - Admit he’s doing it better. Honesty+1
 
-**2. Dr. Anu Alvarez-Patel’s clinic.** Real help, and it is dull: water, food, sleep, an honest list.
+**2. Nacre Civic Health Clinic.** Dr. Anu Alvarez-Patel is on shift. Real help, and it is dull: water, food, sleep, an honest list.
 
 > “Some of what goes round at parties can hurt you badly on top of what I prescribe. Don’t guess. Tell me what’s in you.”
 
@@ -246,7 +246,7 @@ Recruit Latch here, who knows the drains and wants a promise that no one will be
 
 **Confession:** “I haven’t been off it at all. I don’t know if I can be.” Honesty+2 Self+1. The double loses his outline (flag: drink\_confessed). This does not make Milo sober, and no one says it does.
 
-**Seed variations:** the double appears at breakfast, at the gallery or in Milo’s bed. The party is on a roof, barge or Serein Cinema. The clinic visit is by day or by night.
+**Seed variations:** the double appears at Nira’s breakfast table, at Koru Bellhouse Gallery or in Milo’s bed. The party is on the Orison Quay roofline, the Aveline Barge or at Serein Cinema. The Nacre Civic Health Clinic visit is by day or by night.
 
 **Interlude, the Better Milo:** “I woke at six. I stretched. I wanted nothing I couldn’t have. It was horrible, like a showroom. I kept looking for the thing I was supposed to be ashamed of.”
 
@@ -270,7 +270,7 @@ If Nira’s trust is 7 or more and Milo has slept, she asks him to stay. It is s
 
 This gives proof\_order.
 
-**3. The night: LSD, in the Aster Records Hall.** Taken, electric blue: the clock argues with itself, thoughts loop, and every wall shows its earlier paint. Milo sees brushstrokes under the flood mural, and cannot tell if it has been ten minutes or a week. Declined, a lamp held low and a painter’s patience show the same strokes.
+**3. The night: LSD, in Aster Records Hall.** Taken, electric blue: the clock argues with itself, thoughts loop, and every wall shows its earlier paint. Milo sees brushstrokes under the flood mural, and cannot tell if it has been ten minutes or a week. Declined, a lamp held low and a painter’s patience show the same strokes.
 
 **4. The mural.** Kamat-Morales hid the true register inside its frame. The painted surface carries Milo’s invented restoration and will not open for a liar.
 

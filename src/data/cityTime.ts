@@ -73,7 +73,7 @@ export const CITY_LOCATIONS: CityLocationDef[] = [
     dangerNote: 'd6 uncertain check: 1–3 leaves you cold and exposed (Self −1); 4–6 steadies your nerves over the rain (+1 Self).',
     timeFlavor: {
       Morning: 'Wet string lights sag over empty plastic chairs.',
-      Afternoon: 'Dead mill chimneys poke clean through flat monsoon cloud.',
+      Afternoon: 'The Ravelin Turbine Yards stacks cut through flat monsoon cloud.',
       Night: 'Music drifts from two terraces away while rain hits the tin tank.',
     },
     goodRollText: 'Up above the street noise, you map the back stair angles clearly.',

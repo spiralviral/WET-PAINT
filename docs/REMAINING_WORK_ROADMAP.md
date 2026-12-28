@@ -19,7 +19,7 @@
 
 ### Acceptance criteria
 
-- No user-facing story, UI, location, or documentation references the superseded Kajal Bunder / Tank Bunder / Salt Chawls setting.
+- No current story prose, runtime UI, location data, map labels or artwork use the superseded setting names as canonical labels. Legacy terms may appear only in migration notes that explain what was retired.
 - Every named human character is identified in the canon register with a mixed-family name; nicknames remain valid aliases.
 - The Meridian Compact and Global Civic Registry are used consistently. Sable is a regional official, not a sovereign ruler.
 - The same fixed place-name register is used across the bible, game data, city map, UI and future artwork.
@@ -29,7 +29,7 @@
 The repository already has a functioning deterministic RNG, a story-node graph, six companion Trust/warning definitions, a reusable 8×8 grid combat view, and a reusable card-duel view. The gaps are in the content and the specialisation of those systems:
 
 - `ArtId` currently points later-chapter locations at a small set of shared scene panels. The orchard, Saltline Underdrains, clinic, Serein Cinema, Nacre Sluice Archive, and Koru Bell Tower do not yet have their own establishing artwork.
-- The Chapter 2 drain chase and Chapter 4 Brant-Sato encounter both start `startGridGalleryEncounter`. The current grid setup is a Koru Koru Bellhouse Gallery map, not a rescue-and-escape drain map. The Chapter 4 setup also has fewer guards than the story bible describes.
+- The Chapter 2 drain chase and Chapter 4 Brant-Sato encounter both start `startGridGalleryEncounter`. The current grid setup is a Koru Bellhouse Gallery map, not a rescue-and-escape drain map. The Chapter 4 setup also has fewer guards than the story bible describes.
 - Sable-Ng is passed to the shared card-duel setup. The start Resolve can already fall to 7 after learning his secret, but the opponent reply still draws from the Better Milo deck. The Sable-Ng-specific card identities and witness rule are missing.
 - Trust 1 warning scenes and the generic win-back roll already exist. The Chapter 5 Roll Call does not yet resolve each betraying companion through their own event and consequence.
 - The seeded RNG currently rolls four opening variation fields. The additional Chapter 2–4 variation dimensions documented in the story bible are not represented in `SeedVariations`, applied to story presentation, or used to configure encounters.
@@ -45,7 +45,7 @@ The canonical story bible in `public/assets/aistudio/Wet_Paint_story_bible_3e81b
 - Extend `SeedVariations` and `SEED_POOLS` with the documented variants:
   - Chapter 2: chase origin (Aster Station, Orison Market, or Ravelin Turbine Yards); Ilyan Pillai-Nguyen's task (selling, repairing, or queuing); and three distinct residents who need carrying.
   - Chapter 3: the Better Milo's appearance (breakfast, gallery, or Milo's bed); party venue (roof, barge, or Serein Cinema); clinic timing (day or night).
-  - Chapter 4: Koru Koru Bellhouse entry (vents, sluice, or front door); guard condition (asleep, doubled, or playing cards); and the minute trapped in the records-hall clock.
+  - Chapter 4: Koru Bellhouse entry (vents, sluice, or front door); guard condition (asleep, doubled, or playing cards); and the minute trapped in the records-hall clock.
 - Roll the additional fields through the existing seeded RNG only. The same seed must always produce the same complete variation set, including after save/load and replay.
 - Add a small story-variation resolver that supplies the selected copy, location/time labels, and encounter configuration without turning the large story-data module into a second rules engine.
 - Add backward-compatible defaults when loading saves created before the new variation fields existed. Do not silently reroll a loaded save.
@@ -93,7 +93,7 @@ The canonical story bible in `public/assets/aistudio/Wet_Paint_story_bible_3e81b
 
 ### Deliverables
 
-- Add a distinct encounter identity, configuration, map, units, and rules for the drain chase. Do not overload the Koru Koru Bellhouse Gallery's cover and exits.
+- Add a distinct encounter identity, configuration, map, units, and rules for the drain chase. Do not overload the Koru Bellhouse Gallery's cover and exits.
 - Represent Milo, available companions, pursuers, the sluice/grate, the stair exit, and three civilian rescue objectives on a drain-appropriate map.
 - Advance the tide by one row every two turns. Make the changing waterline visible and enforce its consequences in movement/occupancy rules.
 - Let the player reach, assist, carry, and evacuate residents. The encounter must track each resident independently; losing each resident reduces the witness total by 2.

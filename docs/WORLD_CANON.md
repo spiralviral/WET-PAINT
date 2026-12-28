@@ -88,6 +88,7 @@ All place names in the setting are invented, globally mixed toponyms. Their soun
 | **Kestrel Cistern Refuge** | Refuge where the real Kabir and residents are found. |
 | **Nacre Civic Health Clinic** | Dr. Anu Alvarez-Patel’s clinic. |
 | **Serein Cinema** | Closed cinema used for the Chapter 3 party variation. |
+| **Aveline Barge** | Floating party venue used for one Chapter 3 seed variation. |
 | **Nacre Sluice Archive** | Flooded archive holding Sable’s gate order. |
 | **Aster Records Hall** | Records hall where the clock loops. |
 | **Koru Bellhouse** | Gallery/archive complex in Chapter 4 and Chapter 5. |
