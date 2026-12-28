@@ -14,6 +14,8 @@ import {
 import { PROTAGONIST } from '../data/characters';
 import { DEFAULT_RELIC_CHARGES } from '../data/relics';
 import {
+  DRY_MONTH_BLOCKED_CHOICES,
+  PLAIN_SPEECH_BLOCKED_CHOICES,
   SECOND_DRAFT_LIE_COPY,
   loadLastRunMeta,
   type LastRunMeta,
@@ -562,6 +564,12 @@ export function startPoliceEncounter(input: GameState): GameState {
 }
 
 export function applyStoryChoice(input: GameState, choice: StoryChoice): GameState {
+  if (input.replayMode === 'plain_speech' && PLAIN_SPEECH_BLOCKED_CHOICES.has(choice.id)) {
+    return input;
+  }
+  if (input.replayMode === 'dry_month' && DRY_MONTH_BLOCKED_CHOICES.has(choice.id)) {
+    return input;
+  }
   let state: GameState = { ...input, playSteps: input.playSteps + 1 };
 
   if (choice.isInspect) {

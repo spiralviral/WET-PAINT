@@ -37,7 +37,6 @@ import {
 import {
   applyStoryChoice,
   createNewGame,
-  getEffectiveSkill,
   getPocketSlotsUsed,
   removePocketItem,
   resolveBargain,
@@ -69,10 +68,10 @@ import {
   startGridGalleryEncounter,
 } from './game/extraCombatEngine';
 import type { CanvasId } from './data/canvases';
-import { CH5_BETRAYAL_VIGNETTES } from './data/chapterSeedVariations';
 import type { CityLocationId } from './data/cityTime';
 import type { RelicId } from './data/relics';
 import type { RumourId } from './data/rumours';
+import { resolveCh5BetrayalWinBack } from './game/betrayalLogic';
 import { paintCanvas, useCanvas } from './game/canvasesLogic';
 import { buildChapterFixture } from './game/chapterFixtures';
 import { visitCityLocation } from './game/cityTimeLogic';
@@ -81,7 +80,7 @@ import { rechargeRelic, useRelic } from './game/relicsLogic';
 import { confessRumour, repeatRumour } from './game/rumoursLogic';
 import { getSceneAtmosphereProfile } from './game/sceneProfiles';
 import { discoverThirtiethClue, restoreThirtiethName } from './game/thirtiethNameLogic';
-import { getTodaysRainSeed, rollDie } from './game/rng';
+import { getTodaysRainSeed } from './game/rng';
 import { sound, type MusicMood } from './game/sound';
 import { deleteSlot, listSaveSlots, loadFromSlot, saveToSlot } from './game/storage';
 import type {
@@ -530,53 +529,11 @@ export default function App() {
   const handleBetrayalWinBack = useCallback((companionId: CompanionId) => {
     sound.dice();
     setGame((prev) => {
-      if (!prev || companionId === 'nira') return prev;
-      const vignette = CH5_BETRAYAL_VIGNETTES[companionId];
-      if (!vignette) return prev;
-      const mouth = getEffectiveSkill(prev, 'mouth');
-      const rolled = rollDie(prev.rng, 20);
-      const total = rolled.value + mouth;
-      const success = total >= 12;
-      const entry = {
-        id: prev.nextRollId,
-        label: `Plain truth — ${vignette.name}`,
-        die: 'd20' as const,
-        rolls: [rolled.value],
-        modifier: mouth,
-        modifierLabel: 'Mouth',
-        target: 12,
-        total,
-        outcome: success ? 'Won back at Trust 3.' : `${vignette.name} turned away.`,
-        atScene: prev.location,
-      };
-      if (success) sound.success();
+      if (!prev) return prev;
+      const res = resolveCh5BetrayalWinBack(prev, companionId);
+      if (res.success) sound.success();
       else sound.hit();
-      return {
-        ...prev,
-        rng: rolled.rng,
-        latestRoll: entry,
-        rollLog: [entry, ...prev.rollLog].slice(0, 40),
-        nextRollId: prev.nextRollId + 1,
-        trust: {
-          ...prev.trust,
-          [companionId]: success ? Math.max(3, prev.trust[companionId] ?? 0) : (prev.trust[companionId] ?? 0),
-        },
-        companionStatus: {
-          ...prev.companionStatus,
-          [companionId]: success ? 'active' : 'left',
-        },
-        lastReaction: success
-          ? {
-              title: `${vignette.name} stays`,
-              text: vignette.winBackNote,
-              effectLine: `${vignette.name} Trust raised to ${Math.max(3, prev.trust[companionId] ?? 0)}.`,
-            }
-          : {
-              title: `${vignette.name} turns away`,
-              text: `${vignette.name} shakes their head and disappears into the bellhouse crowd.`,
-              effectLine: `${vignette.name} left the bellhouse.`,
-            },
-      };
+      return res.state;
     });
   }, []);
 
