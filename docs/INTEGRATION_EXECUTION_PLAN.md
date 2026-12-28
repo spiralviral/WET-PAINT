@@ -160,3 +160,18 @@ Stage 6 — release candidate / sign-off
 ## Current execution status
 
 Only Stage 0 is complete. No game, Studio or art-pipeline source was ported by this audit. No tests, builds, browser checks or image conversions were executed in this environment. The next engineering work should begin by resolving the Story Bible Version 3 versus Version 3.3 source mismatch, not by copying either old source branch wholesale.
+
+
+## Mandatory source-size gate for Stage 3
+
+Before copying Studio into the monorepo, split the three known over-limit files on the Studio source branch. Their measured sizes are:
+
+- `src/App.tsx`: 652 lines.
+- `src/components/GamePackHub.tsx`: 628 lines.
+- `src/lib/gamePackEngine.ts`: 1,122 lines.
+
+Use cohesive boundaries rather than arbitrary line chopping: shell/navigation versus deferred workspace view composition in App; export versus import/diff/approval presentation in GamePackHub; and manifest/export versus ChangeSet parsing/validation/diff versus accepted-operation application in the Game Pack engine. Preserve behaviour and existing test/UI call contracts while extracting. Ensure each resulting source module is at most 500 lines and add/adjust tests for the moved responsibilities.
+
+The Studio verification file is 499 lines and must be split before any further test growth. The targeted game-source sample measured 500 lines for `drainRescueEngine.ts`, 491 for `LegacySceneArt.tsx`, 489 for `cardDuelEngine.ts`, 333 for `seedVariationResolver.ts` and 307 for `phase7ReleaseCandidate.test.ts`; those files are already at or near the cap and should not be expanded casually.
+
+This gate was added after a targeted 14-file line-count pass. A full line-count audit of all candidate changes remains required before each source port is accepted.
