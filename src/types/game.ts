@@ -173,6 +173,8 @@ export interface StoryChoice {
   nextNodeId?: string;
   startCombat?: boolean;
   requiresFlag?: keyof Flags;
+  requiresFlags?: (keyof Flags)[];
+  requiresPartyMember?: string;
   hideIfFlag?: keyof Flags;
   isInspect?: boolean;
   inspectText?: string;
