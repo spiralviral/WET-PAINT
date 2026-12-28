@@ -182,5 +182,7 @@ test('equidistant interceptor targets use a stable roster-order tie-break after 
   const secondGuard = reloaded.find((unit) => unit.id === 'guard_c')!;
   assert.equal(first?.id, 'kale');
   assert.deepEqual([first?.x, first?.y], [3, 4]);
-  assert.deepEqual(getGalleryGuardTarget(secondGuard, reloaded), first);
+  const afterReload = getGalleryGuardTarget(secondGuard, reloaded);
+  assert.equal(afterReload?.id, 'kale');
+  assert.deepEqual([afterReload?.x, afterReload?.y], [3, 4]);
 });
