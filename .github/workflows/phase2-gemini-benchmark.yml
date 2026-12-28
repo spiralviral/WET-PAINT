@@ -1,13 +1,7 @@
 name: Phase 2 source-art dither benchmark
 
 on:
-  push:
-    branches:
-      - work/gpt-visual-audio
-    paths:
-      - "artifacts/phase2-gemini-source/**"
-      - "scripts/phase2-artwork-benchmark.py"
-      - ".github/workflows/phase2-gemini-benchmark.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
