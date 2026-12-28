@@ -86,3 +86,10 @@ export function buildGalleryEnemyIntents(
       }];
     });
 }
+
+export function intentStillTargetsMilo(
+  intent: GalleryEnemyIntent,
+  milo: Pick<GridUnitState, 'x' | 'y'>
+): boolean {
+  return intent.targetId !== 'milo' || (intent.targetX === milo.x && intent.targetY === milo.y);
+}
