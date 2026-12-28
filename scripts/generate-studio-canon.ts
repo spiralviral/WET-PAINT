@@ -10,7 +10,7 @@ import { RELICS } from '../game-source/src/data/relics';
 import { CANVASES } from '../game-source/src/data/canvases';
 import { RUMOURS } from '../game-source/src/data/rumours';
 import { THIRTIETH_CLUES } from '../game-source/src/data/thirtiethName';
-import { COMPANION_PROFILES, NIGHT_FACTIONS as UNUSED_NIGHT_FACTIONS } from '../game-source/src/data/companions';
+import { COMPANION_PROFILES } from '../game-source/src/data/companions';
 import { PROTAGONIST, CAST } from '../game-source/src/data/characters';
 import { CITY_LOCATIONS, NIGHT_FACTIONS } from '../game-source/src/data/cityTime';
 import { ENCOUNTER_DEFS, GRID_SIZE, GRID_MOVE_RANGE, COVER_DEFENSE_BONUS } from '../game-source/src/data/encountersData';
@@ -106,7 +106,7 @@ const meta = (sourceFile: string) => ({
   sourceCommit: sourceCommitSha,
   canonStatus: 'established' as const,
 });
-const withMeta = (sourceFile: string, record: Record<string, unknown>) => ({
+const withMeta = (sourceFile: string, record: object) => ({
   ...record,
   _meta: meta(sourceFile),
 });
