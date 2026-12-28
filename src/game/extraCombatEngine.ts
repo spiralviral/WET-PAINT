@@ -585,7 +585,9 @@ export function gridEndTurn(input: GameState): GameState {
     const miloRef = units.find((u) => u.id === 'milo');
     if (!miloRef) break;
     const intent = grid.enemyIntents?.find((entry) => entry.unitId === e.id);
-    const movementTarget = intent ?? getGalleryGuardTarget(e, units) ?? miloRef;
+    const movementTarget = intent
+      ? { id: intent.targetId, x: intent.targetX, y: intent.targetY }
+      : getGalleryGuardTarget(e, units) ?? miloRef;
     let targetDistance = manhattan(e.x, e.y, movementTarget.x, movementTarget.y);
     if (e.role === 'protector' && movementTarget.id === 'brant' && targetDistance <= 1) {
       targetDistance = 0;
