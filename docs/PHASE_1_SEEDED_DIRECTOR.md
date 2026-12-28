@@ -2,7 +2,7 @@
 
 **Branch:** `work/ch2-5-completion`  
 **Scope:** Chapter 2–4 seeded variations, save migration, deterministic Director contracts.  
-**Verification:** CI pending for this commit.
+**Verification:** Passed on December 28, 2026. GitHub Actions run #27 (`52299992297`) on commit `7342f15b436debfcdd8bfe87dae5a5eb48bd1b01` passed TypeScript, all 24 game tests, production build and desktop/mobile Chapter 2 drain browser smoke. Uploaded artifact: `wet-paint-browser-review` (`18052435907`).
 
 ## Seeded story variation
 
@@ -50,7 +50,7 @@ There is no free-text AI, external model/API dependency, arbitrary NPC generatio
 4. Runtime scene variation without mutation of canonical nodes.
 5. Distinct labels across all three resident sets.
 6. Resident identities installed on the rescue board with stable IDs and coordinates.
-7. Actual gallery setup for asleep, doubled and playing-cards conditions.
+7. Actual gallery setup for asleep, doubled and playing-cards conditions; the doubled state changes existing guard stats without adding units.
 8. Oracle registration, deterministic results, persistence and idempotency.
 9. Six independent d12 location channels and JSON reload.
 10. City Time's unchanged one-d6 live RNG cadence.

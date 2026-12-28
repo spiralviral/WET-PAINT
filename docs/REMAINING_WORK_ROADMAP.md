@@ -2,7 +2,7 @@
 
 **Baseline:** `main` at the start of the current PR  
 **Working branch:** `work/ch2-5-completion`  
-**Status:** Phase 0 canon is committed. The story bible is now Version 3.3 with the Chapter 4 Okoye tea-and-exhibition scene and Chapter 5 Order / Peace / Necessity / Grief dialogue written into the playable story nodes. The Chapter 2–5 node data is separated into chapter modules of at most 406 lines, with the existing aggregate export preserved. This narrative work does not complete the Phase 4 gallery encounter or Phase 5 bespoke duel mechanics. Phase 2 artwork and desktop/mobile browser verification are complete. Phase 3's dedicated rising-tide encounter passed 12 rules tests, type-check, production build and desktop/mobile browser smoke. Phase 1's deterministic variation and Director foundation is now implemented on this branch, pending the current CI run; the drain encounter receives seeded resident identities while keeping its stable rescue positions and rules.  
+**Status:** Phase 0 canon is committed. The story bible is now Version 3.3 with the Chapter 4 Okoye tea-and-exhibition scene and Chapter 5 Order / Peace / Necessity / Grief dialogue written into the playable story nodes. The Chapter 2–5 node data is separated into chapter modules of at most 406 lines, with the existing aggregate export preserved. This narrative work does not complete the Phase 4 gallery encounter or Phase 5 bespoke duel mechanics. Phase 2 artwork and desktop/mobile browser verification are complete. Phase 3's dedicated rising-tide encounter passed 12 rules tests, type-check, production build and desktop/mobile browser smoke. Phase 1's deterministic variation and Director foundation is implemented and verified. GitHub Actions run #27 (`52299992297`) on commit `7342f15b436debfcdd8bfe87dae5a5eb48bd1b01` passed TypeScript, all 24 tests, production build and desktop/mobile Chapter 2 drain browser smoke; artifact `wet-paint-browser-review` (`18052435907`). The drain encounter receives seeded resident identities while keeping stable rescue positions and rules.  
 **Delivery rule:** Complete phases in order. Each phase ends with a reviewable commit and evidence. Do not merge or release before Phase 8 sign-off.
 
 ## Project operating contract
@@ -97,7 +97,7 @@ Updated bible, world canon, app copy and [Phase 0 name audit](NAME_AUDIT.md). No
 
 **Goal:** Put every Chapter 2–4 variant into a typed, save-safe variation model before scenes and encounters consume it.
 
-**Implementation status:** Code and deterministic regression tests are added on this branch. CI validation is the remaining Phase 1 exit check; probability tuning and broader procedural-event eligibility remain Phase 8/7 work.
+**Implementation status:** Complete and validated on December 28, 2026. GitHub Actions run #27 (`52299992297`) on commit `7342f15b436debfcdd8bfe87dae5a5eb48bd1b01` passed TypeScript, 24 tests, production build and the desktop/mobile Chapter 2 drain browser smoke. Browser artifact: `wet-paint-browser-review` (`18052435907`). Probability tuning and broader procedural-event eligibility remain Phase 8/7 work.
 
 ### Scope
 
@@ -452,9 +452,9 @@ Before asking for a decision, provide:
 | Phase | State | Evidence |
 | --- | --- | --- |
 | 0 — World canon and names | Implemented; provisional pending Phase 8 sign-off | Bible, world canon, app copy and static name audit committed. |
-| 1 — Seeded variations + Director foundation | Planned | No implementation commit yet; design is documented in PROCEDURAL_DIRECTOR.md. |
+| 1 — Seeded variations + Director foundation | Complete and validated | Implementation `9b92df693fde845038eef88a275aa50162b32db6`, smoke-test correction `ba7154764199552b4123707a29cda857a9b48684`, guard-balance correction `7342f15b436debfcdd8bfe87dae5a5eb48bd1b01`; CI run #27 passed all 24 tests, type-check, build and desktop/mobile drain smoke. Evidence: PHASE_1_SEEDED_DIRECTOR.md. |
 | 2 — Bespoke artwork | Complete | Six dedicated SVG scene modules and story-node mappings; GitHub Actions run #9 and manual desktop/mobile/bleed screenshot review passed. See PHASE_2_ARTWORK_EVIDENCE.md. |
-| 3 — Drain rescue | Implemented and validated; Phase 1 variation hook deferred | Dedicated 8×8 encounter, individual rescue actions, tide, companion support, 12 tests, CI run #18 and desktop/mobile browser smoke passed. Uses authored resident positions until Phase 1 seeded variation data exists; see PHASE_3_DRAIN_RESCUE.md. |
+| 3 — Drain rescue | Implemented and validated; Phase 1 resident identities integrated | Dedicated 8×8 encounter, individual rescue actions, tide, companion support, 12 tests, CI run #18 and desktop/mobile browser smoke passed. Phase 1 now supplies seeded resident names/roles while fixed IDs and positions remain intact; see PHASE_3_DRAIN_RESCUE.md. |
 | 4 — Gallery encounter | Planned | No implementation commit yet. |
 | 5 — Okoye duel | Planned | No implementation commit yet. |
 | 6 — Betrayal vignettes | Planned | No implementation commit yet. |

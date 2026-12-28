@@ -1,7 +1,7 @@
 # WET-PAINT — Procedural Director
 ## Design proposal and phase integration
 
-**Status:** Phase 1 foundation implemented on `work/ch2-5-completion`: seed-isolated Oracle answers, persisted six-channel d12 location snapshots, five registered questions and six curated 12-entry tables. Equal-width Oracle bands are provisional; probability tuning, optional NPC/rumour tables and enemy-intent AI remain later-phase work.  
+**Status:** Phase 1 foundation implemented and verified on `work/ch2-5-completion`. GitHub Actions run #27 (`52299992297`) passed TypeScript, 24 tests, production build and desktop/mobile Chapter 2 drain browser smoke. The implementation includes seed-isolated Oracle answers, persisted six-channel d12 location snapshots, five registered questions and six curated 12-entry tables. Equal-width Oracle bands are provisional; probability tuning, optional NPC/rumour tables and enemy-intent AI remain later-phase work.  
 **Primary integration point:** Phase 1 of docs/REMAINING_WORK_ROADMAP.md  
 **Reference inspiration:** Ginny Di's introduction to solo Dungeons & Dragons using Paul Bimweller's The Solo Adventurer's Toolbox, Parts One and Two. This document adapts the ideas described in that introduction; it is not a reproduction of the books' rules.
 
