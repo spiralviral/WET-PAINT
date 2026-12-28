@@ -1,0 +1,35 @@
+name: Verify Okafor canon and game runtime
+
+on:
+  push:
+    branches: [work/okafor-scene-art-studio-v2]
+    paths:
+      - 'src/**'
+      - 'public/assets/aistudio/**'
+      - 'public/assets/art/manifest.json'
+      - 'docs/WORLD_CANON.md'
+      - 'package.json'
+      - '.github/workflows/game-verification.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: TypeScript
+        run: npm run lint
+      - name: Runtime tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: Approved art manifest
+        run: npm run art:validate
