@@ -1,5 +1,5 @@
 from pathlib import Path
-import sys
+import re, sys
 root=Path(sys.argv[1]); comp=root/'src/components'
 
 # MapStudio renderer and constants.
@@ -58,21 +58,11 @@ for old,new in [
 ("onClick={handleRedo}","onClick={onRedo}"),
 ]:
     jsx=jsx.replace(old,new)
-# Keep stateful map creation and export handlers in the parent.
-creation = """onAddMap({
-                id: makeId('map'),
-                name: 'Untitled Map ' + (maps.length + 1),
-                cols: 28,
-                rows: 18,
-                mode: activeMap.mode,
-                gridScaleLabel: '1 sq = 5 ft',
-                cells: Array(28 * 18).fill(activeMap.mode === 'painterly' ? 'water' : 'void'),
-                stamps: [],
-                labels: [],
-                tokens: [],
-                layers: { grid: true, hatch: true, wash: true, stamps: true, labels: true, tokens: true },
-              })"""
-jsx=jsx.replace(creation, "onAddBlankMap()")
+# Keep the stateful map creation, import and export callbacks in the parent.
+jsx = re.sub(r"onAddMap\(\{[\s\S]*?\n\s*\}\)", "onAddBlankMap()", jsx, count=1)
+jsx = jsx.replace("onClick={generateRandomDungeon}", "onClick={onGenerate}")
+jsx = jsx.replace("onChange={handleImportMap}", "onChange={onImportMap}")
+jsx = re.sub(r"onClick=\{\(\)\s*=>\s*downloadTextFile\([\s\S]*?\)\s*\}", "onClick={onExportJson}", jsx, count=1)
 (comp/'MapStudioToolbar.tsx').write_text(header+jsx+"\n  );\n};\n")
 s=s[:a]+"""      <MapStudioToolbar maps={maps} activeMap={activeMap} onSelectMap={onSelectMap}
         onAddBlankMap={handleAddBlankMap} onDeleteMap={onDeleteMap} onUndo={handleUndo} onRedo={handleRedo}
@@ -108,7 +98,7 @@ a=s.index('const FINISH_PARAMS:'); b=s.index('function disposeGroup',a); c=s.ind
 (comp/'miniatureModel.ts').write_text("import * as THREE from 'three';\nimport type { MiniConfig, MiniFinish } from '../types/wetpaint';\n\n"+s[a:b]+s[b:d])
 s=s[:a]+s[d:]
 s=s.replace("import { downloadDataUrl } from '../lib/storage';",
-"import { downloadDataUrl } from '../lib/storage';\nimport { buildMiniature, disposeGroup, FINISH_PARAMS, PAINT_SWATCHES } from './miniatureModel';\nimport { MiniatureStudioControls } from './MiniatureStudioControls';")
+"import { downloadDataUrl } from '../lib/storage';\nimport { buildMiniature, disposeGroup, PAINT_SWATCHES } from './miniatureModel';\nimport { MiniatureStudioControls } from './MiniatureStudioControls';")
 ret=s.rfind('  return ('); jsx=s[ret:]
 controls="""import React from 'react';
 import { ChevronDown, ChevronUp, Download, RotateCw, Shuffle } from 'lucide-react';
