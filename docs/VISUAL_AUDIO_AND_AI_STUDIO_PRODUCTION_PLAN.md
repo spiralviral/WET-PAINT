@@ -51,6 +51,17 @@ Develop a visual style bible covering:
 
 The visual system remains rooted in hard black/white/red noir. The accent colour and existing special bleed palettes retain their narrative meaning. Selected SyntaxStep 2 ideas may be reimplemented in compact WET-PAINT-owned code; do not import the full engine, audio reactivity or its broad style catalogue.
 
+### Optional map, research and presentation references
+
+These tools are optional authoring/research aids. They are not dependencies, runtime services or sources of WET-PAINT canon.
+
+- **[Inkarnate](https://inkarnate.com/)** — use only when a quick city, regional, interior or encounter-map blockout helps clarify spatial relationships. It is an online tool, not an offline renderer. Its free plan is personal-use only; commercial use of maps made with Inkarnate assets requires the Studio commercial licence. Do not extract or reuse individual Inkarnate assets in the game. Treat exported maps as temporary composition references unless the required commercial licence is confirmed.
+- **[Dungeon Mapper](https://www.dungeonmapper.io/)** — study grid layout, fog-of-war reveals, tiling and monochrome/ink-saving map exports. Useful for the drain, archive and bell-tower encounter layouts; not a replacement for cinematic scene illustrations.
+- **[Auto Roll Tables](https://autorolltables.github.io/)** — inspect its nested/sub-table composition and map-generation ideas for brainstorming location details and environmental variation. Its community-authored results are reference prompts only: do not copy table text or import its random output as game content. Any production/gameplay variation must be explicitly authored, canon-safe and, when used in-game, driven by the game-owned seeded RNG.
+- **[DocGoblin](https://www.docgoblin.com/)** — optional offline search across locally owned PDF/EPUB design references, rulebooks and visual research. Search is a research workflow, not a content import mechanism.
+- **[Hero's Diary](https://heros-diary.com/)** — inspect compact character-sheet, status and dated-journal hierarchy as a UX reference only. It is a D&D 5e sheet; WET-PAINT's existing ledger and game-state model remain authoritative.
+- **[Instant Armory](https://trapstreetstudios.com/InstantArmory/)** — inspect equipment-card hierarchy and compact item presentation as a reference for WET-PAINT relic/evidence cards. Recreate the presentation with original WET-PAINT artwork; do not reuse its art, item designs or templates.
+
 **Exit condition:** the three proofs establish a visibly higher quality bar and fit the actual canonical locations and current scene IDs. No full production expansion before review of these proofs.
 
 ## 3. Phase 3 — Visual renderer and illustration production (GPT)
@@ -64,6 +75,12 @@ Once the proof direction is approved:
 - Create shared graphic assets for evidence, inventory, relics, combat, dialogue and interface framing.
 - Add environmental treatments for rain on glass, monsoon, rail lights, fans, water, underwater silt, paper, ink, bell vibration and dawn.
 - Keep all new source modules below 500 lines. Split existing large renderer/portrait modules before extending them.
+
+Optional production references:
+- Use Inkarnate and Dungeon Mapper exports, when useful, as temporary spatial blockouts or camera/layout guides only. Confirm commercial rights before any exported map appears in a commercial build; do not extract individual marketplace/library assets.
+- Use Instant Armory and Hero's Diary only to study information hierarchy for relic, evidence, inventory and status cards. Rebuild the designs using WET-PAINT-owned components and original artwork.
+- Auto Roll Tables may be used to prompt environmental-detail ideation, but never as a source of copied table entries, finished art direction or uncontrolled runtime randomness.
+- Keep the actual renderer and batch-processing pipeline local. Blender and didder are authoring tools, not shipped runtime dependencies; evaluate all tool licences before redistribution.
 
 **Exit condition:** each important scene has appropriate authored art; accidental reuse of unrelated Chapter 1 imagery is removed without changing story logic or node IDs.
 
