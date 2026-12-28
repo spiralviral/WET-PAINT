@@ -56,3 +56,19 @@ test('enemy intent snapshots are deterministic, role-specific and save-safe', ()
   assert.deepEqual(JSON.parse(JSON.stringify(intents)), intents);
   assert.deepEqual(intents, buildGalleryEnemyIntents(units, 'asleep', true));
 });
+
+test('persisted intents distinguish interception, exit blocking and ordinary advance', () => {
+  const units = [
+    unit('milo', 'player', 3, 7),
+    unit('brant', 'enemy', 4, 1, 'commander'),
+    unit('kale', 'companion', 2, 6),
+    unit('guard_a', 'enemy', 1, 2, 'protector'),
+    unit('guard_b', 'enemy', 6, 2, 'flanker'),
+    unit('guard_c', 'enemy', 1, 4, 'interceptor'),
+    unit('guard_d', 'enemy', 6, 4, 'breaker'),
+  ];
+  const intents = buildGalleryEnemyIntents(units);
+  assert.equal(intents.find((intent) => intent.unitId === 'guard_c')?.action, 'intercept');
+  assert.equal(intents.find((intent) => intent.unitId === 'guard_d')?.action, 'block_exit');
+  assert.equal(intents.find((intent) => intent.unitId === 'guard_a')?.action, 'advance');
+});
