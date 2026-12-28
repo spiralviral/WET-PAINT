@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { GameState, GridUnitState } from '../types/game';
-import { getGalleryGuardIntent, getGalleryGuardTarget, shouldGalleryGuardAct } from './galleryTactics';
+import { getGalleryGuardIntent, getGalleryGuardTarget, shouldGalleryGuardAct, buildGalleryEnemyIntents } from './galleryTactics';
 
 function unit(id: string, team: GridUnitState['team'], x: number, y: number, role?: GridUnitState['role']): GridUnitState {
   return { id, name: id, team, x, y, role, hp: 5, maxHp: 5, nerve: 4, maxNerve: 4, move: 4, range: 2, damageMin: 1, damageMax: 2, status: 'active', offBalance: false, firstFallChecked: false, halfStrengthChecked: false, inCover: false };
@@ -35,4 +35,24 @@ test('sleeping guards remain inactive until noise wakes the watch', () => {
   assert.equal(shouldGalleryGuardAct(sleeping, guard), false);
   assert.equal(shouldGalleryGuardAct(sleeping, ndlovu), true);
   assert.equal(shouldGalleryGuardAct(awake, guard), true);
+});
+
+test('enemy intent snapshots are deterministic, role-specific and save-safe', () => {
+  const milo = unit('milo', 'player', 3, 7);
+  const ndlovu = unit('brant', 'enemy', 4, 1, 'commander');
+  const kale = unit('kale', 'companion', 2, 6);
+  const guards = [
+    unit('guard_a', 'enemy', 1, 2, 'protector'),
+    unit('guard_b', 'enemy', 6, 2, 'flanker'),
+    unit('guard_c', 'enemy', 1, 4, 'interceptor'),
+    unit('guard_d', 'enemy', 6, 4, 'breaker'),
+  ];
+  const units = [milo, ndlovu, kale, ...guards];
+  const sleeping = buildGalleryEnemyIntents(units, 'asleep', false);
+  assert.deepEqual(sleeping.map((intent) => intent.unitId), ['brant']);
+  const intents = buildGalleryEnemyIntents(units, 'asleep', true);
+  assert.equal(intents.length, 5);
+  assert.equal(intents.find((intent) => intent.unitId === 'guard_d')?.targetId, 'north_exit');
+  assert.deepEqual(JSON.parse(JSON.stringify(intents)), intents);
+  assert.deepEqual(intents, buildGalleryEnemyIntents(units, 'asleep', true));
 });
