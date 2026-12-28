@@ -56,7 +56,10 @@ jobs:
       - name: Run fixed-seed five-chapter campaign through the normal UI
         run: node scripts/phase7-full-campaign-browser.mjs 2>&1 | tee artifacts/full-campaign-browser.log
 
-      - name: Run dedicated encounter browser smokes
+      - name: Run Chapter 2 drain browser smoke
+        run: node scripts/phase3-drain-browser.mjs 2>&1 | tee artifacts/chapter-2-drain-browser.log
+
+      - name: Run gallery, duel and betrayal browser smokes
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -82,7 +85,6 @@ jobs:
             exit 1
           fi
 
-          node scripts/phase3-drain-browser.mjs 2>&1 | tee artifacts/chapter-2-drain-browser.log
           node scripts/phase4-gallery-browser.mjs 2>&1 | tee artifacts/chapter-4-gallery-browser.log
           node scripts/phase5-duel-browser.mjs 2>&1 | tee artifacts/chapter-5-okoye-browser.log
           node scripts/phase6-betrayal-browser.mjs 2>&1 | tee artifacts/chapter-5-betrayal-browser.log
