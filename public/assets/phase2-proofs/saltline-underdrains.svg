@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Saltline Underdrains</title>
+<desc id="desc">Three residents move through a flooded industrial culvert toward a high rescue stair, beneath pipes and beside a closed sluice gate.</desc>
+<defs>
+  <linearGradient id="wall" x2="0.9" y2="1"><stop stop-color="#e9e9e5"/><stop offset=".42" stop-color="#858582"/><stop offset="1" stop-color="#171717"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#777875"/><stop offset=".24" stop-color="#252625"/><stop offset="1" stop-color="#050505"/></linearGradient>
+  <linearGradient id="exit" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#d9d9d4"/><stop offset="1" stop-color="#565755"/></linearGradient>
+  <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.1" fill="#111" opacity=".55"/><circle cx="13" cy="12" r=".8" fill="#fff" opacity=".42"/><path d="M0 16L5 11M12 3L17 0" stroke="#111" stroke-width=".7" opacity=".35"/></pattern>
+  <pattern id="cut" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M-5 22L22 -5M5 27L27 5" stroke="#101010" stroke-width="1.2" opacity=".55"/></pattern>
+  <pattern id="waterLines" width="110" height="32" patternUnits="userSpaceOnUse"><path d="M0 11Q22 2 48 11T110 11M23 26Q45 18 73 26" fill="none" stroke="#e5e5df" stroke-width="1.5" opacity=".42"/></pattern>
+  <clipPath id="waterClip"><path d="M0 578Q220 548 430 574T850 562T1250 570T1600 552V900H0Z"/></clipPath>
+</defs>
+<rect width="1600" height="900" fill="#080808"/>
+<!-- The tunnel roof and converging concrete planes -->
+<path d="M0 0H1600V185L1310 260 1030 305 690 250 350 218 0 290Z" fill="#111"/>
+<path d="M0 0H820L690 250 350 218 0 290Z" fill="url(#wall)"/>
+<path d="M820 0H1600V185L1310 260 1030 305 690 250Z" fill="#252625"/>
+<path d="M0 290L350 218 690 250 1030 305 1310 260 1600 185V580L1280 545 950 570 600 535 270 575 0 600Z" fill="#333432"/>
+<path d="M0 290L350 218 350 580 0 600Z" fill="#bdbdb8"/>
+<path d="M1600 185L1310 260 1280 545 1600 552Z" fill="#777875"/>
+<path d="M350 218L690 250 1030 305 1280 545 270 575Z" fill="#121313"/>
+<path d="M350 218L690 250 1030 305 1280 545 270 575Z" fill="url(#cut)" opacity=".7"/>
+<!-- Concrete ribs and heavy overhead pipework -->
+<g fill="none" stroke="#070707">
+  <path d="M120 40L330 220V570M280 0L475 230V560M560 0L690 250V558M1050 0L1030 305V560M1320 0L1310 260V550" stroke-width="22"/>
+  <path d="M120 40L330 220V570M280 0L475 230V560M560 0L690 250V558M1050 0L1030 305V560M1320 0L1310 260V550" stroke="#d9d9d4" stroke-width="3" opacity=".75"/>
+  <path d="M0 140H1600M0 170H1600" stroke-width="15"/>
+  <path d="M0 136H1600" stroke="#bdbdb8" stroke-width="3"/>
+</g>
+<g>
+  <path d="M0 95H1040Q1080 95 1100 120L1160 196H1600" fill="none" stroke="#050505" stroke-width="66"/>
+  <path d="M0 86H1040Q1080 86 1100 111L1160 187H1600" fill="none" stroke="#aaa" stroke-width="5"/>
+  <path d="M0 118H1040Q1080 118 1100 143L1160 219H1600" fill="none" stroke="#4a4a48" stroke-width="5"/>
+  <g stroke="#080808" stroke-width="11"><path d="M180 55V190M500 55V215M850 55V255M1220 120V280"/></g>
+</g>
+<!-- Left flood-control sluice gate, anchored in a concrete recess -->
+<path d="M90 280L525 245 580 545H72Z" fill="#090909" stroke="#ddd" stroke-width="7"/>
+<path d="M118 301L500 275 536 520H105Z" fill="#252625" stroke="#777" stroke-width="4"/>
+<g stroke="#d5d5d0" stroke-width="8">
+  <path d="M145 292L155 522M190 288L200 522M235 284L245 522M280 280L290 522M325 276L335 522M370 273L380 522M415 269L425 522M460 266L470 522"/>
+  <path d="M122 350L515 326M115 415L525 395M108 478L535 462" stroke-width="5"/>
+</g>
+<g fill="none" stroke="#050505" stroke-width="12">
+  <path d="M105 334H526M100 510H540"/>
+  <circle cx="530" cy="320" r="40"/><circle cx="530" cy="320" r="16"/>
+</g>
+<path d="M506 320L555 292M530 280V360M500 320H560" stroke="#ddd" stroke-width="6"/>
+<!-- Far tunnel mouth and bright rescue stair -->
+<path d="M790 570V420Q790 250 1065 238Q1320 238 1352 430V585Z" fill="#050505" stroke="#d8d8d3" stroke-width="12"/>
+<path d="M830 560V425Q838 290 1060 278Q1264 278 1308 430V560Z" fill="url(#exit)"/>
+<path d="M842 540L1015 332 1205 332 1320 540Z" fill="#3b3b39" opacity=".45"/>
+<path d="M1125 535L1325 280 1470 280 1600 410V545Z" fill="#e5e5df"/>
+<path d="M1120 540L1320 300 1460 300 1592 420" fill="none" stroke="#fff" stroke-width="11"/>
+<g stroke="#111" stroke-width="9" fill="none">
+  <path d="M1180 552L1390 310M1230 555L1435 310M1290 555L1480 310"/>
+  <path d="M1160 520L1370 520M1190 480L1405 480M1220 440L1440 440M1250 400L1475 400M1280 360L1510 360M1310 320L1540 320"/>
+</g>
+<path d="M1178 553L1392 300" stroke="#777" stroke-width="5"/>
+<!-- Floodwater, with separate dark foreground and broken reflections -->
+<path d="M0 578Q220 548 430 574T850 562T1250 570T1600 552V900H0Z" fill="url(#water)"/>
+<path d="M0 578Q220 548 430 574T850 562T1250 570T1600 552V900H0Z" fill="url(#waterLines)" opacity=".8"/>
+<g clip-path="url(#waterClip)" fill="none">
+  <path d="M-20 640Q180 605 330 640T680 630T1030 642T1650 614M-20 700Q200 668 380 700T760 688T1150 700T1650 672M-20 765Q250 730 430 766T840 752T1250 764T1650 738" stroke="#eee" stroke-width="4" opacity=".45"/>
+  <path d="M0 610L1600 610M0 820Q250 786 460 820T880 810T1300 820T1600 804" stroke="#050505" stroke-width="20" opacity=".65"/>
+  <path d="M200 585L150 900M380 590L320 900M620 585L580 900M980 580L1030 900M1220 580L1280 900" stroke="#bbb" stroke-width="2" opacity=".25"/>
+</g>
+<!-- Three residents: small, vulnerable silhouettes moving toward the stair -->
+<g fill="#080808" stroke="#d7d7d1" stroke-width="4">
+  <g transform="translate(760 520)"><circle cx="0" cy="0" r="24" fill="#080808"/><path d="M-30 32Q0 12 30 32L44 132H-42Z"/><path d="M-27 56L-68 114M28 58L60 108" fill="none" stroke-width="15"/><path d="M-28 132L-42 195M28 132L42 195" stroke-width="15"/></g>
+  <g transform="translate(930 535) scale(.86)"><circle cx="0" cy="0" r="24" fill="#080808"/><path d="M-30 32Q0 12 30 32L44 132H-42Z"/><path d="M-27 56L-68 114M28 58L60 108" fill="none" stroke-width="15"/><path d="M-28 132L-42 195M28 132L42 195" stroke-width="15"/></g>
+  <g transform="translate(1080 520) scale(.72)"><circle cx="0" cy="0" r="24" fill="#080808"/><path d="M-30 32Q0 12 30 32L44 132H-42Z"/><path d="M-27 56L-68 114M28 58L60 108" fill="none" stroke-width="15"/><path d="M-28 132L-42 195M28 132L42 195" stroke-width="15"/></g>
+</g>
+<!-- Foreground debris and hard ink edges -->
+<path d="M85 820L190 790 248 820 170 850Z" fill="#050505" stroke="#ddd" stroke-width="4"/>
+<path d="M1370 760L1460 738 1520 780 1430 805Z" fill="#050505" stroke="#aaa" stroke-width="4"/>
+<path d="M530 688L594 675 630 696 570 710Z" fill="#080808" stroke="#ddd" stroke-width="3"/>
+<g fill="none" stroke="#fff" opacity=".55"><path d="M0 580L140 565M400 576L555 570M620 570L735 572M1130 570L1260 565M1450 560L1600 552" stroke-width="5"/></g>
+<rect width="1600" height="900" fill="url(#grain)" opacity=".2"/>
+<rect x="14" y="14" width="1572" height="872" fill="none" stroke="#e8e8e2" stroke-width="5" opacity=".65"/>
+</svg>
