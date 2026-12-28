@@ -25,7 +25,7 @@ import type {
 } from '../types/game';
 import { evaluateCompanionOrder } from './companionLogic';
 import { prepareGalleryGuardSetup } from './galleryGuardSetup';
-import { buildGalleryEnemyIntents, getGalleryGuardTarget, intentStillTargetsMilo, shouldGalleryGuardAct } from './galleryTactics';
+import { buildGalleryEnemyIntents, getGalleryGuardTarget, intentStillTargetsMilo, shouldGalleryGuardAct, shouldGalleryGuardAdvance } from './galleryTactics';
 import { applyEffects, getEffectiveSkill, getReputationMod, triggerScarRoll } from './engine';
 import { pickOne, roll2d6, rollDie } from './rng';
 
@@ -93,7 +93,7 @@ export function gridEndTurn(input: GameState): GameState {
     if (e.role === 'protector' && movementTarget.id.startsWith('cover_') && targetDistance === 0) {
       targetDistance = 0;
     }
-    if (targetDistance > e.range) {
+    if (shouldGalleryGuardAdvance(e, targetDistance, e.range)) {
       const dx = Math.sign(movementTarget.x - e.x);
       const dy = Math.sign(movementTarget.y - e.y);
       const candidates = e.role === 'flanker'
