@@ -2,7 +2,7 @@ import type { RngState } from '../types/game';
 
 /** FNV-1a 32-bit hash turns any user-entered seed string into a stable uint32. */
 export function hashSeedString(seed: string): number {
-  const clean = seed.trim() || 'kajal-bunder';
+  const clean = seed.trim() || 'veyra-quay';
   let h = 2166136261 >>> 0;
   for (let i = 0; i < clean.length; i++) {
     h ^= clean.charCodeAt(i);
@@ -12,7 +12,7 @@ export function hashSeedString(seed: string): number {
 }
 
 export function createRngState(seedString: string): RngState {
-  const normalized = seedString.trim() || 'kajal-bunder';
+  const normalized = seedString.trim() || 'veyra-quay';
   const seedHash = hashSeedString(normalized);
   return {
     seedString: normalized,
@@ -82,7 +82,7 @@ export function getTodaysRainSeed(): string {
 }
 
 export function generateRandomSeed(): string {
-  const words = ['MONSOON', 'TANK', 'CHAWL', 'SLUICE', 'CHIMNEY', 'LEDGER', 'MURAL', 'BRANT', 'TRAM', 'ASHES'];
+  const words = ['VEYRA', 'ORISON', 'SALTLINE', 'NACRE', 'KORU', 'LEDGER', 'MURAL', 'BRANT', 'TRAM', 'ASHES'];
   const idx = Math.floor(Math.random() * words.length);
   const num = Math.floor(1000 + Math.random() * 9000);
   return `${words[idx]}-${num}`;

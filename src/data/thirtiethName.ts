@@ -12,7 +12,7 @@ export interface ThirtiethClueDef {
  * "The register lists 29 witnesses. Below them one line has been scraped off.
  * Three optional clues (a school photo, a flood mark on an old sketch, Philo
  * calling him by a childhood name) reveal it was Milo. He grew up in the Salt
- * Chawls and lied about it for so long that it stopped being true. Restoring
+ * Saltline Terraces and lied about it for so long that it stopped being true. Restoring
  * his own name opens a last scene in every ending except The Better Man."
  */
 export const THIRTIETH_CLUES: ThirtiethClueDef[] = [
@@ -20,13 +20,13 @@ export const THIRTIETH_CLUES: ThirtiethClueDef[] = [
     id: 'school_photo',
     title: 'A school photo',
     whereFound: 'Saltline Terraces drains, Records Hall, or Kabir’s pencil',
-    text: 'A curling class photograph from Saltline Terraces Municipal School. Bottom row, second from the left — a quiet boy with paint on both cuffs.',
+    text: 'A curling class photograph from Veyra Civic School. Bottom row, second from the left — a quiet boy with paint on both cuffs.',
   },
   {
     id: 'flood_mark',
     title: 'A flood mark on an old sketch',
     whereFound: 'Room 19 wall stamp or Nira’s solvent swab',
-    text: 'Under the fresh coat sits a charcoal waterline marked June ’98 — Chawl 3. Someone painted out the room number after the flood.',
+    text: 'Under the fresh coat sits a charcoal waterline marked June ’98 — Saltline Terraces — Block 3. Someone painted out the room number after the flood.',
   },
   {
     id: 'childhood_name',
