@@ -183,7 +183,7 @@ export function GridCombatView({
             </div>
           )}
 
-          {/* Rescue scene as Nira OR Biscuit */}
+          {/* Rescue scene as Aoife OR Biscuit */}
           {grid.turn === 'rescue' && (
             <div className="panel-frame-red p-4 space-y-3">
               <div className="flex items-center gap-3">
@@ -191,7 +191,7 @@ export function GridCombatView({
                 <Portrait who="biscuit" expression="barking" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
                 <div>
                   <h3 className="font-display text-xl font-black">Milo is down</h3>
-                  <p className="text-xs">Run the rescue scene as Nira or Biscuit.</p>
+                  <p className="text-xs">Run the rescue scene as Aoife or Biscuit.</p>
                 </div>
               </div>
               <div className="space-y-2">

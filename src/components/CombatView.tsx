@@ -9,10 +9,10 @@ import { AnimatedDie } from './AnimatedDie';
 import { CompanionOrderPanel } from './CompanionOrderPanel';
 import {
   Portrait,
-  type JadhavExpression,
+  type PetrovExpression,
   type MiloExpression,
   type MoreExpression,
-  type NiraExpression,
+  type AoifeExpression,
 } from './Portraits';
 import { SceneArt } from './SceneArt';
 
@@ -28,7 +28,7 @@ interface CombatViewProps {
   onUseItem: (itemId: string) => void;
   onRun: () => void;
   onBargain: (accept: boolean) => void;
-  onNiraRescue: (choiceId: string) => void;
+  onAoifeRescue: (choiceId: string) => void;
   onOrder: (companionId: CompanionId, orderId: string) => void;
 }
 
@@ -54,7 +54,7 @@ function moreExpression(e: EnemyState): MoreExpression {
   return 'stern';
 }
 
-function jadhavExpression(e: EnemyState): JadhavExpression {
+function jadhavExpression(e: EnemyState): PetrovExpression {
   if (e.status === 'fled' || e.status === 'stood_down' || e.status === 'defeated') return 'resigned';
   if (e.status === 'shaken' || e.nerve <= 2) return 'shaken';
   if (e.weaknessRevealed || e.offBalance || e.hp < e.maxHp) return 'nervous';
@@ -101,7 +101,7 @@ export function CombatView({
   onUseItem,
   onRun,
   onBargain,
-  onNiraRescue,
+  onAoifeRescue,
   onOrder,
 }: CombatViewProps) {
   const combat = state.combat;
@@ -171,7 +171,7 @@ export function CombatView({
         const num = Number(e.key);
         if (num >= 1 && num <= RESCUE_SCENES.length) {
           e.preventDefault();
-          onNiraRescue(RESCUE_SCENES[num - 1].id);
+          onAoifeRescue(RESCUE_SCENES[num - 1].id);
         }
         return;
       }
@@ -224,7 +224,7 @@ export function CombatView({
     liveEnemies,
     onBargain,
     onLook,
-    onNiraRescue,
+    onAoifeRescue,
     onRun,
     onSceneTrick,
     onSetMenu,
@@ -245,7 +245,7 @@ export function CombatView({
           ? 'steady'
           : 'alert';
 
-  const niraExp: NiraExpression =
+  const niraExp: AoifeExpression =
     combat.turn === 'nira_rescue' || combat.turn === 'nira'
       ? 'angry'
       : state.composure <= 3
@@ -254,9 +254,9 @@ export function CombatView({
 
   const turnLabel =
     combat.turn === 'nira_rescue'
-      ? 'Play as Nira'
+      ? 'Play as Aoife'
       : combat.turn === 'nira'
-        ? 'Nira acting…'
+        ? 'Aoife acting…'
         : combat.turn === 'enemy'
           ? 'Police acting…'
           : 'Milo’s turn';
@@ -387,7 +387,7 @@ export function CombatView({
               />
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex justify-between text-base font-bold">
-                  <span>Nira</span>
+                  <span>Aoife</span>
                   <span className="font-mono text-sm tabular-nums">
                     Trust {state.trust.nira}/10
                   </span>
@@ -435,7 +435,7 @@ export function CombatView({
                 <Portrait who="biscuit" expression="barking" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
                 <div>
                   <h3 className="font-display text-2xl font-black">
-                    Milo is down — Nira or Biscuit takes over
+                    Milo is down — Aoife or Biscuit takes over
                   </h3>
                   <p className="text-sm">
                     At 0 Composure, the next blow drops you. No game-over screen.
@@ -447,7 +447,7 @@ export function CombatView({
                   <button
                     key={c.id}
                     type="button"
-                    onClick={() => onNiraRescue(c.id)}
+                    onClick={() => onAoifeRescue(c.id)}
                     className="noir-btn w-full border-[3px] border-[#FFFFFF] bg-[#000000] p-4 text-left text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000]"
                   >
                     <div className="text-base font-bold">
@@ -703,7 +703,7 @@ export function CombatView({
                     {entry.actor === 'milo'
                       ? 'Milo'
                       : entry.actor === 'nira'
-                        ? 'Nira'
+                        ? 'Aoife'
                         : entry.actor === 'enemy'
                           ? 'Police'
                           : entry.actor === 'companion'

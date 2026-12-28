@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ASHAMED_TRUTHS, CARD_SCENERY_TRICK, MILO_CARDS } from '../data/encountersData';
+import { YUKIMED_TRUTHS, CARD_SCENERY_TRICK, MILO_CARDS } from '../data/encountersData';
 import { RESCUE_SCENES, type CompanionId } from '../data/companions';
 import type { NightBleedId } from '../game/nightBleed';
 import type { GameState } from '../types/game';
@@ -48,7 +48,7 @@ export function CardDuelView({
   onRescue,
 }: CardDuelViewProps) {
   const duel = state.cardDuel;
-  const [selectedAshamed, setSelectedAshamed] = useState<number | undefined>(undefined);
+  const [selectedYukimed, setSelectedYukimed] = useState<number | undefined>(undefined);
   if (!duel) return null;
 
   const betterExp: BetterMiloExpression =
@@ -69,7 +69,7 @@ export function CardDuelView({
           ? 'steady'
           : 'alert';
 
-  const unusedAshamed = ASHAMED_TRUTHS.map((text, idx) => ({ text, idx })).filter(
+  const unusedYukimed = YUKIMED_TRUTHS.map((text, idx) => ({ text, idx })).filter(
     (item) => !duel.ashamedUsedIndices.includes(item.idx)
   );
 
@@ -127,7 +127,7 @@ export function CardDuelView({
           />
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex justify-between items-baseline">
-              <h3 className="font-display text-xl font-bold">Milo D’Souza-Kim</h3>
+              <h3 className="font-display text-xl font-bold">Milo Okafor</h3>
               <span className="font-mono text-sm font-black tabular-nums">
                 {duel.playerResolve}/{duel.maxPlayerResolve}
               </span>
@@ -137,7 +137,7 @@ export function CardDuelView({
               Resolve · {miloExp}
             </p>
             <p className="text-xs leading-snug">
-              Lies hurt him for 4 Resolve but add +1 Debt and feed him +1 Resolve. Ashamed Truth deals double (6).
+              Lies hurt him for 4 Resolve but add +1 Debt and feed him +1 Resolve. Yukimed Truth deals double (6).
             </p>
           </div>
         </div>
@@ -178,7 +178,7 @@ export function CardDuelView({
             <Portrait who="biscuit" expression="barking" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
             <div>
               <h3 className="font-display text-2xl font-black">Resolve broken</h3>
-              <p className="text-sm">Run the short rescue scene as Nira or Biscuit.</p>
+              <p className="text-sm">Run the short rescue scene as Aoife or Biscuit.</p>
             </div>
           </div>
           <div className="grid gap-2.5 sm:grid-cols-2">
@@ -213,19 +213,19 @@ export function CardDuelView({
             </button>
           </div>
 
-          {unusedAshamed.length > 0 && (
+          {unusedYukimed.length > 0 && (
             <div className="border-2 border-[#FFFFFF] p-3 space-y-2">
               <div className="font-mono text-xs font-bold">
                 Optional ashamed truth for double Truth damage (6 Resolve):
               </div>
               <div className="flex flex-wrap gap-2">
-                {unusedAshamed.map((item) => (
+                {unusedYukimed.map((item) => (
                   <button
                     key={item.idx}
                     type="button"
-                    onClick={() => setSelectedAshamed((prev) => (prev === item.idx ? undefined : item.idx))}
+                    onClick={() => setSelectedYukimed((prev) => (prev === item.idx ? undefined : item.idx))}
                     className={`noir-btn border px-3 py-1.5 text-xs font-bold text-left ${
-                      selectedAshamed === item.idx
+                      selectedYukimed === item.idx
                         ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#000000]'
                         : 'border-[#FFFFFF] bg-[#000000] text-[#FFFFFF]'
                     }`}
@@ -243,7 +243,7 @@ export function CardDuelView({
               const blockedByPlainSpeech =
                 state.replayMode === 'plain_speech' && (card.id === 'lie' || card.id === 'bluff');
               const displayDmg =
-                card.id === 'truth' && typeof selectedAshamed === 'number'
+                card.id === 'truth' && typeof selectedYukimed === 'number'
                   ? 6
                   : card.damage;
               return (
@@ -253,8 +253,8 @@ export function CardDuelView({
                   disabled={blockedByPlainSpeech}
                   onClick={() => {
                     if (blockedByPlainSpeech) return;
-                    onPlayCard(card.id, card.id === 'truth' ? selectedAshamed : undefined);
-                    if (card.id === 'truth') setSelectedAshamed(undefined);
+                    onPlayCard(card.id, card.id === 'truth' ? selectedYukimed : undefined);
+                    if (card.id === 'truth') setSelectedYukimed(undefined);
                   }}
                   className={`noir-btn min-h-[146px] flex flex-col justify-between border-[3px] p-3.5 text-left ${
                     blockedByPlainSpeech
@@ -274,8 +274,8 @@ export function CardDuelView({
                     <p className="mt-2 font-mono text-xs font-bold leading-snug">
                       {blockedByPlainSpeech
                         ? 'Locked by Plain Speech'
-                        : card.id === 'truth' && typeof selectedAshamed === 'number'
-                          ? '6 dmg (Ashamed Truth!) · −1 Composure'
+                        : card.id === 'truth' && typeof selectedYukimed === 'number'
+                          ? '6 dmg (Yukimed Truth!) · −1 Composure'
                           : card.costText}
                     </p>
                   </div>

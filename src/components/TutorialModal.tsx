@@ -46,7 +46,7 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
             <div className="border-2 border-[#FFFFFF] bg-[#000000] p-4 space-y-1.5">
               <h3 className="font-display text-lg font-black">Ten Pockets & Scars</h3>
               <p>
-                Milo has <strong>10 pocket slots</strong> shared by clues, <strong>unconfessed lies</strong>, hangovers, comedowns, <strong>2-slot Canvases</strong>, and 1 burden per 5 Debt. Filling all 10 triggers a <strong>d6 Scar roll</strong>. There is no game-over: at 0 Composure he takes a Scar; another hit sends him down and <strong>Nira or Biscuit</strong> pulls him clear.
+                Milo has <strong>10 pocket slots</strong> shared by clues, <strong>unconfessed lies</strong>, hangovers, comedowns, <strong>2-slot Canvases</strong>, and 1 burden per 5 Debt. Filling all 10 triggers a <strong>d6 Scar roll</strong>. There is no game-over: at 0 Composure he takes a Scar; another hit sends him down and <strong>Aoife or Biscuit</strong> pulls him clear.
               </p>
             </div>
             <div className="border-2 border-[#FFFFFF] bg-[#000000] p-4 space-y-1.5">
