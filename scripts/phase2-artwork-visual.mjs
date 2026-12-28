@@ -30,8 +30,13 @@ async function assertScenePanels(page) {
     await svg.waitFor({ state: 'visible' });
     await canvas.waitFor({ state: 'visible' });
     const box = await svg.boundingBox();
-    if (!box || box.width < 150 || box.height < 90) {
+    const canvasBox = await canvas.boundingBox();
+    if (!box || box.width < 150 || box.height < 90 || !canvasBox) {
       throw new Error(`Artwork panel ${i + 1} has invalid rendered bounds.`);
+    }
+    if (Math.abs(box.x - canvasBox.x) > 2 || Math.abs(box.y - canvasBox.y) > 2 ||
+        Math.abs(box.width - canvasBox.width) > 2 || Math.abs(box.height - canvasBox.height) > 2) {
+      throw new Error(`Artwork panel ${i + 1}: dither canvas does not cover the SVG frame.`);
     }
   }
 }

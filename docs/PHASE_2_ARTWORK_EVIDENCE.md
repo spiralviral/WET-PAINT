@@ -32,7 +32,7 @@ The automated workflow must pass all of the following before Phase 2 is consider
 
 1. `npm run lint` succeeds.
 2. `npm run build` succeeds.
-3. Six cards each contain a visible, non-zero-size SVG and dither canvas.
+3. Six cards each contain a visible, non-zero-size SVG and dither canvas; the dither canvas must cover the full SVG frame (not render at its intrinsic 180×108 size above the illustration).
 4. Desktop captures include normal rendering and full-intensity mushrooms, MDMA, LSD and DMT bleed.
 5. A 390px mobile viewport renders all six panels without horizontal page overflow.
 6. Browser console and page errors remain empty.

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { LocationSceneArt } from './components/sceneArt/LocationSceneArt';
 import type { ArtId } from './types/game';
 import type { NightBleedId } from './game/nightBleed';
+import './index.css';
 import './visualReview.css';
 
 interface ReviewScene {
