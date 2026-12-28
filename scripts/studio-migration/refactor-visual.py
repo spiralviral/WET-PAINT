@@ -23,12 +23,12 @@ end = s.index('\n\n  useEffect(() => {\n    const preview =', start)
 block = s[start:end]
 body_start = block.index('=> {') + 4
 body_end = block.rfind('\n    },\n    []\n  );')
-body = block[body_start:body_end].replace('canvasRef.current', 'canvas').replace('paperImgRef.current', 'paperImage')
+body = block[body_start:body_end].replace('const canvas = canvasRef.current;', 'const canvas = canvasElement;').replace('paperImgRef.current', 'paperImage')
 renderer = (
     "import type { MapDocument } from '../types/wetpaint';\n"
     "import { CELL_PX, TERRAIN_SWATCHES } from './mapStudioConstants';\n\n"
     "export interface MapPreviewRect { x0: number; y0: number; x1: number; y1: number }\n\n"
-    "export function drawMapCanvas(canvas: HTMLCanvasElement | null, paperImage: HTMLImageElement | null, doc: MapDocument, previewRect?: MapPreviewRect | null): void {\n"
+    "export function drawMapCanvas(canvasElement: HTMLCanvasElement | null, paperImage: HTMLImageElement | null, doc: MapDocument, previewRect?: MapPreviewRect | null): void {\n"
     + body + '\n}\n'
 )
 (components / 'mapCanvasRenderer.ts').write_text(renderer)
@@ -43,7 +43,6 @@ start = s.index('  const generateRandomDungeon = () => {')
 end = s.index('\n\n  const handleExportPng', start)
 block = s[start:end]
 body = block[block.index('    const { cols, rows, mode }'):block.rfind('\n  };')]
-body = body.replace('    const { cols, rows, mode } = activeMap;', '  const { cols, rows, mode }')
 body = body.replace('    onUpdateMap({ ...activeMap, cells, stamps, labels, tokens: [] });', '  return { cells, stamps, labels, tokens: [] };')
 (components / 'mapGenerator.ts').write_text(
     "import type { MapDocument, TerrainKind } from '../types/wetpaint';\n\n"
@@ -75,7 +74,13 @@ for old, new in [
 ]:
     jsx = jsx.replace(old, new)
 jsx = re.sub(r"onAddMap\(\{[\s\S]*?\n\s*\}\)", "onAddBlankMap()", jsx, count=1)
-jsx = re.sub(r"onClick=\{\(\)\s*=>\s*downloadTextFile\([\s\S]*?\)\s*\}", "onClick={onExportJson}", jsx, count=1)
+export_start = jsx.find('onClick={() =>\\n              downloadTextFile(')
+if export_start < 0:
+    raise SystemExit('Could not locate Map Studio JSON export handler')
+export_end = jsx.find('\\n            }', export_start)
+if export_end < 0:
+    raise SystemExit('Could not close Map Studio JSON export handler')
+jsx = jsx[:export_start] + 'onClick={onExportJson}' + jsx[export_end + len('\\n            }'):]
 
 toolbar_header = """import React from 'react';
 import { Download, Eraser, Layers, MapPin, Plus, Printer, Redo2, Shuffle, Square, Stamp, Trash2, Type, Undo2, Upload } from 'lucide-react';
