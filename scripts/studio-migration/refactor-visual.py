@@ -74,13 +74,10 @@ for old, new in [
 ]:
     jsx = jsx.replace(old, new)
 jsx = re.sub(r"onAddMap\(\{[\s\S]*?\n\s*\}\)", "onAddBlankMap()", jsx, count=1)
-export_start = jsx.find('onClick={() =>\\n              downloadTextFile(')
-if export_start < 0:
-    raise SystemExit('Could not locate Map Studio JSON export handler')
-export_end = jsx.find('\\n            }', export_start)
-if export_end < 0:
-    raise SystemExit('Could not close Map Studio JSON export handler')
-jsx = jsx[:export_start] + 'onClick={onExportJson}' + jsx[export_end + len('\\n            }'):]
+export_handler = re.compile(r'onClick=\{\(\) =>\s*downloadTextFile\([\s\S]*?\)\s*\}')
+jsx, export_count = export_handler.subn('onClick={onExportJson}', jsx, count=1)
+if export_count != 1:
+    raise SystemExit('Could not safely extract Map Studio JSON export handler')
 
 toolbar_header = """import React from 'react';
 import { Download, Eraser, Layers, MapPin, Plus, Printer, Redo2, Shuffle, Square, Stamp, Trash2, Type, Undo2, Upload } from 'lucide-react';
