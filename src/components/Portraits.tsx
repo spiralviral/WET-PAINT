@@ -104,7 +104,7 @@ export function Portrait({
   );
 }
 
-/** 1. MILO D'SOUZA — 34, gaunt angular jaw, unruly swept hair, open work collar. 5 expressions. */
+/** 1. MILO D’SOUZA-KIM — 34, gaunt angular jaw, unruly swept hair, open work collar. 5 expressions. */
 function MiloSvg({ expression }: { expression: MiloExpression }) {
   return (
     <>
@@ -229,7 +229,7 @@ function MiloSvg({ expression }: { expression: MiloExpression }) {
   );
 }
 
-/** 2. NIRA SAWANT — 32, sharp bob clipped back, high collar, signature RED earring/collar slash ("the girl"). 4 expressions. */
+/** 2. NIRA SAWANT-BELLO — 32, sharp bob clipped back, high collar, signature RED earring/collar slash ("the girl"). 4 expressions. */
 function NiraSvg({ expression }: { expression: NiraExpression }) {
   return (
     <>
@@ -310,7 +310,7 @@ function NiraSvg({ expression }: { expression: NiraExpression }) {
   );
 }
 
-/** 3. CONSTABLE MORE — heavy square jaw, handlebar moustache, low peaked cap. 4 expressions. */
+/** 3. CIVIC WARDEN TEO MORE-LI — heavy square jaw, handlebar moustache, low peaked cap. 4 expressions. */
 function MoreSvg({ expression }: { expression: MoreExpression }) {
   const capOffset = expression === 'shaken' ? -4 : expression === 'struck' ? 3 : 0;
   return (
@@ -405,7 +405,7 @@ function MoreSvg({ expression }: { expression: MoreExpression }) {
   );
 }
 
-/** 4. CONSTABLE JADHAV — leaner junior officer, oversized cap, thin neck, alert ears. 4 expressions. */
+/** 4. CIVIC WARDEN AMARA JADHAV-ROSSI — leaner junior officer, oversized cap, thin neck, alert ears. 4 expressions. */
 function JadhavSvg({ expression }: { expression: JadhavExpression }) {
   return (
     <>

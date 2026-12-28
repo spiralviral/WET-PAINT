@@ -61,7 +61,7 @@ export function SceneArt({
 
         {art === 'title' && (
           <>
-            {/* Solid silhouette skyline: dead mill chimneys & chawls */}
+            {/* Solid silhouette skyline: dead mill chimneys & terrace blocks */}
             <path
               d="M0 240 L46 240 L46 112 L72 112 L72 240 L102 240 L102 162 L180 162 L180 240 L214 240 L214 68 L234 68 L234 240 L306 240 L306 138 L372 138 L372 240 L520 240 L520 96 L540 96 L540 240 L578 240 L578 164 L640 164 L640 384 L0 384 Z"
               fill="#000000"
@@ -83,7 +83,7 @@ export function SceneArt({
             <rect x="394" y="182" width="98" height="202" fill="#FFFFFF" />
             <text x="443" y="220" textAnchor="middle" fill="#000000" fontFamily="Georgia, serif" fontWeight="900" fontSize="32">19</text>
             <line x1="408" y1="230" x2="478" y2="230" stroke="#E01616" strokeWidth="3" />
-            <text x="443" y="247" textAnchor="middle" fill="#000000" fontFamily="ui-monospace, monospace" fontWeight="700" fontSize="10" letterSpacing="1.6">M. D’SOUZA</text>
+            <text x="443" y="247" textAnchor="middle" fill="#000000" fontFamily="ui-monospace, monospace" fontWeight="700" fontSize="10" letterSpacing="1.6">M. D’SOUZA-KIM</text>
 
             {/* Silhouetted Milo in the doorway with white shoulder rim light */}
             <circle cx="443" cy="292" r="16" fill="#000000" />
@@ -172,7 +172,7 @@ export function SceneArt({
             <rect x="244" y="114" width="152" height="162" fill="#000000" stroke="#FFFFFF" strokeWidth="4" />
             <text x="320" y="160" textAnchor="middle" fill="#E01616" fontFamily="Georgia, serif" fontWeight="900" fontSize="34">19</text>
             <line x1="268" y1="172" x2="372" y2="172" stroke="#E01616" strokeWidth="3" />
-            <text x="320" y="192" textAnchor="middle" fill="#FFFFFF" fontFamily="ui-monospace, monospace" fontWeight="700" fontSize="12" letterSpacing="2">M. D’SOUZA</text>
+            <text x="320" y="192" textAnchor="middle" fill="#FFFFFF" fontFamily="ui-monospace, monospace" fontWeight="700" fontSize="12" letterSpacing="2">M. D’SOUZA-KIM</text>
             {/* Door handle rim */}
             <circle cx="372" cy="212" r="5" fill="#FFFFFF" />
 
@@ -182,7 +182,7 @@ export function SceneArt({
             <line x1="250" y1="272" x2="170" y2="384" stroke="#000000" strokeWidth="3" />
             <line x1="390" y1="272" x2="470" y2="384" stroke="#000000" strokeWidth="3" />
 
-            {/* Dead night clerk Harish Kamat silhouette */}
+            {/* Dead night clerk Harish Kamat-Morales silhouette */}
             <polygon points="154,322 396,304 422,334 176,356" fill="#000000" stroke="#FFFFFF" strokeWidth="2.5" />
             <circle cx="164" cy="314" r="16" fill="#000000" stroke="#FFFFFF" strokeWidth="2.5" />
             {/* Pale foundry mud shoes */}
@@ -197,11 +197,11 @@ export function SceneArt({
             {/* Red blood seep from beneath clerk */}
             <ellipse cx="242" cy="348" rx="28" ry="6" fill="#E01616" />
 
-            {/* Deputy Brant's pre-stamped file */}
+            {/* Deputy Registrar Elias Brant-Sato's pre-stamped file */}
             <rect x="454" y="246" width="52" height="36" fill="#FFFFFF" stroke="#000000" strokeWidth="3" transform="rotate(8 480 264)" />
             <circle cx="486" cy="264" r="9" fill="none" stroke="#E01616" strokeWidth="3" />
 
-            {/* NIRA SAWANT silhouette in right foreground with crisp rim light & RED collar accent ("the girl") */}
+            {/* NIRA SAWANT-BELLO silhouette in right foreground with crisp rim light & RED collar accent ("the girl") */}
             <path d="M518 384 L526 196 C526 184 540 176 558 176 C576 176 590 184 594 198 L610 384 Z" fill="#000000" />
             <path d="M526 196 C526 184 540 176 554 176" fill="none" stroke="#FFFFFF" strokeWidth="3" />
             <circle cx="560" cy="152" r="20" fill="#000000" />
@@ -240,7 +240,7 @@ export function SceneArt({
               </>
             )}
 
-            {/* Constable More — hard silhouette + stark white rim edge */}
+            {/* Civic Warden Teo More-Li — hard silhouette + stark white rim edge */}
             <path d="M204 384 L212 188 C212 168 238 158 266 158 C294 158 318 170 322 190 L330 384 Z" fill="#000000" />
             <path d="M212 188 C214 170 236 160 264 160" fill="none" stroke="#FFFFFF" strokeWidth="3.5" />
             <circle cx="266" cy="130" r="26" fill="#000000" />
@@ -251,7 +251,7 @@ export function SceneArt({
             <line x1="318" y1="252" x2="352" y2="178" stroke="#000000" strokeWidth="11" />
             <line x1="318" y1="252" x2="352" y2="178" stroke="#FFFFFF" strokeWidth="1.5" />
 
-            {/* Constable Jadhav silhouette */}
+            {/* Civic Warden Amara Jadhav-Rossi silhouette */}
             <path d="M366 384 L374 206 C374 190 392 180 412 180 C432 180 448 190 452 206 L460 384 Z" fill="#000000" />
             <path d="M374 206 C376 190 392 182 412 182" fill="none" stroke="#FFFFFF" strokeWidth="3" />
             <circle cx="412" cy="154" r="22" fill="#000000" />
@@ -336,7 +336,7 @@ export function SceneArt({
             <circle cx="496" cy="202" r="21" fill="#000000" stroke="#FFFFFF" strokeWidth="2.5" />
             <path d="M454 256 L466 226 L528 226 L540 256 Z" fill="#000000" stroke="#FFFFFF" strokeWidth="2.5" />
             <rect x="34" y="22" width="182" height="30" fill="#FFFFFF" stroke="#000000" strokeWidth="3" />
-            <text x="125" y="42" textAnchor="middle" fill="#000000" fontFamily="ui-monospace, monospace" fontSize="12" fontWeight="900">PHILO’S PERMIT ROOM</text>
+            <text x="125" y="42" textAnchor="middle" fill="#000000" fontFamily="ui-monospace, monospace" fontSize="12" fontWeight="900">THE LATTICE ROOM</text>
           </>
         )}
 
@@ -354,7 +354,7 @@ export function SceneArt({
             {/* Parapet wall */}
             <rect x="0" y="270" width="640" height="114" fill="#000000" />
             <line x1="0" y1="270" x2="640" y2="270" stroke="#FFFFFF" strokeWidth="4" />
-            {/* Zoya silhouette with trumpet */}
+            {/* Zoya Rahman-Silva silhouette with trumpet */}
             <circle cx="222" cy="192" r="22" fill="#000000" stroke="#FFFFFF" strokeWidth="2.5" />
             <path d="M188 270 L198 214 L246 214 L256 270 Z" fill="#000000" stroke="#FFFFFF" strokeWidth="2.5" />
             <polygon points="240,196 318,184 318,208 240,202" fill="#FFFFFF" />

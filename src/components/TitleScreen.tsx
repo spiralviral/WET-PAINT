@@ -70,7 +70,7 @@ export function TitleScreen({
             <div className="lg:col-span-5 panel-frame flex flex-col justify-between p-7 md:p-9">
               <div>
                 <p className="font-mono text-xs font-bold tracking-wide text-[#FFFFFF]">
-                  Kajal Bunder · 7:00 AM · Monsoon
+                  Veyra Quay · 7:00 AM · Monsoon · Meridian Compact
                 </p>
                 <h1
                   className="mt-4 font-display text-6xl sm:text-7xl font-black tracking-tight text-[#FFFFFF] leading-[0.94]"
@@ -89,7 +89,7 @@ export function TitleScreen({
                 </div>
 
                 <p className="mt-6 text-base leading-relaxed text-[#FFFFFF]">
-                  Milo D’Souza wakes to a studio he never owned, a dead clerk on the floorboards, and two constables coming up the landing.
+                  Milo D’Souza-Kim-Kim wakes to a studio he never owned, a dead clerk on the floorboards, and two Civic Wardens coming up the landing.
                 </p>
               </div>
 
@@ -189,7 +189,7 @@ export function TitleScreen({
                 art="title"
                 bleed={bleed}
                 bleedIntensity={bleedIntensity}
-                label="Kajal Bunder chimneys and lit red doorway 19 in monsoon rain"
+                label="Veyra Quay’s mixed-population port skyline and lit red doorway 19 in monsoon rain"
                 className="flex-1 min-h-[340px]"
               />
 
@@ -198,14 +198,14 @@ export function TitleScreen({
                 <div className="panel-frame flex items-center gap-4 p-4">
                   <Portrait who="milo" expression="hungover" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
                   <div className="min-w-0">
-                    <p className="font-display text-lg font-bold leading-tight">Milo D’Souza</p>
+                    <p className="font-display text-lg font-bold leading-tight">Milo D’Souza-Kim-Kim</p>
                     <p className="mt-1 font-mono text-xs">34 · Painter · 6/10 pockets full</p>
                   </div>
                 </div>
                 <div className="panel-frame-red flex items-center gap-4 p-4">
                   <Portrait who="nira" expression="guarded" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
                   <div className="min-w-0">
-                    <p className="font-display text-lg font-bold leading-tight">Nira Sawant</p>
+                    <p className="font-display text-lg font-bold leading-tight">Nira Sawant-Bello-Bello</p>
                     <p className="mt-1 font-mono text-xs">32 · Claims · “There’s no window.”</p>
                   </div>
                 </div>
@@ -410,7 +410,7 @@ export function TitleScreen({
                 art="room19_inside"
                 bleed={bleed}
                 bleedIntensity={bleedIntensity}
-                label="19 Tank Bunder chamber with red doorway and fallen clerk"
+                label="19 Orison Quay chamber with red doorway and fallen clerk"
                 className="flex-1 min-h-[340px]"
               />
             </div>
