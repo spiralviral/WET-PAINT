@@ -142,6 +142,8 @@ Typed variation schema, pure resolver, migration function, Director query/snapsh
 
 **Goal:** Give each missing location its own readable composition instead of reusing a generic room, rooftop or gallery panel.
 
+**Status:** Six bespoke scene modules and story mappings are committed. Desktop/mobile, bleed-intensity and in-app visual verification remain pending; Phase 2 is not yet signed off.
+
 ### Spatial-design reference: Toby Lancaster's 2D6 Dungeon
 
 The project reviewed the high-level design of Toby Lancaster's *2D6 Dungeon* as a solo-game reference. We are borrowing design principles, not copying its text, artwork, tables or proprietary presentation.
@@ -439,7 +441,7 @@ Before asking for a decision, provide:
 | --- | --- | --- |
 | 0 — World canon and names | Implemented; provisional pending Phase 8 sign-off | Bible, world canon, app copy and static name audit committed. |
 | 1 — Seeded variations + Director foundation | Planned | No implementation commit yet; design is documented in PROCEDURAL_DIRECTOR.md. |
-| 2 — Bespoke artwork | Planned | No implementation commit yet. |
+| 2 — Bespoke artwork | Implemented; visual verification pending | Six dedicated SVG scene modules and story-node mappings committed; see PHASE_2_ARTWORK_EVIDENCE.md. |
 | 3 — Drain rescue | Planned | No implementation commit yet. |
 | 4 — Gallery encounter | Planned | No implementation commit yet. |
 | 5 — Okoye duel | Planned | No implementation commit yet. |
