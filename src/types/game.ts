@@ -330,6 +330,15 @@ export interface GridUnitState {
   role?: 'commander' | 'protector' | 'flanker' | 'interceptor' | 'breaker';
 }
 
+export interface GalleryEnemyIntent {
+  unitId: string;
+  targetId: string;
+  targetX: number;
+  targetY: number;
+  action: 'advance' | 'hold' | 'attack';
+  description: string;
+}
+
 export interface GridCombatState {
   encounterId: 'test_grid_gallery';
   round: number;
@@ -354,6 +363,7 @@ export interface GridCombatState {
   outcome: CombatOutcome | null;
   log: CombatLogEntry[];
   nextEntryId: number;
+  enemyIntents?: GalleryEnemyIntent[];
 }
 
 export interface CardDuelState {
