@@ -35,7 +35,7 @@ export const CANVASES: CanvasDef[] = [
     slots: 2,
     subject: 'A dry step that holds back the tide',
     does: 'Steadies you against the next blow (+2 Composure out of combat, shield active in combat/grid, +2 Resolve & shield in a card duel).',
-    seenRequirement: 'Truly seen: mud & tide line in Room 19, or drain route mapped with Kabir’s pencil.',
+    seenRequirement: 'Truly seen: mud & tide line in Room 19, or drain route mapped with Idris’s pencil.',
     paintLabel: 'Paint canvas (2 slots)',
     useLabel: 'Lay the dry step (+1 burden)',
     useText:
@@ -53,7 +53,7 @@ export const CANVASES: CanvasDef[] = [
     slots: 2,
     subject: 'A door in a wall',
     does: 'Opens a narrow gap through solid brick (Witnesses +1; barricades/exits & −1 enemy nerve in police combat, −1 enemy nerve in grid tactics, −2 Resolve in a card duel).',
-    seenRequirement: 'Truly seen: painted-over wall stamp in Room 19, or underpainting wiped with Nira’s solvent swab.',
+    seenRequirement: 'Truly seen: painted-over wall stamp in Room 19, or underpainting wiped with Aoife’s solvent swab.',
     paintLabel: 'Paint canvas (2 slots)',
     useLabel: 'Set the door on plaster (+1 burden)',
     useText:
@@ -71,7 +71,7 @@ export const CANVASES: CanvasDef[] = [
     slots: 2,
     subject: 'A face that makes a guard hesitate',
     does: 'Rattles uniforms (−2 enemy nerve & off-balance in combat/grid, Silence & −2 Resolve in a card duel; outside combat, primes −2 nerve against the next police encounter).',
-    seenRequirement: 'Truly seen: Room 19’s fresh ledger, Philo behind her counter, Kale taking the ledger, or facing uniforms.',
+    seenRequirement: 'Truly seen: Room 19’s fresh ledger, Mina behind her counter, Diallo taking the ledger, or facing uniforms.',
     paintLabel: 'Paint canvas (2 slots)',
     useLabel: 'Hold up the painted face (+1 burden)',
     useText:

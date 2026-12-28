@@ -19,7 +19,7 @@ export interface TalkOptionDef {
   bonusText?: string;
 }
 
-export interface NiraRescueChoiceDef {
+export interface AoifeRescueChoiceDef {
   id: string;
   label: string;
   detail: string;
@@ -33,7 +33,7 @@ export interface NiraRescueChoiceDef {
 export const POLICE_ENEMIES: () => EnemyState[] = () => [
   {
     id: 'more',
-    name: 'Constable More',
+    name: 'Civic Warden Rafael Zhang',
     role: 'Senior beat officer',
     hp: 8,
     maxHp: 8,
@@ -43,15 +43,15 @@ export const POLICE_ENEMIES: () => EnemyState[] = () => [
     damageMax: 4,
     status: 'active',
     weaknessRevealed: false,
-    weaknessText: 'He noticed Brant’s stamp hour is impossible. Press the paperwork and his nerve cracks.',
+    weaknessText: 'He noticed Ndlovu’s stamp hour is impossible. Press the paperwork and his nerve cracks.',
     firstFallChecked: false,
     halfStrengthChecked: false,
     offBalance: false,
   },
   {
     id: 'jadhav',
-    name: 'Constable Jadhav',
-    role: 'Junior constable',
+    name: 'Civic Warden Samir Petrov',
+    role: 'Junior Civic Warden',
     hp: 6,
     maxHp: 6,
     nerve: 5,
@@ -74,7 +74,7 @@ export const SCENE_TRICKS: SceneTrickDef[] = [
     label: 'Kick the rain bucket across the sill',
     detail: 'Slop stale monsoon water and turpentine over the threshold boards.',
     dangerNote: 'No roll. Clever scene use.',
-    effectText: 'Throws lead constable off balance (−2 nerve) and gives +2 to Run.',
+    effectText: 'Throws lead Civic Warden off balance (−2 nerve) and gives +2 to Run.',
   },
   {
     id: 'door_latch',
@@ -86,16 +86,16 @@ export const SCENE_TRICKS: SceneTrickDef[] = [
   {
     id: 'wake_neighbours',
     label: 'Bang the pipe and shout for the floor',
-    detail: 'Bring chawl ears to the landing. Nobody hides a body with ten doors open.',
+    detail: 'Bring terrace block ears to the landing. Nobody hides a body with ten doors open.',
     dangerNote: 'No roll. Clever scene use.',
-    effectText: 'Drops nerve of every active constable by 2.',
+    effectText: 'Drops nerve of every active Civic Warden by 2.',
   },
 ];
 
 export const TALK_OPTIONS: TalkOptionDef[] = [
   {
     id: 'talk_stamp',
-    label: 'Point out Brant’s early police stamp',
+    label: 'Point out Ndlovu’s early Civic Police stamp',
     detail: '“This file was stamped before anyone dialled. Want your name under it?”',
     dangerNote: 'Roll: d20 + Mouth vs 12. Failure costs enemy swing.',
     baseTarget: 12,
@@ -104,7 +104,7 @@ export const TALK_OPTIONS: TalkOptionDef[] = [
   {
     id: 'talk_shift',
     label: 'Remind them this room isn’t on any map',
-    detail: '“Check the municipal book. No 19 Tank Bunder. You can’t log a body in nowhere.”',
+    detail: '“Check the Compact civic ledger. No 19 Orison Quay. You can’t log a body in nowhere.”',
     dangerNote: 'Roll: d20 + Mouth vs 12. Failure leaves you exposed.',
     baseTarget: 12,
   },
@@ -126,13 +126,13 @@ export const TALK_OPTIONS: TalkOptionDef[] = [
   },
 ];
 
-/** Part 3: If Milo is hit again at 0 Composure, run a short playable scene as Nira. No game over. */
-export const NIRA_RESCUE_CHOICES: NiraRescueChoiceDef[] = [
+/** Part 3: If Milo is hit again at 0 Composure, run a short playable scene as Aoife. No game over. */
+export const AOIFE_RESCUE_CHOICES: AoifeRescueChoiceDef[] = [
   {
     id: 'nira_bluff_claim',
     label: 'Hold up her legal claims badge and demand a witness list',
-    detail: 'Nira steps squarely in front of Milo. “He’s my client. You log him, you log the dead man’s file too.”',
-    effectText: 'Pulls Milo out cleanly. Nira +1 · Law +0.',
+    detail: 'Aoife steps squarely in front of Milo. “He’s my client. You log him, you log the dead man’s file too.”',
+    effectText: 'Pulls Milo out cleanly. Aoife +1 · Law +0.',
     outcome: 'nira_pulled_out',
     trustDelta: 1,
     lawDelta: 0,
@@ -141,7 +141,7 @@ export const NIRA_RESCUE_CHOICES: NiraRescueChoiceDef[] = [
   {
     id: 'nira_cut_deal',
     label: 'Promise More he never saw Milo’s face for a week',
-    detail: 'Nira steers Milo past the dripping landing while More turns toward the dry wall.',
+    detail: 'Aoife steers Milo past the dripping landing while More turns toward the dry wall.',
     effectText: 'Safe escape, but creates a promise. Debt +1 · Law −1.',
     outcome: 'bargained',
     trustDelta: 0,
@@ -162,16 +162,16 @@ export const OUTCOME_COPY: Record<
   escaped: {
     headline: 'Rain on the landing',
     caption: 'We hit the iron stairs two at a time while someone’s kettle whistled upstairs. Nobody chased past the wet step.',
-    note: 'Clean getaway down into Kajal Bunder.',
+    note: 'Clean getaway down into Veyra Quay.',
   },
   enemies_fled: {
     headline: 'Their nerve gave out first',
-    caption: 'Jadhav looked at the doors cracking open down the corridor, then at More’s pale face. Both backed out faster than they came in.',
+    caption: 'Petrov looked at the doors cracking open down the corridor, then at More’s pale face. Both backed out faster than they came in.',
     note: 'Part 3 nerve check broke their resolve.',
   },
   fought_through: {
     headline: 'Split knuckles and open air',
-    caption: 'They went down ugly in a room that shouldn’t exist. Nira stepped over More’s baton without looking at my hands.',
+    caption: 'They went down ugly in a room that shouldn’t exist. Aoife stepped over More’s baton without looking at my hands.',
     note: 'You forced your way out. The city notices violence.',
   },
   bargained: {
@@ -180,8 +180,8 @@ export const OUTCOME_COPY: Record<
     note: 'You bought time on credit.',
   },
   nira_pulled_out: {
-    headline: 'Nira dragged you clear',
-    caption: 'My knees met the wet boards. Nira didn’t ask if I was brave. She shoved her claims card under More’s nose, hoisted my arm, and got us into the rain.',
-    note: 'You went down at 0 Composure, and Nira carried the scene. No game over.',
+    headline: 'Aoife dragged you clear',
+    caption: 'My knees met the wet boards. Aoife didn’t ask if I was brave. She shoved her claims card under More’s nose, hoisted my arm, and got us into the rain.',
+    note: 'You went down at 0 Composure, and Aoife carried the scene. No game over.',
   },
 };

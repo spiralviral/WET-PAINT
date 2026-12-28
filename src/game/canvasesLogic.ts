@@ -217,7 +217,7 @@ export function useCanvas(input: GameState, canvasId: CanvasId): GameState {
           ),
         },
       };
-      effectLine = 'Police fight: active constables nerve −2 & off balance · +1 burden.';
+      effectLine = 'Police fight: active Civic Wardens nerve −2 & off balance · +1 burden.';
     } else {
       effectLine = 'Primed: next police encounter opens at −2 enemy nerve · +1 burden.';
     }

@@ -39,7 +39,7 @@ export interface CompanionProfile {
 export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   nira: {
     id: 'nira',
-    name: 'Nira Sawant',
+    name: 'Aoife Mensah',
     role: 'Legal claims worker (no slot)',
     personality: 'Sharp, guarded, allergic to bluffing.',
     values: 'Straight truth and clean claims.',
@@ -52,7 +52,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
         label: 'Cite the stamped file',
         tone: 'lawful',
         detail: 'Hold up the impossible timestamp to rattle enemy nerve.',
-        dangerNote: 'Aligned with Nira. Usually obeyed.',
+        dangerNote: 'Aligned with Aoife. Usually obeyed.',
         modes: ['menu', 'grid', 'cards'],
       },
       {
@@ -60,7 +60,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
         label: 'Back up my bluff',
         tone: 'deceptive',
         detail: 'Ask her to swear to a story she knows is thin.',
-        dangerNote: 'Clashes with Nira. Refuses at low trust (0–2) or strained Honesty.',
+        dangerNote: 'Clashes with Aoife. Refuses at low trust (0–2) or strained Honesty.',
         modes: ['menu', 'grid', 'cards'],
       },
       {
@@ -82,7 +82,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   },
   kale: {
     id: 'kale',
-    name: 'Inspector Kale',
+    name: 'Inspector Sofia Diallo',
     role: 'Investigate · Shield',
     personality: 'Dry, exact, unimpressed by panic.',
     values: 'Evidence and law.',
@@ -95,15 +95,15 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
         label: 'Hold the line / shield',
         tone: 'lawful',
         detail: 'Blocks the next blow and steadies Milo (+1 Composure).',
-        dangerNote: 'Aligned with Kale. Obeyed readily.',
+        dangerNote: 'Aligned with Diallo. Obeyed readily.',
         modes: ['menu', 'grid', 'cards'],
       },
       {
         id: 'kale_bury',
         label: 'Pocket the evidence',
         tone: 'dirty',
-        detail: 'Ask Kale to look away while you hide proof or strike first.',
-        dangerNote: 'Danger: clashes with Kale (Law & evidence). Likely refused at Trust 0–2.',
+        detail: 'Ask Diallo to look away while you hide proof or strike first.',
+        dangerNote: 'Danger: clashes with Diallo (Law & evidence). Likely refused at Trust 0–2.',
         modes: ['menu', 'grid', 'cards'],
       },
       {
@@ -121,11 +121,11 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
       deceptive: '“I take statements. I don’t manufacture them.”',
       aggressive: '“I won’t crack a skull without cause. Drop your hands.”',
     },
-    genericRefusal: '“Trust is too thin to follow that order, D’Souza. Fix the record first.”',
+    genericRefusal: '“Trust is too thin to follow that order, Okafor. Fix the record first.”',
   },
   philo: {
     id: 'philo',
-    name: 'Aunty Philo',
+    name: 'Aunty Mina Alvarez',
     role: 'Calm · Restore Composure',
     personality: 'Blunt, warm-edged, keeps a mental tab.',
     values: 'Honesty.',
@@ -138,15 +138,15 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
         label: 'Steady the room',
         tone: 'honest',
         detail: 'Restores 2 Composure and drops enemy nerve by 1.',
-        dangerNote: 'Aligned with Philo. Obeyed when Trust ≥ 3.',
+        dangerNote: 'Aligned with Mina. Obeyed when Trust ≥ 3.',
         modes: ['menu', 'grid', 'cards'],
       },
       {
         id: 'philo_lie_for_me',
         label: 'Swear I was sober',
         tone: 'deceptive',
-        detail: 'Tell them Milo stayed dry at her permit room.',
-        dangerNote: 'Danger: clashes with Philo (values honesty). Refused at Trust 0–2.',
+        detail: 'Tell them Milo stayed dry at her licensed night room.',
+        dangerNote: 'Danger: clashes with Mina (values honesty). Refused at Trust 0–2.',
         modes: ['menu', 'grid', 'cards'],
       },
       {
@@ -167,7 +167,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   },
   latch: {
     id: 'latch',
-    name: 'Latch',
+    name: 'Kofi Sokolov (Latch)',
     role: 'Traps · Escape',
     personality: 'Fast-talking, restless, watches exits.',
     values: 'Loyalty and freedom.',
@@ -209,7 +209,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   },
   asha: {
     id: 'asha',
-    name: 'Asha Gawde',
+    name: 'Yuki Baptiste',
     role: 'Heavy hits · Protect',
     personality: 'Steady, plainspoken, stubborn as iron pipe.',
     values: 'Solidarity.',
@@ -222,7 +222,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
         label: 'Hit the guard / hold cover',
         tone: 'protect',
         detail: 'Deals solid damage or blocks the next attack.',
-        dangerNote: 'Aligned with Asha. Solid backup.',
+        dangerNote: 'Aligned with Yuki. Solid backup.',
         modes: ['menu', 'grid', 'cards'],
       },
       {
@@ -230,7 +230,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
         label: 'Cut a quiet side deal',
         tone: 'dirty',
         detail: 'Tell them to spare us and ignore the rest.',
-        dangerNote: 'Danger: clashes with Asha (values solidarity).',
+        dangerNote: 'Danger: clashes with Yuki (values solidarity).',
         modes: ['menu', 'grid', 'cards'],
       },
       {
@@ -305,14 +305,14 @@ export interface RescueCharacterChoice {
   debtDelta: number;
 }
 
-/** Part 3: If Milo is hit again at 0 Composure, run a short playable scene as Nira OR Biscuit. */
+/** Part 3: If Milo is hit again at 0 Composure, run a short playable scene as Aoife OR Biscuit. */
 export const RESCUE_SCENES: RescueCharacterChoice[] = [
   {
     actor: 'nira',
     id: 'nira_bluff_claim',
-    label: 'Nira: Flash her legal claims card and demand a witness list',
-    detail: 'Nira steps squarely in front of Milo. “He’s my client. You log him, you log the dead man’s file too.”',
-    effectText: 'Nira +1 · Pulls Milo clear cleanly.',
+    label: 'Aoife: Flash her legal claims card and demand a witness list',
+    detail: 'Aoife steps squarely in front of Milo. “He’s my client. You log him, you log the dead man’s file too.”',
+    effectText: 'Aoife +1 · Pulls Milo clear cleanly.',
     outcome: 'nira_pulled_out',
     trustDelta: { nira: 1 },
     lawDelta: 0,
@@ -321,8 +321,8 @@ export const RESCUE_SCENES: RescueCharacterChoice[] = [
   {
     actor: 'nira',
     id: 'nira_cut_deal',
-    label: 'Nira: Promise More he never saw Milo’s face until noon',
-    detail: 'Nira steers Milo past the dripping landing while More turns toward the dry wall.',
+    label: 'Aoife: Promise More he never saw Milo’s face until noon',
+    detail: 'Aoife steers Milo past the dripping landing while More turns toward the dry wall.',
     effectText: 'Safe exit · Law −1 · Debt +1.',
     outcome: 'bargained',
     trustDelta: { nira: 0 },
@@ -333,8 +333,8 @@ export const RESCUE_SCENES: RescueCharacterChoice[] = [
     actor: 'biscuit',
     id: 'biscuit_swear_crowd',
     label: 'Biscuit: Curse out the senior officer in plain human English',
-    detail: 'Biscuit drops on his haunches and recites Brant’s hair-oil smell and three dirty words loud enough to wake the street. Everyone freezes long enough to drag Milo clear.',
-    effectText: 'Biscuit +1 · Zero Debt · Pure Kajal Bunder.',
+    detail: 'Biscuit drops on his haunches and recites Ndlovu’s hair-oil smell and three dirty words loud enough to wake the street. Everyone freezes long enough to drag Milo clear.',
+    effectText: 'Biscuit +1 · Zero Debt · Pure Veyra Quay.',
     outcome: 'nira_pulled_out',
     trustDelta: { biscuit: 1 },
     lawDelta: 0,
