@@ -19,28 +19,28 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
       {
         id: 'p_dia_philo',
         kind: 'dialogue',
-        speaker: 'Aunty Philo Mensah-Lobo',
+        speaker: 'Aunty Mina Alvarez',
         text: '“Sit down before the ceiling fan hits you. Tell me plain what you drank last night, and who signed under your line.”',
       },
       {
         id: 'p_nar_kale',
         kind: 'narration',
-        text: 'At the corner booth sits Inspector Irawati Kale-Mbaye, notebook square with the table edge. Dry coat. Watching Milo’s hands.',
+        text: 'At the corner booth sits Inspector Sofia Diallo, notebook square with the table edge. Dry coat. Watching Milo’s hands.',
       },
       {
         id: 'p_dia_kale',
         kind: 'dialogue',
-        speaker: 'Inspector Kale-Mbaye',
-        text: '“Harish Kamat-Morales is on Deputy Registrar Elias Brant-Sato’s early docket. I don’t like early stamps. Show me what came out of Room 19.”',
+        speaker: 'Inspector Diallo',
+        text: '“Pavel Costa is on Deputy Registrar Elias Ndlovu’s early docket. I don’t like early stamps. Show me what came out of Room 19.”',
       },
     ],
     choices: [
       {
         id: 'philo_truth',
-        label: 'Tell Philo the plain truth about the tab',
+        label: 'Tell Mina the plain truth about the tab',
         detail: 'Read her what the receipt actually says, no polish.',
-        dangerNote: 'Safe. Honesty earns Philo.',
-        effectSummary: 'Honesty +1 · Philo +2 · flag: philo_tab_truth',
+        dangerNote: 'Safe. Honesty earns Mina.',
+        effectSummary: 'Honesty +1 · Mina +2 · flag: philo_tab_truth',
         effects: {
           traits: { honesty: 1 },
           trust: { philo: 2 },
@@ -49,28 +49,28 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
         isInspect: true,
         setFlagOnInspect: 'philo_tab_truth',
         inspectText:
-          'You lay the facts out straight across the wet steel counter. Philo nods once and crosses out a pencil mark beside your name. “Rare thing in here before dark.”',
+          'You lay the facts out straight across the wet steel counter. Mina nods once and crosses out a pencil mark beside your name. “Rare thing in here before dark.”',
       },
       {
         id: 'philo_dodge',
-        label: 'Bluff Philo about the tab',
+        label: 'Bluff Mina about the tab',
         detail: 'Tell her somebody else must have run up your glass.',
-        dangerNote: 'Danger: Honesty −1, Philo −1. Counts toward Philo Mensah-Lobo’s 2-lie limit.',
-        effectSummary: 'Honesty −1 · Philo −1',
+        dangerNote: 'Danger: Honesty −1, Mina −1. Counts toward Mina Alvarez’s 2-lie limit.',
+        effectSummary: 'Honesty −1 · Mina −1',
         effects: {
           traits: { honesty: -1 },
           trust: { philo: -1 },
         },
         isInspect: true,
         inspectText:
-          'Philo sets her cloth down hard. “I stood behind this counter all night, Milo. Try a straighter story before I close the shutter.”',
+          'Mina sets her cloth down hard. “I stood behind this counter all night, Milo. Try a straighter story before I close the shutter.”',
       },
       {
         id: 'kale_give_ledger',
-        label: 'Hand Kale the torn ledger page cleanly',
+        label: 'Hand Diallo the torn ledger page cleanly',
         detail: 'Log the red-ink sheet straight from your coat.',
-        dangerNote: 'Only if you pocketed the ledger page. Earns Kale.',
-        effectSummary: 'Law +1 · Kale +2 · flag: kale_got_ledger',
+        dangerNote: 'Only if you pocketed the ledger page. Earns Diallo.',
+        effectSummary: 'Law +1 · Diallo +2 · flag: kale_got_ledger',
         requiresFlag: 'ledger_page',
         hideIfFlag: 'kale_got_ledger',
         effects: {
@@ -82,14 +82,14 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
         isInspect: true,
         setFlagOnInspect: 'kale_got_ledger',
         inspectText:
-          'Kale slips the red-ink sheet into a dry sleeve without touching the corner. “Good. That’s one thing Brant can’t wash out.”',
+          'Diallo slips the red-ink sheet into a dry sleeve without touching the corner. “Good. That’s one thing Ndlovu can’t wash out.”',
       },
       {
         id: 'kale_show_photos',
-        label: 'Show Kale your phone photos of Room 19',
-        detail: 'Four percent battery left — mud, ink, and Brant-Sato’s early stamp.',
+        label: 'Show Diallo your phone photos of Room 19',
+        detail: 'Four percent battery left — mud, ink, and Ndlovu’s early stamp.',
         dangerNote: 'Only if you photographed Room 19 first.',
-        effectSummary: 'Law +1 · Kale +1',
+        effectSummary: 'Law +1 · Diallo +1',
         requiresFlag: 'room_photos',
         effects: {
           traits: { law: 1 },
@@ -97,14 +97,14 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
         },
         isInspect: true,
         inspectText:
-          'Kale leans over the cracked screen and writes down the timestamp digit by digit. “Clean work. Rare for Orison Quay.”',
+          'Diallo leans over the cracked screen and writes down the timestamp digit by digit. “Clean work. Rare for Orison Quay.”',
       },
       {
         id: 'recruit_both',
-        label: 'Head to the rooftop with Philo and Kale',
+        label: 'Head to the rooftop with Mina and Diallo',
         detail: 'Bring both women onto the night lead.',
         dangerNote: 'Recruits both. Moves to the rooftop party.',
-        effectSummary: 'Recruit Philo & Kale · Next: Zoya Rahman-Silva’s rooftop',
+        effectSummary: 'Recruit Mina & Diallo · Next: Lena Haddad’s rooftop',
         effects: {
           flags: { recruited_philo: true, recruited_kale: true },
         },
@@ -112,10 +112,10 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'recruit_philo_only',
-        label: 'Take Aunty Philo Mensah-Lobo only',
-        detail: 'Keep Kale off the rooftop until you know who she reports to.',
-        dangerNote: 'Recruits Philo. Leaves Kale waiting.',
-        effectSummary: 'Recruit Philo · Next: Zoya Rahman-Silva’s rooftop',
+        label: 'Take Aunty Mina Alvarez only',
+        detail: 'Keep Diallo off the rooftop until you know who she reports to.',
+        dangerNote: 'Recruits Mina. Leaves Diallo waiting.',
+        effectSummary: 'Recruit Mina · Next: Lena Haddad’s rooftop',
         effects: {
           flags: { recruited_philo: true },
         },
@@ -123,10 +123,10 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'recruit_kale_only',
-        label: 'Take Inspector Kale-Mbaye only',
-        detail: 'Let Philo guard the licensed night room and take the law upstairs.',
-        dangerNote: 'Recruits Kale. Leaves Philo behind.',
-        effectSummary: 'Recruit Kale · Next: Zoya Rahman-Silva’s rooftop',
+        label: 'Take Inspector Diallo only',
+        detail: 'Let Mina guard the licensed night room and take the law upstairs.',
+        dangerNote: 'Recruits Diallo. Leaves Mina behind.',
+        effectSummary: 'Recruit Diallo · Next: Lena Haddad’s rooftop',
         effects: {
           flags: { recruited_kale: true },
         },
@@ -152,25 +152,25 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
       {
         id: 'z_nar_1',
         kind: 'narration',
-        text: 'Zoya Rahman-Silva, 29, trumpet player, leans on the rusted rail drinking warm lime soda. She knows Deputy Registrar Elias Brant-Sato by his hair oil and his habit of arriving when music hides footsteps.',
+        text: 'Lena Haddad, 29, trumpet player, leans on the rusted rail drinking warm lime soda. She knows Deputy Registrar Elias Ndlovu by his hair oil and his habit of arriving when music hides footsteps.',
       },
       {
         id: 'z_dia_1',
         kind: 'dialogue',
-        speaker: 'Zoya Rahman-Silva',
+        speaker: 'Lena Haddad',
         text: '“Saw him carry something heavy up the back stair last night. Wrapped tight in mill tarp. He didn’t want help.”',
       },
       {
         id: 'z_nar_2',
         kind: 'narration',
-        text: 'Someone passes a folded paper square down the rail. You can take the line and let the night turn acid yellow — or say no, stay sober, and listen to every plain word Zoya Rahman-Silva has.',
+        text: 'Someone passes a folded paper square down the rail. You can take the line and let the night turn acid yellow — or say no, stay sober, and listen to every plain word Lena Haddad has.',
       },
     ],
     choices: [
       {
         id: 'zoya_decline_drug',
         label: 'Decline and sit down sober (boring choice)',
-        detail: 'No penalty. Listen carefully and get Zoya Rahman-Silva’s full account.',
+        detail: 'No penalty. Listen carefully and get Lena Haddad’s full account.',
         dangerNote: 'Safe. Zero Self loss, zero comedown pocket, full clue.',
         effectSummary: 'No penalty · Essential clue gained · Clear-headed',
         effects: {
@@ -204,12 +204,12 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
       {
         id: 'za_nar_1',
         kind: 'narration',
-        text: 'The crowd thins down to wet cups and folded chairs. Zoya Rahman-Silva clicks her trumpet case shut and looks straight at Milo.',
+        text: 'The crowd thins down to wet cups and folded chairs. Lena Haddad clicks her trumpet case shut and looks straight at Milo.',
       },
       {
         id: 'za_dia_1',
         kind: 'dialogue',
-        speaker: 'Zoya Rahman-Silva',
+        speaker: 'Lena Haddad',
         text: '“My place is two floors down. If you’re clear-headed and you want to come downstairs with me, say yes plainly. If not, no hard feelings.”',
       },
       {
@@ -224,7 +224,7 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
         label: '“Yes — let’s go downstairs together” (only when both are clear-headed)',
         detail: 'Mutual, unhurried, awkward and warm in silhouette. Cut to rain on the ceiling fan in the morning.',
         dangerNote: 'Not available if Milo took the night substance. Not a punishment route.',
-        effectSummary: 'flag: zoya_went_downstairs · Morning-after honesty choice with Nira',
+        effectSummary: 'flag: zoya_went_downstairs · Morning-after honesty choice with Aoife',
         hideIfFlag: 'zoya_took_drug',
         effects: {
           flags: { zoya_went_downstairs: true },
@@ -233,10 +233,10 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'zoya_say_no',
-        label: '“Thank you, Zoya Rahman-Silva — I’ll head down alone tonight”',
+        label: '“Thank you, Lena Haddad — I’ll head down alone tonight”',
         detail: 'Shake her hand at the iron stair and walk back out into the monsoon.',
         dangerNote: 'Safe. Zero penalty.',
-        effectSummary: 'Clean goodbye · Next: Confession to Nira',
+        effectSummary: 'Clean goodbye · Next: Confession to Aoife',
         nextNodeId: 'ch1_confession',
       },
     ],
@@ -259,21 +259,21 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
       {
         id: 'c_nar_1',
         kind: 'narration',
-        text: 'The painted lettering on Door 19 looks softer around the wet edges. Nira waits on the landing with her file zipped dry inside her jacket.',
+        text: 'The painted lettering on Door 19 looks softer around the wet edges. Aoife waits on the landing with her file zipped dry inside her jacket.',
       },
       {
         id: 'c_dia_1',
         kind: 'dialogue',
-        speaker: 'Nira Sawant-Bello',
+        speaker: 'Aoife Mensah',
         text: '“Say it once without improving the sentence. Did you ever own a studio on Orison Quay?”',
       },
     ],
     choices: [
       {
         id: 'zoya_tell_nira_plain',
-        label: 'Tell Nira plainly you went downstairs with Zoya Rahman-Silva last night',
+        label: 'Tell Aoife plainly you went downstairs with Lena Haddad last night',
         detail: 'No hedging, no story. Not a punishment route.',
-        dangerNote: 'Only if you went downstairs with Zoya Rahman-Silva.',
+        dangerNote: 'Only if you went downstairs with Lena Haddad.',
         effectSummary: 'Honesty +1',
         requiresFlag: 'zoya_went_downstairs',
         hideIfFlag: 'zoya_told_nira',
@@ -284,13 +284,13 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
         isInspect: true,
         setFlagOnInspect: 'zoya_told_nira',
         inspectText:
-          '“Okay,” Nira says flatly, not angry and not amused. “Thank you for not making me guess. Now answer the door question.”',
+          '“Okay,” Aoife says flatly, not angry and not amused. “Thank you for not making me guess. Now answer the door question.”',
       },
       {
         id: 'zoya_dodge_nira',
         label: 'Dodge the question about where you slept',
         detail: 'Say you stayed up talking music and leave the rest blank.',
-        dangerNote: 'Only if you went downstairs with Zoya Rahman-Silva. Honesty −1.',
+        dangerNote: 'Only if you went downstairs with Lena Haddad. Honesty −1.',
         effectSummary: 'Honesty −1',
         requiresFlag: 'zoya_went_downstairs',
         hideIfFlag: 'zoya_told_nira',
@@ -301,14 +301,14 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
         isInspect: true,
         setFlagOnInspect: 'zoya_told_nira',
         inspectText:
-          'Nira taps her pen against the folder once. “Fine. Your business. Now answer about the studio.”',
+          'Aoife taps her pen against the folder once. “Fine. Your business. Now answer about the studio.”',
       },
       {
         id: 'confess_room19_yes',
         label: 'Confess: “There was never a studio.”',
         detail: 'Undo the lie at the door. Frees 1 pocket slot. The room fades tonight — with any clue left inside.',
-        dangerNote: 'Best truth. Honesty +2 · Nira +2 · flag: room_confessed.',
-        effectSummary: 'Honesty +2 · Nira +2 · Frees Lie pocket · Room fades tonight',
+        dangerNote: 'Best truth. Honesty +2 · Aoife +2 · flag: room_confessed.',
+        effectSummary: 'Honesty +2 · Aoife +2 · Frees Lie pocket · Room fades tonight',
         effects: {
           flags: { room_faded: true },
         },
@@ -328,8 +328,8 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
   ch1_interlude_nira: {
     id: 'ch1_interlude_nira',
     chapter: 1,
-    title: 'Interlude: Nira',
-    location: 'Nira’s desk · Rain on glass',
+    title: 'Interlude: Aoife',
+    location: 'Aoife’s desk · Rain on glass',
     timeOfDay: 'Morning',
     clockLabel: '7:10 AM',
     art: 'nira_interlude',
@@ -354,7 +354,7 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
       {
         id: 'start_chapter_2',
         label: 'Continue to Chapter 2: He Looked Fine',
-        detail: 'Morning local at 8:10 AM — a smiling Kabir hangs from the footboard.',
+        detail: 'Morning local at 8:10 AM — a smiling Idris hangs from the footboard.',
         dangerNote: 'Advances to Day 2. Rotating recruits left behind lose 1 trust.',
         effectSummary: 'Begin Chapter 2: He Looked Fine',
         effects: {
@@ -378,24 +378,24 @@ export const CHAPTER_1_EXTENDED_NODES: Record<string, StoryNode> = {
 
 export const CHAPTER_1_EXTENDED_REACTIONS: Record<string, { title: string; text: string }> = {
   recruit_both: {
-    title: 'Philo and Kale both climb aboard',
-    text: 'Philo wraps dry towels around two glasses; Kale zips her notebook dry. Both watch the road up Orison Quay differently.',
+    title: 'Mina and Diallo both climb aboard',
+    text: 'Mina wraps dry towels around two glasses; Diallo zips her notebook dry. Both watch the road up Orison Quay differently.',
   },
   recruit_philo_only: {
-    title: 'Philo locks the shutter behind you',
+    title: 'Mina locks the shutter behind you',
     text: '“Keep your voice low on the roof,” she mutters. “Rich folks hate a loud truth.”',
   },
   recruit_kale_only: {
-    title: 'Kale checks the rain gauge',
-    text: '“Brant stays dry while clerks die,” she says. “Let’s see what the trumpet player actually saw.”',
+    title: 'Diallo checks the rain gauge',
+    text: '“Ndlovu stays dry while clerks die,” she says. “Let’s see what the trumpet player actually saw.”',
   },
   zoya_decline_drug: {
     title: 'Clear-headed on the parapet',
-    text: 'You keep your hands flat on the iron rail and listen to every beat. Zoya Rahman-Silva gives you the exact hour, the mill tarp, the two shadows on the back stair, and Brant-Sato’s hair oil. No hangover tax.',
+    text: 'You keep your hands flat on the iron rail and listen to every beat. Lena Haddad gives you the exact hour, the mill tarp, the two shadows on the back stair, and Ndlovu’s hair oil. No hangover tax.',
   },
   zoya_take_drug: {
     title: 'Acid yellow floods the rooftop',
-    text: 'Everything sharpens to a loud buzzing glare. You talk over Zoya Rahman-Silva twice, feel brilliant, miss half her timeline, still hear Brant carried something heavy upstairs — and then dawn lands flat and mean in your pockets.',
+    text: 'Everything sharpens to a loud buzzing glare. You talk over Lena Haddad twice, feel brilliant, miss half her timeline, still hear Ndlovu carried something heavy upstairs — and then dawn lands flat and mean in your pockets.',
   },
   zoya_go_downstairs: {
     title: 'Silhouette, then morning rain',
@@ -403,11 +403,11 @@ export const CHAPTER_1_EXTENDED_REACTIONS: Record<string, { title: string; text:
   },
   zoya_say_no: {
     title: 'A clean goodbye on the stairs',
-    text: 'Zoya Rahman-Silva nods with no sting at all. “Find that clerk’s name before the river does.”',
+    text: 'Lena Haddad nods with no sting at all. “Find that clerk’s name before the river does.”',
   },
   confess_room19_yes: {
     title: 'Room 19 begins to thin',
-    text: '“Confession undoes the magic, not the hurt.” Nira stares through the paint as it loosens under the damp. One pocket opens in your coat.',
+    text: '“Confession undoes the magic, not the hurt.” Aoife stares through the paint as it loosens under the damp. One pocket opens in your coat.',
   },
   confess_room19_no: {
     title: 'The painted name holds solid',
@@ -427,14 +427,14 @@ export function getDynamicChapter1LineText(state: GameState, lineId: string, bas
     return `“Sit down before the ceiling fan hits you. Tell me plain about the ${state.variations.receiptDrink}, and why ${state.variations.receiptPartner} signed below your line.”`;
   }
   if (lineId === 'za_nar_1' && state.flags.zoya_took_drug) {
-    return 'The dawn turns flat and mean behind your eyes. Your jaw aches. Zoya Rahman-Silva packs her horn quietly and keeps a careful distance.';
+    return 'The dawn turns flat and mean behind your eyes. Your jaw aches. Lena Haddad packs her horn quietly and keeps a careful distance.';
   }
   if (lineId === 'za_dia_1' && state.flags.zoya_took_drug) {
     return '“You’re wired and shaking, Milo. Go home, drink water, and call somebody you trust.”';
   }
   if (lineId === 'c_nar_1') {
     if (state.flags.room_photos && state.flags.ledger_page) {
-      return 'You have both the photos and the torn page safe outside. Nira waits on the landing with her file zipped dry inside her jacket.';
+      return 'You have both the photos and the torn page safe outside. Aoife waits on the landing with her file zipped dry inside her jacket.';
     }
     if (state.flags.room_photos) {
       return 'Your phone photos are safe outside; anything still inside Room 19 fades with it tonight.';

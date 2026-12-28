@@ -64,7 +64,7 @@ export const ENCOUNTER_DEFS: Record<EncounterDef['id'], EncounterDef> = {
     subtitle: 'Menu scuffle · 19 Orison Quay',
     location: '19 Orison Quay · Doorway',
     clockLabel: '7:48 AM',
-    summary: 'Strike (always lands), Talk, Look, Scene / Item, or Run against Civic Wardens More and Jadhav.',
+    summary: 'Strike (always lands), Talk, Look, Scene / Item, or Run against Civic Wardens More and Petrov.',
     sceneryTip: 'Rain bucket, jammed door latch, and pipe-knocking work without a roll.',
   },
   test_grid_gallery: {
@@ -74,7 +74,7 @@ export const ENCOUNTER_DEFS: Record<EncounterDef['id'], EncounterDef> = {
     subtitle: '8×8 grid tactics · Cover +3 defence',
     location: 'Koru Koru Bellhouse Gallery',
     clockLabel: '11:20 PM',
-    summary: 'Test set-piece: 8×8 floor, move 4, display cases grant +3 defence. Deputy Registrar Elias Brant-Sato and two guards hold the exits.',
+    summary: 'Test set-piece: 8×8 floor, move 4, display cases grant +3 defence. Deputy Registrar Elias Ndlovu and two guards hold the exits.',
     sceneryTip: 'Cut the gallery breaker or topple a display case with no roll.',
   },
   test_card_better_milo: {
@@ -82,7 +82,7 @@ export const ENCOUNTER_DEFS: Record<EncounterDef['id'], EncounterDef> = {
     mode: 'cards',
     title: 'The Better Milo',
     subtitle: 'Card duel · 10 Resolve each',
-    location: 'Nira’s Breakfast Table',
+    location: 'Aoife’s Breakfast Table',
     clockLabel: '9:15 AM',
     summary: 'Argument duel: Truth, Lie, Bluff (d20 vs 12), Threat, and Silence against the rested double.',
     sceneryTip: 'Notice he never sweats — works with no roll to cut his Resolve.',
@@ -111,7 +111,7 @@ export const GALLERY_EXIT_TILES: Array<{ x: number; y: number }> = [
 export const GALLERY_ENEMY_UNITS: GridUnitDef[] = [
   {
     id: 'brant',
-    name: 'Deputy Registrar Elias Brant-Sato',
+    name: 'Deputy Registrar Elias Ndlovu',
     team: 'enemy',
     x: 4,
     y: 1,
@@ -126,7 +126,7 @@ export const GALLERY_ENEMY_UNITS: GridUnitDef[] = [
   },
   {
     id: 'guard_a',
-    name: 'Guard Amari Naik-Mensah',
+    name: 'Guard Tomas Adeyemi',
     team: 'enemy',
     x: 1,
     y: 2,
@@ -141,7 +141,7 @@ export const GALLERY_ENEMY_UNITS: GridUnitDef[] = [
   },
   {
     id: 'guard_b',
-    name: 'Guard Luca Sawle-Ito',
+    name: 'Guard Amina Volkov',
     team: 'enemy',
     x: 6,
     y: 2,
@@ -161,7 +161,7 @@ export const GALLERY_SCENERY_TRICKS = [
     id: 'breaker_switch',
     label: 'Kill the gallery light breaker',
     detail: 'Drop half the hall into hard solid shadow.',
-    effectText: 'No roll · −2 nerve to all guards & blinds Brant-Sato’s next shot.',
+    effectText: 'No roll · −2 nerve to all guards & blinds Ndlovu’s next shot.',
   },
   {
     id: 'topple_case',
@@ -213,7 +213,7 @@ export const MILO_CARDS: CardDef[] = [
   },
 ];
 
-export const ASHAMED_TRUTHS = [
+export const YUKIMED_TRUTHS = [
   'I painted over the Saltline Terraces hoardings and never asked who lived behind them.',
   'I haven’t been off the drink at all. Not even one full week.',
   'I kept talking last night because silence scares me more than lying.',
@@ -229,7 +229,7 @@ export const BETTER_MILO_CARDS: EnemyCardDef[] = [
   {
     id: 'clean_hands',
     label: 'Clean Hands',
-    text: '“I signed Sable’s statement with a dry pen. Nobody screamed.”',
+    text: '“I signed Okoye’s statement with a dry pen. Nobody screamed.”',
     damage: 3,
   },
   {

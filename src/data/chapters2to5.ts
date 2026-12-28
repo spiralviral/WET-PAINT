@@ -26,20 +26,20 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c2s_nar_1',
         kind: 'narration',
-        text: 'A clerk from Registrar Sable’s office raises a brass camera from the bridge steps. The man on the footboard looks like Kabir Sawant-Bello, except he never blinks and repeats “I’m fine” to strangers buying tea.',
+        text: 'A clerk from Registrar Okoye’s office raises a brass camera from the bridge steps. The man on the footboard looks like Idris Mensah, except he never blinks and repeats “I’m fine” to strangers buying tea.',
       },
       {
         id: 'c2s_dia_nira',
         kind: 'dialogue',
-        speaker: 'Nira Sawant-Bello',
-        text: '“Don’t grab him in front of the cameras,” Nira whispers, gripping her folder dry against her ribs. “Wait — look at his cuffs. That isn’t skin.”',
+        speaker: 'Aoife Mensah',
+        text: '“Don’t grab him in front of the cameras,” Aoife whispers, gripping her folder dry against her ribs. “Wait — look at his cuffs. That isn’t skin.”',
       },
     ],
     choices: [
       {
         id: 'ch2_station_tell',
-        label: 'Tell the crowd plainly: “He isn’t Kabir”',
-        detail: 'Shout over the whistle before Sable’s clerk takes another frame.',
+        label: 'Tell the crowd plainly: “He isn’t Idris”',
+        detail: 'Shout over the whistle before Okoye’s clerk takes another frame.',
         dangerNote: 'Safe with Honesty. Crowd stares; you lose the element of surprise.',
         effectSummary: 'Honesty +1 · Witnesses +1',
         effects: {
@@ -93,12 +93,12 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c2p_nar_1',
         kind: 'narration',
-        text: 'Ilyan Pillai-Nguyen sets four exact coins beside a tin of cough drops. He cannot say an untrue thing. Beside the stairwell, Latch counts exit doors with both eyes, and a filthy stray dog watches Milo’s dry palm with yellow suspicion.',
+        text: 'Bastian Nguyen sets four exact coins beside a tin of cough drops. He cannot say an untrue thing. Beside the stairwell, Latch counts exit doors with both eyes, and a filthy stray dog watches Milo’s dry palm with yellow suspicion.',
       },
       {
         id: 'c2p_dia_pillai',
         kind: 'dialogue',
-        speaker: 'Ilyan Pillai-Nguyen',
+        speaker: 'Bastian Nguyen',
         text: '“Is he her brother?” “No.” “Is her brother alive?” “Yes. You did not know that when you said it.”',
       },
     ],
@@ -162,7 +162,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c2m_nar_1',
         kind: 'narration',
-        text: 'Somebody passes bitter caps wrapped in banana leaf. Taken, the world turns moss green: laughter about a frog turns into crying about someone’s brother, and every high-water line glows along the bricks. Declined, Asha’s old flood chart and Latch’s chalk arrows show the exact same drain route sober.',
+        text: 'Somebody passes bitter caps wrapped in banana leaf. Taken, the world turns moss green: laughter about a frog turns into crying about someone’s brother, and every high-water line glows along the bricks. Declined, Yuki’s old flood chart and Latch’s chalk arrows show the exact same drain route sober.',
       },
     ],
     choices: [
@@ -203,12 +203,12 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c2g_cap_1',
         kind: 'caption',
-        text: 'Brant-Sato’s lanterns swing down the culvert. The tide climbs one step every two turns.',
+        text: 'Ndlovu’s lanterns swing down the culvert. The tide climbs one step every two turns.',
       },
       {
         id: 'c2g_nar_1',
         kind: 'narration',
-        text: 'Three residents sit trapped behind a rusted sluice grate while Deputy Registrar Elias Brant-Sato’s men seal the upper lane. You can fight it out on the 8×8 grid — or drop the dry plank across the culvert and pull everyone up before the surge lands.',
+        text: 'Three residents sit trapped behind a rusted sluice grate while Deputy Registrar Elias Ndlovu’s men seal the upper lane. You can fight it out on the 8×8 grid — or drop the dry plank across the culvert and pull everyone up before the surge lands.',
       },
     ],
     choices: [
@@ -262,17 +262,17 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c2r_cap_1',
         kind: 'caption',
-        text: 'The real Kabir is thin, irritable, and alive. He will not be rescued like luggage.',
+        text: 'The real Idris is thin, irritable, and alive. He will not be rescued like luggage.',
       },
       {
         id: 'c2r_nar_1',
         kind: 'narration',
-        text: 'Twelve years off the Register leaves a sharp edge on people. Asha Gawde-Diallo stands beside the pump crank while twenty-nine names look at Milo’s paint-stained coat and vote on whether to trust him.',
+        text: 'Twelve years off the Register leaves a sharp edge on people. Yuki Baptiste stands beside the pump crank while twenty-nine names look at Milo’s paint-stained coat and vote on whether to trust him.',
       },
       {
         id: 'c2r_dia_kabir',
         kind: 'dialogue',
-        speaker: 'Kabir Sawant-Bello',
+        speaker: 'Idris Mensah',
         text: '“Don’t look relieved, painter. You told my sister I looked fine before you knew I breathed. Now tell these people what you’re offering.”',
       },
     ],
@@ -280,9 +280,9 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'ch2_refuge_secret',
         label: 'Promise to keep the refuge secret',
-        detail: 'No names handed to Brant, no press tip for your own comfort.',
+        detail: 'No names handed to Ndlovu, no press tip for your own comfort.',
         dangerNote: 'Safe. Earns Latch and Biscuit.',
-        effectSummary: 'Good +1 · Latch +2 · Biscuit +1 · Recruits Asha',
+        effectSummary: 'Good +1 · Latch +2 · Biscuit +1 · Recruits Yuki',
         effects: {
           traits: { good: 1 },
           trust: { latch: 2, biscuit: 1 },
@@ -294,8 +294,8 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
         id: 'ch2_refuge_ask_them',
         label: 'Ask what the residents want before promising anything',
         detail: 'Hand the room back to the people who actually live behind the hoardings.',
-        dangerNote: 'Best for solidarity. Earns Asha Gawde-Diallo.',
-        effectSummary: 'Mercy +1 · Asha +2 · Recruits Asha',
+        dangerNote: 'Best for solidarity. Earns Yuki Baptiste.',
+        effectSummary: 'Mercy +1 · Yuki +2 · Recruits Yuki',
         effects: {
           traits: { mercy: 1 },
           trust: { asha: 2 },
@@ -308,7 +308,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
         label: 'Promise dry flats and compensation you cannot deliver',
         detail: 'Big voice, familiar grin, zero backing.',
         dangerNote: 'Danger: Debt +2.',
-        effectSummary: 'Debt +2 · Recruits Asha',
+        effectSummary: 'Debt +2 · Recruits Yuki',
         effects: {
           debt: 2,
           flags: { recruited_asha: true },
@@ -348,14 +348,14 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c2c_nar_1',
         kind: 'narration',
-        text: 'The smiling false Kabir waits under the tin roof, still dry in the downpour. Nira holds her dry umbrella over neither of you and waits.',
+        text: 'The smiling false Idris waits under the tin roof, still dry in the downpour. Aoife holds her dry umbrella over neither of you and waits.',
       },
     ],
     choices: [
       {
         id: 'confess_brother_yes',
         label: 'Confess: “I never saw your brother. I only wanted you to stop looking like that.”',
-        detail: 'Undo Lie #2. Frees 1 pocket slot. The false Kabir runs like wet paint.',
+        detail: 'Undo Lie #2. Frees 1 pocket slot. The false Idris runs like wet paint.',
         dangerNote: 'Best truth. Honesty +2 · Mercy +1 · flag: brother_confessed.',
         effectSummary: 'Honesty +2 · Mercy +1 · Frees Lie pocket',
         nextNodeId: 'ch2_interlude_philo',
@@ -374,7 +374,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
   ch2_interlude_philo: {
     id: 'ch2_interlude_philo',
     chapter: 2,
-    title: 'Interlude: Aunty Philo Mensah-Lobo',
+    title: 'Interlude: Aunty Mina Alvarez',
     location: 'The Lattice Room · Before opening',
     timeOfDay: 'Morning',
     clockLabel: '7:00 AM',
@@ -410,7 +410,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch3_breakfast',
     chapter: 3,
     title: 'Chapter 3: Ninety Days',
-    location: 'Nira’s breakfast table',
+    location: 'Aoife’s breakfast table',
     timeOfDay: 'Morning',
     clockLabel: '8:30 AM',
     art: 'flat_fan',
@@ -423,7 +423,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c3b_nar_1',
         kind: 'narration',
-        text: 'The Better Milo sits beside Nira’s kettle with marigolds and steady hands. He has also signed Registrar Sable’s statement claiming nobody lived in the Saltline Terraces.',
+        text: 'The Better Milo sits beside Aoife’s kettle with marigolds and steady hands. He has also signed Registrar Okoye’s statement claiming nobody lived in the Saltline Terraces.',
       },
       {
         id: 'c3b_dia_dm',
@@ -437,8 +437,8 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
         id: 'ch3_attack_double',
         label: 'Shove him straight off the chair',
         detail: 'Swing first at your own clean jaw.',
-        dangerNote: 'Danger: Law −1 · Self −1 · Nira −1.',
-        effectSummary: 'Law −1 · Self −1 · Nira −1',
+        dangerNote: 'Danger: Law −1 · Self −1 · Aoife −1.',
+        effectSummary: 'Law −1 · Self −1 · Aoife −1',
         effects: {
           traits: { law: -1, self: -1 },
           trust: { nira: -1 },
@@ -474,7 +474,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
   ch3_clinic: {
     id: 'ch3_clinic',
     chapter: 3,
-    title: 'Chapter 3: Dr. Anu Alvarez-Patel’s Clinic',
+    title: 'Chapter 3: Dr. Noor Oliveira’s Clinic',
     location: 'Nacre Civic Health Clinic · Second floor',
     timeOfDay: 'Afternoon',
     clockLabel: '2:15 PM',
@@ -488,16 +488,16 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c3cl_dia_anu',
         kind: 'dialogue',
-        speaker: 'Dr. Anu Alvarez-Patel',
+        speaker: 'Dr. Noor Oliveira',
         text: '“Some of what goes round at parties can hurt you badly on top of what I prescribe. Don’t guess. Tell me what’s in you.”',
       },
     ],
     choices: [
       {
         id: 'ch3_clinic_honest',
-        label: 'Tell Dr. Anu Alvarez-Patel everything — drink, nights, sleep, and lies',
+        label: 'Tell Dr. Noor Oliveira everything — drink, nights, sleep, and lies',
         detail: 'Drink water, eat plain dal, sleep an hour on the clinic bench.',
-        dangerNote: 'Clears hangovers and comedowns. Sets ch3_slept for Nira’s Ch.4 trust check.',
+        dangerNote: 'Clears hangovers and comedowns. Sets ch3_slept for Aoife’s Ch.4 trust check.',
         effectSummary: 'Honesty +2 · Self +2 · Clears burdens · Rested',
         effects: {
           traits: { honesty: 2, self: 2 },
@@ -521,8 +521,8 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
         id: 'ch3_clinic_leave',
         label: 'Leave before she finishes writing',
         detail: 'Stand up fast and walk back into the monsoon noise.',
-        dangerNote: 'Danger: Self −2 · Philo −1.',
-        effectSummary: 'Self −2 · Philo −1',
+        dangerNote: 'Danger: Self −2 · Mina −1.',
+        effectSummary: 'Self −2 · Mina −1',
         effects: {
           traits: { self: -2 },
           trust: { philo: -1 },
@@ -535,7 +535,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
   ch3_party_mdma: {
     id: 'ch3_party_mdma',
     chapter: 3,
-    title: 'Chapter 3: The Lodgers’ Rent Party',
+    title: 'Chapter 3: The Lodgers’ Kofit Party',
     location: 'Serein Cinema above the night pharmacy',
     timeOfDay: 'Night',
     clockLabel: '11:10 PM',
@@ -590,12 +590,12 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c3n_nar_1',
         kind: 'narration',
-        text: 'Rain hammers the tin awning. Nira rests her forehead lightly against Milo’s shoulder and then steps half an inch back, clear-eyed and unhurried.',
+        text: 'Rain hammers the tin awning. Aoife rests her forehead lightly against Milo’s shoulder and then steps half an inch back, clear-eyed and unhurried.',
       },
       {
         id: 'c3n_dia_nira',
         kind: 'dialogue',
-        speaker: 'Nira Sawant-Bello',
+        speaker: 'Aoife Mensah',
         text: '“Ask me again when we can both be sure it’s us.”',
       },
     ],
@@ -605,7 +605,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
         label: 'Stop right there and fetch her a glass of water',
         detail: 'Respect the line without sulking or making it a speech.',
         dangerNote: 'Safe. Respect builds real trust.',
-        effectSummary: 'Self +2 · Nira +2',
+        effectSummary: 'Self +2 · Aoife +2',
         effects: {
           traits: { self: 2 },
           trust: { nira: 2 },
@@ -616,8 +616,8 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
         id: 'ch3_nira_push',
         label: 'Push for more right now',
         detail: 'Ignore what she plainly asked for.',
-        dangerNote: 'Danger: Good −2 · Nira −4. Scene ends immediately.',
-        effectSummary: 'Good −2 · Nira −4',
+        dangerNote: 'Danger: Good −2 · Aoife −4. Scene ends immediately.',
+        effectSummary: 'Good −2 · Aoife −4',
         effects: {
           traits: { good: -2 },
           trust: { nira: -4 },
@@ -644,7 +644,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c3d_nar_1',
         kind: 'narration',
-        text: 'The Better Milo spreads Sable’s blank-terrace block statement across the rusted rail. Face him in a full Card Duel — or decide right here what to do with him after breaking his poise.',
+        text: 'The Better Milo spreads Okoye’s blank-terrace block statement across the rusted rail. Face him in a full Card Duel — or decide right here what to do with him after breaking his poise.',
       },
     ],
     choices: [
@@ -661,7 +661,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'ch3_double_retract',
-        label: 'Leave him alive so he retracts Sable’s statement in writing',
+        label: 'Leave him alive so he retracts Okoye’s statement in writing',
         detail: 'Harder on pride, safer for every witness in the Saltline Terraces.',
         dangerNote: 'Best for witnesses.',
         effectSummary: 'Mercy +2 · Witnesses safe',
@@ -675,7 +675,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
         id: 'ch3_double_banish',
         label: 'Tell him to get out of Veyra Quay now',
         detail: 'Chase the copy out into the rain before dawn.',
-        dangerNote: 'No Mercy gain; his statement stays on Sable’s desk.',
+        dangerNote: 'No Mercy gain; his statement stays on Okoye’s desk.',
         effectSummary: 'Sends double away · Self +1',
         effects: {
           traits: { self: 1 },
@@ -702,7 +702,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c3c_nar_1',
         kind: 'narration',
-        text: 'The Better Milo’s collar blurs at the wet edge. Nira keeps her eyes level with yours.',
+        text: 'The Better Milo’s collar blurs at the wet edge. Aoife keeps her eyes level with yours.',
       },
     ],
     choices: [
@@ -777,22 +777,22 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c4s_nar_1',
         kind: 'narration',
-        text: 'Asha knows the old sluice, Latch the vents, Kale the guard rota, Philo the night porter. Each route cuts straight into Koru Bellhouse.',
+        text: 'Yuki knows the old sluice, Latch the vents, Diallo the guard rota, Mina the night porter. Each route cuts straight into Koru Bellhouse.',
       },
       {
         id: 'c4s_dia_nira',
         kind: 'dialogue',
-        speaker: 'Nira Sawant-Bello',
+        speaker: 'Aoife Mensah',
         text: '“This doesn’t mean I believe you,” she says by the stuck window. “I know. It’s still nice.”',
       },
     ],
     choices: [
       {
         id: 'ch4_stay_with_nira',
-        label: 'Stay by the stuck window with Nira before moving out',
-        detail: 'Slow, funny, her cold feet and the monsoon rattling the latch — only if Nira trusts you (7+) and you slept.',
+        label: 'Stay by the stuck window with Aoife before moving out',
+        detail: 'Slow, funny, her cold feet and the monsoon rattling the latch — only if Aoife trusts you (7+) and you slept.',
         dangerNote: 'Consent-first adult scene. Desire never counts as forgiveness.',
-        effectSummary: 'Cuts to rain · Nira +1',
+        effectSummary: 'Cuts to rain · Aoife +1',
         isInspect: true,
         setFlagOnInspect: 'ch4_stayed_nira',
         effects: {
@@ -803,7 +803,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'ch4_entry_sluice',
-        label: 'Enter Koru Bellhouse through the flooded sluice (Asha’s route)',
+        label: 'Enter Koru Bellhouse through the flooded sluice (Yuki’s route)',
         detail: 'Cold water to the knee, straight under the archive lock.',
         dangerNote: 'Sets entry route.',
         effectSummary: 'Entry: old sluice · Next: Nacre Sluice Archive',
@@ -834,22 +834,22 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c4sa_nar_1',
         kind: 'narration',
-        text: 'Floating inside a rusted tin sits the original gate order — stamped and signed by Regional Registrar Prakash Sable-Ng twelve years ago.',
+        text: 'Floating inside a rusted tin sits the original gate order — stamped and signed by Regional Registrar Marek Okoye twelve years ago.',
       },
       {
         id: 'c4sa_dia_asha',
         kind: 'dialogue',
-        speaker: 'Asha Gawde-Diallo',
-        text: 'Asha reads it. “That’s the hour. That’s my pump. I did it.”',
+        speaker: 'Yuki Baptiste',
+        text: 'Yuki reads it. “That’s the hour. That’s my pump. I did it.”',
       },
     ],
     choices: [
       {
         id: 'ch4_asha_kind',
         label: '“You didn’t know the terrace blocks were full.”',
-        detail: 'Give her the truth Sable hid from her shift sheet.',
+        detail: 'Give her the truth Okoye hid from her shift sheet.',
         dangerNote: 'Safe. Gains proof_order.',
-        effectSummary: 'Mercy +2 · Asha +1 · flag: proof_order',
+        effectSummary: 'Mercy +2 · Yuki +1 · flag: proof_order',
         effects: {
           traits: { mercy: 2 },
           trust: { asha: 1 },
@@ -858,7 +858,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
             id: 'item_proof_order',
             name: 'Signed gate order',
             kind: 'clue',
-            description: 'Sable’s original twelve-year-old order opening the Saltline Terraces floodgates.',
+            description: 'Okoye’s original twelve-year-old order opening the Saltline Terraces floodgates.',
             droppable: false,
             slots: 1,
             source: 'Nacre Sluice Archive',
@@ -880,10 +880,10 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'ch4_asha_quiet',
-        label: '“Keep your name off it. We’ll say Sable pulled the lever.”',
-        detail: 'Protect Asha at the cost of a plain record.',
-        dangerNote: 'Danger: Honesty −1 · Nira −2.',
-        effectSummary: 'Honesty −1 · Asha +2 · Nira −2 · flag: proof_order',
+        label: '“Keep your name off it. We’ll say Okoye pulled the lever.”',
+        detail: 'Protect Yuki at the cost of a plain record.',
+        dangerNote: 'Danger: Honesty −1 · Aoife −2.',
+        effectSummary: 'Honesty −1 · Yuki +2 · Aoife −2 · flag: proof_order',
         effects: {
           traits: { honesty: -1 },
           trust: { asha: 2, nira: -2 },
@@ -952,7 +952,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c4m_nar_1',
         kind: 'narration',
-        text: 'Harish Kamat-Morales hid the true register inside this frame. The painted surface carries Milo’s invented restoration — and refuses to open for a liar.',
+        text: 'Pavel Costa hid the true register inside this frame. The painted surface carries Milo’s invented restoration — and refuses to open for a liar.',
       },
     ],
     choices: [
@@ -960,8 +960,8 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
         id: 'confess_mural_yes',
         label: 'Confess: “I never touched this wall.”',
         detail: 'Undo Lie #4. Frees 1 pocket slot. The true register slides out whole.',
-        dangerNote: 'Best truth. Honesty +2 · Nira +1 · register: whole.',
-        effectSummary: 'Honesty +2 · Nira +1 · Whole register · Frees Lie pocket',
+        dangerNote: 'Best truth. Honesty +2 · Aoife +1 · register: whole.',
+        effectSummary: 'Honesty +2 · Aoife +1 · Whole register · Frees Lie pocket',
         effects: {
           flags: { register: 'whole' },
         },
@@ -969,7 +969,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'confess_mural_no',
-        label: 'Refuse and let Nira cut the frame open',
+        label: 'Refuse and let Aoife cut the frame open',
         detail: 'Steel rips canvas. You get the book torn across six witness names.',
         dangerNote: 'Danger: register: damaged · Witnesses −6 · Lie #4 stays in Ten Pockets.',
         effectSummary: 'Damaged register · Witnesses −6 · Lie kept',
@@ -985,7 +985,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
   ch4_brant_gallery: {
     id: 'ch4_brant_gallery',
     chapter: 4,
-    title: 'Chapter 4: Deputy Registrar Elias Brant-Sato',
+    title: 'Chapter 4: Deputy Registrar Elias Ndlovu',
     location: 'Koru Bellhouse display gallery',
     timeOfDay: 'Night',
     clockLabel: '12:55 AM',
@@ -994,16 +994,16 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c4bg_nar_1',
         kind: 'narration',
-        text: 'Deputy Registrar Elias Brant-Sato holds the gallery with four guards behind glass display cases. Foundry mud, the early stamp, the ledger page, and Biscuit’s memory of his hair oil all point straight at Harish Kamat-Morales’s killer.',
+        text: 'Deputy Registrar Elias Ndlovu holds the gallery with four guards behind glass display cases. Foundry mud, the early stamp, the ledger page, and Biscuit’s memory of his hair oil all point straight at Pavel Costa’s killer.',
       },
     ],
     choices: [
       {
         id: 'ch4_start_grid_brant',
-        label: 'Fight Brant & guards on the 8×8 grid',
-        detail: 'Use display cases as cover, cut the breaker, then return straight to Sable’s offer.',
+        label: 'Fight Ndlovu & guards on the 8×8 grid',
+        detail: 'Use display cases as cover, cut the breaker, then return straight to Okoye’s offer.',
         dangerNote: 'Real grid tactics encounter.',
-        effectSummary: 'Starts 8×8 Grid combat → returns to Sable’s offer',
+        effectSummary: 'Starts 8×8 Grid combat → returns to Okoye’s offer',
         effects: {
           flags: { story_return_node: 'ch4_sable_offer', is_test_encounter: false },
         },
@@ -1011,10 +1011,10 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'ch4_arrest_brant',
-        label: 'Present the early stamp and ledger page — arrest Brant cleanly',
-        detail: 'Kale takes the cuffs; the guards step aside from the glass.',
+        label: 'Present the early stamp and ledger page — arrest Ndlovu cleanly',
+        detail: 'Diallo takes the cuffs; the guards step aside from the glass.',
         dangerNote: 'Safe. Best for Official Truth.',
-        effectSummary: 'Law +2 · Brant arrested',
+        effectSummary: 'Law +2 · Ndlovu arrested',
         effects: {
           traits: { law: 2 },
           trust: { kale: 1 },
@@ -1028,7 +1028,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
   ch4_sable_offer: {
     id: 'ch4_sable_offer',
     chapter: 4,
-    title: 'Chapter 4: Sable’s Offer',
+    title: 'Chapter 4: Okoye’s Offer',
     location: 'Registrar’s veranda · Tea service',
     timeOfDay: 'Morning',
     clockLabel: '5:45 AM',
@@ -1037,12 +1037,12 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c4so_nar_1',
         kind: 'narration',
-        text: 'Regional Registrar Prakash Sable-Ng pours hot tea with two calm fingers. He offers Milo a clean record, a dry gallery exhibition under his real name, and quiet doors shut forever.',
+        text: 'Regional Registrar Marek Okoye pours hot tea with two calm fingers. He offers Milo a clean record, a dry gallery exhibition under his real name, and quiet doors shut forever.',
       },
       {
         id: 'c4so_dia_sable',
         kind: 'dialogue',
-        speaker: 'Registrar Sable',
+        speaker: 'Registrar Okoye',
         text: '“You imagine I hate them. Tell the city everything is built on paper and watch the roofs cave in.”',
       },
     ],
@@ -1087,7 +1087,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
   ch4_interlude_sable: {
     id: 'ch4_interlude_sable',
     chapter: 4,
-    title: 'Interlude: Registrar Sable',
+    title: 'Interlude: Registrar Okoye',
     location: 'Registrar’s desk · Rain on ledger',
     timeOfDay: 'Morning',
     clockLabel: '6:10 AM',
@@ -1145,7 +1145,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
         label: 'Own every broken promise out loud on the steps',
         detail: 'Stand square in the rain so anyone still watching knows where to find you.',
         dangerNote: 'Safe. Steadies shaky companions before the climb.',
-        effectSummary: 'Honesty +1 · Nira +1 · Next: The stairs',
+        effectSummary: 'Honesty +1 · Aoife +1 · Next: The stairs',
         effects: {
           traits: { honesty: 1 },
           trust: { nira: 1 },
@@ -1197,7 +1197,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'ch5_stairs_force',
         label: 'Shove straight through the uniform cordon',
-        detail: 'Fast, loud, leaves bruises on people who didn’t sign Sable’s ink.',
+        detail: 'Fast, loud, leaves bruises on people who didn’t sign Okoye’s ink.',
         dangerNote: 'Danger: Law −1 · Mercy −1.',
         effectSummary: 'Law −1 · Mercy −1',
         effects: {
@@ -1212,7 +1212,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'ch5_dmt_pillai',
     chapter: 5,
     title: 'Chapter 5: Behind the Bell',
-    location: 'Belfry ledge · With Ilyan Pillai-Nguyen',
+    location: 'Belfry ledge · With Bastian Nguyen',
     timeOfDay: 'Night',
     clockLabel: '11:51 PM',
     art: 'zoya_rooftop',
@@ -1225,17 +1225,17 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c5d_dia_lodger',
         kind: 'dialogue',
-        speaker: 'Ilyan Pillai-Nguyen / The Lodger',
+        speaker: 'Bastian Nguyen / The Lodger',
         text: '“You make things that are not so,” it says. “Would you like to keep one forever?”',
       },
     ],
     choices: [
       {
         id: 'ch5_ask_ink_sober',
-        label: 'Decline the DMT and ask over tea: “Why did you give Sable the ink?”',
-        detail: 'Ilyan Pillai-Nguyen answers plainly: any believer can withdraw belief. Sable starts at 7 Resolve.',
+        label: 'Decline the DMT and ask over tea: “Why did you give Okoye the ink?”',
+        detail: 'Bastian Nguyen answers plainly: any believer can withdraw belief. Okoye starts at 7 Resolve.',
         dangerNote: 'Safe. Zero Self loss, zero comedown pocket, full advantage.',
-        effectSummary: 'No penalty · Sable weakened (7 Resolve)',
+        effectSummary: 'No penalty · Okoye weakened (7 Resolve)',
         effects: {
           flags: { ch5_declined_drug: true, sable_secret_known: true },
         },
@@ -1243,10 +1243,10 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'ch5_dmt_ink',
-        label: 'Take DMT (every colour) and ask: “Why did you give Sable the ink?”',
+        label: 'Take DMT (every colour) and ask: “Why did you give Okoye the ink?”',
         detail: 'A few minutes that feel enormous. Same true answer, heavier bill.',
         dangerNote: 'Danger: Self −1 · Mouth −2 next fight · Adds Comedown burden.',
-        effectSummary: 'Self −1 · Every colour bleed · Sable weakened (7 Resolve)',
+        effectSummary: 'Self −1 · Every colour bleed · Okoye weakened (7 Resolve)',
         effects: {
           flags: { ch5_night_taken: true, ch5_took_drug: true, sable_secret_known: true },
         },
@@ -1257,7 +1257,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
         label: 'Answer: “No. She can have the real one.”',
         detail: 'Refuse the neat fiction. Keep the flawed real man standing in the rain.',
         dangerNote: 'Safe. Strong honesty & self-control.',
-        effectSummary: 'Honesty +1 · Self +2 · Sable weakened (7 Resolve)',
+        effectSummary: 'Honesty +1 · Self +2 · Okoye weakened (7 Resolve)',
         effects: {
           traits: { honesty: 1, self: 2 },
           flags: { ch5_real_nira_chosen: true, sable_secret_known: true },
@@ -1267,7 +1267,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'ch5_dmt_erase_self',
         label: 'Answer: “Make it so I never said anything to her.”',
-        detail: 'Ask to erase the whole bad night from Nira’s memory.',
+        detail: 'Ask to erase the whole bad night from Aoife’s memory.',
         dangerNote: 'Danger: Honesty −3 · Debt +5 (adds 1 Debt burden pocket).',
         effectSummary: 'Honesty −3 · Debt +5',
         effects: {
@@ -1282,7 +1282,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
   ch5_final_fights: {
     id: 'ch5_final_fights',
     chapter: 5,
-    title: 'Chapter 5: Sable & the Bell',
+    title: 'Chapter 5: Okoye & the Bell',
     location: 'Koru Bell Tower gallery',
     timeOfDay: 'Night',
     clockLabel: '11:56 PM',
@@ -1291,22 +1291,22 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'c5ff_nar_1',
         kind: 'narration',
-        text: 'Registrar Sable waits beside the bronze bell rope with four quiet words: Order, Peace, Necessity, and Grief.',
+        text: 'Registrar Okoye waits beside the bronze bell rope with four quiet words: Order, Peace, Necessity, and Grief.',
       },
       {
         id: 'c5ff_dia_sable',
         kind: 'dialogue',
-        speaker: 'Registrar Sable',
-        text: '“Tell them,” Sable says, “and nobody trusts a deed, a court or a birth certificate again. Is your conscience worth that?”',
+        speaker: 'Registrar Okoye',
+        text: '“Tell them,” Okoye says, “and nobody trusts a deed, a court or a birth certificate again. Is your conscience worth that?”',
       },
     ],
     choices: [
       {
         id: 'ch5_start_sable_duel',
-        label: 'Face Sable in the final Card Duel',
+        label: 'Face Okoye in the final Card Duel',
         detail: 'Proof-backed Truth hits twice as hard. Starts at 7 Resolve if you learned the ink secret.',
         dangerNote: 'Final playable duel → returns to the last confession.',
-        effectSummary: 'Starts Card Duel vs Sable → returns to last confession',
+        effectSummary: 'Starts Card Duel vs Okoye → returns to last confession',
         effects: {
           flags: { story_return_node: 'ch5_last_confession', is_test_encounter: false },
         },
@@ -1464,7 +1464,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'pick_better_man',
         label: 'Ending: The Better Man (forced by 3+ effective lies)',
-        detail: 'The double at Nira’s door, Milo’s reflection shouting.',
+        detail: 'The double at Aoife’s door, Milo’s reflection shouting.',
         dangerNote: 'Forced when unconfessed lies (+1 if Debt ≥ 5) total 3 or more.',
         effectSummary: 'Play ending: The Better Man',
         effects: { flags: { selected_ending: 'better_man' } },
@@ -1490,7 +1490,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'enr_nar_1',
         kind: 'narration',
-        text: 'Sable’s lie breaks when twenty-nine wet voices refuse to stay quiet. The hoardings come down before the banks open. Milo tells Nira everything — every flat truth without rounding the edges — and leaves the rest in her hands.',
+        text: 'Okoye’s lie breaks when twenty-nine wet voices refuse to stay quiet. The hoardings come down before the banks open. Milo tells Aoife everything — every flat truth without rounding the edges — and leaves the rest in her hands.',
       },
     ],
     choices: [
@@ -1522,7 +1522,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'eot_nar_1',
         kind: 'narration',
-        text: 'Inspector Kale-Mbaye’s timestamps hold. A court convicts Regional Registrar Prakash Sable-Ng, while Veyra Quay quietly admits only half of what happened in the Saltline Terraces. It isn’t everything. It is on paper.',
+        text: 'Inspector Diallo’s timestamps hold. A court convicts Regional Registrar Marek Okoye, while Veyra Quay quietly admits only half of what happened in the Saltline Terraces. It isn’t everything. It is on paper.',
       },
     ],
     choices: [
@@ -1605,7 +1605,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
     id: 'end_better_man',
     chapter: 5,
     title: 'Ending: The Better Man',
-    location: 'Nira’s doorway · Reflected in wet glass',
+    location: 'Aoife’s doorway · Reflected in wet glass',
     timeOfDay: 'Morning',
     clockLabel: '7:30 AM',
     art: 'zoya_silhouette',
@@ -1613,7 +1613,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'ebm_cap_1',
         kind: 'caption',
-        text: 'The double at Nira’s door, Milo’s reflection shouting.',
+        text: 'The double at Aoife’s door, Milo’s reflection shouting.',
       },
       {
         id: 'ebm_nar_1',
@@ -1662,7 +1662,7 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
       {
         id: 'elq_nira',
         kind: 'narration',
-        text: 'Nira stands beside the wet parapet.',
+        text: 'Aoife stands beside the wet parapet.',
       },
       {
         id: 'elq_biscuit',
@@ -1715,14 +1715,14 @@ export const CHAPTER_2_TO_5_NODES: Record<string, StoryNode> = {
 export const CHAPTER_2_TO_5_REACTIONS: Record<string, { title: string; text: string }> = {
   ch2_take_mushrooms: {
     title: 'Moss green floods the orchard',
-    text: 'The ground breathes under your boots. Laughter at a frog turns suddenly into crying about Kabir, then about yourself. Every high-water mark glows along the wet brick walls.',
+    text: 'The ground breathes under your boots. Laughter at a frog turns suddenly into crying about Idris, then about yourself. Every high-water mark glows along the wet brick walls.',
   },
   ch2_decline_mushrooms: {
     title: 'Steady boots, real chart',
-    text: 'You read Asha’s waterproof flood chart under a pocket torch and mark every turn toward the Saltline Underdrains with zero hangover tax.',
+    text: 'You read Yuki’s waterproof flood chart under a pocket torch and mark every turn toward the Saltline Underdrains with zero hangover tax.',
   },
   confess_brother_yes: {
-    title: 'The false Kabir dissolves',
+    title: 'The false Idris dissolves',
     text: 'His painted smile runs gray down his collar into the puddle. One red slot opens in your coat.',
   },
   ch3_take_mdma: {
@@ -1747,7 +1747,7 @@ export const CHAPTER_2_TO_5_REACTIONS: Record<string, { title: string; text: str
   },
   confess_mural_yes: {
     title: 'The frame opens clean',
-    text: 'Harish Kamat-Morales’s true register drops dry and whole into your hands.',
+    text: 'Pavel Costa’s true register drops dry and whole into your hands.',
   },
   confess_mural_no: {
     title: 'Canvas ripped open',
@@ -1755,11 +1755,11 @@ export const CHAPTER_2_TO_5_REACTIONS: Record<string, { title: string; text: str
   },
   ch5_dmt_ink: {
     title: 'Every colour behind the bell',
-    text: 'For a few minutes that feel like a lifetime, moving geometry explains how a lie grows teeth. Any believer can withdraw belief — Sable drops to 7 Resolve.',
+    text: 'For a few minutes that feel like a lifetime, moving geometry explains how a lie grows teeth. Any believer can withdraw belief — Okoye drops to 7 Resolve.',
   },
   ch5_ask_ink_sober: {
     title: 'Tea behind the bell',
-    text: 'Ilyan Pillai-Nguyen answers straight without leaving the floor. Any believer can withdraw belief — Sable drops to 7 Resolve.',
+    text: 'Bastian Nguyen answers straight without leaving the floor. Any believer can withdraw belief — Okoye drops to 7 Resolve.',
   },
   confess_all_kept_here: {
     title: 'Every red pocket emptied',

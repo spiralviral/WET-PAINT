@@ -7,7 +7,7 @@ export const SEED_POOLS = {
   zoyaParty: ['wedding', 'wake', 'film wrap'] as const,
   policeRoute: ['stairs', 'roof', 'both'] as const,
   receiptDrink: ['three cheap rums and soda', 'two warm whiskies', 'a double gin and lime', 'four quarters of country cane'],
-  receiptPartner: ['Inez Lobo-Kim, the sign-painter', 'a clerk who forgot his surname', 'Dara Imani-Costa from the dock gate', 'nobody willing to sign clear'],
+  receiptPartner: ['Camille Abebe, the sign-painter', 'a clerk who forgot his surname', 'Soren Mbaye from the dock gate', 'nobody willing to sign clear'],
 };
 
 export function routeDescription(route: PoliceRoute): string {
@@ -48,13 +48,13 @@ export const OPENING_NODES: Record<string, StoryNode> = {
       {
         id: 'msg_1',
         kind: 'message',
-        speaker: 'Nira Sawant-Bello',
+        speaker: 'Aoife Mensah',
         text: 'You said your studio was at 19 Orison Quay. I’m here. There’s a dead man in it. Your name is on the door.',
       },
       {
         id: 'nar_1',
         kind: 'narration',
-        text: 'I have never had a studio. I have a damp mattress, a tin of primer, and a cracked screen showing a missed call from Dr. Anu Alvarez-Patel.',
+        text: 'I have never had a studio. I have a damp mattress, a tin of primer, and a cracked screen showing a missed call from Dr. Noor Oliveira.',
       },
     ],
     choices: [
@@ -94,7 +94,7 @@ export const OPENING_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'anu_call',
-        label: 'Call Dr. Anu Alvarez-Patel back and say what happened',
+        label: 'Call Dr. Noor Oliveira back and say what happened',
         detail: 'Tell her you drank, barely slept, and got a message about a body.',
         dangerNote: 'Safe choice. Honesty helps you stay steady.',
         effectSummary: 'Honesty +1 · Self +1 · flag: anu_called',
@@ -106,7 +106,7 @@ export const OPENING_NODES: Record<string, StoryNode> = {
       },
       {
         id: 'anu_text',
-        label: 'Text Dr. Anu Alvarez-Patel “all fine”',
+        label: 'Text Dr. Noor Oliveira “all fine”',
         detail: 'Two plain words that aren’t true.',
         dangerNote: 'Danger: Honesty −1. Adds 1 Burden to Ten Pockets.',
         effectSummary: 'Honesty −1 · Burden: “All fine” text',
@@ -147,13 +147,13 @@ export const OPENING_NODES: Record<string, StoryNode> = {
       {
         id: 'r_nar_1',
         kind: 'narration',
-        text: 'The door is real. My name is painted across it in my own brush lettering, neat as a bill of sale. Inside are bare boards, no history, and the night clerk Harish Kamat-Morales lying flat on his back.',
+        text: 'The door is real. My name is painted across it in my own brush lettering, neat as a bill of sale. Inside are bare boards, no history, and the night clerk Pavel Costa lying flat on his back.',
       },
       {
         id: 'r_dia_1',
         kind: 'dialogue',
-        speaker: 'Nira Sawant-Bello',
-        text: '“You said north light,” Nira says. “There’s no window.”',
+        speaker: 'Aoife Mensah',
+        text: '“You said north light,” Aoife says. “There’s no window.”',
       },
       {
         id: 'r_nar_2',
@@ -189,11 +189,11 @@ export const OPENING_NODES: Record<string, StoryNode> = {
         label: 'Check the Civic Police file tucked by the wall',
         detail: 'Someone started paperwork before you arrived.',
         dangerNote: 'No roll. Gives leverage against the Civic Wardens.',
-        effectSummary: 'Clue: early Deputy Registrar Elias Brant-Sato stamp',
+        effectSummary: 'Clue: early Deputy Registrar Elias Ndlovu stamp',
         isInspect: true,
         setFlagOnInspect: 'room_stamp_seen',
         inspectText:
-          'A thin Civic Police file already stamped by Deputy Registrar Elias Brant-Sato before anyone made a call. The ink on the hour is still glossy.',
+          'A thin Civic Police file already stamped by Deputy Registrar Elias Ndlovu before anyone made a call. The ink on the hour is still glossy.',
       },
       {
         id: 'act_photo',
@@ -212,8 +212,8 @@ export const OPENING_NODES: Record<string, StoryNode> = {
         id: 'act_pocket_ledger',
         label: 'Pocket the torn ledger page',
         detail: 'Fold the red-ink sheet into your coat before uniforms arrive.',
-        dangerNote: 'Danger: Law −1, Kale −1. Uses 1 pocket.',
-        effectSummary: 'Law −1 · Kale −1 · flag: ledger_page · +1 clue pocket',
+        dangerNote: 'Danger: Law −1, Diallo −1. Uses 1 pocket.',
+        effectSummary: 'Law −1 · Diallo −1 · flag: ledger_page · +1 clue pocket',
         effects: {
           traits: { law: -1 },
           trust: { kale: -1 },
@@ -225,9 +225,9 @@ export const OPENING_NODES: Record<string, StoryNode> = {
       {
         id: 'act_cover_body',
         label: 'Cover the body with your shirt',
-        detail: 'Give Harish Kamat-Morales a plain decency before the doors burst.',
-        dangerNote: 'No roll. Nira remembers.',
-        effectSummary: 'Good +1 · Mercy +1 · Nira +1',
+        detail: 'Give Pavel Costa a plain decency before the doors burst.',
+        dangerNote: 'No roll. Aoife remembers.',
+        effectSummary: 'Good +1 · Mercy +1 · Aoife +1',
         effects: {
           traits: { good: 1, mercy: 1 },
           trust: { nira: 1 },
@@ -244,7 +244,7 @@ export const OPENING_NODES: Record<string, StoryNode> = {
 export const REACTION_COPY: Record<string, { title: string; text: string }> = {
   anu_call: {
     title: 'She picks up on the second ring',
-    text: '“Don’t hang up and don’t invent a story,” Dr. Anu Alvarez-Patel says. “Drink water. Call me before you touch anything else tonight.” Your pulse slows a notch.',
+    text: '“Don’t hang up and don’t invent a story,” Dr. Noor Oliveira says. “Drink water. Call me before you touch anything else tonight.” Your pulse slows a notch.',
   },
   anu_text: {
     title: 'Sent: “all fine”',
@@ -256,15 +256,15 @@ export const REACTION_COPY: Record<string, { title: string; text: string }> = {
   },
   act_photo: {
     title: 'Three frames before the screen dims',
-    text: 'Mud, red ink, Brant-Sato’s early stamp. Nira nods once. “Good. Now nobody can say we moved it.” Then we hear them arriving.',
+    text: 'Mud, red ink, Ndlovu’s early stamp. Aoife nods once. “Good. Now nobody can say we moved it.” Then we hear them arriving.',
   },
   act_pocket_ledger: {
     title: 'Red ink against your ribs',
-    text: 'You slide the ledger page inside your coat. Nira stares hard at the empty spot on the floorboards. “Inspector Kale-Mbaye won’t like that.” Then we hear them arriving.',
+    text: 'You slide the ledger page inside your coat. Aoife stares hard at the empty spot on the floorboards. “Inspector Diallo won’t like that.” Then we hear them arriving.',
   },
   act_cover_body: {
     title: 'Cotton over a stranger’s eyes',
-    text: 'You pull your shirt over Harish Kamat-Morales’s face. The air smells of primer and monsoon salt. Nira says nothing, which from her is high praise. Then we hear them arriving.',
+    text: 'You pull your shirt over Pavel Costa’s face. The air smells of primer and monsoon salt. Aoife says nothing, which from her is high praise. Then we hear them arriving.',
   },
   ...CHAPTER_1_EXTENDED_REACTIONS,
   ...CHAPTER_2_TO_5_REACTIONS,
