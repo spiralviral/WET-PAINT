@@ -1,6 +1,6 @@
 # Wet Paint: story bible
 
-28 December 2026 · Version 3
+28 December 2026 · Version 3.1 — Global Setting Revision
 
 ## Premise
 

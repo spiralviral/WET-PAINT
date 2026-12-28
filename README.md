@@ -11,7 +11,7 @@ The story’s central lie is local: Regional Registrar Prakash Sable-Ng falsifie
 ## Canonical references
 
 - [World canon](docs/WORLD_CANON.md) — governing reference for global government, mixed-ancestry population rules, full character names, fictional place names and visual direction.
-- [Story bible — Version 3](public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md) — source for premise, plot, chapters, mechanics and endings.
+- [Story bible — Version 3.1](public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md) — source for premise, plot, chapters, mechanics and endings.
 - [Remaining-work roadmap](docs/REMAINING_WORK_ROADMAP.md) — phased plan for unfinished Chapter 2–5 artwork, encounters, betrayals and seeded variations.
 
 When a naming or setting discrepancy appears, use docs/WORLD_CANON.md for world terminology and the Version 3 story bible for plot canon. Do not silently reintroduce the superseded Kajal Bunder / Tank Bunder / Salt Chawls labels.

@@ -7,7 +7,7 @@
 
 ## Phase 0 — Global world-canon harmonization (landed in this branch)
 
-**Goal:** Make the uploaded Version 3 story bible canonical and align user-facing story, character names, place names, UI labels and project documentation before the remaining gameplay phases.
+**Goal:** Make the uploaded Version 3.1 story bible canonical and align user-facing story, character names, place names, UI labels and project documentation before the remaining gameplay phases.
 
 ### Landed baseline
 
