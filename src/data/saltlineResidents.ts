@@ -162,9 +162,17 @@ export function buildSaltlineResidentOutcomeFlags(
 
 export function readSaltlineResidentOutcomes(
   flags: Readonly<Record<string, boolean | string>>,
+  fallbackSet?: ResidentSetId,
 ): SaltlineResidentOutcome[] {
-  const set = flags.ch2_resident_set;
-  if (!isResidentSetId(set)) return [];
+  const setValue = flags.ch2_resident_set;
+  const set = isResidentSetId(setValue) ? setValue : fallbackSet;
+  if (!set) return [];
+  if (!isResidentSetId(setValue)) {
+    const allSaved = flags.ch2_residents_saved === true || flags.ch2_residents_saved_count === '3';
+    return allSaved
+      ? SETS[set].map((profile) => ({ profile, status: 'saved' as const, response: null }))
+      : [];
+  }
   return SETS[set].filter((profile) => (
     flags[`ch2_resident_${profile.slot}_profile`] === profile.id
     && flags[`ch2_resident_${profile.slot}_name`] === profile.name
