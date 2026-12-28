@@ -106,15 +106,15 @@ export const CAST: CastProfile[] = [
   {
     id: 'philo',
     name: 'Aunty Philo Mensah-Lobo',
-    role: 'Permit room owner (Chapter 1)',
-    note: 'Runs a licensed night room and every argument in it. Values honesty.',
+    role: 'Licensed night-room owner (Chapter 1)',
+    note: 'Runs The Lattice Room and every argument in it. Values honesty.',
     heritageNote: 'Mensah and Lobo family lines; a multi-ancestry Veyran resident.',
     trustKey: 'philo',
     inOpeningSlice: false,
   },
   {
     id: 'latch',
-    name: 'Latch',
+    name: 'Ren Ito-Khan (Latch)',
     role: 'Smuggler (Chapter 2)',
     note: 'Talks too fast. Values loyalty and freedom.',
     heritageNote: 'Ito and Khan family lines; known publicly by the chosen name Latch.',

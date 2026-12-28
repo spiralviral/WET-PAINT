@@ -109,7 +109,7 @@ export interface NightFactionDef {
   badLabel: string;
 }
 
-/** Exact four night factions from story.md: Sable-Ng, Brant-Sato, the Lodgers, and the residents. */
+/** Four night factions: the regional registry, civic enforcement, the Lodgers, and the residents. */
 export const NIGHT_FACTIONS: NightFactionDef[] = [
   {
     id: 'sable',

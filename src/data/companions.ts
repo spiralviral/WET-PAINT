@@ -39,7 +39,7 @@ export interface CompanionProfile {
 export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   nira: {
     id: 'nira',
-    name: 'Nira Sawant-Bello-Bello',
+    name: 'Nira Sawant-Bello',
     role: 'Legal claims worker (no slot)',
     personality: 'Sharp, guarded, allergic to bluffing.',
     values: 'Straight truth and clean claims.',
@@ -82,7 +82,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   },
   kale: {
     id: 'kale',
-    name: 'Inspector Irawati Kale-Mbaye-Mbaye',
+    name: 'Inspector Irawati Kale-Mbaye',
     role: 'Investigate · Shield',
     personality: 'Dry, exact, unimpressed by panic.',
     values: 'Evidence and law.',
@@ -167,7 +167,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   },
   latch: {
     id: 'latch',
-    name: 'Latch',
+    name: 'Ren Ito-Khan (Latch)',
     role: 'Traps · Escape',
     personality: 'Fast-talking, restless, watches exits.',
     values: 'Loyalty and freedom.',
@@ -209,7 +209,7 @@ export const COMPANION_PROFILES: Record<CompanionId, CompanionProfile> = {
   },
   asha: {
     id: 'asha',
-    name: 'Asha Gawde-Diallo-Diallo',
+    name: 'Asha Gawde-Diallo',
     role: 'Heavy hits · Protect',
     personality: 'Steady, plainspoken, stubborn as iron pipe.',
     values: 'Solidarity.',

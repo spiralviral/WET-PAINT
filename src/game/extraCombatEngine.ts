@@ -110,7 +110,7 @@ export function startGridGalleryEncounter(input: GameState): GameState {
     },
     {
       id: 'kale',
-      name: 'Kale-Mbaye',
+      name: 'Inspector Kale-Mbaye',
       team: 'companion',
       companionId: 'kale',
       x: 2,
@@ -666,8 +666,8 @@ export function startCardDuelEncounter(
   input: GameState,
   opponent: 'better_milo' | 'sable' = 'better_milo'
 ): GameState {
-  const isSable-Ng = opponent === 'sable';
-  const sableStartResolve = isSable-Ng && input.flags.sable_secret_known ? 7 : 10;
+  const isSable = opponent === 'sable';
+  const sableStartResolve = isSable && input.flags.sable_secret_known ? 7 : 10;
   const duel: CardDuelState = {
     encounterId: 'test_card_better_milo',
     round: 1,
@@ -676,7 +676,7 @@ export function startCardDuelEncounter(
     maxPlayerResolve: 10,
     enemyResolve: sableStartResolve,
     maxEnemyResolve: sableStartResolve,
-    enemyName: isSable-Ng ? 'Regional Registrar Prakash Sable-Ng' : 'The Better Milo',
+    enemyName: isSable ? 'Regional Registrar Prakash Sable-Ng' : 'The Better Milo',
     silenceActive: false,
     sceneryUsed: false,
     ashamedUsedIndices: [],
@@ -692,7 +692,7 @@ export function startCardDuelEncounter(
       {
         id: 1,
         actor: 'enemy',
-        text: isSable-Ng
+        text: isSable
           ? sableStartResolve === 7
             ? '“You spoke with Ilyan Pillai-Nguyen,” Sable-Ng murmurs, pouring tea. “Then you already know belief runs both ways.” (Starts at 7 Resolve.)'
             : '“Tell them,” Sable-Ng says calmly, “and nobody trusts a deed, a court or a birth certificate again.”'
@@ -705,8 +705,8 @@ export function startCardDuelEncounter(
   return {
     ...input,
     screen: 'CARD_DUEL',
-    location: isSable-Ng ? 'Koru Bellhouse Tower Gallery' : 'Nira’s Breakfast Table',
-    clockLabel: isSable-Ng ? '11:57 PM' : '9:15 AM',
+    location: isSable ? 'Koru Bell Tower Gallery' : 'Nira’s Breakfast Table',
+    clockLabel: isSable ? '11:57 PM' : '9:15 AM',
     cardDuel: duel,
     combat: null,
     gridCombat: null,
