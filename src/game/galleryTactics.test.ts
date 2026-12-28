@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { GameState, GridUnitState } from '../types/game';
-import { getGalleryGuardIntent, getGalleryGuardTarget, shouldGalleryGuardAct, buildGalleryEnemyIntents, intentStillTargetsMilo } from './galleryTactics';
+import { getGalleryGuardIntent, getGalleryGuardTarget, shouldGalleryGuardAct, buildGalleryEnemyIntents, intentStillTargetsMilo, shouldGalleryGuardAdvance } from './galleryTactics';
 
 function unit(id: string, team: GridUnitState['team'], x: number, y: number, role?: GridUnitState['role']): GridUnitState {
   return { id, name: id, team, x, y, role, hp: 5, maxHp: 5, nerve: 4, maxNerve: 4, move: 4, range: 2, damageMin: 1, damageMax: 2, status: 'active', offBalance: false, firstFallChecked: false, halfStrengthChecked: false, inCover: false };
@@ -96,4 +96,11 @@ test('protector holds its assigned display-case tile once it reaches cover', () 
   const intent = buildGalleryEnemyIntents(units).find((entry) => entry.unitId === 'guard_a');
   assert.equal(intent?.targetId, 'cover_5_2');
   assert.equal(intent?.action, 'hold');
+});
+
+test('protector and breaker advance to their exact assigned tiles', () => {
+  assert.equal(shouldGalleryGuardAdvance({ role: 'protector' }, 1, 2), true);
+  assert.equal(shouldGalleryGuardAdvance({ role: 'protector' }, 0, 2), false);
+  assert.equal(shouldGalleryGuardAdvance({ role: 'breaker' }, 1, 2), true);
+  assert.equal(shouldGalleryGuardAdvance({ role: 'flanker' }, 2, 2), false);
 });
