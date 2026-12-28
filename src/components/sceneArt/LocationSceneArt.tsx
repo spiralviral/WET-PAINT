@@ -2,11 +2,8 @@ import type { ArtId } from '../../types/game';
 import type { NightBleedId } from '../../game/nightBleed';
 import { DitherCanvas, type DitherSceneMode } from '../DitherCanvas';
 import { MistralOrchardArt } from './MistralOrchardArt';
-import { SaltlineUnderdrainsArt } from './SaltlineUnderdrainsArt';
 import { NacreClinicArt } from './NacreClinicArt';
 import { SereinCinemaArt } from './SereinCinemaArt';
-import { NacreSluiceArchiveArt } from './NacreSluiceArchiveArt';
-import { KoruBellTowerArt } from './KoruBellTowerArt';
 
 interface Props {
   art: ArtId;
@@ -36,11 +33,11 @@ function modeForLocation(art: ArtId): DitherSceneMode {
 function Artwork({ art }: { art: ArtId }) {
   switch (art) {
     case 'mistral_orchard': return <MistralOrchardArt />;
-    case 'saltline_underdrains': return <SaltlineUnderdrainsArt />;
+    case 'saltline_underdrains': return <img src="/assets/phase2-proofs/saltline-underdrains.svg" alt="" aria-hidden="true" className="absolute inset-0 block h-full w-full object-cover" />;
     case 'nacre_clinic': return <NacreClinicArt />;
     case 'serein_cinema': return <SereinCinemaArt />;
-    case 'nacre_sluice_archive': return <NacreSluiceArchiveArt />;
-    case 'koru_bell_tower': return <KoruBellTowerArt />;
+    case 'nacre_sluice_archive': return <img src="/assets/phase2-proofs/nacre-sluice-archive.svg" alt="" aria-hidden="true" className="absolute inset-0 block h-full w-full object-cover" />;
+    case 'koru_bell_tower': return <img src="/assets/phase2-proofs/koru-bell-tower.svg" alt="" aria-hidden="true" className="absolute inset-0 block h-full w-full object-cover" />;
     default: return null;
   }
 }
