@@ -305,7 +305,7 @@ export function GridCombatView({
               <CompanionOrderPanel
                 mode="grid"
                 trust={state.trust}
-                activeIds={grid.units.filter((unit) => unit.team === 'companion' && unit.companionId && state.companionStatus[unit.companionId] === 'active').map((unit) => unit.companionId!)}
+                activeIds={state.party.filter((id): id is CompanionId => state.companionStatus[id] === 'active')}
                 feedback={grid.lastCompanionFeedback}
                 disabled={grid.hasActed}
                 onGiveOrder={onOrder}
