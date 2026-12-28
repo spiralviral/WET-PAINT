@@ -296,7 +296,7 @@ export const CHAPTER_2_NODES: Record<string, StoryNode> = {
           trust: { asha: 2 },
           flags: { residents_consulted: true, recruited_asha: true },
         },
-        nextNodeId: 'ch2_confession',
+        nextNodeId: 'ch2_refuge_requests',
       },
       {
         id: 'ch2_refuge_overpromise',
@@ -324,6 +324,29 @@ export const CHAPTER_2_NODES: Record<string, StoryNode> = {
         nextNodeId: 'ch2_confession',
       },
     ],
+  },
+
+  ch2_refuge_requests: {
+    id: 'ch2_refuge_requests',
+    chapter: 2,
+    title: 'Chapter 2: What the Residents Want',
+    location: 'Kestrel Cistern Refuge',
+    timeOfDay: 'Night',
+    clockLabel: '12:32 AM',
+    art: 'room19_inside',
+    lines: [
+      {
+        id: 'c2rr_cap_1',
+        kind: 'caption',
+        text: 'Nobody here is a vote, a number, or a proof object.',
+      },
+      {
+        id: 'c2rr_nar_1',
+        kind: 'narration',
+        text: 'The people who made it out tell you what they need. You can back a request or set it aside; neither choice changes what happened to the others.',
+      },
+    ],
+    choices: [],
   },
 
   ch2_confession: {
