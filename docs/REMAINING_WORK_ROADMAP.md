@@ -64,4 +64,396 @@ Replace the prior cast naming pattern with globally varied two-part names and ma
 - All human populations are mixed-ancestry. Names do not prove a specific racial or ethnic identity.
 - Every named human has one given name plus one family name. Do not use hyphenated compound surnames.
 - Pair given and family names from different global naming traditions. Do not concentrate the cast in one naming pool.
-- "Random international names" means a range of established naming traditions, not randomly assigning ethnicity or identity to people.
+- Existing nicknames such as Latch and Aunty Mina remain aliases, not additional legal-name tokens.
+- Geographic names remain stable invented toponyms from the world-canon register.
+
+### Implementation sequence
+
+1. Freeze the name table in `docs/WORLD_CANON.md`.
+2. Update the story bible's cast, dialogue, chapter beats, possessives and part-two playable story.
+3. Update data authorities: `characters.ts`, `companions.ts`, `story.ts`, `chapter1Extended.ts`, `chapters2to5.ts`, `cityTime.ts`, `encounters.ts`, `encountersData.ts`, `alignmentAndJournal.ts`, `rumours.ts`, `itemsAndScars.ts`, `replayModes.ts`, `thirtiethName.ts` and endings where referenced.
+4. Update all UI surfaces: title screen, chapter selection, city map, story, summary, journal/ledger, combat panels, companion orders, scene art labels and portrait labels/notes.
+5. Update accessible labels, tooltips, tutorial copy, alt text, README, metadata and roadmap.
+6. Search for every retired full name, surname, possessive and nickname. Inspect every match rather than relying only on blind replacement.
+7. Keep all stable internal IDs (for example `nira`, `kale`, `philo`, `ch2_pillai`, `tank_bunder`) unchanged unless a later phase adds an explicit migration.
+
+### Acceptance criteria
+
+- Every named human in story data and the visible UI uses the two-part canonical name or a documented alias.
+- No visible hyphenated surname or leftover old full name remains.
+- Aoife and Idris share the same family name as siblings.
+- The cast's name components visibly draw from varied global naming traditions without asserting a one-to-one relationship between names and race.
+- The population rule is explicit in the bible and world canon, but does not become repetitive exposition in character dialogue.
+- A repository-wide case-insensitive search report is attached to the phase commit.
+
+### Phase output
+
+Updated bible, world canon, app copy and [Phase 0 name audit](NAME_AUDIT.md). No story mechanics or save schema changes. Phase 0 is committed separately from the upcoming implementation phases.
+
+---
+
+## Phase 1 — Deterministic seeded variation foundation
+
+**Goal:** Put every Chapter 2–4 variant into a typed, save-safe variation model before scenes and encounters consume it.
+
+### Scope
+
+Define strongly typed, serializable fields for:
+
+- **Chapter 2:** chase origin (Aster Station / Orison Market / Ravelin Turbine Yards); Bastian Nguyen's activity (selling / repairing / queueing); and three distinct resident rescue identities.
+- **Chapter 3:** Better Milo appearance (Aoife's breakfast / Koru Bellhouse Gallery / Milo's bed); party venue (Orison Quay roofline / Aveline Barge / Serein Cinema); clinic timing (day / night).
+- **Chapter 4:** Koru Bellhouse entry route (vents / sluice / front door); guard condition (asleep / doubled / playing cards); and the minute trapped in the Aster Records Hall clock.
+- **Director foundation:** an isolated deterministic substream, typed/persisted Director state, registered Oracle questions, six-channel location table schema and stable visit snapshot keys. The Director is an internal rules system, not a free-text AI or new game mode.
+
+### Implementation sequence
+
+1. Inspect existing `SeedVariations`, `SEED_POOLS`, RNG helpers, new-game creation and save/load types.
+2. Add only missing variation fields; preserve the meaning and output order of existing opening variation fields.
+3. Generate all variation values through the existing deterministic RNG pipeline. Do not use `Math.random` for gameplay variation.
+4. Add a small pure resolver mapping saved variation values to scene copy, location/time labels, art IDs and encounter configuration.
+5. Ensure values are stored in game state at new-game creation, not re-rolled when a scene is revisited.
+6. Add a migration for older saves missing fields. Derive defaults from the saved seed using a separate deterministic derivation so loading an old save does not consume or shift the live RNG stream.
+7. Define a stable fallback for malformed/unknown variation values. Surface the fallback in development rather than crashing a save.
+8. Add tests for same-seed equality, different-seed coverage, save/reload stability, legacy migration and invalid-field recovery.
+9. Derive Director results from the game seed plus stable subsystem/context keys. Do not consume the live GameState RNG stream for Oracle, location or AI tie-break rolls.
+10. Implement a registered-question Oracle with four authored result classes: Yes, Yes-but, No and No-but. Context modifiers must come only from explicit flags, evidence, location/time and present companion state.
+11. Define six independent d12 location channels: pressure/threat, optional evidence/trace, environment, incidental person, object/resource and incident. Resolve to curated typed entries, not arbitrary generated prose.
+12. Persist Oracle answers and location snapshots by stable event/visit ID. Repeated requests for an existing ID return the saved result rather than rerolling.
+13. Add eligibility filters and safe fallbacks for optional NPC, rumour and urban-disruption tables. Preserve the current Rumours threshold, crooked-truth, Debt and confession rules.
+14. Keep the new types, tables and resolvers in separate modules under the 500-line source-file limit.
+
+### Acceptance criteria
+
+- The same seed produces the same complete variation object every time.
+- Reloading and replaying a save preserves original variations exactly.
+- Old saves load without reset, reroll or mutation of unrelated state.
+- Every variation dimension changes the relevant scene or encounter setup, not merely unused metadata.
+- Existing Chapter 1 variations and game RNG outcomes remain stable.
+- Repeating an Oracle query or reloading a generated location snapshot never causes an extra roll, effect or journal entry.
+- Director substreams cannot shift the established gameplay RNG sequence.
+- Oracle and table outputs cannot create, remove or contradict a mandatory clue or canonical plot fact.
+
+### Phase output
+
+Typed variation schema, pure resolver, migration function, Director query/snapshot contracts, isolated deterministic derivation, unit tests and a developer-facing variation matrix.
+
+---
+
+## Phase 2 — Bespoke 1-bit location artwork
+
+**Goal:** Give each missing location its own readable composition instead of reusing a generic room, rooftop or gallery panel.
+
+**Verification:** Passed on December 28, 2026. GitHub Actions run #9 (`52213960366`) on commit `59a8e567c954407895c95c596945b118f9082535` completed TypeScript check, production build, browser rendering assertions, desktop and 390px mobile captures, four full-intensity desktop bleed palette checks, mobile mushrooms bleed check, no page/console errors and no horizontal mobile overflow. Uploaded artifact: `phase-2-artwork-review` (`18016459632`). The downloaded screenshots were manually inspected; all six location compositions remain distinct and readable, with the Saltline residents/stairs, archive gate-order focal point and Koru tower route visible.
+
+**Status:** Complete. Six bespoke SVG scene modules and six story mappings are committed; full-frame dither/bleed overlay works over the opaque art; legacy Chapter 1 artwork remains in `LegacySceneArt.tsx`.
+
+### Spatial-design reference: Toby Lancaster's 2D6 Dungeon
+
+The project reviewed the high-level design of Toby Lancaster's *2D6 Dungeon* as a solo-game reference. We are borrowing design principles, not copying its text, artwork, tables or proprietary presentation.
+
+- **Readable spaces:** a location illustration should expose useful geography, thresholds, routes, obstacles, cover and focal objects rather than functioning only as atmosphere.
+- **Persistent discovery:** visually distinct routes and objects should correspond to stable authored scene state; returning to a place must not imply a fresh random layout.
+- **Plausible improvisation:** important props should be legible enough to support later authored interactions (for example, a grate, rope, cabinet, plank, flooded step or bell mechanism).
+- **Location-specific procedures:** any later procedural detail belongs to a curated table for that place and may select supported props/overlays only. It cannot rearrange canonical architecture, obscure clues or invent mandatory evidence.
+- **2D6 and D66 are future rules-design references, not Phase 2 implementation requirements.** A 2D6 curve may be evaluated for the Oracle in the Phase 8 decision register; do not replace the existing RNG or change probability thresholds during the art phase.
+
+The six compositions below must remain bespoke and authored. The reference informs spatial clarity and the connection between environment and play, not procedural generation of the artwork.
+
+
+### Required locations and visual briefs
+
+1. **Mistral Orchard:** flooded tree rows, high-water marks, reflected Ravelin industrial silhouettes and route to the underdrains.
+2. **Saltline Underdrains:** low culvert perspective, rising waterline, sluice grate, rescue stairs, three resident silhouettes and readable movement space.
+3. **Nacre Civic Health Clinic:** fluorescent examination room, bench, water glass, handwritten chart and a private corner for Dr. Noor's conversation. Procedural detail may select supported props/overlays only; it must not generate art at runtime or obscure authored clues.
+4. **Serein Cinema:** dead screen, seat rows, overheated bulbs, speaker stacks and Lodger gathering.
+5. **Nacre Sluice Archive:** knee-deep water, submerged shelving, filing cabinets, gate order and clear evidence focal point.
+6. **Koru Bell Tower:** vertical climb, bell and rope, narrow landings, distant city openings and witness roll.
+
+### Implementation sequence
+
+1. Audit current `ArtId` union/type and scene-art dispatcher.
+2. Add unique identifiers for the six locations; map story nodes to correct artwork.
+3. Extract scene compositions into small modules under a dedicated art directory. Keep dispatcher small and avoid pushing dense `SceneArt.tsx` beyond the repository's code-file limit.
+4. Compose for the actual scene aspect ratio, not a generic square crop.
+5. Use crisp 1-bit black/white shapes with the existing restrained red accent. No gradients, stock-photo treatment or ethnicity-coded visual shortcuts.
+6. Use dither/bleed as texture only; important silhouettes and clues must remain legible at maximum bleed.
+7. Add accessible labels describing the place and visual action rather than inferring ancestry.
+8. Capture screenshots at desktop and narrow viewport sizes, normal and night-bleed modes.
+
+### Acceptance criteria
+
+- Every required place has its own art ID and clearly different silhouette/focal point.
+- No required location maps to an unrelated generic panel.
+- Rescue route, evidence object and vertical tower route read at native size.
+- Art remains legible across supported bleed intensities and viewport sizes.
+- Chapter 1 art is unchanged.
+
+### Phase output
+
+Six scene modules, art-ID mapping, accessibility labels and visual comparison sheet.
+
+---
+
+## Phase 3 — Chapter 2 dedicated rising-tide rescue encounter
+
+**Goal:** Make Chapter 2 a rescue-and-escape encounter in Saltline Underdrains, not a reused gallery fight.
+
+### Encounter model
+
+Create a distinct encounter identity and configuration using reusable grid primitives. State separately represents Milo, pursuers, sluice/grate, culvert, stairs, waterline, three resident objectives, per-resident penalty flags, telegraphed enemy intents and story return node. Open the sluice with one action, then require a separate rescue action for each resident.
+
+### Implementation sequence
+
+1. Define a drain-specific map, terrain and spawn points; do not mutate Koru gallery map.
+2. Place Milo, available companions, pursuers, sluice/grate, exit stairs and three rescue objectives.
+3. Implement tide clock as a deterministic encounter-turn counter. Advance exactly once after every two completed player turns and expose waterline in UI. The one-use dry plank delays the next surge by exactly one completed turn.
+4. Define movement/occupancy constraints for flooded tiles and carried residents. Avoid impossible states where carrier cannot reach exit.
+5. Add an action to open the sluice, then one individual rescue action for each resident. Retain independent trapped/following/saved/lost states.
+6. Apply exactly one −2 Witnesses consequence when a resident is lost. Make penalty idempotent and save-safe.
+7. Set completion rule around evacuated residents and safe escape, not simply eliminating every enemy.
+8. Preserve the Bible's plank/culvert clever-escape route as a one-use in-encounter delay and Latch's back grate as a party-dependent alternate exit. The authored safe-plank and rush story choices remain available.
+9. **Deferred dependency:** Phase 1 seeded chase-origin/resident-set data is not implemented. Until that phase lands, use the authored fallback origin and stable west/centre/east resident positions. Wire the resolver into this encounter when Phase 1 is completed; do not invent random resident names.
+10. Give pursuers distinct encounter roles and eligible intents: pursue Milo, intercept the rescue stairs, suppress the sluice lane or threaten a resident. Show the pending intent before the enemy acts; persist it across save/reload.
+11. Return to correct Chapter 2 node with companion status, resident outcomes and Witness total intact.
+
+### Acceptance criteria
+
+- All three residents can be rescued independently; partial and zero-rescue outcomes are handled.
+- Each lost resident costs exactly two Witnesses once, including after save/reload.
+- Water rises every second completed turn, not on a rendering frame or duplicated enemy step.
+- The player can complete the goal without defeating every pursuer.
+- Enemy intents are visible before resolution, match the action taken and create meaningful counters without bypassing rescue/tide rules.
+- All party sizes and companion orders work; no resident or companion becomes permanently unreachable.
+- Clever escape, victory, defeat and reload all return to valid story nodes.
+- Chapter 4 gallery setup remains unchanged.
+
+### Phase output
+
+Dedicated drain engine, individual resident objectives, deterministic tide, telegraphed pursuers, companion orders, conditional Latch exit, save migration, 12 passing rules tests, type-check/build and desktop/mobile browser smoke. Phase 1 variation integration remains deferred.
+
+---
+
+### Phase 3 implementation note
+
+See `docs/PHASE_3_DRAIN_RESCUE.md`. Implementation is separated into `drainRescueEngine.ts`, `drainRescueTactics.ts`, `drainRescueCompanions.ts`, `DrainRescueView.tsx` and `types/drainRescue.ts`; automated tests cover tide, per-resident rescue, Witness penalties, companion support, alternate exits, intent updates and save/reload.
+
+---
+
+## Phase 4 — Chapter 4 dedicated Koru Bellhouse gallery encounter
+
+**Goal:** Make the confrontation with Deputy Registrar Elias Ndlovu a real gallery encounter with its own map, guard state and evidence-aware resolutions.
+
+### Encounter model
+
+- Dedicated gallery encounter ID and configuration.
+- Elias Ndlovu plus four guards in the standard setup.
+- Display cases/plinths as tactical cover.
+- Breaker interaction with a deliberate consequence.
+- Three seeded guard conditions: asleep, doubled or playing cards.
+- Proof set and companion prerequisites available to resolution logic.
+- Guard roles and eligible intents for protect Ndlovu, hold cover, flank, intercept an exit and use the breaker/patrol state.
+
+### Implementation sequence
+
+1. Split gallery encounter from Chapter 2 drain configuration while retaining shared movement, cover and turn utilities.
+2. Define canonical guard placement and gallery geometry; keep evidence frame/mural outside combat path.
+3. Apply Phase 1's guard condition to readiness, visibility, positions and/or patrol behaviour using one documented resolver.
+4. Implement display-case cover and breaker as gallery-only scenery interactions.
+5. Make defeat, arrest and talk-down three distinct outcomes. Arrest must verify Sofia Diallo's required context and legal evidence; talk-down must verify ledger/page proof.
+6. Preserve foundry mud, early Civic Police stamp, true ledger and Biscuit hair-oil memory evidence paths.
+7. Return to Marek Okoye's offer with encounter flags and story state intact.
+8. Add telegraphed intent labels and persist each guard's pending intent until its action resolves; intent selection must be deterministic and role-aware.
+9. Test standard, asleep and doubled variants; each resolution with and without required proof.
+
+### Acceptance criteria
+
+- Distinct gallery identity; no drain tide/rescue rules.
+- Four-guard standard composition; asleep and doubled states are observably different.
+- Cover, breaker and resolution checks work only in gallery context.
+- Missing proof cannot be treated as proof; companion requirements cannot be bypassed.
+- Guard roles produce observably different, telegraphed tactical behaviour without altering authored evidence requirements.
+- Return-node routing and story flags survive save/reload.
+
+### Phase output
+
+Dedicated gallery encounter, guard-state resolver, evidence gate tests and three resolution-path playthroughs.
+
+---
+
+## Phase 5 — Chapter 5 bespoke Marek Okoye card duel
+
+**Goal:** Give Marek Okoye a distinct argument deck and witness-pressure rule without altering the Better Milo duel.
+
+### Opponent rules
+
+- Marek's four card identities are **Order**, **Peace**, **Necessity** and **Grief**.
+- Better Milo retains its existing deck and AI.
+- If the Lodger's ink secret is known, Okoye begins at 7 Resolve; otherwise 10.
+- Every third completed Okoye turn, one Witness is removed while the room is held for roll call.
+- Truth damage doubles only when the player has qualifying evidence.
+
+### Implementation sequence
+
+1. Split opponent identity, card pool, reply selection and opponent-specific UI/log copy.
+2. Keep Better Milo's reply path behaviour unchanged.
+3. Define four Okoye card entries with distinct effects, narration and combat-log lines.
+4. Add turn counter incremented only when Okoye completes his reply. Trigger Witness penalty on turns 3, 6, 9 etc., exactly once per qualifying turn.
+5. Display next-penalty countdown and log when it occurs.
+6. Define one pure proof predicate from actual evidence flags/items. A generic truthy flag is insufficient; validate that the gate order and restored true register are held/available under the final proof rule.
+7. Preserve the 7-Resolve start when ink-secret flag is present.
+8. Ensure bargain, refusal, companion actions, end state and story-return behaviour remain valid.
+9. Test all cards, every-third-turn cadence, proof/no-proof Truth, bargain paths and untouched Better Milo deck.
+
+### Acceptance criteria
+
+- Okoye never draws Better Milo cards; Better Milo never draws Okoye cards.
+- All four cards are reachable and observably distinct.
+- Witness loss occurs on exactly every third Okoye turn and cannot double-trigger.
+- Truth multiplier follows the explicit proof predicate.
+- 7-Resolve secret interaction remains functional.
+- Existing Better Milo duel tests pass unchanged.
+
+### Phase output
+
+Opponent-specific card data/reply logic, UI countdown, proof predicate and cadence/proof regression tests.
+
+---
+
+## Phase 6 — Chapter 5 individual companion betrayal vignettes
+
+**Goal:** Replace generic betrayal handling with five companion-specific events while preserving Trust, warning and win-back semantics.
+
+### Canonical events
+
+- **Sofia Diallo:** takes the case/file to Okoye for protection.
+- **Mina Alvarez:** trades names to protect her licensed-room licence.
+- **Kofi Sokolov (Latch):** sells the drain route.
+- **Yuki Baptiste:** turns the residents away.
+- **Biscuit:** runs to Okoye's clerks.
+- **Aoife Mensah is not a betrayer.** Her investigation remains independent.
+
+### Implementation sequence
+
+1. Audit companion Trust thresholds, warning flags, pending-warning slot, departure state and win-back logic.
+2. Introduce deterministic betrayal-event queue with one active event at a time. Never overwrite pending warning.
+3. Implement separate event data for each companion: location/staging, dialogue, choices, consequence, state update and recovery line.
+4. Reconcile Bible's “Trust 2 or less acts now” rule with existing Trust 1 warning-first invariant. Low-Trust companion cannot silently bypass an unresolved mandatory warning.
+5. Keep Trust 1 warning scenes intact. Separate “eligible for Chapter 5 confrontation” from “permitted to depart/betray”.
+6. Use existing costly-truth win-back roll (d20 + effective Mouth vs 12) only after the relevant confrontation; do not duplicate or alter modifiers.
+7. Ensure party membership, status, Trust, Witnesses, evidence and ending evaluation update once.
+8. Test one betrayal, multiple betrayals, warning pending, already warned, Trust 2/1/0, failed win-back and successful win-back.
+
+### Acceptance criteria
+
+- Five human/animal betrayal events each have distinct staging, text and consequences.
+- Multiple events resolve in stable, save-safe order, one at a time.
+- An unresolved Trust 1 warning is never overwritten or bypassed.
+- Aoife never receives an invented betrayal path.
+- Win-back uses existing roll and updates only selected companion.
+- No double departure, duplicate penalty or lost pending event occurs after save/reload.
+
+### Phase output
+
+Five event definitions, deterministic queue/dispatcher, warning-first integration and multi-betrayal tests.
+
+---
+
+## Phase 7 — Full integration and release-candidate verification
+
+**Goal:** Prove the phases work together in a complete five-chapter run, including seeded branches, legacy saves and all endings.
+
+### Implementation sequence
+
+1. Build a fixed-seed matrix covering every Chapter 2–4 variation dimension; include repeated and distinct seeds.
+2. Add story-flow tests for new encounter entry/return nodes and each encounter outcome.
+3. Add migration tests using pre-Phase 1 saves; confirm old save version, current node, RNG state, companion Trust and inventory are preserved.
+4. Add objective/consequence tests: resident evacuation/loss, tide cadence, gallery proof gates, Okoye cadence and betrayal queue.
+5. Add ending coverage for all five existing endings and restored thirtieth name. Verify no phase changes ending priority.
+6. Run lint, TypeScript checks, unit tests and production build in a local Node/Vite environment.
+7. Launch browser build and manually play at least one complete fixed-seed run. Capture screenshots for all six art locations and all new encounter/duel interfaces.
+8. Audit visible strings against two-part name and place-name registers.
+9. Audit every changed code file against 500-line limit; split touched oversized modules when required rather than adding more conditional logic.
+10. Record commands, exit codes, test counts, screenshots and known failures. A phase is not verified merely because it has a commit.
+11. Add Director tests: Oracle outcome distribution by likelihood band, query idempotence, protected-canon rejection, six-channel table eligibility, snapshot stability, event caps and NPC name compliance.
+12. Add encounter-AI tests: role-specific eligible intents, correct telegraph/resolution pairing, deterministic tie-breaks and save/reload persistence.
+
+### Acceptance criteria
+
+- Lint, typecheck, tests and production build pass.
+- Fixed-seed matrix covers every variation pool and outputs are reproducible.
+- Old saves load without state/RNG drift.
+- A complete playthrough can reach all intended endings.
+- No broken node IDs, stuck objectives, duplicate Witness penalties, lost companions or inconsistent names remain.
+- No unresolved high-severity issue is hidden by a passing happy-path test.
+
+### Phase output
+
+Release-candidate commit, CI/test summary, manual playthrough evidence, known-issues list and completed decision register for Phase 8.
+
+---
+
+## Phase 8 — Final decision review and user sign-off
+
+**This is the only planned decision/sign-off checkpoint.** No merge or release happens before it. Earlier phases use the recommended defaults below, record alternatives and impacts, and avoid irreversible changes where a user decision remains outstanding.
+
+### Decision register
+
+| Decision | Recommended default | What the user signs off |
+| --- | --- | --- |
+| **Cast names** | Two-part, no-hyphen names in WORLD_CANON; globally mixed name traditions. | Final spellings, aliases and replacements. |
+| **Population rule** | Every human population is mixed-ancestry; names do not assert literal race. | Whether the rule is sufficiently clear and consistent. |
+| **Geography** | Fixed invented Veyra Quay place register; no per-run random renaming. | Final city and location names, including seeded venue variants. |
+| **Chapter 2 residents** | Three distinct resident identities with clear rescue silhouettes; not token ethnic representatives. | Names, details and degree of individual characterisation. |
+| **Tide cadence** | One row every two completed player turns; −2 Witnesses per lost resident, once. | Whether timing and penalty create intended difficulty. |
+| **Gallery doubled state** | Four guards as the base composition; “doubled” increases patrol coverage/readiness rather than silently doubling enemy count. | Whether doubled should instead mean eight guards. |
+| **Gallery arrest/talk-down** | Explicit evidence and companion prerequisites; never auto-award an outcome. | Whether proof gates feel fair. |
+| **Okoye Truth multiplier** | Require signed gate order and restored true register; no generic flag. | Whether both proofs or either one should qualify. |
+| **Witness countdown** | Remove one Witness on completed Okoye turns 3, 6, 9, etc. | Whether pressure cadence fits duel length. |
+| **Betrayal threshold** | Trust ≤2 starts companion Chapter 5 confrontation; mandatory warning precedes Trust 0 departure. | Whether trigger and warning-first handling match intended drama. |
+| **Betrayal sequence** | Stable deterministic order, one event at a time, preserving pending warning. | Fixed order or player/history-dependent order. |
+| **Win-back** | Keep d20 + effective Mouth vs 12 and costly-truth requirement. | Whether difficulty and consequences feel right. |
+| **Visual direction** | Existing 1-bit black/white/red language, six bespoke settings, mixed-population crowd presentation. | Final art tone and location compositions. |
+| **Director Oracle** | Registered unresolved questions only; contextual likelihood bands; Yes / Yes-but / No / No-but; independent deterministic substream. | Final likelihood bands, d20 boundaries and modifier caps. |
+| **Location details** | Six curated d12 channels; stable saved snapshot per visit/event key; no mandatory clue generation. | Which locations, how often new snapshots occur and final table entries. |
+| **City tables** | Optional incidental NPCs, rumours and urban disruptions; eligibility filters and event budget. | Whether generated rumours are enabled and which optional outcomes can affect resources. |
+| **Enemy intent AI** | Role-driven tactical scoring with visible pending intent and deterministic tie-breaks. | Amount of intent detail exposed and acceptable behaviour complexity. |
+| **Save compatibility** | Keep legacy IDs; migrate added variation fields and Director state deterministically from saved seed without live RNG drift. | Retain old slots or explicitly require a fresh run. |
+| **Release decision** | Keep PR draft until evidence is reviewed. | Approve changes, request revisions, mark ready, then separately approve merge. |
+
+### Sign-off package
+
+Before asking for a decision, provide:
+
+1. Final cast and place-name register diff.
+2. Final seed-variation matrix with example seeds and rendered outcomes.
+3. Six-art contact sheet.
+4. Drain-rescue outcomes and evidence of tide/penalty cadence.
+5. Gallery encounter outcomes and proof requirements.
+6. Okoye duel card table, three-turn witness examples and Truth proof tests.
+7. Five betrayal vignettes, queue order and warning-first cases.
+8. Legacy-save migration report and complete test/build report.
+9. Procedural Director evidence: Oracle outcome matrix, location snapshot examples, table eligibility/event-frequency matrix and enemy-intent/telegraph examples.
+10. Known issues and intentional departures from the original story bible.
+
+### Final exit criteria
+
+- Every decision is marked **approved**, **change requested** or **deferred** by the user.
+- Requested revisions are committed and retested before sign-off.
+- PR body reflects actual implementation and actual verification evidence.
+- User explicitly approves marking PR ready for review and, separately, merging. No automatic merge.
+
+---
+
+## Delivery ledger
+
+| Phase | State | Evidence |
+| --- | --- | --- |
+| 0 — World canon and names | Implemented; provisional pending Phase 8 sign-off | Bible, world canon, app copy and static name audit committed. |
+| 1 — Seeded variations + Director foundation | Planned | No implementation commit yet; design is documented in PROCEDURAL_DIRECTOR.md. |
+| 2 — Bespoke artwork | Complete | Six dedicated SVG scene modules and story-node mappings; GitHub Actions run #9 and manual desktop/mobile/bleed screenshot review passed. See PHASE_2_ARTWORK_EVIDENCE.md. |
+| 3 — Drain rescue | Implemented and validated; Phase 1 variation hook deferred | Dedicated 8×8 encounter, individual rescue actions, tide, companion support, 12 tests, CI run #18 and desktop/mobile browser smoke passed. Uses authored resident positions until Phase 1 seeded variation data exists; see PHASE_3_DRAIN_RESCUE.md. |
+| 4 — Gallery encounter | Planned | No implementation commit yet. |
+| 5 — Okoye duel | Planned | No implementation commit yet. |
+| 6 — Betrayal vignettes | Planned | No implementation commit yet. |
+| 7 — Integration | Planned | No new runtime verification claimed. |
+| 8 — User sign-off | Not started | Only after Phase 7 evidence exists. |
