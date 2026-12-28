@@ -1,3 +1,4 @@
+import { GALLERY_ENEMY_UNITS } from '../data/encountersData';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { GameState, GridUnitState } from '../types/game';
@@ -39,4 +40,12 @@ test('doubled watch improves all four guards without adding units', () => {
   assert.equal(guards.length, 4);
   assert.ok(guards.every((unit) => unit.move === 5 && unit.range === 3));
   assert.equal(result.units.length, 5);
+});
+
+test('gallery roster has Ndlovu and four guards with distinct tactical roles', () => {
+  assert.equal(GALLERY_ENEMY_UNITS.length, 5);
+  assert.deepEqual(
+    GALLERY_ENEMY_UNITS.map((unit) => unit.role),
+    ['commander', 'protector', 'flanker', 'interceptor', 'breaker']
+  );
 });
