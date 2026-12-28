@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 
-const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1'], {
+const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port', '3001'], {
   stdio: 'inherit',
   env: { ...process.env, DISABLE_HMR: 'true' },
 });
@@ -21,7 +21,7 @@ async function waitForServer(url, timeoutMs = 60_000) {
 }
 
 async function openGallery(page) {
-  await page.goto('http://127.0.0.1:3000/gallery-review.html', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:3001/gallery-review.html', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: '2. 8×8 Grid' }).click();
   const cells = page.locator('.grid.grid-cols-8 > button');
   if (await cells.count() !== 64) throw new Error('Gallery board must render exactly 64 tiles.');
@@ -41,7 +41,7 @@ async function openGallery(page) {
 
 async function main() {
   const errors = [];
-  await waitForServer('http://127.0.0.1:3000/gallery-review.html');
+  await waitForServer('http://127.0.0.1:3001/gallery-review.html');
   browser = await chromium.launch({ headless: true });
 
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
@@ -57,12 +57,16 @@ async function main() {
   const dimensions = await mobile.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth,
+    offenders: [...document.querySelectorAll('body *')].map((element) => {
+      const rect = element.getBoundingClientRect();
+      return { tag: element.tagName, className: String(element.className || '').slice(0, 100), left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) };
+    }).filter((element) => element.right > window.innerWidth + 1).sort((a, b) => b.right - a.right).slice(0, 12),
   }));
+  await delay(250);
+  await mobile.screenshot({ path: 'artifacts/phase4-gallery-mobile.png', fullPage: true });
   if (dimensions.document > dimensions.viewport) {
     throw new Error(`Gallery encounter overflows mobile width: ${JSON.stringify(dimensions)}`);
   }
-  await delay(250);
-  await mobile.screenshot({ path: 'artifacts/phase4-gallery-mobile.png', fullPage: true });
 
   if (errors.length) throw new Error(`Gallery browser errors:\n${errors.join('\n')}`);
   process.stdout.write('PHASE4_GALLERY_BROWSER_OK: 64 tiles, Ndlovu plus four guards, five saved tactical intents, desktop/mobile layout valid, no browser errors.\n');
