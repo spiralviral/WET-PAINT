@@ -122,6 +122,106 @@ Use the existing five-chapter structure to vary the scale of the same question. 
 
 The progression should move from Milo's private self-invention to the public record and back to the question of what he owes other people.
 
+## Combat encounter design
+
+Combat in WET-PAINT is a dramatic scene in the thriller, not a damage race or a detached minigame. An encounter should test the campaign's questions through pressure, player decisions and consequences. Use the following standard when creating an encounter or substantially revising one.
+
+This is a **design and review constraint**, not an instruction to add new combat systems or redesign the five existing encounter presentations. Preserve the menu, grid and card-duel formats where they already serve the scene. A requirement may be expressed through an existing rule, objective, choice, companion action or piece of authored scene state; it does not automatically justify a new subsystem.
+
+### 1. Define the emotional turn
+
+Before detailed encounter preparation, write down three things:
+
+- **Opening value:** Milo's emotional or tactical position as the encounter begins. Examples include control, confidence, safety, leverage or desperation.
+- **Closing value:** The position the encounter should leave him in. It may be the opposite, or a more complicated version: confidence to doubt, safety to exposure, desperation to resolve, apparent control to vulnerability.
+- **Turning point:** The identifiable event that makes the situation change. It might be an enemy tactic, a discovered fact, an environmental shift, a countdown, a companion's intervention or a costly player choice.
+
+The turning point must be playable and legible. A reduction in enemy Resolve or health is not, by itself, a dramatic turn. The player should be able to recognise what changed and understand why it matters.
+
+### 2. Give Milo or a present companion a meaningful spotlight
+
+WET-PAINT is single-player. **Milo is the protagonist; companions are supporting characters, not a roster of equivalent player characters or D&D classes.** Adapt the spotlight principle accordingly.
+
+Every substantial encounter should contain at least one moment in which a particular player capability, prior decision, discovery or currently present companion can materially change the situation. Suitable sources include:
+
+- Milo's established abilities and resources: Eye, Mouth, Hands, Legs, Composure, Truth, Debt and the available combat actions.
+- Evidence, information or leverage earned before the encounter.
+- A prior choice that changes the opponent's assumptions, available route, objective or response.
+- A companion's established role when that companion is actually present: Diallo investigating or shielding, Mina calming or restoring Composure, Latch setting traps or enabling escape, Yuki protecting or hitting hard, or Biscuit smelling something out or distracting an opponent.
+
+The spotlight must create a real decision or consequence, not just a line of dialogue praising a character. Do not require one specific companion for basic progress unless the story has clearly established that dependency and the player has had a fair opportunity to recruit and deploy them. Respect the saved active party; do not assume every companion is present.
+
+### 3. Make the environment or encounter state playable
+
+Every substantial encounter should offer at least one feature the player can deliberately use to alter position, protection, access, pressure, an objective, an opponent's options or the cost of continuing. The feature must do more than decorate the screen.
+
+The form depends on the encounter format:
+
+- **Grid encounters:** Use the actual board and its authored geography—such as existing cover, exits, routes, gates or the rising water in the Saltline chase—when those elements create meaningful tactical choices.
+- **Menu encounters:** A route, room feature, distraction, piece of evidence or escape opportunity can provide the interactive feature. It need not become a grid.
+- **Card duels:** The interactive space can be the argument and evidence state rather than physical terrain. An opponent's readable argument cycle, a proof requirement, a Witness objective or a meaningful Resolve trade-off can fulfil this role when the player can act on it.
+
+Do not add arbitrary scenery interactions simply to tick a box. The feature should belong to the location, conflict and existing mechanics.
+
+### 4. Escalate through changing circumstances
+
+An encounter that lasts long enough to settle into a repeated optimal loop should change the problem the player is solving. Escalation may take the form of:
+
+- An opponent changing tactics or revealing a new capability.
+- Reinforcements or a new immediate threat.
+- A hazard, route or environmental condition changing.
+- An objective becoming more urgent or costly.
+- A change in what the opponent knows, wants or is willing to risk.
+
+A major or boss encounter should normally have a deliberately authored escalation beat. A short encounter may need only one strong turning point; do not force every fight into multiple phases. Health or Resolve thresholds are possible triggers, not a substitute for a dramatic reason. Avoid solving repetition by merely increasing enemy statistics.
+
+The trigger must come from understandable encounter state and resolve at a predictable point in the turn sequence. Environmental attacks and enemy plans must be communicated before they resolve: show the threat, the affected target or area, when it will happen, and what the player can do about it. WET-PAINT does not need D&D's initiative-count-20 rule; a clearly announced round or turn boundary can serve the same design purpose within the existing turn-based engine.
+
+A telegraphed threat should offer counterplay, mitigation or a meaningful trade-off. Do not use an unseen hazard or unexplained phase change to remove player agency. Existing saved enemy-intent telegraphs in the Koru Bellhouse gallery are a useful model for communicating tactical pressure.
+
+### 5. Let the result create story momentum
+
+The encounter should leave the story in a changed state. Depending on the scene, that may mean evidence is preserved or lost, a witness reaches safety, an opponent escapes or is exposed, a companion's trust changes, a route opens or closes, a secret is revealed, or the next danger becomes immediate.
+
+Consider the consequences of victory, retreat, surrender and partial objective failure where those outcomes fit the encounter. A failed objective should usually create a new problem or costly transition rather than halt the story; preserve the existing no-game-over structure. Do not add a new flag or ending condition merely to record a minor variation.
+
+Combat should not exist only to delay the next story node. Its outcome should make the next scene different in a way the player can understand.
+
+### Encounter preparation sheet
+
+Complete this short brief before implementing a new substantial encounter or approving a major rewrite:
+
+| Element | Required answer |
+| --- | --- |
+| Opening value | What is Milo's emotional or tactical position at the start? |
+| Closing value | What has changed by the end? |
+| Turning point | What specific event causes that change? |
+| Player spotlight | Which Milo capability, prior decision, discovery or present companion can matter here? |
+| Interactive feature | What can the player deliberately use or manipulate? |
+| Escalation | What changes if pressure continues, and when does it happen? |
+| Telegraph and response | How will the player see the threat in time, and what can they do? |
+| Story consequence | What is different after victory, retreat or a failed objective? |
+
+For a brief encounter, escalation may be recorded as “not needed” with a reason. The other answers should still be concrete.
+
+### Existing mechanics to build on
+
+The current game already contains examples of the underlying techniques: the Saltline rescue's rising-water clock changes the board over time; the Koru Bellhouse gallery stores and shows enemy intentions before the player ends a turn; and the Okoye duel uses a distinct Order / Peace / Necessity / Grief reply cycle plus proof and Witness conditions. These are starting points for review and refinement, not a declaration that every current encounter has passed this new standard.
+
+### Combat encounter acceptance test
+
+An encounter is ready for approval when the design can answer yes to the following:
+
+- Is there a clear dramatic change, with an identifiable turning point?
+- Does a Milo capability, prior player decision, discovery or present companion action create a meaningful opportunity?
+- Is at least one part of the environment or encounter state actionable rather than decorative?
+- Where escalation is used, is its trigger understandable and its timing predictable?
+- Are threats telegraphed early enough for the player to respond?
+- Does the outcome change the next situation or the player's understanding of it?
+- Does the design preserve canon, player agency, current encounter format, stable IDs, save compatibility and the existing RNG boundaries?
+
+This standard does not retroactively author new mechanics into shipped encounters. Review existing encounters against it first; propose any gameplay change separately, with a narrow scope, compatibility plan and tests.
+
 ## Design constraints and review gate
 
 All new campaign material must satisfy these constraints:
