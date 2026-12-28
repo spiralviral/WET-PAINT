@@ -40,6 +40,14 @@ Floyd–Steinberg is the provisional environment-scene default because it retain
 
 The review contact sheets test the red accent as an external panel frame only. No red was inserted into the scene pixels because none of the three neutral source scenes establishes a canon reason for it.
 
+### Tiny-stipple experiment
+
+The source illustrations were also processed with a code-generated stipple renderer. The script uses a deterministic jittered hex-like field of tiny circular ink marks, with dot probability mapped to local darkness. It renders at 3× and hardens the result to strict black/white at native 1344 × 756 dimensions.
+
+Two settings are available: **fine** (3.30 px lattice pitch, 1.22 px base radius) and **dense** (2.90 px pitch, 1.35 px base radius). Fine is the preferred starting point because it leaves more paper and preserves separation between marks. Dense is a heavier alternate. Full methodology and coverage measurements are recorded in `docs/PHASE2_STIPPLE_REVIEW.md`.
+
+These are review outputs only. They are not yet approved for `SceneArt`, and reduced-size previews can merge the dots into grain. Check 100% crops and real desktop/mobile panel sizes before selecting them. A later contour/engraving pass may be needed to restore clear edge hierarchy without replacing the stipple treatment.
+
 ### Tool evaluation
 
 - **Pillow:** used by the benchmark as an isolated authoring/CI dependency. It is not a game dependency, is not bundled with the app and does not run in the shipped game.
