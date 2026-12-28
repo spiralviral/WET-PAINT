@@ -45,6 +45,11 @@ jobs:
           mkdir -p artifacts
           node scripts/phase2-artwork-visual.mjs
 
+      - name: Run full five-chapter fixed-seed campaign through the normal UI
+        run: |
+          mkdir -p artifacts
+          node scripts/phase7-full-campaign-browser.mjs
+
       - name: Run Chapter 2 drain browser smoke
         run: node scripts/phase3-drain-browser.mjs
 
@@ -68,5 +73,7 @@ jobs:
             artifacts/phase4-gallery-*.png
             artifacts/phase5-okoye-*.png
             artifacts/phase6-betrayal-*.png
+            artifacts/phase7-campaign-*.png
+            artifacts/phase7-full-campaign.json
           if-no-files-found: warn
           retention-days: 14
