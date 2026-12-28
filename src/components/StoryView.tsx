@@ -69,6 +69,16 @@ export function StoryView({
     : null;
 
   const getLockReason = (choice: StoryChoice): string | null => {
+    if (choice.requiresPartyMember) {
+      const member = choice.requiresPartyMember;
+      if (!state.party.includes(member) || state.companionStatus[member] !== 'active') {
+        return `Needs active companion: ${member}`;
+      }
+    }
+    if (choice.requiresFlags) {
+      const missing = choice.requiresFlags.filter((flag) => !state.flags[flag]);
+      if (missing.length > 0) return `Needs evidence: ${missing.join(', ')}`;
+    }
     if (state.replayMode === 'plain_speech' && PLAIN_SPEECH_BLOCKED_CHOICES.has(choice.id)) {
       return 'Locked by Plain Speech';
     }
