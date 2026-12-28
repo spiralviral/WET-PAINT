@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Nacre Sluice Archive</title>
+<desc id="desc">A vast municipal archive flooded to knee height, with converging record stacks and one recovered gate order on a foreground table.</desc>
+<defs>
+  <linearGradient id="vault" x2="0" y2="1"><stop stop-color="#f1f1ec"/><stop offset=".28" stop-color="#a6a6a1"/><stop offset="1" stop-color="#232423"/></linearGradient>
+  <linearGradient id="flood" x2="0" y2="1"><stop stop-color="#777875"/><stop offset=".35" stop-color="#2c2d2b"/><stop offset="1" stop-color="#050505"/></linearGradient>
+  <pattern id="paper" width="16" height="18" patternUnits="userSpaceOnUse"><path d="M2 5H14M2 10H11" stroke="#888" stroke-width="1" opacity=".6"/><circle cx="13" cy="15" r=".8" fill="#555"/></pattern>
+  <pattern id="shelfHatch" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M-4 18L18 -4M4 22L22 4" stroke="#aaa" stroke-width="1" opacity=".34"/></pattern>
+  <pattern id="grain" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#111" opacity=".42"/><circle cx="14" cy="12" r=".8" fill="#fff" opacity=".5"/></pattern>
+  <clipPath id="waterClip"><path d="M0 620Q260 592 520 620T1060 610T1600 605V900H0Z"/></clipPath>
+</defs>
+<rect width="1600" height="900" fill="#090909"/>
+<!-- Vaulted municipal hall: the vanishing point sits behind the evidence -->
+<path d="M0 0H1600V610L1180 520H420L0 610Z" fill="url(#vault)"/>
+<path d="M0 0H800L420 520 0 610Z" fill="#222321"/>
+<path d="M1600 0H800L1180 520 1600 610Z" fill="#171817"/>
+<path d="M420 520L800 158 1180 520Z" fill="#c9c9c3"/>
+<path d="M520 500Q800 75 1080 500" fill="none" stroke="#111" stroke-width="26"/>
+<path d="M560 496Q800 125 1040 496" fill="none" stroke="#eee" stroke-width="6"/>
+<path d="M0 0L420 520M1600 0L1180 520" stroke="#050505" stroke-width="28"/>
+<path d="M80 0L450 520M1520 0L1150 520" stroke="#d3d3ce" stroke-width="5"/>
+<!-- High clerestory windows and roof girders -->
+<g fill="#f4f4ee" stroke="#151515" stroke-width="10">
+  <path d="M610 35H990V175H610Z"/><path d="M650 56H950V155H650Z" fill="#999"/>
+</g>
+<g stroke="#151515" stroke-width="9"><path d="M800 35V176M610 104H990M700 35L700 175M900 35V175"/></g>
+<path d="M0 202L420 520M1600 202L1180 520M0 310L420 520M1600 310L1180 520" stroke="#080808" stroke-width="15"/>
+<!-- Left archive shelves in strong one-point perspective -->
+<g>
+  <path d="M0 75L430 495V615L0 480Z" fill="#111" stroke="#d8d8d2" stroke-width="7"/>
+  <path d="M0 75L430 495V615L0 480Z" fill="url(#shelfHatch)"/>
+  <path d="M0 190L430 535M0 300L430 570M0 405L430 600" stroke="#e3e3dd" stroke-width="11"/>
+  <path d="M55 128L55 497M145 214L145 520M235 302L235 545M325 390L325 570" stroke="#d5d5d0" stroke-width="7"/>
+  <g fill="#efefea" stroke="#070707" stroke-width="3">
+    <path d="M14 155L88 225V278L14 205Z"/><path d="M108 248L176 314V369L108 302Z"/><path d="M203 341L270 404V456L203 394Z"/>
+    <path d="M24 292L96 350V397L24 338Z"/><path d="M128 376L193 430V476L128 423Z"/>
+  </g>
+  <g fill="#777" opacity=".8"><path d="M18 160L78 218V230L18 174Z"/><path d="M112 252L165 303V315L112 266Z"/><path d="M208 346L260 395V407L208 358Z"/></g>
+</g>
+<!-- Right shelves; darker, denser and more imposing -->
+<g>
+  <path d="M1600 75L1170 495V615L1600 480Z" fill="#080808" stroke="#c9c9c3" stroke-width="7"/>
+  <path d="M1600 75L1170 495V615L1600 480Z" fill="url(#shelfHatch)"/>
+  <path d="M1600 190L1170 535M1600 300L1170 570M1600 405L1170 600" stroke="#e6e6e0" stroke-width="11"/>
+  <path d="M1545 128L1545 497M1455 214L1455 520M1365 302L1365 545M1275 390L1275 570" stroke="#d5d5d0" stroke-width="7"/>
+  <g fill="#e5e5df" stroke="#070707" stroke-width="3">
+    <path d="M1510 220L1585 155V210L1510 278Z"/><path d="M1400 315L1470 250V304L1400 370Z"/><path d="M1296 410L1363 347V398L1296 462Z"/>
+    <path d="M1510 354L1585 294V342L1510 402Z"/><path d="M1398 438L1465 379V424L1398 483Z"/>
+  </g>
+</g>
+<!-- Central aisle and columns disappearing into reflected light -->
+<g fill="none" stroke="#080808">
+  <path d="M520 230V615M1080 230V615" stroke-width="22"/>
+  <path d="M520 230V615M1080 230V615" stroke="#e2e2dc" stroke-width="4"/>
+  <path d="M610 320H990M675 392H925" stroke-width="9"/>
+  <path d="M610 320H990M675 392H925" stroke="#fff" stroke-width="2"/>
+</g>
+<!-- Flood line and knee-high water across the hall -->
+<path d="M0 620Q260 592 520 620T1060 610T1600 605V900H0Z" fill="url(#flood)"/>
+<path d="M0 620Q260 592 520 620T1060 610T1600 605V900H0Z" fill="url(#paper)" opacity=".16"/>
+<g clip-path="url(#waterClip)" fill="none">
+  <path d="M-10 665Q180 641 360 665T720 660T1080 664T1630 644M-10 735Q220 710 410 735T810 728T1210 733T1630 712M-10 810Q190 785 390 810T800 802T1210 809T1630 790" stroke="#eee" stroke-width="4" opacity=".45"/>
+  <path d="M80 620L40 920M260 620L230 920M470 620L520 920M1120 612L1170 920M1370 610L1440 920" stroke="#111" stroke-width="13" opacity=".7"/>
+  <path d="M0 690H1600M0 870H1600" stroke="#aaa" stroke-width="2" opacity=".25"/>
+</g>
+<!-- Water-damaged record bundles on submerged shelves -->
+<g stroke="#111" stroke-width="4">
+  <path d="M85 565L190 552 232 588 124 606Z" fill="#ddd"/>
+  <path d="M115 558L214 546M122 570L222 558M132 582L230 570" fill="none" stroke="#777" stroke-width="2"/>
+  <path d="M1340 580L1460 560 1510 590 1388 614Z" fill="#bbb"/>
+  <path d="M1364 578L1480 573M1380 590L1490 585" fill="none" stroke="#555" stroke-width="2"/>
+</g>
+<!-- Foreground records table, one recovered gate order as the focal point -->
+<path d="M230 660L660 570 980 630 530 760Z" fill="#090909" stroke="#e6e6e0" stroke-width="8"/>
+<path d="M270 657L654 590 930 636 530 728Z" fill="#666765" stroke="#111" stroke-width="8"/>
+<path d="M345 650L610 608 820 640 548 692Z" fill="#efefe9" stroke="#080808" stroke-width="7"/>
+<path d="M365 645L604 615 790 642 550 679Z" fill="url(#paper)" opacity=".9"/>
+<g stroke="#252525" stroke-width="4"><path d="M405 642L588 620M415 652L600 630M430 662L612 640M450 672L625 650"/></g>
+<path d="M548 679L590 656 642 663" fill="none" stroke="#111" stroke-width="5"/>
+<path d="M230 660L205 815M530 760L510 900M980 630L1028 800" stroke="#ddd" stroke-width="12"/>
+<!-- Scattered paper caught against the waterline -->
+<g fill="#e7e7e1" stroke="#111" stroke-width="4">
+  <path d="M1020 690L1100 674 1135 710 1050 730Z"/><path d="M1200 770L1260 754 1296 780 1230 800Z"/>
+  <path d="M80 755L140 740 170 770 105 788Z"/>
+</g>
+<g stroke="#555" stroke-width="2"><path d="M1035 695L1100 684M1050 708L1110 696M1214 770L1264 762M92 760L145 748"/></g>
+<!-- A single distant clerk-like silhouette provides scale, not a new character -->
+<g fill="#080808" stroke="#ddd" stroke-width="3" transform="translate(810 430) scale(.55)">
+  <circle cx="0" cy="0" r="25"/><path d="M-35 34Q0 12 35 34L50 180H-48Z"/><path d="M-25 180L-40 260M25 180L42 260" fill="none" stroke-width="18"/>
+</g>
+<rect width="1600" height="900" fill="url(#grain)" opacity=".22"/>
+<rect x="14" y="14" width="1572" height="872" fill="none" stroke="#e8e8e2" stroke-width="5" opacity=".65"/>
+</svg>
