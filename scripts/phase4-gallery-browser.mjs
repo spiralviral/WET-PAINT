@@ -1,11 +1,6 @@
-import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 
-const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port', '3001'], {
-  stdio: 'inherit',
-  env: { ...process.env, DISABLE_HMR: 'true' },
-});
 let browser;
 
 async function waitForServer(url, timeoutMs = 60_000) {
@@ -21,7 +16,7 @@ async function waitForServer(url, timeoutMs = 60_000) {
 }
 
 async function openGallery(page) {
-  await page.goto('http://127.0.0.1:3001/gallery-review.html', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:3000/gallery-review.html', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: '2. 8×8 Grid' }).click();
   const cells = page.locator('.grid.grid-cols-8 > button');
   if (await cells.count() !== 64) throw new Error('Gallery board must render exactly 64 tiles.');
@@ -41,7 +36,7 @@ async function openGallery(page) {
 
 async function main() {
   const errors = [];
-  await waitForServer('http://127.0.0.1:3001/gallery-review.html');
+  await waitForServer('http://127.0.0.1:3000/gallery-review.html');
   browser = await chromium.launch({ headless: true });
 
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
@@ -77,5 +72,4 @@ main().catch((error) => {
   process.exitCode = 1;
 }).finally(async () => {
   if (browser) await browser.close();
-  server.kill('SIGTERM');
 });
