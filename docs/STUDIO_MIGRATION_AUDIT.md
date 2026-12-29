@@ -50,3 +50,7 @@ The audit is updated by successful CI only. A failed run leaves the last verifie
 - Rejected Koru vector art and rejected dither, stipple, engraving and threshold experiments remain outside accepted game assets.
 - No generated/exported artwork is accepted into the game merely because the Studio can export it.
 - Human visual review and approval of actual compositions remain separate from build and browser automation.
+
+## Migration commit
+
+- WET-PAINT integration commit: ae6b75bf15643c877bd049db56959be5b300e1af.
