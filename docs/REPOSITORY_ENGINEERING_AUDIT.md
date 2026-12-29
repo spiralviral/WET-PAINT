@@ -8,7 +8,7 @@
 
 The audit covered imports and path resolution, the root / Studio / VTracer dependency boundaries, secret and environment-file patterns, tracked generated files, source-file size enforcement, and game / scene-art identifiers.
 
-The repository tree contained 376 tracked files. The source inventory contained 196 JS / TS / TSX / Python files, excluding the 105 generated canon snapshot `.txt` files. Runtime source import paths in the game, Studio application and art pipeline resolve within the committed tree or to their declared packages. The migration scripts intentionally contain import statements inside source-generation templates; those are output fragments, not executable imports in the migration scripts. The browser smoke script dynamically imports Playwright after CI installs that package without changing the committed lockfile.
+The initial audit tree contained 376 tracked files and 196 JS / TS / TSX / Python source files, excluding 105 generated canon snapshots. After the six-file refactor and pinned Studio regeneration, the tree contains 436 tracked files, 226 executable source files, and 134 generated canon snapshots. Runtime source import paths in the game, Studio application and art pipeline resolve within the committed tree or to their declared packages. The migration scripts intentionally contain import statements inside source-generation templates; those are output fragments, not executable imports in the migration scripts. The browser smoke script dynamically imports Playwright after CI installs that package without changing the committed lockfile.
 
 ## Findings and corrections
 
@@ -31,18 +31,16 @@ The source-size guard continues to reject every newly added or modified source f
 
 The original six-file size inventory is retained below as the audit baseline and refactor rationale, not as current violations:
 
+| Original file | Lines before split | Current compatibility entry point | Current lines |
+| --- | ---: | --- | ---: |
+| `src/App.tsx` | 1,266 | `src/App.tsx` | 132 |
+| `src/components/CombatView.tsx` | 736 | `src/components/CombatView.tsx` | 121 |
+| `src/components/Portraits.tsx` | 872 | `src/components/Portraits.tsx` | 162 |
+| `src/components/SideLedgerModal.tsx` | 1,544 | `src/components/SideLedgerModal.tsx` | 199 |
+| `src/game/engine.ts` | 1,477 | `src/game/engine.ts` | 6 |
+| `src/game/sound.ts` | 1,302 | `src/game/sound.ts` | 6 |
 
-
-| Original file | Lines before split |
-| --- | ---: |
-| `src/App.tsx` | 1,266 |
-| `src/components/CombatView.tsx` | 736 |
-| `src/components/Portraits.tsx` | 872 |
-| `src/components/SideLedgerModal.tsx` | 1,544 |
-| `src/game/engine.ts` | 1,477 |
-| `src/game/sound.ts` | 1,302 |
-
-These are inherited files and were not changed by the integration diff under review. They are recorded as legacy debt, not silently treated as compliant. The enforcement script now blocks every added or modified source file over 500 lines, while reporting unchanged legacy exceptions. It also inspects staged, unstaged and untracked source files so generated code cannot slip through before a CI commit. Five regression tests cover unchanged legacy files, modified legacy files, untracked additions, staged additions and the 500-line boundary.
+The largest extracted modules are `AppView.tsx` (479 lines), `engineCore.ts` (477), `soundMusic.ts` (456), `SideLedgerPrimaryTabs.tsx` (440), and `CombatCommandPanel.tsx` (410). All six previous violations are resolved; no legacy exceptions remain in the audited source inventory. The guard also checks staged, unstaged and untracked source files. Its five regression tests cover unchanged legacy files, modified legacy files, untracked additions, staged additions and the 500-line boundary.
 
 ### Dependencies and isolation
 
@@ -62,19 +60,21 @@ No tracked `node_modules`, `dist`, `build`, `coverage`, cache, log, bytecode, ba
 
 ## Automated verification
 
-The changes add regression tests for source-size enforcement and scene-art ID validation. CI runs the source-size audit in game, Studio migration and art-pipeline workflows. The committed package locks are used with `npm ci`; no lockfile is regenerated implicitly during CI.
+The source-size regression tests and scene-art ID tests are part of the repository checks. The committed package locks are installed with `npm ci`; no lockfile is regenerated implicitly during CI. The six-file refactor was verified against the complete game and Studio test suites, production builds and the pinned-source migration.
 
-## CI evidence
+## Refactor verification evidence
 
-The audit implementation commit `3e258ca5775d2537859da7cad2f68d73cc0bf590` passed the following push and pull-request checks:
+- Refactor implementation commit: `4a14363b56ac1b22977686e216cc63505e92f1e9`.
+- TypeScript/integration corrections: `47b5fdc68c9593d176e64e9803db61cb126c82a6` and `4e48bbb630955a562a272ee6c6b362f2e6a4822f`.
+- Final generated Studio snapshot: `be4091938694a4d5f7afbf61b113e1b07092acec`.
+- Pinned migration, source snapshot regeneration, Studio/game tests, TypeScript, builds and browser smoke: [run #52487449453](https://github.com/spiralviral/WET-PAINT/actions/runs/52487449453) — passed.
+- Game push verification: [run #52487449623](https://github.com/spiralviral/WET-PAINT/actions/runs/52487449623) — passed.
+- Studio push verification: [run #52487449469](https://github.com/spiralviral/WET-PAINT/actions/runs/52487449469) — passed.
+- Game pull-request verification: [run #52487458560](https://github.com/spiralviral/WET-PAINT/actions/runs/52487458560) — passed.
+- Studio pull-request verification: [run #52487458492](https://github.com/spiralviral/WET-PAINT/actions/runs/52487458492) — passed.
+- VTracer / art-pipeline pull-request verification: [run #52487458524](https://github.com/spiralviral/WET-PAINT/actions/runs/52487458524) — passed.
+- Pinned-source pull-request verification: [run #52487458525](https://github.com/spiralviral/WET-PAINT/actions/runs/52487458525) — passed.
 
-| Validation | Push | Pull request |
-| --- | --- | --- |
-| Game tests, TypeScript, build and source-size guard | [#52441509968](https://github.com/spiralviral/WET-PAINT/actions/runs/52441509968) | [#52441516872](https://github.com/spiralviral/WET-PAINT/actions/runs/52441516872) |
-| Studio tests, TypeScript, build and browser smoke | [#52441509918](https://github.com/spiralviral/WET-PAINT/actions/runs/52441509918) | [#52441516901](https://github.com/spiralviral/WET-PAINT/actions/runs/52441516901) |
-| VTracer pipeline tests and asset validation | [#52441509925](https://github.com/spiralviral/WET-PAINT/actions/runs/52441509925) | [#52441516865](https://github.com/spiralviral/WET-PAINT/actions/runs/52441516865) |
-| Pinned Studio source inventory | — | [#52441516898](https://github.com/spiralviral/WET-PAINT/actions/runs/52441516898) |
+The final source inventory contains 226 executable source files and 134 Studio canon snapshots. The migration report records zero hash mismatches, zero stale snapshots and zero invalid references. Every former oversized file has been reduced below 500 lines, preserving the original entry points.
 
-The corrected migration finalizer was then exercised end-to-end in [run #52441798692](https://github.com/spiralviral/WET-PAINT/actions/runs/52441798692). It passed both committed-lockfile installs, the extended Studio tests (including repository-wide 500-line regression tests), Studio and game TypeScript checks, production builds, and desktop/mobile browser smoke. It pushed the generated snapshot `9d663a4f15edc110f7fe069b745784546d62d80c`.
-
-This report does not claim local Windows execution or a local working-tree inspection; the audit was performed against committed GitHub blobs and CI jobs.
+This report does not claim local Windows execution or a local working-tree inspection; the audit and refactor were performed against committed GitHub blobs and CI jobs.

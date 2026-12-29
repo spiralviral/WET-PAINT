@@ -87,3 +87,15 @@ The migration initially exposed that a pinned-source restage can overwrite edits
 The corrected finalizer was committed as `cc8bbf9d21b68551ddaf2c338b982f1bf1be03e1`. Its full pinned migration, generated snapshot, lockfile install, Studio and game tests, TypeScript checks, production builds, and desktop/mobile browser smoke passed in [migration run #52441798692](https://github.com/spiralviral/WET-PAINT/actions/runs/52441798692). The generated snapshot commit is `9d663a4f15edc110f7fe069b745784546d62d80c`.
 
 The manifest/lockfile relationship was rechecked after migration: `@types/three` appears only under Studio `devDependencies`, with the same version in the committed lockfile. The generated Studio README and ignore rules also retain the finalizer policy.
+
+
+
+## Six-file source-size remediation
+
+The following game source files were decomposed without changing their compatibility entry points: `src/App.tsx`, `src/components/CombatView.tsx`, `src/components/Portraits.tsx`, `src/components/SideLedgerModal.tsx`, `src/game/engine.ts`, and `src/game/sound.ts`. Extracted implementation is held in focused hooks, view panels, portrait groups, journal tabs, engine modules and sound modules. The facade files remain available to current callers.
+
+The refactor was committed in `4a14363b56ac1b22977686e216cc63505e92f1e9`; follow-up TypeScript corrections were committed in `47b5fdc68c9593d176e64e9803db61cb126c82a6` and `4e48bbb630955a562a272ee6c6b362f2e6a4822f`. The latest generated Studio snapshot is `be4091938694a4d5f7afbf61b113e1b07092acec`.
+
+The pinned migration and complete generated-workspace verification passed in [run #52487449453](https://github.com/spiralviral/WET-PAINT/actions/runs/52487449453). Game push tests/typecheck/build/500-line verification passed in [#52487449623](https://github.com/spiralviral/WET-PAINT/actions/runs/52487449623); Studio push tests/typecheck/build/browser smoke passed in [#52487449469](https://github.com/spiralviral/WET-PAINT/actions/runs/52487449469). Pull-request game, Studio, VTracer and source-provenance checks passed in [#52487458560](https://github.com/spiralviral/WET-PAINT/actions/runs/52487458560), [#52487458492](https://github.com/spiralviral/WET-PAINT/actions/runs/52487458492), [#52487458524](https://github.com/spiralviral/WET-PAINT/actions/runs/52487458524), and [#52487458525](https://github.com/spiralviral/WET-PAINT/actions/runs/52487458525).
+
+The generated source inventory contains 134 source snapshots. It records zero SHA-256 mismatches, zero stale snapshots and zero invalid references. The refactor does not change accepted runtime art, create Saltline artwork, or promote candidate assets.
