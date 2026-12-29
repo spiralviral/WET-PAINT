@@ -71,3 +71,19 @@ The pinned migration and generated-workspace verification passed in [run #524372
 The `f2e69af` to `2d1d449` comparison contains only regenerated canon snapshots, Studio-generated defaults, Saltline candidate metadata and reports. No game source, save schema, encounter logic, RNG, accepted runtime art or root art manifest changed. The migration workflow tests the generated workspace before its generated-output commit; the read-only push/PR workflows then validate the user-authored integration commit.
 
 This record is evidence of the pinned source and exact checks above. It does not represent the Saltline scene as illustrated or accepted.
+
+
+## Repository engineering audit and finalizer hardening
+
+The repository engineering audit was carried out on 29 December 2026. Its implementation commit was `3e258ca5775d2537859da7cad2f68d73cc0bf590`. The pinned migration regenerated the Studio snapshot as `053c70cd262c2bf3c6041ba193a1588868d045f1`.
+
+The migration initially exposed that a pinned-source restage can overwrite edits made directly inside `tools/wet-paint-studio/`. The durable correction is therefore in `scripts/finalize-studio-migration.mjs`, not only in the generated workspace. The finalizer now:
+
+- moves `@types/three` from runtime dependencies to development dependencies;
+- retains `*.tmp` and `*.pid` in the Studio ignore file;
+- writes Studio setup instructions using the committed npm lockfile and `npm ci --legacy-peer-deps`;
+- runs the repository-wide source-size regression tests as part of Studio's test command.
+
+The corrected finalizer was committed as `cc8bbf9d21b68551ddaf2c338b982f1bf1be03e1`. Its full pinned migration, generated snapshot, lockfile install, Studio and game tests, TypeScript checks, production builds, and desktop/mobile browser smoke passed in [migration run #52441798692](https://github.com/spiralviral/WET-PAINT/actions/runs/52441798692). The generated snapshot commit is `9d663a4f15edc110f7fe069b745784546d62d80c`.
+
+The manifest/lockfile relationship was rechecked after migration: `@types/three` appears only under Studio `devDependencies`, with the same version in the committed lockfile. The generated Studio README and ignore rules also retain the finalizer policy.

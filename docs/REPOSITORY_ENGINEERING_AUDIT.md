@@ -29,7 +29,7 @@ These are inherited files and were not changed by the integration diff under rev
 
 ### Dependencies and isolation
 
-The game, Wet Paint Studio and VTracer each use separate package manifests and npm lockfiles. Studio's upstream `bun.lock` remains source history; the committed Studio npm lockfile is its installation contract. `@types/three` was moved from Studio runtime dependencies to development dependencies because it supplies TypeScript declarations only. The `three` runtime package remains in Studio. No Studio-only package was added to the game runtime.
+The game, Wet Paint Studio and VTracer each use separate package manifests and npm lockfiles. Studio's upstream `bun.lock` remains source history; the committed Studio npm lockfile is its installation contract. `@types/three` was moved from Studio runtime dependencies to development dependencies because it supplies TypeScript declarations only. The `three` runtime package remains in Studio. No Studio-only package was added to the game runtime. The correction is enforced by `scripts/finalize-studio-migration.mjs`, so a future pinned-source restage cannot silently restore the type package as a production dependency. The finalizer also preserves Studio's `*.tmp` / `*.pid` ignore rules, `npm ci` setup instructions, and source-size audit tests.
 
 ### Asset identifiers
 
@@ -47,4 +47,17 @@ No tracked `node_modules`, `dist`, `build`, `coverage`, cache, log, bytecode, ba
 
 The changes add regression tests for source-size enforcement and scene-art ID validation. CI runs the source-size audit in game, Studio migration and art-pipeline workflows. The committed package locks are used with `npm ci`; no lockfile is regenerated implicitly during CI.
 
-CI run results for this audit are recorded in the pull-request checks and the completion summary. This report does not claim local Windows execution or a local working-tree inspection; the audit was performed against committed GitHub blobs and the CI jobs.
+## CI evidence
+
+The audit implementation commit `3e258ca5775d2537859da7cad2f68d73cc0bf590` passed the following push and pull-request checks:
+
+| Validation | Push | Pull request |
+| --- | --- | --- |
+| Game tests, TypeScript, build and source-size guard | [#52441509968](https://github.com/spiralviral/WET-PAINT/actions/runs/52441509968) | [#52441516872](https://github.com/spiralviral/WET-PAINT/actions/runs/52441516872) |
+| Studio tests, TypeScript, build and browser smoke | [#52441509918](https://github.com/spiralviral/WET-PAINT/actions/runs/52441509918) | [#52441516901](https://github.com/spiralviral/WET-PAINT/actions/runs/52441516901) |
+| VTracer pipeline tests and asset validation | [#52441509925](https://github.com/spiralviral/WET-PAINT/actions/runs/52441509925) | [#52441516865](https://github.com/spiralviral/WET-PAINT/actions/runs/52441516865) |
+| Pinned Studio source inventory | — | [#52441516898](https://github.com/spiralviral/WET-PAINT/actions/runs/52441516898) |
+
+The corrected migration finalizer was then exercised end-to-end in [run #52441798692](https://github.com/spiralviral/WET-PAINT/actions/runs/52441798692). It passed both committed-lockfile installs, the extended Studio tests (including repository-wide 500-line regression tests), Studio and game TypeScript checks, production builds, and desktop/mobile browser smoke. It pushed the generated snapshot `9d663a4f15edc110f7fe069b745784546d62d80c`.
+
+This report does not claim local Windows execution or a local working-tree inspection; the audit was performed against committed GitHub blobs and CI jobs.
