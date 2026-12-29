@@ -255,6 +255,11 @@ export const SceneArtStudio: React.FC = () => {
             <div className="grid grid-cols-2 gap-1">{(['archway', 'warehouse', 'lamp', 'tree', 'crane'] as const).map((item) =>
               <button key={item} onClick={() => addReusable(item)} className="rounded border border-[#59676a] px-2 py-2 text-left text-[11px] capitalize hover:bg-[#344449]">+ {item}</button>)}</div>
             <h2 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-widest">Palette</h2>
+            <label className="mb-3 block text-[10px] text-[#adb8b1]">Canvas background
+              <input aria-label="Canvas background" type="color" value={doc.background}
+                onChange={(event) => updateDoc({ ...doc, background: event.target.value })}
+                className="mt-1 h-8 w-full" />
+            </label>
             <div className="flex flex-wrap gap-2">{doc.palette.map((color, index) => <button key={color + index} title={color} onClick={() => updateSelected({ fill: color })}
               className="h-7 w-7 rounded-sm border border-white/30" style={{ backgroundColor: color }} />)}</div>
             <input aria-label="Palette colour" type="color" value={doc.palette[0] || '#c14e3d'} onChange={(event) => updateDoc({ ...doc, palette: [event.target.value, ...doc.palette.slice(1)] })} className="mt-2 h-8 w-full" />

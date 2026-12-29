@@ -16,7 +16,7 @@ export function createSceneDocument(target: SceneArtTarget, now = new Date().toI
     id,
     title: target.title || 'Untitled Scene',
     targetSceneId: target.id,
-    width: target.aspectRatio === '9:16' ? 900 : 1600,
+    width: target.aspectRatio === '9:16' ? 900 : target.aspectRatio === '1:1' ? 1200 : target.aspectRatio === '4:3' ? 1200 : 1600,
     height: target.aspectRatio === '9:16' ? 1600 : target.aspectRatio === '1:1' ? 1200 : 900,
     background: '#D6C6A7',
     palette: [...DEFAULT_SCENE_PALETTE],

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import type { SceneArtStorage } from '../src/lib/sceneArtPersistence';
-import { addElement, addLayer, createSceneElement, createStarterScene, deleteElements, groupElements, moveElements, orderElement, reorderLayer, scaleElement, ungroupElements, updateElement, updateLayer } from '../src/lib/sceneArtDocument';
+import { addElement, addLayer, createSceneDocument, createSceneElement, createStarterScene, deleteElements, groupElements, moveElements, orderElement, reorderLayer, scaleElement, ungroupElements, updateElement, updateLayer } from '../src/lib/sceneArtDocument';
 import { loadSceneDocument, listSceneDocuments, parseSceneDocument, saveSceneDocument, serializeSceneDocument } from '../src/lib/sceneArtPersistence';
 import { computeExportDimensions, createAssetPackageMetadata, safeSceneFilename, sceneDocumentToSvg } from '../src/lib/sceneArtExport';
 import type { SceneArtTarget } from '../src/types/sceneArt';
@@ -16,6 +16,18 @@ const target: SceneArtTarget = {
   chapter: 2, status: 'unproduced', aspectRatio: '16:9',
 };
 const storage = new MemoryStorage();
+assert.deepEqual(
+  [createSceneDocument({ ...target, aspectRatio: '4:3' }).width, createSceneDocument({ ...target, aspectRatio: '4:3' }).height],
+  [1200, 900],
+);
+assert.deepEqual(
+  [createSceneDocument({ ...target, aspectRatio: '1:1' }).width, createSceneDocument({ ...target, aspectRatio: '1:1' }).height],
+  [1200, 1200],
+);
+assert.deepEqual(
+  [createSceneDocument({ ...target, aspectRatio: '9:16' }).width, createSceneDocument({ ...target, aspectRatio: '9:16' }).height],
+  [900, 1600],
+);
 let document = createStarterScene(target, '2026-12-29T00:00:00.000Z');
 const originalLayerOrder = document.layers.map((layer) => layer.id);
 document = addLayer(document, 'Water reflections');
