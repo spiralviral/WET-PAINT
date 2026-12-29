@@ -1,12 +1,40 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+
 const root = path.resolve(process.argv[2] || 'tools/wet-paint-studio');
 const read = (name) => readFile(path.join(root, name), 'utf8');
 const write = (name, data) => writeFile(path.join(root, name), data);
+
 function patch(text, before, after, label) {
   if (!text.includes(before)) throw new Error('WET-PAINT adaptation anchor missing: ' + label);
   return text.replace(before, after);
 }
+
+function extractObjectProperty(source, marker, label) {
+  const markerAt = source.indexOf(marker);
+  const openAt = source.indexOf('{', markerAt);
+  if (markerAt < 0 || openAt < 0) throw new Error('Could not find existing ' + label + ' configuration.');
+  let depth = 0;
+  let quote = '';
+  let escaped = false;
+  for (let index = openAt; index < source.length; index += 1) {
+    const char = source[index];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === '\\') escaped = true;
+      else if (char === quote) quote = '';
+      continue;
+    }
+    if (char === "'" || char === '"' || char === '`') { quote = char; continue; }
+    if (char === '{') depth += 1;
+    if (char === '}') {
+      depth -= 1;
+      if (depth === 0) return source.slice(openAt, index + 1);
+    }
+  }
+  throw new Error('Unclosed existing ' + label + ' configuration.');
+}
+
 let defaults = await read('src/data/defaults.ts');
 defaults = patch(defaults,
   "import { DEFAULT_CHARACTERS } from './defaultCharacters';",
@@ -18,13 +46,19 @@ defaults = patch(defaults,
     "import { DEFAULT_WET_PAINT_ENCOUNTER } from './defaultWetPaintEncounter';",
     "import { DEFAULT_WET_PAINT_SAVED_NAMES } from './defaultWetPaintSavedNames';",
   ].join('\n'), 'WET-PAINT workspace data imports');
+
 const start = defaults.indexOf('export function createDefaultWorkspace(): StudioWorkspace {');
 const returnStart = defaults.indexOf('  return {', start);
 const returnEnd = defaults.indexOf('\n  };', returnStart);
 if (start < 0 || returnStart < 0 || returnEnd < 0) throw new Error('Could not isolate workspace return object.');
 const prefix = defaults.slice(0, returnStart);
-if (!prefix.includes('const mini') || !prefix.includes('const pixel')) throw new Error('Expected existing valid Miniature and Pixel config defaults.');
-const appearance = [
+if (!prefix.includes('const maps =')) throw new Error('Expected the source Studio map collection before the workspace return.');
+
+const miniObject = extractObjectProperty(defaults, '    mini: {', 'Miniature');
+const pixelObject = extractObjectProperty(defaults, '    pixel: {', 'Pixel Card');
+const configs = [
+  '  const mini: StudioWorkspace[\'mini\'] = ' + miniObject + ';',
+  '  const pixel: StudioWorkspace[\'pixel\'] = ' + pixelObject + ';',
   "  mini.name = DEFAULT_CHARACTERS[0]?.name || 'Milo Okafor';",
   "  mini.accentColor = '#E01616';",
   "  mini.baseColor = '#FFFFFF';",
@@ -33,7 +67,8 @@ const appearance = [
   "  pixel.subtitle = 'Painter and sometime sign-writer · Veyra Quay';",
   "  pixel.pigmentColor = '#E01616';",
   "  pixel.cloakColor = '#000000';",
-];
+].join('\n');
+
 const result = [
   '  return {',
   '    version: 1, system: DEFAULT_SYSTEM, maps, activeMapId: maps[0].id,',
@@ -47,13 +82,16 @@ const result = [
   '    diceHistory: [],',
   '  };',
 ].join('\n');
-defaults = prefix + appearance.join('\n') + '\n' + result + defaults.slice(returnEnd + '\n  };'.length);
+
+defaults = prefix + configs + '\n' + result + defaults.slice(returnEnd + '\n  };'.length);
 await write('src/data/defaults.ts', defaults);
 
 let characters = await read('src/components/CharacterStudio.tsx');
 const constantsStart = characters.indexOf('const FIRST_NAMES =');
 const componentStart = characters.indexOf('export const CharacterStudio');
-if (constantsStart < 0 || componentStart < 0 || componentStart < constantsStart) throw new Error('Character generator block not found.');
+if (constantsStart < 0 || componentStart < 0 || componentStart < constantsStart) {
+  throw new Error('Character generator block not found.');
+}
 const draftFactory = [
   "function createCharacterDraft(system: SystemConfig, suffix = ''): CharacterRecord {",
   "  const calling = system.callings[0] || 'Studio-only cast draft';",
@@ -73,9 +111,14 @@ const draftFactory = [
   '',
 ].join('\n');
 characters = characters.slice(0, constantsStart) + draftFactory + characters.slice(componentStart);
-characters = patch(characters, 'const c = generateRandomCharacter(system, active?.level || 1);', 'const c = createCharacterDraft(system);', 'new character draft');
-characters = patch(characters, 'const party = [1, 2, 3, 4].map(() => generateRandomCharacter(system, 1));',
-  "const party = [1, 2, 3, 4].map((index) => createCharacterDraft(system, ' ' + (index + 1)));", 'draft group');
+characters = patch(characters,
+  'const c = generateRandomCharacter(system, active?.level || 1);',
+  'const c = createCharacterDraft(system);',
+  'new cast draft');
+characters = patch(characters,
+  'const party = [1, 2, 3, 4].map(() => generateRandomCharacter(system, 1));',
+  "const party = [1, 2, 3, 4].map((index) => createCharacterDraft(system, ' ' + (index + 1)));",
+  'four cast drafts');
 characters = characters.replaceAll('New Random', 'New Studio Draft').replaceAll('Roll Party (4)', 'Add 4 Cast Drafts');
 characters = characters.replace('Instant character sheet & party generator', 'Canonical WET-PAINT cast; new entries are Studio-only drafts');
 characters = characters.replace('Character Sheet</h1>', 'Character / Cast Record</h1>');
@@ -88,10 +131,12 @@ await write('src/components/CharacterStudio.tsx', characters);
 let pixel = await read('src/components/PixelCardStudio.tsx');
 pixel = patch(pixel,
   "const HAIR_SWATCHES = ['#22252b', '#5c3c24', '#a16207', '#b91c1c', '#1e3a8a', '#94a3b8'];",
-  "const HAIR_SWATCHES = ['#000000', '#242424', '#555555', '#FFFFFF'];", 'noir hair palette');
+  "const HAIR_SWATCHES = ['#000000', '#242424', '#555555', '#FFFFFF'];",
+  'WET-PAINT noir hair palette');
 pixel = patch(pixel,
   "const PIGMENT_SWATCHES = ['#1D4ED8', '#C83E2B', '#C28218', '#1F6E52', '#1E242B', '#7C3AED'];",
-  "const PIGMENT_SWATCHES = ['#000000', '#FFFFFF', '#E01616'];", 'WET-PAINT accent palette');
+  "const PIGMENT_SWATCHES = ['#000000', '#FFFFFF', '#E01616'];",
+  'WET-PAINT accent palette');
 pixel = pixel.replace('32x32 pixel portrait', '32x32 WET-PAINT noir cast portrait');
 await write('src/components/PixelCardStudio.tsx', pixel);
 
@@ -111,4 +156,5 @@ const newPixel = "pixel: { ...ws.pixel, name: c.name, subtitle: c.calling + ' ·
 app = patch(app, oldPixel, newPixel, 'Character to Pixel Card transfer');
 app = app.replace('mini: { ...ws.mini, name: c.name }', 'mini: { ...ws.mini, name: c.name }');
 await write('src/App.tsx', app);
-console.log('Applied WET-PAINT source-backed defaults, retained Miniature enum presets, and marked new cast rows as Studio-only drafts.');
+
+console.log('Applied WET-PAINT source-backed defaults; preserved current Studio Miniature/Pixel enum configs and labelled non-canon cast drafts.');

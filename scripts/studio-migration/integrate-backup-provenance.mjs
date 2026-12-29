@@ -23,9 +23,9 @@ types = requirePatch(types, lines(
   'export interface StudioCanonState {','  baseCommitSha: string;','  sourceManifestSha256: string;','  gameVersion: number;'
 ), 'StudioCanonState');
 types = requirePatch(types, lines(
-  'export interface FullBackupArchive {','  archiveKind: \\'wet_paint_studio_backup\\';','  schemaVersion: string;','  repo: typeof PINNED_REPO_NAME;'
+  'export interface FullBackupArchive {',"  archiveKind: 'wet_paint_studio_backup';",'  schemaVersion: string;','  repo: typeof PINNED_REPO_NAME;'
 ), lines(
-  'export interface FullBackupArchive {','  archiveKind: \\'wet_paint_studio_backup\\';','  schemaVersion: string;','  repo: typeof PINNED_REPO_NAME;','  sourceManifestSha256: string;'
+  'export interface FullBackupArchive {',"  archiveKind: 'wet_paint_studio_backup';",'  schemaVersion: string;','  repo: typeof PINNED_REPO_NAME;','  sourceManifestSha256: string;'
 ), 'FullBackupArchive');
 await write('src/types/studioCanon.ts', types);
 
