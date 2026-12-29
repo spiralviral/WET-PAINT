@@ -1,9 +1,9 @@
 {
   "repo": "spiralviral/WET-PAINT",
   "sourceBranch": "integration/studio-monorepo",
-  "commitSha": "c2e7a439c74382a32cbe5ea610dbf8e69abeb5ab",
-  "commitDate": "2026-12-29T07:30:46+05:30",
-  "commitMessage": "docs: write CI results with proper markdown newlines",
+  "commitSha": "7267e899d707afa61df59e350e54ae0bffab864d",
+  "commitDate": "2026-12-29T07:32:33+05:30",
+  "commitMessage": "fix: preserve Scene Art provenance and test scaffold import",
   "gameVersion": 2,
   "manifestVersion": "1.3.0",
   "files": [
