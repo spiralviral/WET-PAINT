@@ -5,7 +5,7 @@ import type { ArtId } from '../types/game';
  * Pure #000000 ink, #FFFFFF rim light, and #E01616 strictly for blood/magic/Nira/lies.
  */
 export function ChapterSceneSvg({ art }: { art: ArtId }) {
-  switch (art) {
+  switch (art as string) {
     case 'ch2_station':
       return (
         <>

@@ -2,13 +2,14 @@ name: Verify Okafor canon and game runtime
 
 on:
   push:
-    branches: [work/okafor-scene-art-studio-v2]
+    branches: [work/okafor-scene-art-studio-v2, work/complete-scene-art-studio, main]
     paths:
       - 'src/**'
       - 'public/assets/aistudio/**'
       - 'public/assets/art/manifest.json'
       - 'docs/WORLD_CANON.md'
       - 'package.json'
+      - 'tools/wet-paint-studio/**'
       - '.github/workflows/game-verification.yml'
 
 permissions:
