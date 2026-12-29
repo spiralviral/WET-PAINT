@@ -24,9 +24,11 @@ ops_module="""import type {
   CanonCollectionKey, GamePackCanon, ProposedChangeSet, ProposedOperation,
   ReviewedOperation, SourceFileHash, ValidationIssue,
 } from '../types/studioCanon';
+import { PINNED_REPO_NAME } from '../types/studioCanon';
 import {
-  COLLECTION_ALLOWED_FIELDS, COLLECTION_ALLOWED_SOURCE_FILES, FORBIDDEN_EXEC_FIELDS, RULES_STRING_ARRAY_FIELDS, RULES_OBJECT_FIELDS,
-  FORBIDDEN_KEYS, RECORD_ID_RE, REQUIRED_FIELDS_ON_ADD, VALID_COLLECTIONS, RULES_STRING_ARRAY_FIELDS, RULES_OBJECT_FIELDS,
+  COLLECTION_ALLOWED_FIELDS, COLLECTION_ALLOWED_SOURCE_FILES, FORBIDDEN_EXEC_FIELDS,
+  FORBIDDEN_KEYS, RECORD_ID_RE, REQUIRED_FIELDS_ON_ADD, VALID_COLLECTIONS,
+  RULES_STRING_ARRAY_FIELDS, RULES_OBJECT_FIELDS,
   computeFieldDiffs, getCurrentRecord, isPlainObject, isSafeSourcePath, isValidJsonPrimitiveOrNested,
 } from './gamePackValidationSupport';
 
