@@ -4,7 +4,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 import type { MiniConfig } from '../types/wetpaint';
-import { downloadDataUrl } from '../lib/storage';
+import { downloadDataUrl, downloadTextFile } from '../lib/storage';
+import { createStudioAssetPackage, slugifyAssetName } from '../lib/assetPackage';
 import { buildMiniature, disposeGroup, PAINT_SWATCHES } from './miniatureModel';
 import { MiniatureStudioControls } from './MiniatureStudioControls';
 
@@ -273,10 +274,14 @@ export const MiniatureStudio: React.FC<MiniatureStudioProps> = ({ mini, onUpdate
     const c = cameraRef.current;
     if (!r || !s || !c) return;
     r.render(s, c);
-    downloadDataUrl(
-      `${mini.name.toLowerCase().replace(/\s+/g, '-')}-mini.png`,
-      r.domElement.toDataURL('image/png')
-    );
+    const fileName = slugifyAssetName(mini.name) + '-mini.png';
+    downloadDataUrl(fileName, r.domElement.toDataURL('image/png'));
+    downloadTextFile(fileName.replace(/\.png$/i, '.asset.json'), JSON.stringify(
+      createStudioAssetPackage({ kind: 'miniature-preview', name: mini.name, fileName, format: 'png',
+        width: r.domElement.width, height: r.domElement.height,
+        extra: { exportCapability: 'png-snapshot-only', meshExport: false } }),
+      null, 2
+    ), 'application/json');
   };
 
   const randomizeMini = () => {

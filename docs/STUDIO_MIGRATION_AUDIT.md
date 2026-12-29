@@ -1,56 +1,26 @@
-# Wet Paint Studio Migration Audit
+# WET-PAINT Studio Migration Audit
 
-Status: automated validation gate records the actual result of each run. The migration is not considered complete until this workflow passes.
+Automated tests, TypeScript, production build, 500-line source audit and Chromium desktop/mobile smoke passed in this run.
 
-## Source revisions
+WET-PAINT integration source: 04b0d8533180ffcd4af4b242f7ff3473050b5e21
+Studio source repository: spiralviral/wet-paint-studio
+Studio source branch: main
+Studio source commit: 2166fdcc9a3090b4a03a3198614bea36a81d2558
+Generated canon commit: 04b0d8533180ffcd4af4b242f7ff3473050b5e21
+Source manifest SHA-256: f8366c6b84bae8208bc3f7997b13e390553353138376620765073e7d62727eac
+Scanned source files: 104
+Added: 89 · changed: 15 · removed: 0
+Hash mismatches: 0 · missing snapshots: 89 · stale snapshots: 0
+Invalid canon references: 0
 
-- Studio source: spiralviral/wet-paint-studio, exact commit a3d594be382fbb0b5f529307b0458faa71c193e4.
-- WET-PAINT game/canon source: commit f753b066f6d502480db6d16ee3e544b8461c1127, dated 28 December 2026.
-- Canon source branch: work/okafor-scene-art-studio-v2.
-- Active narrative: Story Bible Version 3.3 — Milo Okafor, 19 Orison Quay, Veyra Quay.
-- Superseded Milo D’Souza / 19 Tank Bunder / Kajal Bunder story is preserved only under public/canon/historical/ and is excluded from the active story snapshot, prompt, and exports.
-- Active World Canon: docs/WORLD_CANON.md at the same commit.
-- The scene target picker receives the actual public/assets/art/manifest.json from the same commit, with source path and commit recorded in a sidecar.
+## Tool adaptation and limits
+- Canon, Character, Rulebook, Chronicle and Game Pack defaults are generated from current WET-PAINT source data.
+- Canon sync uses the checked-out working tree at every run and writes only under tools/wet-paint-studio; no manually maintained remote SHA is primary authority.
+- Map Studio defaults to 8×8; generic maps remain available. The export separates game-consumed fields from terrain/objective/interactable authoring extensions.
+- Pixel Card exports PNG candidate packages; Miniature Studio exports PNG snapshots only, not GLB/GLTF.
+- Game Pack apply and backup restore reject stale source-manifest provenance.
+- Asset export never approves or promotes work into the active game manifest.
 
-## Studio migration and architecture
+Original Gemini illustrations remain immutable reference material. Rejected Koru vector and dither/stipple/engraving/threshold experiments remain out of runtime assets.
 
-- Studio remains a separate local application under tools/wet-paint-studio/ with its own package manifest and dependencies.
-- No Gemini, OpenAI, Anthropic, model API, API key, OAuth, cloud backend or paid service is required.
-- Over-limit components, renderers, data modules and utilities are split into focused modules. The automated source audit fails if any owned source file exceeds 500 lines.
-- The game runtime and Studio source are isolated; Studio does not import the game runtime or mutate game source.
-- The current WET-PAINT art manifest has sceneTargets but no approved assets. The Scene Art Studio exports editable source and candidate SVG/PNG packages; exporting does not approve or promote an asset.
-
-## Scene Art Studio
-
-The Studio includes a local-first vector document editor with:
-- manifest-selected scene target and provenance pin;
-- editable canvas dimensions and aspect ratios;
-- ordered, lockable and hideable layers;
-- editable rect, ellipse, path, polygon, line and text objects;
-- drag selection and movement, multi-select, resize, numeric geometry, colour/stroke, grouping, ungrouping, deletion and front/back ordering;
-- reusable harbour scene elements and a WET-PAINT-oriented layered starter composition;
-- local save/reopen, JSON import/export and preservation of vector/layer/group structure;
-- standalone production SVG, 2× PNG and asset-package metadata exports, separate from the editable source document.
-
-## Automated verification
-
-The workflow runs:
-- source provenance and Phase 1 contract tests;
-- Scene Art document operation, persistence/reopen, export dimensions, SVG structure, file naming and package metadata tests;
-- TypeScript and production build;
-- 500-line source audit;
-- Chromium desktop browser flow: create scene, save, reload, reopen, edit, save, SVG export, PNG dimension verification and metadata export;
-- mobile viewport smoke and runtime console/page error capture.
-
-The audit is updated by successful CI only. A failed run leaves the last verified status intact and its raw logs/screenshots attached as a workflow artifact.
-
-## Art acceptance boundaries
-
-- Original Gemini images remain immutable reference material.
-- Rejected Koru vector art and rejected dither, stipple, engraving and threshold experiments remain outside accepted game assets.
-- No generated/exported artwork is accepted into the game merely because the Studio can export it.
-- Human visual review and approval of actual compositions remain separate from build and browser automation.
-
-## Migration commit
-
-- WET-PAINT integration commit: ae6b75bf15643c877bd049db56959be5b300e1af.
+Remaining game integration: terrain, cell obstacles, objectives and interactables remain authoring-only map extensions until separately implemented in game runtime.

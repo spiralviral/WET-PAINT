@@ -13,7 +13,7 @@ import { getDrainResidentLabels } from './seedVariationResolver';
 import { buildSaltlineResidentOutcomeFlags } from '../data/saltlineResidents';
 
 import {
-  BACK_EXITS,
+  BACK_EXITS, DRAIN_RESCUE_LAYOUT,
   BOARD_SIZE,
   isBlockedTile,
   MAIN_EXITS,
@@ -54,62 +54,22 @@ export function startDrainRescueEncounter(input: GameState): GameState {
     encounterId: 'ch2_drain_rescue',
     round: 1,
     turn: 'player',
-    miloX: 3,
-    miloY: 7,
+    miloX: DRAIN_RESCUE_LAYOUT.miloStart.x,
+    miloY: DRAIN_RESCUE_LAYOUT.miloStart.y,
     hasMoved: false,
     hasActed: false,
-    tideRow: 7,
-    roundsUntilSurge: 2,
+    tideRow: DRAIN_RESCUE_LAYOUT.tide.initialRow,
+    roundsUntilSurge: DRAIN_RESCUE_LAYOUT.tide.roundsUntilSurge,
     sluiceOpen: false,
     plankBraced: false,
     backGrateOpen: false,
     shieldActive: false,
-    residents: [
-      { id: 'left', label: residentLabels[0], x: 2, y: 3, status: 'trapped', witnessPenaltyApplied: false },
-      { id: 'middle', label: residentLabels[1], x: 3, y: 3, status: 'trapped', witnessPenaltyApplied: false },
-      { id: 'right', label: residentLabels[2], x: 4, y: 3, status: 'trapped', witnessPenaltyApplied: false },
-    ],
-    pursuers: [
-      {
-        id: 'lantern',
-        label: 'Lantern bearer',
-        role: 'lantern_bearer',
-        x: 0,
-        y: 1,
-        hp: 4,
-        maxHp: 4,
-        defeated: false,
-        offBalance: false,
-        intent: 'approach_milo',
-        intentText: 'Sweeps the culvert and closes on Milo.',
-      },
-      {
-        id: 'blocker',
-        label: 'Stair blocker',
-        role: 'stair_blocker',
-        x: 6,
-        y: 2,
-        hp: 4,
-        maxHp: 4,
-        defeated: false,
-        offBalance: false,
-        intent: 'take_stairs',
-        intentText: 'Moves to block the north stairs.',
-      },
-      {
-        id: 'cutter',
-        label: 'Sluice cutter',
-        role: 'resident_cutter',
-        x: 7,
-        y: 3,
-        hp: 3,
-        maxHp: 3,
-        defeated: false,
-        offBalance: false,
-        intent: 'approach_resident',
-        intentText: 'Moves to cut off the nearest trapped resident.',
-      },
-    ],
+    residents: DRAIN_RESCUE_LAYOUT.residents.map((resident, index) => ({
+      ...resident, label: residentLabels[index], status: 'trapped' as const, witnessPenaltyApplied: false,
+    })),
+    pursuers: DRAIN_RESCUE_LAYOUT.pursuers.map((pursuer) => ({
+      ...pursuer, defeated: false, offBalance: false,
+    })),
     log: [
       {
         id: 2,
@@ -150,7 +110,7 @@ function loseResident(input: GameState, id: DrainResidentId, reason: string): Ga
   );
   const state = {
     ...input,
-    witnesses: Math.max(0, input.witnesses - 2),
+    witnesses: Math.max(0, input.witnesses - DRAIN_RESCUE_LAYOUT.costs.witnessesPerResidentLost),
     flags: { ...input.flags, [`ch2_resident_${id}_lost`]: true },
     drainRescue: { ...drain, residents },
   };
@@ -265,7 +225,7 @@ export function drainMoveMilo(input: GameState, x: number, y: number): GameState
   const drain = input.drainRescue;
   if (!drain || drain.turn !== 'player' || drain.hasMoved) return input;
   if (x < 0 || x >= BOARD_SIZE || y < 0 || y >= BOARD_SIZE) return input;
-  if (distance(drain.miloX, drain.miloY, x, y) < 1 || distance(drain.miloX, drain.miloY, x, y) > 3) return input;
+  if (distance(drain.miloX, drain.miloY, x, y) < 1 || distance(drain.miloX, drain.miloY, x, y) > DRAIN_RESCUE_LAYOUT.movement.miloMaxManhattanDistance) return input;
   if (isBlockedTile(drain, x, y)) return input;
 
   const nextDrain = withPlannedIntents({ ...drain, miloX: x, miloY: y, hasMoved: true });
@@ -414,7 +374,7 @@ export function drainEndTurn(input: GameState): GameState {
   if (!input.drainRescue || input.drainRescue.turn !== 'player' || input.screen !== 'GRID_COMBAT') return input;
   let state = input;
 
-  const order = ['blocker', 'cutter', 'lantern'];
+  const order = DRAIN_RESCUE_LAYOUT.pursuerTurnOrder;
   for (const id of order) {
     const drain = state.drainRescue;
     if (!drain || drain.turn === 'rescue') break;
@@ -452,8 +412,8 @@ export function drainEndTurn(input: GameState): GameState {
   let drain = state.drainRescue!;
   let roundsUntilSurge = drain.roundsUntilSurge - 1;
   if (roundsUntilSurge <= 0) {
-    const tideRow = Math.max(0, drain.tideRow - 1);
-    roundsUntilSurge = 2;
+    const tideRow = Math.max(0, drain.tideRow - DRAIN_RESCUE_LAYOUT.tide.rowsPerSurge);
+    roundsUntilSurge = DRAIN_RESCUE_LAYOUT.tide.intervalTurns;
     state = setDrain(state, { ...drain, tideRow, roundsUntilSurge });
     state = pushLog(state, 'tide', `The tide climbs to row ${tideRow + 1}.`);
     drain = state.drainRescue!;
@@ -464,7 +424,7 @@ export function drainEndTurn(input: GameState): GameState {
     }
     drain = state.drainRescue!;
     if (drain.miloY >= tideRow && state.composure > 0) {
-      state = { ...state, composure: Math.max(0, state.composure - 1) };
+      state = { ...state, composure: Math.max(0, state.composure - DRAIN_RESCUE_LAYOUT.costs.composurePerFloodedSurge) };
       state = pushLog(state, 'tide', 'The surge catches Milo in the lower channel (−1 Composure).');
       if (state.composure === 0) {
         state = triggerScarRoll(state, 'the rising tide in the underdrains').state;

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "saltline-underdrains-sceneart-source-v1",
+  "title": "Saltline Underdrains · Chapter 2",
+  "targetSceneId": "saltline-underdrains",
+  "width": 1600,
+  "height": 900,
+  "background": "#000000",
+  "palette": [
+    "#000000",
+    "#FFFFFF",
+    "#E01616"
+  ],
+  "layers": [
+    {
+      "id": "saltline-atmosphere",
+      "name": "Atmosphere and darkness",
+      "visible": true,
+      "locked": false,
+      "opacity": 1
+    },
+    {
+      "id": "saltline-architecture",
+      "name": "Culvert and masonry",
+      "visible": true,
+      "locked": false,
+      "opacity": 1
+    },
+    {
+      "id": "saltline-water",
+      "name": "Tide and waterline",
+      "visible": true,
+      "locked": false,
+      "opacity": 1
+    },
+    {
+      "id": "saltline-foreground",
+      "name": "Rescue foreground and details",
+      "visible": true,
+      "locked": false,
+      "opacity": 1
+    }
+  ],
+  "elements": [],
+  "createdAt": "2026-12-29T07:27:22+05:30",
+  "updatedAt": "2026-12-29T07:27:22+05:30",
+  "provenance": {
+    "sourceRepository": "spiralviral/WET-PAINT",
+    "sourceManifestPath": "public/canon/source-hashes.json",
+    "sourceManifestCommit": "04b0d8533180ffcd4af4b242f7ff3473050b5e21",
+    "createdBy": "Wet Paint Studio",
+    "editorVersion": "scene-art-studio/1.0.0"
+  },
+  "productionState": "scaffold-only-no-illustration",
+  "acceptance": "not-accepted"
+}

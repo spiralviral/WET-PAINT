@@ -32,7 +32,7 @@ export const MiniatureStudioControls: React.FC<MiniatureStudioControlsProps> = (
             {mini.name}
           </div>
           <div className="text-[11px] text-graphite">
-            {FINISH_PARAMS[mini.finish].label} · Drag to orbit · Scroll to zoom
+            {FINISH_PARAMS[mini.finish].label} · WET-PAINT concept preview · PNG snapshot only · Drag to orbit
           </div>
         </div>
       </div>
@@ -60,7 +60,7 @@ export const MiniatureStudioControls: React.FC<MiniatureStudioControlsProps> = (
           className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-cobalt text-white rounded-md hover:bg-cobalt-deep shadow-sm whitespace-nowrap"
         >
           <Download className="w-3.5 h-3.5" />
-          Export PNG
+          Export PNG Snapshot Snapshot
         </button>
       </div>
 

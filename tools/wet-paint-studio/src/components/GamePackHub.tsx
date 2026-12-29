@@ -21,6 +21,7 @@ import {
   buildReviewedChangeReport,
   validateAndDiffChangeSet,
 } from '../lib/gamePackEngine';
+import { CURRENT_SOURCE } from '../data/currentSource';
 import { downloadTextFile } from '../lib/storage';
 import { GamePackExportPanel } from './GamePackExportPanel';
 
@@ -48,7 +49,7 @@ const SAMPLE_CHANGE_SET = (
         'src/data/cityTime.ts': cityTimeSha256,
       },
       author: 'ChatGPT',
-      summary: 'Sample proposal refining the Room 19 · Orison Quay location copy (safe test)',
+      summary: 'Sample proposal refining Tank Bunder shortRole copy (safe test)',
       operations: [
         {
           opId: 'op_sample_01',
@@ -95,14 +96,23 @@ export const GamePackHub: React.FC<GamePackHubProps> = ({
 
   const analysis: ChangeSetAnalysis | null = useMemo(() => {
     if (!rawImport.trim()) return null;
-    return validateAndDiffChangeSet(
+    const result = validateAndDiffChangeSet(
       rawImport,
       canonState.canon,
       canonState.sourceFiles,
       canonState.baseCommitSha,
       canonState.gameVersion
     );
-  }, [rawImport, canonState.canon, canonState.sourceFiles, canonState.baseCommitSha, canonState.gameVersion]);
+    if (canonState.sourceManifestSha256 !== CURRENT_SOURCE.sourceManifestSha256) {
+      return {
+        ...result,
+        canApply: false,
+        isStaleRevision: true,
+        staleReasons: [...result.staleReasons, 'The saved Studio workspace was created from a different source manifest. Reset to the current baseline before applying changes.'],
+      };
+    }
+    return result;
+  }, [rawImport, canonState.canon, canonState.sourceFiles, canonState.baseCommitSha, canonState.gameVersion, canonState.sourceManifestSha256]);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -121,7 +131,6 @@ export const GamePackHub: React.FC<GamePackHubProps> = ({
 
   const downloadAssetFile = async (publicPath: string, filename: string, mime: string) => {
     const res = await fetch(publicPath);
-    if (!res.ok) throw new Error(`Could not export ${filename}: HTTP ${res.status}`);
     const txt = await res.text();
     downloadTextFile(filename, txt, mime);
   };
@@ -136,20 +145,20 @@ export const GamePackHub: React.FC<GamePackHubProps> = ({
     setTimeout(() => setCopiedPrompt(false), 1800);
   };
 
-  const isOpAccepted = (opId: string) => {
+  const isOpAccepted = (opId: string, valid: boolean, guardrailBlocked: boolean) => {
     if (opId in acceptedMap) return acceptedMap[opId];
-    return false;
+    return valid && !guardrailBlocked;
   };
 
   const selectedOps = useMemo(() => {
     if (!analysis || !analysis.parseOk) return [];
     return analysis.operations
-      .filter((r) => r.valid && isOpAccepted(r.op.opId))
+      .filter((r) => r.valid && isOpAccepted(r.op.opId, r.valid, r.guardrailBlocked))
       .map((r) => r.op);
   }, [analysis, acceptedMap]);
 
   const handleApply = () => {
-    if (!analysis?.changeSet || selectedOps.length === 0) return;
+    if (!analysis?.changeSet || selectedOps.length === 0 || canonState.sourceManifestSha256 !== CURRENT_SOURCE.sourceManifestSha256) return;
     if (analysis.isStaleRevision && !ackStale) return;
     const reportMd = buildReviewedChangeReport(analysis.changeSet, selectedOps);
     onApplyOperations(selectedOps, {
@@ -173,7 +182,7 @@ export const GamePackHub: React.FC<GamePackHubProps> = ({
             Schema {gamePack.schemaVersion} · Game v{gamePack.gameVersion} · Base {canonState.baseCommitSha.slice(0, 12)}
           </p>
           <h1 className="font-display text-3xl font-semibold text-ink mt-1">
-            Game Pack Exchange
+            AI Game Pack Exchange
           </h1>
         </div>
         <div className="flex items-center gap-1 p-1 bg-well rounded-md">
@@ -334,7 +343,7 @@ export const GamePackHub: React.FC<GamePackHubProps> = ({
 
               {/* Operation Diff Cards */}
               {analysis.operations.map((rev) => {
-                const checked = isOpAccepted(rev.op.opId);
+                const checked = isOpAccepted(rev.op.opId, rev.valid, rev.guardrailBlocked);
                 return (
                   <div
                     key={rev.op.opId}

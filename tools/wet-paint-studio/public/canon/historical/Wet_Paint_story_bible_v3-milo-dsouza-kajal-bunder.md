@@ -1,4 +1,4 @@
-> HISTORICAL — SUPERSEDED STORY. Do not treat as current canon. Current canon is Milo Okafor, 19 Orison Quay, Veyra Quay.
+> HISTORICAL — DO NOT USE AS ACTIVE CANON. Retained as immutable legacy reference.
 
 ---
 

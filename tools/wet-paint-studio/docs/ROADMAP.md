@@ -1,28 +1,41 @@
 # Wet Paint Studio — Roadmap and Verification
 
-## Current milestone
-
-| Milestone | Status | Scope |
-| --- | --- | --- |
-| Phase 1 | Complete | Local-first shell, Canon Browser and manual Game Pack exchange. |
-| Phase 1.1 | Complete | Strict validation, source provenance, operation approval, backup safety and revision history. |
-| Phase 1.2 | Repaired; verification gate runs in CI | Re-pinned to the Milo Okafor / Veyra Quay canon commit; canon generated from game modules; 56-file SHA-256 manifest; nine-file playable story bundle; stale Phase 0 docs archived; import/export and backup contracts checked. |
-| Phase 2 | Proposed, not started | Parse aggregate StoryNode graph into a scene and choice editor with flag and ending reachability checks. |
-| Phase 3 | Deferred | Rebuild Map Studio and Encounter Builder around current WET-PAINT encounter data. |
-
-## Exact source pin
+## Source authority
 
 - Repository: spiralviral/WET-PAINT
-- Branch: work/okafor-scene-art-studio-v2
-- Commit: f753b066f6d502480db6d16ee3e544b8461c1127
-- Commit date: 2026-12-28T23:48:17Z
+- Checked-out source branch: integration/studio-monorepo
+- Source commit: 04b0d8533180ffcd4af4b242f7ff3473050b5e21
+- Source commit date: 2026-12-29T07:27:22+05:30
 - Game version: 2
-- Current narrative: Story Bible Version 3.3 — Milo Okafor, 19 Orison Quay, Veyra Quay.
-- Manifest: public/canon/source-hashes.json (56 entries).
-- Playable bundle: public/canon/playable-story-source.json (nine playable story and ending source modules).
+- Source manifest SHA-256: f8366c6b84bae8208bc3f7997b13e390553353138376620765073e7d62727eac
+- Canon and read-only Story Bible / World Canon are generated from the checked-out WET-PAINT tree.
+- Studio edits generated snapshots only. The source game tree is never changed by Studio or the sync generator.
 
-The pinned source is deliberately immutable in the Studio workspace. Any later game revision requires a new source audit, regenerated manifest and separate review of canon differences. The D’Souza / Kajal Bunder story and Phase 0 docs remain under public/canon/historical/; Milo Okafor / Veyra Quay is the active story.
+The commit SHA is generated from Git at sync time; there is no manually maintained remote commit pin. Local source manifests and bundles are snapshots for one app build. A later game-source change reruns sync and creates a new snapshot plus a detailed diff report.
 
-## Verification gate
+## Tool status
 
-The WET-PAINT integration workflow runs dependency installation, Phase 1.2 contract tests, byte-for-byte SHA-256 and byte-length provenance checks, TypeScript, production build, and Chromium desktop/mobile smoke tests. Results and limitations are recorded in docs/STUDIO_MIGRATION_AUDIT.md in the parent WET-PAINT repository.
+| Tool | Current WET-PAINT adaptation | Verified output / remaining limit |
+| --- | --- | --- |
+| Canon Browser and Character tools | Generated from current protagonist, cast, rules and canon source; character JSON remains Studio authoring data. | Local structured data and provenance. Character drafts are not silently written to game source. |
+| Map Studio | WET-PAINT 8×8 encounter editor is the default; generic map editor is retained separately. | Exports current coverTiles, exitTiles and enemy GridUnitDef data plus explicit studioExtensions for cells, terrain, obstacles, objectives and interactables. Current game runtime only consumes the first contract fields. |
+| Scene Art Studio | Manifest-selected layered vector source documents and candidate SVG/PNG package export. | Editable source stays separate from exports; human art approval and explicit promotion remain required. |
+| Pixel Card Studio | Portrait/card PNG with candidate asset metadata. | PNG output only; never auto-approved runtime art. |
+| Miniature Studio | Three.js local preview with PNG snapshot metadata. | PNG snapshot only. No GLB or GLTF export is implemented or claimed. |
+| Game Pack Hub | Structured Game Pack and reviewed ChangeSet exchange, source manifest/report export and stale-source guard. | Applying operations changes the Studio workspace only; manual source-control review is still required for game changes. |
+| Revision History & Backups | IndexedDB/localStorage, export/import, pre-restore safety snapshot and source-manifest provenance. | Backups from stale source manifests are retained for reference but rejected for restore. |
+
+## Production boundaries
+
+- No Gemini, Google AI Studio, paid model API, API key, OAuth or cloud backend is required.
+- Studio dependencies remain isolated under this package and do not enter the game runtime.
+- Exported graphics/maps/character JSON are candidates or authoring artefacts, not automatically accepted game assets.
+- Original Gemini illustrations remain immutable references. Rejected Koru vector art and rejected dither, stipple, engraving and threshold experiments remain outside runtime assets.
+- Terrain, objectives and interactables are preserved in map extension data. Enabling them in the game requires a separately reviewed runtime implementation; Studio will not claim they already work in-game.
+
+## Remaining work
+
+- Game runtime support for richer encounter map cells, terrain, objectives and interactables (the editor export preserves them; current game contract does not consume them).
+- Human visual review and explicit approval of Scene Art and any other generated artwork before production manifest promotion.
+- GLB/GLTF miniature mesh export is not implemented; current miniature output is a PNG snapshot.
+- Interactive browser acceptance remains a separate gate from automated test/build results.

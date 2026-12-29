@@ -1,10 +1,12 @@
+import { CURRENT_SOURCE } from '../data/currentSource';
+export const PINNED_REPO_NAME = CURRENT_SOURCE.repo;
+export const PINNED_SOURCE_BRANCH = CURRENT_SOURCE.sourceBranch;
+export const PINNED_COMMIT_SHA = CURRENT_SOURCE.sourceCommitSha;
+export const PINNED_COMMIT_DATE = CURRENT_SOURCE.sourceCommitDate;
+export const PINNED_COMMIT_MESSAGE = CURRENT_SOURCE.sourceCommitMessage;
+export const PINNED_GAME_VERSION = CURRENT_SOURCE.gameVersion;
+
 export const GAME_PACK_SCHEMA_VERSION = '1.0.0' as const;
-export const PINNED_REPO_NAME = 'spiralviral/WET-PAINT' as const;
-export const PINNED_SOURCE_BRANCH = 'work/okafor-scene-art-studio-v2' as const;
-export const PINNED_COMMIT_SHA = 'f753b066f6d502480db6d16ee3e544b8461c1127' as const;
-export const PINNED_COMMIT_DATE = '2026-12-28T23:48:17Z' as const;
-export const PINNED_COMMIT_MESSAGE = 'canon: establish Milo Okafor and Veyra Quay as active story' as const;
-export const PINNED_GAME_VERSION = 2 as const;
 
 export type CanonStatus = 'established' | 'provisional' | 'studio_only';
 
@@ -56,10 +58,8 @@ export interface CanonManifestCounts {
 export interface CanonManifest {
   schemaVersion: string;
   repo: typeof PINNED_REPO_NAME;
-  sourceBranch: string;
   sourceCommitSha: string;
   sourceCommitDate: string;
-  sourceCommitMessage: string;
   gameVersion: number;
   exportedAt: string;
   files: SourceFileHash[];
@@ -198,14 +198,14 @@ export interface BackupRecord {
   createdAt: string;
   reason: string;
   commitSha: string;
-  gameVersion: number;
-  sourceFiles: SourceFileHash[];
+  sourceManifestSha256: string;
   canon: GamePackCanon;
   studioDrafts: GamePack['studioDrafts'];
 }
 
 export interface StudioCanonState {
   baseCommitSha: string;
+  sourceManifestSha256: string;
   gameVersion: number;
   canon: GamePackCanon;
   studioDrafts: GamePack['studioDrafts'];
@@ -219,6 +219,7 @@ export interface FullBackupArchive {
   archiveKind: 'wet_paint_studio_backup';
   schemaVersion: string;
   repo: typeof PINNED_REPO_NAME;
+  sourceManifestSha256: string;
   exportedAt: string;
   state: StudioCanonState;
 }

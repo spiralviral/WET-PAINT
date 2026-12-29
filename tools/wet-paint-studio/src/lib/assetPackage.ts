@@ -1,6 +1,8 @@
 import { CURRENT_SOURCE } from '../data/currentSource';
+
 export function slugifyAssetName(value: string): string {
-  return String(value ?? '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64) || 'untitled-asset';
+  return String(value ?? '').normalize('NFKD').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64) || 'untitled-asset';
 }
 export function makeCandidateAssetId(kind: string, name: string): string {
   return 'candidate-' + slugifyAssetName(kind) + '-' + slugifyAssetName(name);
@@ -30,6 +32,8 @@ export function createStudioAssetPackage(input: {
   width?: number | null; height?: number | null; targetSceneId?: string | null; storyArtId?: string | null;
   extra?: Record<string, unknown>;
 }) {
-  return createAssetPackageMetadata({ ...input, sourceCommitSha: CURRENT_SOURCE.sourceCommitSha,
-    sourceManifestSha256: CURRENT_SOURCE.sourceManifestSha256 });
+  return createAssetPackageMetadata({ ...input,
+    sourceCommitSha: CURRENT_SOURCE.sourceCommitSha,
+    sourceManifestSha256: CURRENT_SOURCE.sourceManifestSha256,
+  });
 }

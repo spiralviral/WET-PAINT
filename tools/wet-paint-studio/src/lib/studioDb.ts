@@ -5,10 +5,10 @@ import {
   PINNED_REPO_NAME,
   type BackupRecord,
   type FullBackupArchive,
-  type SourceFileHash,
   type StudioCanonState,
 } from '../types/studioCanon';
 import { createPinnedCanonSnapshot, PINNED_SOURCE_FILES } from '../data/canonSnapshot';
+import { CURRENT_SOURCE } from '../data/currentSource';
 import { COMMIT_SHA_RE, containsForbiddenKey, SHA256_HEX_RE } from './gamePackEngine';
 
 const DB_NAME = 'wet_paint_studio_db';
@@ -49,35 +49,14 @@ function isPlainObject(v: unknown): v is Record<string, unknown> {
  * without altering user revisions or backups.
  */
 function normalizeLoadedSourceFiles(state: StudioCanonState): StudioCanonState {
-  if (state.baseCommitSha !== PINNED_COMMIT_SHA) return state;
-  const hasShortHash =
-    !Array.isArray(state.sourceFiles) ||
-    state.sourceFiles.length !== PINNED_SOURCE_FILES.length ||
-    state.sourceFiles.some((f) => typeof f.sha256 !== 'string' || !SHA256_HEX_RE.test(f.sha256));
-  if (!hasShortHash) return state;
-  return {
-    ...state,
-    sourceFiles: PINNED_SOURCE_FILES.map((f) => ({ ...f })),
-  };
+  // Historical hashes and pins are provenance, not a migration target.
+  // Stale data is surfaced and blocked instead of silently rewritten to a newer source.
+  return state;
 }
-
-export function hasCurrentPinnedSourceManifest(sourceFiles: unknown): boolean {
-  if (!Array.isArray(sourceFiles) || sourceFiles.length !== PINNED_SOURCE_FILES.length) return false;
-  return sourceFiles.every((value, index) => {
-    if (!isPlainObject(value)) return false;
-    const expected = PINNED_SOURCE_FILES[index];
-    return (
-      value.path === expected.path &&
-      value.sha256 === expected.sha256 &&
-      value.byteLength === expected.byteLength &&
-      value.domain === expected.domain
-    );
-  });
-}
-
 export function createInitialCanonState(): StudioCanonState {
   return {
     baseCommitSha: PINNED_COMMIT_SHA,
+    sourceManifestSha256: CURRENT_SOURCE.sourceManifestSha256,
     gameVersion: PINNED_GAME_VERSION,
     canon: createPinnedCanonSnapshot(),
     studioDrafts: {
@@ -179,6 +158,7 @@ export function buildBackupArchive(state: StudioCanonState): FullBackupArchive {
     archiveKind: 'wet_paint_studio_backup',
     schemaVersion: GAME_PACK_SCHEMA_VERSION,
     repo: PINNED_REPO_NAME,
+    sourceManifestSha256: state.sourceManifestSha256,
     exportedAt: new Date().toISOString(),
     state: structuredClone(state),
   };
@@ -214,18 +194,24 @@ export function parseBackupArchive(raw: string): {
       };
     }
 
-    if (parsed.repo !== PINNED_REPO_NAME) {
+    if (parsed.repo !== undefined && parsed.repo !== PINNED_REPO_NAME) {
       return {
         archive: null,
         error: `Backup repository mismatch: expected "${PINNED_REPO_NAME}", got "${String(parsed.repo)}".`,
       };
     }
 
+    if (parsed.sourceManifestSha256 !== CURRENT_SOURCE.sourceManifestSha256) {
+      return { archive: null, error: 'Backup archive rejected: stale source manifest provenance.' };
+    }
     const st = parsed.state;
     if (!isPlainObject(st)) {
       return { archive: null, error: 'Backup archive is missing workspace state.' };
     }
 
+    if (st.sourceManifestSha256 !== CURRENT_SOURCE.sourceManifestSha256) {
+      return { archive: null, error: 'Backup archive rejected: workspace source manifest is stale.' };
+    }
     if (typeof st.baseCommitSha !== 'string' || !COMMIT_SHA_RE.test(st.baseCommitSha)) {
       return {
         archive: null,
@@ -237,20 +223,6 @@ export function parseBackupArchive(raw: string): {
       return {
         archive: null,
         error: 'Backup archive has a missing or invalid gameVersion.',
-      };
-    }
-
-    if (st.baseCommitSha !== PINNED_COMMIT_SHA) {
-      return {
-        archive: null,
-        error: `Stale backup baseline rejected: archive targets ${String(st.baseCommitSha)}, while Studio is pinned to ${PINNED_COMMIT_SHA}. Export it for reference; do not restore across source revisions.`,
-      };
-    }
-
-    if (st.gameVersion !== PINNED_GAME_VERSION) {
-      return {
-        archive: null,
-        error: `Backup game version mismatch: expected ${PINNED_GAME_VERSION}, got ${String(st.gameVersion)}.`,
       };
     }
 
@@ -298,17 +270,11 @@ export function parseBackupArchive(raw: string): {
     }
 
     const normalizedState = normalizeLoadedSourceFiles(st as unknown as StudioCanonState);
-    if (!hasCurrentPinnedSourceManifest(normalizedState.sourceFiles)) {
-      return {
-        archive: null,
-        error: 'Backup source file manifest does not match the exact pinned 28-file source snapshot.',
-      };
-    }
-
     const archive: FullBackupArchive = {
       archiveKind: 'wet_paint_studio_backup',
       schemaVersion: String(parsed.schemaVersion),
       repo: PINNED_REPO_NAME,
+      sourceManifestSha256: CURRENT_SOURCE.sourceManifestSha256,
       exportedAt:
         typeof parsed.exportedAt === 'string' && parsed.exportedAt
           ? parsed.exportedAt
@@ -339,8 +305,7 @@ export function applyImportedBackupWithSafetySnapshot(
     createdAt: new Date().toISOString(),
     reason: `Pre-import safety snapshot (before restoring archive ${archiveExportedAt ? archiveExportedAt.slice(0, 19) : 'upload'})`,
     commitSha: prev.baseCommitSha,
-    gameVersion: prev.gameVersion,
-    sourceFiles: structuredClone(prev.sourceFiles),
+    sourceManifestSha256: prev.sourceManifestSha256,
     canon: structuredClone(prev.canon),
     studioDrafts: structuredClone(prev.studioDrafts),
   };

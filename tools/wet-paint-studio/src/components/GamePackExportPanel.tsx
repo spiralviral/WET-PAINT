@@ -2,6 +2,7 @@ import React from 'react';
 import { Check, Copy, Download, FileJson, FileText } from 'lucide-react';
 import type { GamePack } from '../types/studioCanon';
 import { downloadTextFile } from '../lib/storage';
+import { CURRENT_SOURCE } from '../data/currentSource';
 interface GamePackExportPanelProps {
  gamePack: GamePack; promptText: string; copiedPrompt: boolean; onCopyPrompt: () => void;
  onDownloadAsset: (path: string, filename: string, mime: string) => Promise<void>;
@@ -14,7 +15,7 @@ export const GamePackExportPanel: React.FC<GamePackExportPanelProps> = ({
           <div className="lg:col-span-5 rounded-lg border border-hairline bg-surface p-5 space-y-4">
             <h2 className="font-display text-xl font-semibold text-ink">Export Bundle Files</h2>
             <p className="text-xs text-graphite leading-relaxed">
-              Attach the structured Game Pack and all read-only canon references to ChatGPT. Only the Game Pack / ChangeSet schema is importable; the current Story Bible, WORLD_CANON and playable source are read-only references.
+              Attach these files to ChatGPT. Structured JSON is the sole source for imports; the Story Bible Markdown is a read-only companion.
             </p>
             <div className="space-y-2">
               <button
@@ -51,30 +52,6 @@ export const GamePackExportPanel: React.FC<GamePackExportPanelProps> = ({
               </button>
               <button
                 onClick={() =>
-                  onDownloadAsset('/canon/WORLD_CANON.md', 'WORLD_CANON.md', 'text/markdown')
-                }
-                className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-medium bg-canvas border border-hairline rounded-md hover:bg-well text-ink"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <FileText className="w-4 h-4" />
-                  WORLD_CANON.md (read-only rules)
-                </span>
-                <Download className="w-3.5 h-3.5" />
-              </button>
-              <button
-                onClick={() =>
-                  onDownloadAsset('/canon/playable-story-source.json', 'wet-paint-playable-story-source.json', 'application/json')
-                }
-                className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-medium bg-canvas border border-hairline rounded-md hover:bg-well text-ink"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <FileJson className="w-4 h-4" />
-                  playable-story-source.json (read-only)
-                </span>
-                <Download className="w-3.5 h-3.5" />
-              </button>
-              <button
-                onClick={() =>
                   downloadTextFile(
                     'manifest.json',
                     JSON.stringify(gamePack.manifest, null, 2),
@@ -99,6 +76,20 @@ export const GamePackExportPanel: React.FC<GamePackExportPanelProps> = ({
                   <FileText className="w-4 h-4" />
                   contracts.d.ts (Repo types)
                 </span>
+                <Download className="w-3.5 h-3.5" />
+              </button>
+              <button
+                onClick={() => onDownloadAsset('/canon/source-sync-report.json', 'source-sync-report.json', 'application/json')}
+                className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-medium bg-canvas border border-hairline rounded-md hover:bg-well text-ink"
+              >
+                <span>Source sync report · {CURRENT_SOURCE.sourceCommitSha.slice(0, 8)}</span>
+                <Download className="w-3.5 h-3.5" />
+              </button>
+              <button
+                onClick={() => onDownloadAsset('/canon/source-hashes.json', 'source-hashes.json', 'application/json')}
+                className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-medium bg-canvas border border-hairline rounded-md hover:bg-well text-ink"
+              >
+                <span>Source manifest · {CURRENT_SOURCE.sourceManifestSha256.slice(0, 12)}</span>
                 <Download className="w-3.5 h-3.5" />
               </button>
               <button

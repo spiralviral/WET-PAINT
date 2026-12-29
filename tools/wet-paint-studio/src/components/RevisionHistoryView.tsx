@@ -1,27 +1,9 @@
 import React, { useState } from 'react';
 import { Download, RotateCcw, Upload } from 'lucide-react';
-import {
-  PINNED_COMMIT_SHA,
-  PINNED_GAME_VERSION,
-  type BackupRecord,
-  type StudioCanonState,
-} from '../types/studioCanon';
-import {
-  buildBackupArchive,
-  hasCurrentPinnedSourceManifest,
-  parseBackupArchive,
-} from '../lib/studioDb';
+import type { BackupRecord, StudioCanonState } from '../types/studioCanon';
+import { buildBackupArchive, parseBackupArchive } from '../lib/studioDb';
 import { downloadTextFile } from '../lib/storage';
-
-function canRestoreBackup(backup: BackupRecord, workspaceMatchesPin: boolean): boolean {
-  return (
-    workspaceMatchesPin &&
-    backup.commitSha === PINNED_COMMIT_SHA &&
-    backup.gameVersion === PINNED_GAME_VERSION &&
-    Array.isArray(backup.sourceFiles) &&
-    hasCurrentPinnedSourceManifest(backup.sourceFiles)
-  );
-}
+import { CURRENT_SOURCE } from '../data/currentSource';
 
 interface RevisionHistoryViewProps {
   canonState: StudioCanonState;
@@ -39,10 +21,7 @@ export const RevisionHistoryView: React.FC<RevisionHistoryViewProps> = ({
   onResetToBaseline,
 }) => {
   const [msg, setMsg] = useState<{ text: string; isError?: boolean } | null>(null);
-  const workspaceMatchesPin =
-    canonState.baseCommitSha === PINNED_COMMIT_SHA &&
-    canonState.gameVersion === PINNED_GAME_VERSION &&
-    hasCurrentPinnedSourceManifest(canonState.sourceFiles);
+  const isCurrentBackup = (backup: BackupRecord) => backup.sourceManifestSha256 === CURRENT_SOURCE.sourceManifestSha256;
 
   const handleImportBackup = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -107,12 +86,6 @@ export const RevisionHistoryView: React.FC<RevisionHistoryViewProps> = ({
         </div>
       </div>
 
-      {!workspaceMatchesPin && (
-        <div className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950">
-          The saved workspace belongs to an older game revision. Export a full backup before resetting. Backups from older commits remain downloadable but cannot be restored into the current pin.
-        </div>
-      )}
-
       {msg && (
         <div
           className={`rounded-md border px-4 py-2.5 text-xs ${
@@ -145,7 +118,7 @@ export const RevisionHistoryView: React.FC<RevisionHistoryViewProps> = ({
                     </div>
                   </div>
                   {linkedBackup && (
-                    <button
+                    <button disabled={!isCurrentBackup(linkedBackup)} title={!isCurrentBackup(linkedBackup) ? "Stale WET-PAINT source snapshot" : "Restore backup"}
                       onClick={() => {
                         onRestoreBackup(linkedBackup);
                         setMsg({ text: `Restored pre-apply backup from ${linkedBackup.createdAt.slice(0, 19)}.` });
@@ -178,21 +151,19 @@ export const RevisionHistoryView: React.FC<RevisionHistoryViewProps> = ({
                 <div className="space-y-0.5">
                   <div className="font-medium text-ink">{bk.reason}</div>
                   <div className="font-mono-tabular text-graphite">
-                    {bk.id} · {bk.createdAt.slice(0, 19).replace('T', ' ')} · commit {bk.commitSha.slice(0, 8)}
+                    {bk.id} · {bk.createdAt.slice(0, 19).replace('T', ' ')} · commit {bk.commitSha.slice(0, 8)} · source {bk.sourceManifestSha256?.slice(0, 8) || 'legacy'}
                   </div>
                 </div>
-                <button
-                  disabled={!canRestoreBackup(bk, workspaceMatchesPin)}
+                <button disabled={!isCurrentBackup(bk)} title={!isCurrentBackup(bk) ? "Stale WET-PAINT source snapshot" : "Restore backup"}
                   onClick={() => {
                     onRestoreBackup(bk);
                     setMsg({ text: `Restored snapshot ${bk.id}.` });
                     setTimeout(() => setMsg(null), 3500);
                   }}
-                  title={canRestoreBackup(bk, workspaceMatchesPin) ? 'Restore this snapshot' : 'This snapshot does not match the current commit and source manifest.'}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 font-medium bg-canvas border border-hairline rounded-md hover:border-cobalt disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 font-medium bg-canvas border border-hairline rounded-md hover:border-cobalt"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  {canRestoreBackup(bk, workspaceMatchesPin) ? 'Restore' : 'Stale · Export only'}
+                  Restore
                 </button>
               </div>
             ))}

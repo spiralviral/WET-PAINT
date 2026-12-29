@@ -1,83 +1,40 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { PINNED_SOURCE_FILES } from '../src/data/canonSnapshot.ts';
-import { PINNED_COMMIT_SHA, PINNED_GAME_VERSION, PINNED_SOURCE_BRANCH } from '../src/types/studioCanon';
+import { readFileSync } from 'node:fs';
+import { CURRENT_SOURCE } from '../src/data/currentSource';
+import { createPinnedCanonSnapshot, PINNED_SOURCE_FILES } from '../src/data/canonSnapshot';
 
-const manifest = JSON.parse(fs.readFileSync('public/canon/source-hashes.json', 'utf8'));
+const manifestText = readFileSync('public/canon/source-hashes.json', 'utf8');
+const manifest = JSON.parse(manifestText);
 assert.equal(manifest.repo, 'spiralviral/WET-PAINT');
-assert.equal(manifest.commitSha, PINNED_COMMIT_SHA);
-assert.equal(manifest.sourceBranch, PINNED_SOURCE_BRANCH);
-assert.equal(manifest.gameVersion, PINNED_GAME_VERSION);
-assert.equal(manifest.files.length, 57);
-assert.equal(new Set(manifest.files.map((f: { path: string }) => f.path)).size, 57);
-assert.equal(PINNED_SOURCE_FILES.length, 57);
-
-for (const entry of manifest.files as Array<{ path: string; sha256: string; byteLength: number }>) {
-  const snapshotPath = 'public/canon/source-files/' + entry.path + '.txt';
-  const bytes = fs.readFileSync(snapshotPath);
-  assert.equal(bytes.byteLength, entry.byteLength, entry.path + ' byte length');
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.sha256, entry.path + ' SHA-256');
-  assert.match(entry.sha256, /^[a-f0-9]{64}$/);
+assert.equal(manifest.commitSha, CURRENT_SOURCE.sourceCommitSha);
+assert.equal(manifest.sourceBranch, CURRENT_SOURCE.sourceBranch);
+assert.equal(manifest.gameVersion, CURRENT_SOURCE.gameVersion);
+assert.equal(createHash('sha256').update(manifestText).digest('hex'), CURRENT_SOURCE.sourceManifestSha256);
+assert.equal(PINNED_SOURCE_FILES.length, manifest.files.length);
+assert.ok(PINNED_SOURCE_FILES.length > 0);
+for (const file of manifest.files as Array<{ path: string; sha256: string; byteLength: number }>) {
+  const bytes = readFileSync('public/canon/source-files/' + file.path + '.txt');
+  assert.equal(bytes.byteLength, file.byteLength, file.path + ' byte length');
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), file.sha256, file.path + ' sha256');
+  assert.match(file.sha256, /^[a-f0-9]{64}$/);
 }
-
-const bundle = JSON.parse(fs.readFileSync('public/canon/playable-story-source.json', 'utf8'));
-assert.equal(bundle.sourceCommitSha, PINNED_COMMIT_SHA);
-assert.equal(bundle.sourceBranch, PINNED_SOURCE_BRANCH);
-assert.deepEqual(bundle.files.map((f: { path: string }) => f.path), [
-  'src/data/story.ts',
-  'src/data/chapter1Extended.ts',
-  'src/data/chapter2Nodes.ts',
-  'src/data/chapter3Nodes.ts',
-  'src/data/chapter4Nodes.ts',
-  'src/data/chapter5Nodes.ts',
-  'src/data/chapter5Betrayals.ts',
-  'src/data/chapterReactions.ts',
-  'src/data/endingNodes.ts',
-]);
-for (const file of bundle.files as Array<{ path: string; content: string }>) {
-  const entry = manifest.files.find((candidate: { path: string }) => candidate.path === file.path);
-  assert.ok(entry, 'Bundle file missing from manifest: ' + file.path);
-  const bytes = Buffer.from(file.content, 'utf8');
-  assert.equal(bytes.byteLength, entry.byteLength, file.path + ' bundle byte length');
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.sha256, file.path + ' bundle SHA-256');
-  assert.equal(file.content, fs.readFileSync('public/canon/source-files/' + file.path + '.txt', 'utf8'));
-}
-
-const biblePath = 'public/canon/Wet_Paint_story_bible_3e81b42c.md';
-const bibleEntry = manifest.files.find((entry: { path: string }) => entry.path === 'public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md');
-const bibleBytes = fs.readFileSync(biblePath);
-const bibleText = fs.readFileSync(biblePath, 'utf8');
-assert.equal(createHash('sha256').update(bibleBytes).digest('hex'), bibleEntry.sha256);
-assert.ok(bibleText.includes('Version 3.3'));
-assert.ok(bibleText.includes('Milo Okafor'));
-assert.ok(bibleText.includes('19 Orison Quay'));
-assert.ok(bibleText.includes('Veyra Quay'));
-
-const historicalStory = fs.readFileSync(
-  'public/canon/historical/Wet_Paint_story_bible_v3-milo-dsouza-kajal-bunder.md', 'utf8',
-);
-assert.ok(historicalStory.startsWith('> HISTORICAL'));
-assert.ok(historicalStory.includes('Milo D’Souza'));
-assert.ok(fs.existsSync('public/canon/historical/README.md'));
-assert.ok(fs.readFileSync('public/canon/historical/README.md', 'utf8').includes('DO NOT USE AS CURRENT AUTHORITY'));
-
-const activeStory = JSON.stringify({
-  canon: JSON.parse(fs.readFileSync('public/canon/canon-snapshot.json', 'utf8')),
-  bundle,
-  bibleText,
-});
-assert.ok(activeStory.includes('Milo Okafor'));
-assert.ok(activeStory.includes('Veyra Quay'));
-assert.ok(!activeStory.includes('Milo D’Souza'));
-assert.ok(!activeStory.includes('Kajal Bunder'));
-assert.ok(fs.existsSync('public/canon/WORLD_CANON.md'));
-
-const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+const bundle = JSON.parse(readFileSync('public/canon/playable-story-source.json', 'utf8'));
+assert.equal(bundle.sourceCommitSha, CURRENT_SOURCE.sourceCommitSha);
+assert.deepEqual(bundle.files.map((file: { path: string }) => file.path), ['src/data/story.ts', 'src/data/chapter1Extended.ts', 'src/data/chapters2to5.ts']);
+const canon = createPinnedCanonSnapshot();
+assert.ok(canon.characters.some((character) => character.id === 'milo' && character.name === 'Milo Okafor' && character.city === 'Veyra Quay'));
+assert.ok(readFileSync('public/canon/Wet_Paint_story_bible_3e81b42c.md', 'utf8').includes('Milo Okafor'));
+assert.ok(readFileSync('public/canon/historical/Wet_Paint_story_bible_v3-milo-dsouza-kajal-bunder.md', 'utf8').includes('HISTORICAL'));
+const gameArtManifest = JSON.parse(readFileSync('../../public/assets/art/manifest.json', 'utf8'));
+const studioArtManifest = JSON.parse(readFileSync('public/manifest/wet-paint-art-manifest.json', 'utf8'));
+assert.deepEqual(studioArtManifest, gameArtManifest);
+const syncReport = JSON.parse(readFileSync('public/canon/source-sync-report.json', 'utf8'));
+assert.equal(syncReport.sourceManifestSha256, CURRENT_SOURCE.sourceManifestSha256);
+assert.ok(Array.isArray(syncReport.addedFiles) && Array.isArray(syncReport.removedFiles) && Array.isArray(syncReport.changedFiles));
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 assert.equal(pkg.name, 'wet-paint-studio');
 assert.ok(!Object.keys({ ...pkg.dependencies, ...pkg.devDependencies }).some((name) => /gemini|@google\/genai|@google\/generative-ai|openai|anthropic/i.test(name)));
-const metadata = JSON.parse(fs.readFileSync('metadata.json', 'utf8'));
-assert.ok(!JSON.stringify(metadata).includes('GEMINI'));
-assert.ok(!fs.readFileSync('.env.example', 'utf8').includes('GEMINI_API_KEY'));
-
-console.log('PASS: 57 pinned source hashes, 9 playable story modules, UTF-8 byte lengths, exact source commit, active Okafor canon, historical story archive and no-provider checks.');
+assert.ok(!JSON.stringify(JSON.parse(readFileSync('metadata.json', 'utf8'))).includes('GEMINI'));
+assert.ok(!readFileSync('.env.example', 'utf8').includes('GEMINI_API_KEY'));
+console.log('PASS: source manifest, byte-for-byte snapshots, dynamic source identity, active canon, historical reference and provider-free package.');

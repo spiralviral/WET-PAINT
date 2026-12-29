@@ -29,14 +29,12 @@ export function buildChatGptPrompt(manifest: CanonManifest): string {
 
   return `# ChatGPT Authoring Prompt — WET-PAINT Game Pack Exchange
 
-You are the design and technical authority for **${manifest.repo}** (set in Veyra Quay).
+You are the design and technical authority for **${manifest.repo}** (set in Kajal Bunder).
 I have attached the exported Game Pack from **Wet Paint Studio**:
 - \`wet-paint-game-pack.json\` (authoritative structured data, schemaVersion \`${manifest.schemaVersion}\`, gameVersion \`${manifest.gameVersion}\`)
-- \`Wet_Paint_story_bible_3e81b42c.md\` (exact read-only Story Bible — never treat Markdown as a mutation patch)
-- \`WORLD_CANON.md\` (governing world, naming, and setting rules; read-only)
-- \`playable-story-source.json\` (read-only, commit-pinned TypeScript source for playable chapters and endings; never import this as a mutation patch)
-- \`manifest.json\` (pinned branch \`${manifest.sourceBranch}\`, commit \`${manifest.sourceCommitSha}\`, and full SHA-256 hashes)
-- \`contracts.d.ts\` (TypeScript contracts from the same game commit)
+- \`Wet_Paint_story_bible_3e81b42c.md\` (exact read-only companion Story Bible — do NOT treat Markdown as a mutation patch)
+- \`manifest.json\` (pinned commit \`${manifest.sourceCommitSha}\` and file SHA-256 hashes)
+- \`contracts.d.ts\` (TypeScript data contracts from the game repository)
 
 ## Hard Rules (Must Follow)
 1. **Never invent a new clue, lie, or ending.** Work strictly within established canon unless I explicitly ask for provisional concepts.
@@ -70,7 +68,7 @@ ${manifest.files
       "reason": "Why this edit improves the scene or clarity",
       "after": {
         "id": "tank_bunder",
-        "name": "Room 19 · Orison Quay",
+        "name": "19 Tank Bunder",
         "shortRole": "Room 19 landing · Door lettering"
       }
     }
@@ -82,7 +80,7 @@ ${manifest.files
 ${hashPreview}
 
 ## Task
-Review the structured Game Pack against the read-only Story Bible, WORLD_CANON, playable-story-source bundle. Use the source bundle to verify actual node IDs, choices, flags, effects, requirements, and ending routes. Never modify game source directly; propose only canon-field operations supported by the Studio allowlists. Check names and locations against WORLD_CANON. Return your proposed \`ProposedChangeSet\` JSON below (with clear \`reason\` strings per operation).
+Review the attached Game Pack and Story Bible, verify consistency across chapters, clues, scars, and encounters, and return your proposed \`ProposedChangeSet\` JSON below (with clear \`reason\` strings per operation).
 `;
 }
 

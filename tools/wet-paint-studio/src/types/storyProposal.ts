@@ -1,17 +1,41 @@
-/** Read-only proposal contracts for the pinned WET-PAINT playable story graph. */
-/** Runtime editing is not enabled. Source commit: f753b066f6d502480db6d16ee3e544b8461c1127. */
-import type { ArtId, Flags, PocketItem, TimeOfDay, Traits, TrustMap } from '../../public/canon/contracts.d.ts';
+/**
+ * Phase 2 Proposal Contracts (Documentation & Type Design Only).
+ *
+ * NOT wired into runtime editing during Phase 1.1.
+ * Mirrors the real playable story graph contracts in `public/canon/contracts.d.ts`
+ * (source: `spiralviral/WET-PAINT` `src/types/game.ts` @ 6e6939d96ad472bacea271a410ad1911a017be3b).
+ */
 
+import type {
+  ArtId,
+  Flags,
+  PocketItem,
+  TimeOfDay,
+  Traits,
+  TrustMap,
+} from '../../public/canon/contracts.d.ts';
+
+/**
+ * Playable story data sources in `spiralviral/WET-PAINT`.
+ * Note: The Phase 1 `chapters` canon collection contains ONLY the 5 chapter summaries
+ * from the Story Bible. Full playable nodes live across the three files below.
+ */
 export const PLAYABLE_STORY_SOURCE_FILES = [
-  { path: 'src/data/story.ts', scope: 'Opening and Chapter 1 entry graph', indexedInPhase1Manifest: true },
-  { path: 'src/data/chapter1Extended.ts', scope: 'Extended Chapter 1 scenes', indexedInPhase1Manifest: true },
-  { path: 'src/data/chapter2Nodes.ts', scope: 'Chapter 2 narrative nodes', indexedInPhase1Manifest: true },
-  { path: 'src/data/chapter3Nodes.ts', scope: 'Chapter 3 narrative nodes', indexedInPhase1Manifest: true },
-  { path: 'src/data/chapter4Nodes.ts', scope: 'Chapter 4 narrative nodes', indexedInPhase1Manifest: true },
-  { path: 'src/data/chapter5Nodes.ts', scope: 'Chapter 5 narrative nodes', indexedInPhase1Manifest: true },
-  { path: 'src/data/chapter5Betrayals.ts', scope: 'Chapter 5 companion betrayal scenes', indexedInPhase1Manifest: true },
-  { path: 'src/data/chapterReactions.ts', scope: 'Chapter 2–5 scene reactions', indexedInPhase1Manifest: true },
-  { path: 'src/data/endingNodes.ts', scope: 'Playable ending scenes', indexedInPhase1Manifest: true },
+  {
+    path: 'src/data/story.ts',
+    scope: 'Opening nodes & Chapter 1 core graph',
+    indexedInPhase1Manifest: true,
+  },
+  {
+    path: 'src/data/chapter1Extended.ts',
+    scope: 'Extended Chapter 1 scenes and inspections',
+    indexedInPhase1Manifest: false,
+  },
+  {
+    path: 'src/data/chapters2to5.ts',
+    scope: 'Playable scenes across Chapters 2–5 and ending routing',
+    indexedInPhase1Manifest: false,
+  },
 ] as const;
 
 export interface ProposedChoiceEffect {
@@ -35,8 +59,6 @@ export interface ProposedStoryChoice {
   nextNodeId?: string;
   startCombat?: boolean;
   requiresFlag?: keyof Flags;
-  requiresFlags?: (keyof Flags)[];
-  requiresPartyMember?: string;
   hideIfFlag?: keyof Flags;
   isInspect?: boolean;
   inspectText?: string;

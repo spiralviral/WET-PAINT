@@ -1,13 +1,15 @@
 {
   "name": "Wet Paint Studio",
-  "description": "Local-first canon and Game Pack workbench with structured Scene Art vector editing and production asset export for WET-PAINT.",
+  "description": "Local-first WET-PAINT canon, map, scene art, character, miniature preview and Game Pack workbench.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "LOCAL_FIRST_STUDIO",
-    "CANON_BROWSER",
-    "GAME_PACK_EXCHANGE",
+    "AUTOMATED_CANON_SYNC",
+    "WET_PAINT_8X8_ENCOUNTER_MAP",
     "SCENE_ART_STUDIO",
-    "LOCAL_MAP_EDITOR",
-    "THREE_JS_MINIATURES"
+    "PIXEL_CARD_PNG",
+    "MINIATURE_WEBGL_PREVIEW_PNG_ONLY",
+    "GAME_PACK_EXCHANGE",
+    "REVISION_HISTORY_AND_BACKUPS"
   ]
 }

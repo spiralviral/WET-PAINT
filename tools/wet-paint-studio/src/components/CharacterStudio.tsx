@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { CharacterRecord, SystemConfig } from '../types/wetpaint';
 import { downloadTextFile, makeId } from '../lib/storage';
+import { createStudioAssetPackage, slugifyAssetName } from '../lib/assetPackage';
 
 interface CharacterStudioProps {
   system: SystemConfig;
@@ -26,83 +27,17 @@ interface CharacterStudioProps {
   onSendToWiki: (c: CharacterRecord) => void;
 }
 
-const FIRST_NAMES = ['Maren', 'Sable', 'Bram', 'Kestrel', 'Orin', 'Tamsin', 'Vesper', 'Linden', 'Cora', 'Hal', 'Rhea', 'Dorian'];
-const LAST_NAMES = ['Quill', 'Tallow', 'Gesso', 'Plumb', 'Madder', 'Sienna', 'Varnish', 'Folio', 'Bridle', 'Wash', 'Lead', 'Kohl'];
-const TRAITS = [
-  'Steady Contour',
-  'Damp Footwork',
-  'Rapid Sketch Ward',
-  'Glaze Mend',
-  'Drybrush Counter',
-  'Margin Step',
-  'Kiln-Hardened',
-  'Tactile Eye',
-  'Pigment Sense',
-  'Thin Line Parry',
-];
-const GEAR = [
-  'Iron-nib blade',
-  'Long sable brush',
-  'Pocket wet palette',
-  '3 vials cobalt ink',
-  'Brass drafting compass',
-  'Chalk plumb line',
-  'Gum arabic flask',
-  'Canvas apron',
-  'Charcoal sticks',
-  'Palette buckler',
-  'Turpentine lantern',
-  'Folding survey chart',
-];
-const FLAWS = [
-  'Refuses to cross an unfinished doorway without marking it.',
-  'Hoards dried scraps of failed paintings.',
-  'Never speaks above a whisper in rooms with wet walls.',
-  'Always bets on the brightest pigment in the room.',
-  'Distrusts anyone wearing titanium white.',
-];
-const HOOKS = [
-  'Carries a folded map whose rooms keep drying into new layouts.',
-  'Owes a wet-ink debt to the Ultramarine Choir.',
-  'Was framed for smuggling blank canvas past the docks.',
-  'Dreams of a stairwell that only appears in rainwater.',
-  'Hunts the rogue painter who erased their hometown street.',
-];
-
-function pick<T>(arr: T[]): T {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
-function generateRandomCharacter(system: SystemConfig, level = 1): CharacterRecord {
-  const stats: Record<string, number> = {};
-  const spread = [3, 2, 1, 0, -1];
-  const shuffled = [...spread].sort(() => Math.random() - 0.5);
-  system.attributes.forEach((attr, i) => {
-    stats[attr] = shuffled[i % shuffled.length] ?? Math.floor(Math.random() * 4);
-  });
-  const grit = stats.Grit ?? 1;
-  const maxHp = Math.max(8, 10 + grit * 2 + level * 2);
-  const maxInk = Math.max(4, 5 + level + Math.max(0, stats.Wash ?? 0));
-  const pigment = pick(system.pigments).name;
-
+function createCharacterDraft(system: SystemConfig, suffix = ''): CharacterRecord {
+  const calling = system.callings[0] || 'Studio-only cast draft';
+  const faction = system.factions[0] || 'Veyra Quay';
   return {
-    id: makeId('char'),
-    name: `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`,
-    calling: pick(system.callings),
-    pigment,
-    faction: pick(system.factions),
-    level,
-    stats,
-    hp: maxHp,
-    maxHp,
-    ink: maxInk,
-    maxInk,
-    armor: Math.floor(Math.random() * 3) + 1,
-    traits: Array.from(new Set([pick(TRAITS), pick(TRAITS)])),
-    equipment: Array.from(new Set([pick(GEAR), pick(GEAR), pick(GEAR), pick(GEAR)])),
-    flaw: pick(FLAWS),
-    hook: pick(HOOKS),
-    notes: '',
+    id: makeId('char'), name: 'New WET-PAINT cast draft' + suffix,
+    calling, pigment: system.pigments[0]?.name || 'Black', faction, level: 1,
+    stats: {}, hp: 0, maxHp: 0, ink: 0, maxInk: 0, armor: 0,
+    traits: ['studio-only draft'], equipment: [],
+    flaw: 'Not established in active game canon.',
+    hook: 'Add a canon-backed role or story connection before proposing this record.',
+    notes: 'Studio-only authoring draft. This record does not add a character to WET-PAINT source or active canon. The game does not use character levels, Ink, or Armor as generic RPG statistics.',
     createdAt: new Date().toISOString().slice(0, 10),
   };
 }
@@ -122,15 +57,25 @@ export const CharacterStudio: React.FC<CharacterStudioProps> = ({
   const active = characters.find((c) => c.id === activeCharacterId) || characters[0];
 
   const handleGenerateOne = () => {
-    const c = generateRandomCharacter(system, active?.level || 1);
+    const c = createCharacterDraft(system);
     onAddCharacters([c]);
   };
 
   const handleGenerateParty = () => {
-    const party = [1, 2, 3, 4].map(() => generateRandomCharacter(system, 1));
+    const party = [1, 2, 3, 4].map((index) => createCharacterDraft(system, ' ' + (index + 1)));
     onAddCharacters(party);
   };
 
+  const handleExportCharacter = () => {
+    if (!active) return;
+    const fileName = slugifyAssetName(active.name) + '.character.json';
+    downloadTextFile(fileName, JSON.stringify(active, null, 2), 'application/json');
+    downloadTextFile(fileName.replace(/\.json$/i, '.asset.json'), JSON.stringify(
+      createStudioAssetPackage({ kind: 'character-record', name: active.name, fileName, format: 'json',
+        extra: { characterId: active.id, dataScope: 'studio-authoring-record' } }),
+      null, 2
+    ), 'application/json');
+  };
   const handleStatChange = (attr: string, value: number) => {
     onUpdateCharacter({
       ...active,
@@ -144,8 +89,8 @@ export const CharacterStudio: React.FC<CharacterStudioProps> = ({
     <div className="mx-auto max-w-[1160px] px-6 py-7 md:px-10 space-y-6">
       <div className="no-print flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
         <div>
-          <p className="text-xs text-graphite">Instant character sheet & party generator</p>
-          <h1 className="font-display text-3xl font-semibold text-ink mt-1">Character Sheet</h1>
+          <p className="text-xs text-graphite">Canonical WET-PAINT cast; new entries are Studio-only drafts</p>
+          <h1 className="font-display text-3xl font-semibold text-ink mt-1">Character / Cast Record</h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -153,22 +98,17 @@ export const CharacterStudio: React.FC<CharacterStudioProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-cobalt text-white rounded-md hover:bg-cobalt-deep"
           >
             <Shuffle className="w-3.5 h-3.5" />
-            New Random
+            New Studio Draft
           </button>
           <button
             onClick={handleGenerateParty}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-surface border border-hairline rounded-md hover:bg-well"
           >
             <Users className="w-3.5 h-3.5" />
-            Roll Party (4)
+            Add 4 Cast Drafts
           </button>
           <button
-            onClick={() =>
-              downloadTextFile(
-                `${active.name.toLowerCase().replace(/\s+/g, '-')}.json`,
-                JSON.stringify(active, null, 2)
-              )
-            }
+            onClick={handleExportCharacter}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-surface border border-hairline rounded-md hover:bg-well"
           >
             <Download className="w-3.5 h-3.5" />
@@ -252,7 +192,7 @@ export const CharacterStudio: React.FC<CharacterStudioProps> = ({
                 ))}
               </select>
               <label className="inline-flex items-center gap-1.5">
-                Level
+                Studio tier · not a game level
                 <input
                   type="number"
                   min={1}
@@ -337,7 +277,7 @@ export const CharacterStudio: React.FC<CharacterStudioProps> = ({
 
           <div className="md:col-span-5 grid grid-cols-3 gap-3">
             <div className="p-4 rounded-md border border-hairline bg-canvas text-center space-y-1.5">
-              <div className="text-xs font-medium text-graphite">HP</div>
+              <div className="text-xs font-medium text-graphite">Composure display · protagonist only</div>
               <div className="flex items-center justify-center gap-1 font-mono-tabular text-lg font-semibold">
                 <input
                   type="number"
@@ -355,7 +295,7 @@ export const CharacterStudio: React.FC<CharacterStudioProps> = ({
               </div>
             </div>
             <div className="p-4 rounded-md border border-hairline bg-canvas text-center space-y-1.5">
-              <div className="text-xs font-medium text-graphite">Wet Ink</div>
+              <div className="text-xs font-medium text-graphite">Ink · not a WET-PAINT game stat</div>
               <div className="flex items-center justify-center gap-1 font-mono-tabular text-lg font-semibold text-cobalt-deep">
                 <input
                   type="number"
@@ -373,7 +313,7 @@ export const CharacterStudio: React.FC<CharacterStudioProps> = ({
               </div>
             </div>
             <div className="p-4 rounded-md border border-hairline bg-canvas text-center space-y-1.5">
-              <div className="text-xs font-medium text-graphite">Armor</div>
+              <div className="text-xs font-medium text-graphite">Armor · Studio-only</div>
               <input
                 type="number"
                 value={active.armor}

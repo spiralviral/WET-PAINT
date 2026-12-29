@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { Download, Shuffle } from 'lucide-react';
 import type { PixelConfig } from '../types/wetpaint';
-import { downloadDataUrl } from '../lib/storage';
+import { downloadDataUrl, downloadTextFile } from '../lib/storage';
+import { createStudioAssetPackage, slugifyAssetName } from '../lib/assetPackage';
 
 interface PixelCardStudioProps {
   pixel: PixelConfig;
@@ -9,8 +10,8 @@ interface PixelCardStudioProps {
 }
 
 const SKIN_SWATCHES = ['#f0d5be', '#e2c1a4', '#c99770', '#8d5d3b', '#523626', '#cbd5e1'];
-const HAIR_SWATCHES = ['#22252b', '#5c3c24', '#a16207', '#b91c1c', '#1e3a8a', '#94a3b8'];
-const PIGMENT_SWATCHES = ['#1D4ED8', '#C83E2B', '#C28218', '#1F6E52', '#1E242B', '#7C3AED'];
+const HAIR_SWATCHES = ['#000000', '#242424', '#555555', '#FFFFFF'];
+const PIGMENT_SWATCHES = ['#000000', '#FFFFFF', '#E01616'];
 
 export const PixelCardStudio: React.FC<PixelCardStudioProps> = ({ pixel, onUpdatePixel }) => {
   const spriteCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -21,7 +22,7 @@ export const PixelCardStudio: React.FC<PixelCardStudioProps> = ({ pixel, onUpdat
     const cc = cardCanvasRef.current;
     if (!sc || !cc) return;
 
-    // 1. Draw crisp 32x32 pixel portrait
+    // 1. Draw crisp 32x32 WET-PAINT noir cast portrait
     sc.width = 32;
     sc.height = 32;
     const sctx = sc.getContext('2d');
@@ -250,10 +251,12 @@ export const PixelCardStudio: React.FC<PixelCardStudioProps> = ({ pixel, onUpdat
   const handleExportPng = () => {
     const cc = cardCanvasRef.current;
     if (!cc) return;
-    downloadDataUrl(
-      `${pixel.name.toLowerCase().replace(/\s+/g, '-')}-card.png`,
-      cc.toDataURL('image/png')
-    );
+    const fileName = slugifyAssetName(pixel.name) + '-card.png';
+    downloadDataUrl(fileName, cc.toDataURL('image/png'));
+    downloadTextFile(fileName.replace(/\.png$/i, '.asset.json'), JSON.stringify(
+      createStudioAssetPackage({ kind: 'pixel-card', name: pixel.name, fileName, format: 'png', width: 540, height: 720 }),
+      null, 2
+    ), 'application/json');
   };
 
   return (

@@ -10,10 +10,8 @@ export function buildManifest(
   return {
     schemaVersion: GAME_PACK_SCHEMA_VERSION,
     repo: PINNED_REPO_NAME,
-    sourceBranch: PINNED_SOURCE_BRANCH,
     sourceCommitSha: baseCommitSha,
     sourceCommitDate: PINNED_COMMIT_DATE,
-    sourceCommitMessage: PINNED_COMMIT_MESSAGE,
     gameVersion,
     exportedAt: new Date().toISOString(),
     files: sourceFiles,

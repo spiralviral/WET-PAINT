@@ -1,5 +1,7 @@
 {
   "repository": "spiralviral/WET-PAINT",
   "path": "public/assets/art/manifest.json",
-  "commit": "f753b066f6d502480db6d16ee3e544b8461c1127"
+  "sourceCommitSha": "04b0d8533180ffcd4af4b242f7ff3473050b5e21",
+  "sourceBranch": "integration/studio-monorepo",
+  "sourceManifestSha256": "f8366c6b84bae8208bc3f7997b13e390553353138376620765073e7d62727eac"
 }

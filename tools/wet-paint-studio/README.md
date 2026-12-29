@@ -1,39 +1,20 @@
 # Wet Paint Studio
 
-Wet Paint Studio is a standalone, local-first canon inspection, validation and manual Game Pack exchange workbench for spiralviral/WET-PAINT, with separate local authoring previews.
+Standalone local-first authoring and canon workbench for spiralviral/WET-PAINT. It runs from this folder with its own package and dependencies; no remote model service or API key is required.
 
-## Source and canon pin
-
-- Source repository: spiralviral/WET-PAINT (read-only)
-- Source branch: work/okafor-scene-art-studio-v2
-- Source commit: f753b066f6d502480db6d16ee3e544b8461c1127
-- Game version: 2
-- Current narrative source: Story Bible Version 3.3 — Milo Okafor, 19 Orison Quay, Veyra Quay.
-- Manifest: public/canon/source-hashes.json — 56 current source files with SHA-256 and UTF-8 byte lengths.
-- Playable story bundle: public/canon/playable-story-source.json — nine chapter and ending source modules at the same commit.
-
-This is an exact point-in-time snapshot. Studio never follows a moving branch and never writes to or pushes to the game repository. A source change requires an explicit, reviewed re-pin.
-
-## Local setup
+## Run locally
 
     npm install
     npm run dev
+    npm test
+    npm run build
 
-Studio does not require Gemini, another AI provider, an API key, OAuth, a backend, a remote model, or a cloud service. There are no AI-provider SDK dependencies. Game runtime dependencies remain outside this standalone application.
+## Canon sync
 
-## Capabilities
+The monorepo integration workflow checks out the current WET-PAINT integration tree, scans game source files, computes SHA-256 and UTF-8 byte-length entries, updates byte-for-byte read-only source snapshots and structured canon JSON, copies Story Bible / World Canon / the actual art manifest, and generates currentSource.ts plus source-sync-report.json. The report detects additions, removals, content changes, missing/stale snapshots, digest mismatches and invalid ArtId / scene-target references. No write operation targets game source.
 
-- Canon Browser over the pinned structured snapshot.
-- Game Pack export and strict JSON ChangeSet import validation.
-- Per-operation approval, revision history, and safety-snapshot backup restore.
-- Read-only Story Bible Version 3.3, current World Canon, nine-module playable story source and source-file provenance exports.
-- Scene Art Studio: manifest-selected, editable layered vector documents with local source persistence and SVG/PNG candidate export (see docs/SCENE_ART_WORKFLOW.md).
-- Isolated local map, encounter, character, miniature, wiki and rulebook previews.
+## Asset workflow
 
-Generated or preview artwork is not automatically approved game art. Rejected Koru vector, dither, stipple, engraving and threshold experiments are not promoted into accepted game assets. Original Gemini images remain immutable references only.
+All asset exports carry stable candidate IDs and source commit/manifest provenance. Candidate exports never edit the root art manifest or become accepted merely because export succeeds. Original Gemini images remain immutable references; rejected Koru vector and dither/stipple/engraving/threshold tests remain non-runtime.
 
-## Provenance and safety
-
-The app verifies all 56 local read-only source snapshots against the pinned SHA-256 digests and byte lengths. The superseded D’Souza / Kajal Bunder story and Phase 0 docs are retained under public/canon/historical/ and excluded from current exports. The Game Pack validator restricts destination files, fields, schemas, prototype keys, executable content and stale source pins.
-
-Legacy creative previews remain Studio-only; they do not import game runtime code or change game saves, mechanics, RNG, or migrations.
+See docs/ROADMAP.md for current tool support and explicit limitations. Miniature Studio currently exports PNG snapshots only, not GLB/GLTF.
