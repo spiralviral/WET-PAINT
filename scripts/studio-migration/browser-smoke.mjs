@@ -50,8 +50,7 @@ try {
   await page.screenshot({ path: 'artifacts/scene-art-studio-initial.png', fullPage: true });
 
   await page.getByRole('button', { name: '+ Rectangle' }).click();
-  const objects = page.locator('[data-testid="scene-art-studio"] aside').last().getByRole('button', { name: /New rect/ });
-  await objects.last().click();
+  await page.getByRole('button', { name: /New rect/ }).last().click();
   await page.getByTestId('scene-art-save').click();
   const saved = await page.evaluate(() => {
     const ids = JSON.parse(localStorage.getItem('wetpaint.scene-art.index.v1') || '[]');
@@ -78,9 +77,9 @@ try {
     throw new Error('Reopening the Scene Art source lost editable elements or manifest target metadata.');
   }
 
-  const objectList = page.locator('[data-testid="scene-art-studio"] aside').last();
-  await objectList.getByRole('button', { name: /New rect/ }).click();
-  const positionInput = objectList.locator('input[type="number"]').first();
+  await page.getByRole('button', { name: /New rect/ }).last().click();
+  const objectInspector = page.locator('[data-testid="scene-art-studio"] aside').last();
+  const positionInput = objectInspector.locator('input[type="number"]').first();
   await positionInput.fill('777');
   await page.getByTestId('scene-art-save').click();
   const edited = await page.evaluate((id) => {
