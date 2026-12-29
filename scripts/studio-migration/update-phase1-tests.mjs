@@ -31,8 +31,8 @@ replaceOneOf([
 ], 'assert.equal(pack.manifest.files.length, PINNED_SOURCE_FILES.length);', 'dynamic Game Pack count');
 
 if (!test.includes('sourceBranch: string;')) {
-  test = test.replace('  gameVersion: number;\n  files: Array<{ path: string; sha256: string; byteLength: number; domain: string }>; ',
-    '  gameVersion: number;\n  sourceBranch: string;\n  files: Array<{ path: string; sha256: string; byteLength: number; domain: string }>; ');
+  test = test.replace('  gameVersion: number;\n  files: Array<{ path: string; sha256: string; byteLength: number; domain: string }>;',
+    '  gameVersion: number;\n  sourceBranch: string;\n  files: Array<{ path: string; sha256: string; byteLength: number; domain: string }>;');
 }
 const branchAssertion = '  assert.equal(rawManifest.sourceBranch, CURRENT_SOURCE.sourceBranch);';
 if (!test.includes(branchAssertion)) {
