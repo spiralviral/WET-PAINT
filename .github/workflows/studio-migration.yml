@@ -83,6 +83,9 @@ jobs:
         run: node scripts/studio-migration/integrate-backup-provenance.mjs tools/wet-paint-studio
       - name: Replace generic RPG workspace defaults
         run: node scripts/studio-migration/integrate-wetpaint-workspace.mjs tools/wet-paint-studio
+      - name: Align baseline fixtures with current Okafor canon
+        run: node scripts/studio-migration/update-phase1-tests.mjs tools/wet-paint-studio
+
       - name: Install isolated Studio dependencies
         working-directory: tools/wet-paint-studio
         run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
