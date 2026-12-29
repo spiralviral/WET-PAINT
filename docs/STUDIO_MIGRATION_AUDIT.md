@@ -2,12 +2,12 @@
 
 This report is generated only after the pinned Studio migration, committed-lockfile installs, tests, TypeScript, builds, 500-line checks and Chromium desktop/mobile smoke pass.
 
-WET-PAINT source commit: 91d0e3e8a9942e5abe0e20e5effc53f9c74be5cf
+WET-PAINT source commit: c26f0e3959e78d6ed5dd5629d4f362569f475387
 Studio source repository: spiralviral/wet-paint-studio
 Studio source branch at pin: main
 Studio source commit: 2166fdcc9a3090b4a03a3198614bea36a81d2558
-Generated canon commit: 91d0e3e8a9942e5abe0e20e5effc53f9c74be5cf
-Source manifest SHA-256: b580e8f99d599dae8d03e7cdb7f3f528323ebea8d10bfbfa9daa681cb0f43881
+Generated canon commit: c26f0e3959e78d6ed5dd5629d4f362569f475387
+Source manifest SHA-256: e4a1058bb8d187450b47bfa7ce254a9e062e1142d7e71758f7bc4ec3b5c8dc29
 Scanned source files: 105
 Added: 90 · changed: 15 · removed: 0
 Hash mismatches: 0 · missing snapshots: 90 · stale snapshots: 0
