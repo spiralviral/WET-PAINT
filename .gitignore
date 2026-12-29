@@ -10,3 +10,5 @@ coverage/
 # Unapproved local vector candidates must not be committed by accident.
 art-workbench/generated/*
 !art-workbench/generated/README.md
+*.tmp
+*.pid

@@ -83,3 +83,35 @@ export async function readJson(filePath, fallback = null) {
     throw error;
   }
 }
+
+
+/** Validate the stable IDs shared by game StoryNode data and scene-art targets. */
+export function validateSceneTargetIds(manifest, gameTypesSource) {
+  if (!Array.isArray(manifest?.sceneTargets)) {
+    throw new Error('Art manifest must contain a sceneTargets array.');
+  }
+  const declaration = gameTypesSource.match(/export\s+type\s+ArtId\s*=([\s\S]*?);/);
+  if (!declaration) throw new Error('Game types do not declare the ArtId union.');
+  const artIds = new Set([...declaration[1].matchAll(/'([^']+)'/g)].map((match) => match[1]));
+  if (!artIds.size) throw new Error('Game ArtId union is empty or unreadable.');
+
+  const sceneIds = new Set();
+  const storyArtIds = new Set();
+  for (const target of manifest.sceneTargets) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(target?.id ?? '') || sceneIds.has(target.id)) {
+      throw new Error('Missing, invalid or duplicate scene target ID: ' + (target?.id ?? '(empty)'));
+    }
+    if (!/^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(target?.storyArtId ?? '') || storyArtIds.has(target.storyArtId)) {
+      throw new Error('Missing, invalid or duplicate Story ArtId mapping for scene "' + target.id + '": ' + (target?.storyArtId ?? '(empty)'));
+    }
+    if (!artIds.has(target.storyArtId)) {
+      throw new Error('Scene target "' + target.id + '" references unknown game ArtId "' + target.storyArtId + '".');
+    }
+    if (!Number.isInteger(target.chapter) || target.chapter < 1 || target.chapter > 5) {
+      throw new Error('Scene target "' + target.id + '" has an invalid chapter number.');
+    }
+    sceneIds.add(target.id);
+    storyArtIds.add(target.storyArtId);
+  }
+  return { gameArtIdCount: artIds.size, sceneTargetCount: sceneIds.size };
+}

@@ -75,6 +75,7 @@ Successful conversion is not visual approval. Promotion and runtime renderer map
 
 ## Project records
 
+- [Repository engineering audit](docs/REPOSITORY_ENGINEERING_AUDIT.md)
 - [Integration status](docs/INTEGRATION_STATUS.md)
 - [Integration decisions](docs/INTEGRATION_DECISIONS.md)
 - [Integration execution plan](docs/INTEGRATION_EXECUTION_PLAN.md)

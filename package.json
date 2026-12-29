@@ -12,7 +12,7 @@
     "art:vectorize": "node tools/art-pipeline/vectorize.mjs",
     "art:promote": "node tools/art-pipeline/promote.mjs",
     "art:validate": "node tools/art-pipeline/validate.mjs",
-    "test": "tsx --test src/game/*.test.ts"
+    "test": "tsx --test src/game/*.test.ts && node --test scripts/studio-migration/*.test.mjs && npm run art:validate"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
