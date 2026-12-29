@@ -44,6 +44,13 @@ try {
   await page.getByRole('button', { name: 'Scene Art Studio' }).click();
   await page.getByTestId('scene-art-studio').waitFor({ state: 'visible', timeout: 15000 });
   await page.getByTestId('scene-art-canvas').waitFor({ state: 'visible' });
+  const canvasRatio = await page.getByTestId('scene-art-canvas').evaluate((svg) => {
+    const box = svg.getBoundingClientRect();
+    return box.width / box.height;
+  });
+  if (Math.abs(canvasRatio - (1600 / 900)) > 0.03) {
+    throw new Error('Scene Art canvas display aspect ratio does not match its 16:9 document frame: ' + canvasRatio);
+  }
   const targetSelect = page.getByTestId('scene-art-target');
   const targetCount = await targetSelect.locator('option').count();
   if (targetCount < 6) throw new Error('Scene Art Studio is not using all target rows from the current WET-PAINT manifest.');

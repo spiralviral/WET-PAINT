@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import type { SceneArtStorage } from '../src/lib/sceneArtPersistence';
-import { addElement, addLayer, createSceneDocument, createSceneElement, createStarterScene, deleteElements, groupElements, moveElements, orderElement, reorderLayer, scaleElement, ungroupElements, updateElement, updateLayer } from '../src/lib/sceneArtDocument';
+import { addElement, addLayer, addReusableElement, createSceneDocument, createSceneElement, createStarterScene, deleteElements, groupElements, moveElements, orderElement, reorderLayer, scaleElement, ungroupElements, updateElement, updateLayer } from '../src/lib/sceneArtDocument';
 import { loadSceneDocument, listSceneDocuments, parseSceneDocument, saveSceneDocument, serializeSceneDocument } from '../src/lib/sceneArtPersistence';
 import { computeExportDimensions, createAssetPackageMetadata, safeSceneFilename, sceneDocumentToSvg } from '../src/lib/sceneArtExport';
 import type { SceneArtTarget } from '../src/types/sceneArt';
@@ -41,6 +41,12 @@ document = reorderLayer(document, newLayer.id, 'front');
 assert.equal(document.layers[document.layers.length - 1].id, newLayer.id);
 assert.equal(originalLayerOrder.length, 4);
 
+const reusableBefore = document.elements.length;
+document = addReusableElement(document, 'warehouse');
+const reusableWarehouse = document.elements.slice(reusableBefore);
+assert.equal(reusableWarehouse.length, 2, 'warehouse asset should add two editable vectors');
+assert.ok(reusableWarehouse[0].groupId);
+assert.equal(reusableWarehouse[0].groupId, reusableWarehouse[1].groupId, 'reusable parts should stay grouped');
 const baselineCount = document.elements.length;
 assert.ok(baselineCount >= 15, 'starter illustration should contain a composed multi-object scene');
 
@@ -81,6 +87,7 @@ assert.ok(reopened);
 assert.equal(reopened.elements.length, document.elements.length);
 assert.equal(reopened.elements.find((item) => item.id === rectangle.id)?.name, 'Edited facade');
 assert.equal(reopened.layers.length, document.layers.length);
+assert.equal(reopened.background, document.background, 'document background must survive reopen');
 assert.equal(reopened.elements.find((item) => item.id === first)?.groupId, 'group-test');
 
 const sourceText = serializeSceneDocument(document);
