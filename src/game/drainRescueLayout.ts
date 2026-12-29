@@ -31,4 +31,5 @@ export const DRAIN_RESCUE_LAYOUT = {
   tide: { initialRow: 7, roundsUntilSurge: 2, intervalTurns: 2, rowsPerSurge: 1 },
   movement: { miloMaxManhattanDistance: 3, actionsPerTurn: 1 },
   costs: { witnessesPerResidentLost: 2, composurePerFloodedSurge: 1 },
+  pursuerTurnOrder: ['blocker', 'cutter', 'lantern'],
 } as const;

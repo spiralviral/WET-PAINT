@@ -110,7 +110,7 @@ function loseResident(input: GameState, id: DrainResidentId, reason: string): Ga
   );
   const state = {
     ...input,
-    witnesses: Math.max(0, input.witnesses - 2),
+    witnesses: Math.max(0, input.witnesses - DRAIN_RESCUE_LAYOUT.costs.witnessesPerResidentLost),
     flags: { ...input.flags, [`ch2_resident_${id}_lost`]: true },
     drainRescue: { ...drain, residents },
   };
@@ -225,7 +225,7 @@ export function drainMoveMilo(input: GameState, x: number, y: number): GameState
   const drain = input.drainRescue;
   if (!drain || drain.turn !== 'player' || drain.hasMoved) return input;
   if (x < 0 || x >= BOARD_SIZE || y < 0 || y >= BOARD_SIZE) return input;
-  if (distance(drain.miloX, drain.miloY, x, y) < 1 || distance(drain.miloX, drain.miloY, x, y) > 3) return input;
+  if (distance(drain.miloX, drain.miloY, x, y) < 1 || distance(drain.miloX, drain.miloY, x, y) > DRAIN_RESCUE_LAYOUT.movement.miloMaxManhattanDistance) return input;
   if (isBlockedTile(drain, x, y)) return input;
 
   const nextDrain = withPlannedIntents({ ...drain, miloX: x, miloY: y, hasMoved: true });
@@ -374,7 +374,7 @@ export function drainEndTurn(input: GameState): GameState {
   if (!input.drainRescue || input.drainRescue.turn !== 'player' || input.screen !== 'GRID_COMBAT') return input;
   let state = input;
 
-  const order = ['blocker', 'cutter', 'lantern'];
+  const order = DRAIN_RESCUE_LAYOUT.pursuerTurnOrder;
   for (const id of order) {
     const drain = state.drainRescue;
     if (!drain || drain.turn === 'rescue') break;
@@ -412,8 +412,8 @@ export function drainEndTurn(input: GameState): GameState {
   let drain = state.drainRescue!;
   let roundsUntilSurge = drain.roundsUntilSurge - 1;
   if (roundsUntilSurge <= 0) {
-    const tideRow = Math.max(0, drain.tideRow - 1);
-    roundsUntilSurge = 2;
+    const tideRow = Math.max(0, drain.tideRow - DRAIN_RESCUE_LAYOUT.tide.rowsPerSurge);
+    roundsUntilSurge = DRAIN_RESCUE_LAYOUT.tide.intervalTurns;
     state = setDrain(state, { ...drain, tideRow, roundsUntilSurge });
     state = pushLog(state, 'tide', `The tide climbs to row ${tideRow + 1}.`);
     drain = state.drainRescue!;
@@ -424,7 +424,7 @@ export function drainEndTurn(input: GameState): GameState {
     }
     drain = state.drainRescue!;
     if (drain.miloY >= tideRow && state.composure > 0) {
-      state = { ...state, composure: Math.max(0, state.composure - 1) };
+      state = { ...state, composure: Math.max(0, state.composure - DRAIN_RESCUE_LAYOUT.costs.composurePerFloodedSurge) };
       state = pushLog(state, 'tide', 'The surge catches Milo in the lower channel (−1 Composure).');
       if (state.composure === 0) {
         state = triggerScarRoll(state, 'the rising tide in the underdrains').state;
