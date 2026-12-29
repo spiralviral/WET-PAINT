@@ -1,4 +1,4 @@
-name: Verify Scene Art Studio (shared local Studio verification)
+name: Verify Scene Art Studio
 
 on:
   workflow_dispatch:
@@ -8,4 +8,6 @@ permissions:
 
 jobs:
   studio-verification:
-    uses: ./.github/workflows/studio-migration.yml
+    uses: ./.github/workflows/studio-verification.yml
+    permissions:
+      contents: read

@@ -1,0 +1,106 @@
+name: Verify committed WET-PAINT Studio
+
+on:
+  push:
+    branches:
+      - main
+      - integration/studio-monorepo
+    paths:
+      - "tools/wet-paint-studio/**"
+      - "scripts/studio-migration/**"
+      - "src/**"
+      - "public/assets/aistudio/**"
+      - "public/assets/art/manifest.json"
+      - "docs/WORLD_CANON.md"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/studio-verification.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "tools/wet-paint-studio/**"
+      - "scripts/studio-migration/**"
+      - "src/**"
+      - "public/assets/aistudio/**"
+      - "public/assets/art/manifest.json"
+      - "docs/WORLD_CANON.md"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/studio-verification.yml"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-verification-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-committed-studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the triggering commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/wet-paint-studio/package-lock.json
+
+      - name: Install committed Studio lockfile
+        run: npm ci --prefix tools/wet-paint-studio --legacy-peer-deps --no-audit --no-fund
+
+      - name: Enforce Studio 500-line source limit
+        run: node scripts/studio-migration/check-line-limits.mjs tools/wet-paint-studio
+
+      - name: Run Studio tests
+        working-directory: tools/wet-paint-studio
+        run: npm test
+
+      - name: Studio TypeScript check
+        working-directory: tools/wet-paint-studio
+        run: npm run lint
+
+      - name: Studio production build
+        working-directory: tools/wet-paint-studio
+        run: npm run build
+
+      - name: Install Chromium for browser smoke
+        working-directory: tools/wet-paint-studio
+        run: |
+          npm install --no-save --no-package-lock --legacy-peer-deps playwright
+          npx playwright install chromium --only-shell
+
+      - name: Desktop and mobile browser smoke
+        run: |
+          set -euo pipefail
+          cd tools/wet-paint-studio
+          npm run preview -- --host 127.0.0.1 --port 4173 > ../../studio-preview.log 2>&1 &
+          echo $! > ../../studio-preview.pid
+          for attempt in $(seq 1 60); do
+            curl --fail --silent http://127.0.0.1:4173/ > /dev/null && break
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/ > /dev/null
+          cd ../..
+          node scripts/studio-migration/browser-smoke.mjs
+
+      - name: Upload browser and preview evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wet-paint-studio-verification
+          path: |
+            studio-preview.log
+            tools/wet-paint-studio/public/canon/source-sync-report.json
+          if-no-files-found: warn
+          retention-days: 30
