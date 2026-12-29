@@ -155,7 +155,7 @@ a = s.index('const FINISH_PARAMS:')
 b = s.index('function disposeGroup', a)
 c = s.index('function buildMiniature', b)
 d = s.index('export const MiniatureStudio', c)
-model = s[a:b]
+model = s[a:d]
 for old, new in [
     ('const FINISH_PARAMS', 'export const FINISH_PARAMS'),
     ('const PAINT_SWATCHES', 'export const PAINT_SWATCHES'),

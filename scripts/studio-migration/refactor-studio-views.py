@@ -28,7 +28,7 @@ export { DEFAULT_CHARACTERS } from './defaultCharacters';
 # Split CampaignWiki utilities.
 p=root/'src/components/CampaignWiki.tsx'; s=p.read_text()
 a=s.index('const CATEGORIES:'); b=s.index('\n\nexport const CampaignWiki',a)
-u=s[a:b].replace('\nconst CAT_COLORS','\nexport const CAT_COLORS').replace('\nfunction extractLinks','\nexport function extractLinks')
+u=s[a:b].replace('const CATEGORIES:', 'export const CATEGORIES:').replace('const CAT_COLORS:', 'export const CAT_COLORS:').replace('function extractLinks', 'export function extractLinks')
 (root/'src/components/campaignWikiUtils.ts').write_text("import type { WikiNote } from '../types/wetpaint';\n\n"+u+"\n")
 s=s[:a]+s[b:]
 s=s.replace("import { makeId } from '../lib/storage';","import { makeId } from '../lib/storage';\nimport { CATEGORIES, CAT_COLORS, extractLinks } from './campaignWikiUtils';")
@@ -63,6 +63,9 @@ iniFn="""export function rollEncounterInitiative(
 "import type { BestiaryEntry, EncounterSlot } from '../types/wetpaint';\n\n"+roles+"\n\n"+mult+"\n\n"+statsFn+"\n"+randFn+"\n"+iniFn
 )
 s=s.replace("import { makeId } from '../lib/storage';","import { makeId } from '../lib/storage';\nimport { ROLES, getMultiplier, calculateEncounterStats, generateEncounterSlots, rollEncounterInitiative } from './encounterBuilderUtils';")
+roles_start = s.index('const ROLES:')
+roles_end = s.index('export const EncounterBuilder', roles_start)
+s = s[:roles_start] + s[roles_end:]
 a=s.index('  const stats = useMemo(() => {'); b=s.index('\n\n  const setQty',a)
 s=s[:a]+"""  const stats = useMemo(
     () => calculateEncounterStats(slots, entryMap, partySize, partyTier),

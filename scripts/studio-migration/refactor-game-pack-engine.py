@@ -3,9 +3,9 @@ import sys
 p=Path(sys.argv[1])/'src/lib/gamePackEngine.ts'
 s=p.read_text()
 const_start=s.index('const FORBIDDEN_KEYS')
-const_end=s.index('const RULES_STRING_ARRAY_FIELDS',const_start)
+const_end=s.index('export function containsForbiddenKey',const_start)
 const_block=s[const_start:const_end]
-for n in ['FORBIDDEN_KEYS','FORBIDDEN_EXEC_FIELDS','RECORD_ID_RE','VALID_COLLECTIONS','REQUIRED_FIELDS_ON_ADD']:
+for n in ['FORBIDDEN_KEYS','FORBIDDEN_EXEC_FIELDS','RECORD_ID_RE','VALID_COLLECTIONS','REQUIRED_FIELDS_ON_ADD','RULES_STRING_ARRAY_FIELDS','RULES_OBJECT_FIELDS']:
     const_block=const_block.replace('const '+n,'export const '+n)
 helper_start=s.index('export function containsForbiddenKey')
 helper_end=s.index('export function buildManifest',helper_start)
@@ -25,14 +25,14 @@ ops_module="""import type {
   ReviewedOperation, SourceFileHash, ValidationIssue,
 } from '../types/studioCanon';
 import {
-  COLLECTION_ALLOWED_FIELDS, COLLECTION_ALLOWED_SOURCE_FILES, FORBIDDEN_EXEC_FIELDS,
-  FORBIDDEN_KEYS, RECORD_ID_RE, REQUIRED_FIELDS_ON_ADD, VALID_COLLECTIONS,
+  COLLECTION_ALLOWED_FIELDS, COLLECTION_ALLOWED_SOURCE_FILES, FORBIDDEN_EXEC_FIELDS, RULES_STRING_ARRAY_FIELDS, RULES_OBJECT_FIELDS,
+  FORBIDDEN_KEYS, RECORD_ID_RE, REQUIRED_FIELDS_ON_ADD, VALID_COLLECTIONS, RULES_STRING_ARRAY_FIELDS, RULES_OBJECT_FIELDS,
   computeFieldDiffs, getCurrentRecord, isPlainObject, isSafeSourcePath, isValidJsonPrimitiveOrNested,
 } from './gamePackValidationSupport';
 
 export function reviewChangeSetOperations(
   cs: Partial<ProposedChangeSet>, currentCanon: GamePackCanon, sourceFiles: SourceFileHash[],
-  hashMap: Map<string, string>, globalIssues: ValidationIssue[], isStaleRevision: boolean
+  hashMap: Map<string, string>, globalIssues: ValidationIssue[], isStaleRevision: boolean, pinnedGameVersion: number
 ): { reviewed: ReviewedOperation[]; added: number; modified: number; deleted: number } {
 """+loop_block+"""  return { reviewed, added, modified, deleted };
 }
@@ -40,8 +40,8 @@ export function reviewChangeSetOperations(
 p.with_name('gamePackOperationValidation.ts').write_text(ops_module)
 apply_start=s.index('export function applyAcceptedOperations')
 apply_block=s[apply_start:]
-operations_module="""import type { CanonCollectionKey, GamePackCanon, ProposedOperation } from '../types/studioCanon';
-import { PINNED_COMMIT_SHA } from '../types/studioCanon';
+operations_module="""import type { CanonCollectionKey, CanonRecord, GamePackCanon, ProposedOperation } from '../types/studioCanon';
+import { PINNED_COMMIT_SHA, PINNED_REPO_NAME } from '../types/studioCanon';
 import {
   COLLECTION_ALLOWED_FIELDS, COLLECTION_TO_DEFAULT_FILE, FORBIDDEN_EXEC_FIELDS,
   FORBIDDEN_KEYS, VALID_COLLECTIONS, isPlainObject,
@@ -88,7 +88,7 @@ export {
 } from './gamePackValidationSupport';
 
 """+validate_header
-new_main+="  const { reviewed, added, modified, deleted } = reviewChangeSetOperations(cs, currentCanon, sourceFiles, hashMap, globalIssues, isStaleRevision);\n\n"
+new_main+="  const { reviewed, added, modified, deleted } = reviewChangeSetOperations(cs, currentCanon, sourceFiles, hashMap, globalIssues, isStaleRevision, pinnedGameVersion);\n\n"
 final_start=loop_end
 final_end=s.index('\n}',final_start)
 new_main+=s[final_start:final_end]+"\n}\n"
