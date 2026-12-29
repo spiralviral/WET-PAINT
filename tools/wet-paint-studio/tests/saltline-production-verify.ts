@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
+import { parseSceneDocument } from '../src/lib/sceneArtPersistence';
 
 const packageRoot = path.resolve(process.cwd(), '../../public/assets/art/candidates/saltline-underdrains');
 const readJson = async (name: string) => JSON.parse(await readFile(path.join(packageRoot, name), 'utf8'));
@@ -32,6 +33,13 @@ test('editable Scene Art source reopens as a valid empty scaffold, not a fabrica
   assert.equal(doc.layers.length, 4);
   assert.equal(doc.productionState, 'scaffold-only-no-illustration');
   assert.equal(doc.acceptance, 'not-accepted');
+  const reopened = parseSceneDocument(JSON.stringify(doc));
+  assert.equal(reopened.id, doc.id);
+  assert.equal(reopened.elements.length, 0);
+  assert.equal(reopened.layers.length, 4);
+  assert.equal(reopened.targetSceneId, manifest.target.sceneTargetId);
+  assert.equal(reopened.provenance.sourceManifestCommit, manifest.source.commitSha);
+  assert.equal(reopened.provenance.sourceManifestPath, 'public/assets/art/manifest.json');
 });
 
 test('candidate map contract is clearly separate from the runtime rescue state', async () => {

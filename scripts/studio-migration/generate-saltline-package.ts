@@ -49,7 +49,7 @@ const sceneDocument = {
   updatedAt: generatedAt,
   provenance: {
     sourceRepository: 'spiralviral/WET-PAINT',
-    sourceManifestPath: CURRENT_SOURCE.sourceManifestPath,
+    sourceManifestPath: 'public/assets/art/manifest.json',
     sourceManifestCommit: CURRENT_SOURCE.sourceCommitSha,
     createdBy: 'Wet Paint Studio',
     editorVersion: 'scene-art-studio/1.0.0',

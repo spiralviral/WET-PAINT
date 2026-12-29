@@ -49,12 +49,14 @@ export const SceneArtStudio: React.FC = () => {
       if (!active) return;
       const parsed = data as SceneArtManifest;
       setManifest(parsed);
-      setManifestCommit(typeof meta.commit === 'string' ? meta.commit : 'unknown');
+      const sourceCommit = typeof meta.sourceCommitSha === 'string' ? meta.sourceCommitSha
+        : typeof meta.commit === 'string' ? meta.commit : 'unknown';
+      setManifestCommit(sourceCommit);
       if (!Array.isArray(parsed.sceneTargets) || parsed.sceneTargets.length === 0) setManifestError('The current WET-PAINT manifest contains no sceneTargets.');
       else {
         const target = parsed.sceneTargets[0];
         const initial = createStarterScene(target);
-        initial.provenance.sourceManifestCommit = typeof meta.commit === 'string' ? meta.commit : 'unknown';
+        initial.provenance.sourceManifestCommit = sourceCommit;
         setDoc(initial);
         setAspect(target.aspectRatio || '16:9');
         setCustomWidth(initial.width);

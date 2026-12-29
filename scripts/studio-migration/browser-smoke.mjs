@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { chromium } from '../../tools/wet-paint-studio/node_modules/playwright/index.mjs';
 
 const url = process.env.STUDIO_PREVIEW_URL || 'http://127.0.0.1:4173';
@@ -39,18 +40,44 @@ async function inspectMap(label, width, height) {
   return { viewport: [width, height], cells, documentWidth: dimensions.documentWidth };
 }
 
+async function inspectSceneArtSource() {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const navOpen = page.getByRole('button', { name: 'Open navigation' });
+  if (await navOpen.count()) await navOpen.click();
+  const sceneNav = page.getByRole('button', { name: 'Scene Art Studio', exact: true });
+  await sceneNav.waitFor({ state: 'visible', timeout: 15000 });
+  await sceneNav.click();
+  await page.getByRole('heading', { name: 'Scene Art Studio' }).waitFor({ state: 'visible', timeout: 15000 });
+  await page.getByRole('button', { name: 'Open .sceneart.json' }).click();
+  const sourceInput = page.locator('input[type="file"]');
+  await sourceInput.setInputFiles(path.resolve(
+    'public/assets/art/candidates/saltline-underdrains/Saltline_Underdrains.sceneart.json'
+  ));
+  await page.getByRole('status').getByText('Editable source reopened from file').waitFor({ state: 'visible', timeout: 15000 });
+  await page.getByText('0 vectors', { exact: true }).waitFor({ state: 'visible' });
+  const targetId = await page.getByTestId('scene-art-target').inputValue();
+  if (targetId !== 'saltline-underdrains') throw new Error('Reopened Scene Art source has the wrong target: ' + targetId);
+  const dimensions = await page.evaluate(() => ({
+    viewportWidth: window.innerWidth,
+    documentWidth: document.documentElement.scrollWidth,
+  }));
+  if (dimensions.documentWidth > dimensions.viewportWidth) throw new Error('Scene Art source import overflows desktop viewport.');
+  return { targetId, vectorCount: 0, viewport: [1440, 1000], documentWidth: dimensions.documentWidth };
+}
+
 try {
   const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
   if (!response || !response.ok()) throw new Error('Studio preview did not return a successful response.');
   await page.getByRole('button', { name: 'Wet Paint Studio' }).first().waitFor({ state: 'visible' });
   const desktop = await inspectMap('desktop', 1440, 1000);
   const mobile = await inspectMap('mobile', 390, 844);
+  const sceneArt = await inspectSceneArtSource();
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(JSON.stringify({
     ok: true, url,
     checks: ['Saltline editor opens', '64 cells visible', 'canonical encounter and source layout visible',
-      'desktop viewport', 'mobile viewport', 'no horizontal overflow', 'no browser console errors'],
-    desktop, mobile, imagesCreated: 0, screenshotsCreated: 0, consoleErrors: errors,
+      'desktop viewport', 'mobile viewport', 'empty Scene Art scaffold reopens in the editor', 'no horizontal overflow', 'no browser console errors'],
+    desktop, mobile, sceneArt, imagesCreated: 0, screenshotsCreated: 0, consoleErrors: errors,
   }, null, 2));
 } finally {
   await browser.close();
