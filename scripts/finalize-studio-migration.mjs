@@ -22,6 +22,12 @@ if (!/^[a-f0-9]{40}$/.test(current.commit) || !/^[a-f0-9]{64}$/.test(current.man
 const pkg = JSON.parse(await read('package.json'));
 pkg.name = 'wet-paint-studio';
 pkg.version = '1.3.0';
+pkg.dependencies ??= {};
+pkg.devDependencies ??= {};
+if (pkg.dependencies['@types/three']) {
+  pkg.devDependencies['@types/three'] = pkg.dependencies['@types/three'];
+  delete pkg.dependencies['@types/three'];
+}
 pkg.scripts = {
   ...pkg.scripts,
   test: [
@@ -32,6 +38,7 @@ pkg.scripts = {
     'tsx tests/saltline-production-verify.ts',
     'tsx tests/backup-provenance-verify.ts',
     'node --test ../../scripts/studio-migration/canon-sync-core.test.mjs',
+    'node --test ../../scripts/studio-migration/audit-added-source-line-limits.test.mjs',
     'node ../../scripts/studio-migration/check-line-limits.mjs .',
   ].join(' && '),
 };
@@ -41,6 +48,10 @@ try {
   await put('bun.lock', bun.replace(/react-example/g, 'wet-paint-studio'));
 } catch { /* npm-only local workflow is also supported */ }
 await put('.env.example', '# Wet Paint Studio is local-first. No API keys, OAuth credentials, remote models or cloud backend are required.\n');
+const ignored = new Set((await read('.gitignore')).split(/\r?\n/).filter(Boolean));
+ignored.add('*.tmp');
+ignored.add('*.pid');
+await put('.gitignore', [...ignored].join('\n') + '\n');
 await put('metadata.json', JSON.stringify({
   name: 'Wet Paint Studio',
   description: 'Local-first WET-PAINT canon, map, scene art, character, miniature preview and Game Pack workbench.',
@@ -104,7 +115,7 @@ const readme = [
   '',
   '## Run locally',
   '',
-  '    npm install',
+  '    npm ci --legacy-peer-deps',
   '    npm run dev',
   '    npm test',
   '    npm run build',

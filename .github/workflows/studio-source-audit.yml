@@ -1,43 +1,67 @@
-name: Studio source verification and handoff
+name: Capture pinned Studio source provenance
 
 on:
   push:
     branches:
+      - main
       - integration/studio-monorepo
     paths:
       - ".github/workflows/studio-source-audit.yml"
+      - "scripts/studio-migration/studio-source-pin.json"
+      - "docs/STUDIO_SOURCE_PROVENANCE.md"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/studio-source-audit.yml"
+      - "scripts/studio-migration/studio-source-pin.json"
+      - "docs/STUDIO_SOURCE_PROVENANCE.md"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  inspect-studio-source:
+  capture-pinned-source:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 15
     steps:
-      - name: Check out WET-PAINT integration branch
-        uses: actions/checkout@v4
-
-      - name: Check out the exact Studio source revision
+      - name: Check out the triggering commit
         uses: actions/checkout@v4
         with:
-          repository: spiralviral/wet-paint-studio
-          ref: a3d594be382fbb0b5f529307b0458faa71c193e4
-          path: studio-source
           persist-credentials: false
 
-      - name: Set up Node 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Record source inventory and baseline
+      - name: Read and validate the reviewed source pin
+        id: studio-pin
         run: |
+          node --input-type=module <<'NODE' >> "$GITHUB_OUTPUT"
+          import fs from 'node:fs';
+          const pin = JSON.parse(fs.readFileSync('scripts/studio-migration/studio-source-pin.json', 'utf8'));
+          if (pin.repository !== 'spiralviral/wet-paint-studio') throw new Error('Unexpected Studio source repository.');
+          if (!/^[0-9a-f]{40}$/.test(pin.commit)) throw new Error('Studio source must be pinned to a full commit SHA.');
+          console.log('repository=' + pin.repository);
+          console.log('commit=' + pin.commit);
+          NODE
+
+      - name: Check out exact pinned Studio source
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.studio-pin.outputs.repository }}
+          ref: ${{ steps.studio-pin.outputs.commit }}
+          path: studio-source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify exact source and record inventory
+        run: |
+          set -euo pipefail
+          expected="${{ steps.studio-pin.outputs.commit }}"
+          actual="$(git -C studio-source rev-parse HEAD)"
+          test "$actual" = "$expected"
           mkdir -p artifacts
-          git -C studio-source rev-parse HEAD | tee artifacts/studio-source-commit.txt
-          node --input-type=module <<'NODE'
-          import { readdir, readFile, stat } from 'node:fs/promises';
+          printf '%s\n' "$actual" > artifacts/studio-source-commit.txt
+          SOURCE_COMMIT="$actual" node --input-type=module <<'NODE'
+          import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
           import path from 'node:path';
           const root = 'studio-source';
           const files = [];
@@ -46,57 +70,28 @@ jobs:
               if (['node_modules', '.git', 'dist'].includes(entry.name)) continue;
               const full = path.join(dir, entry.name);
               if (entry.isDirectory()) await walk(full);
-              else if (/\\.(tsx?|jsx?)$/.test(entry.name)) {
+              else if (/\.(tsx?|jsx?)$/.test(entry.name)) {
                 const content = await readFile(full, 'utf8');
-                files.push({path: full, lines: content.split(/\\r?\\n/).length, bytes: (await stat(full)).size});
+                files.push({path: full, lines: content.split(/\r?\n/).length, bytes: (await stat(full)).size});
               }
             }
           }
           await walk(root);
           files.sort((a,b) => a.path.localeCompare(b.path));
-          await (await import('node:fs/promises')).writeFile('artifacts/source-line-counts.json', JSON.stringify(files, null, 2) + '\\n');
-          console.log(JSON.stringify({sourceFiles: files.length, over500: files.filter(f => f.lines > 500)}, null, 2));
+          await writeFile('artifacts/source-line-counts.json', JSON.stringify(files, null, 2) + '\n');
+          const packageJson = await readFile('studio-source/package.json', 'utf8');
+          await writeFile('artifacts/studio-package.json', packageJson);
+          const bunLock = await readFile('studio-source/bun.lock', 'utf8');
+          await writeFile('artifacts/studio-bun.lock', bunLock);
+          console.log(JSON.stringify({sourceCommit: process.env.SOURCE_COMMIT, sourceFiles: files.length, over500: files.filter(f => f.lines > 500)}, null, 2));
           NODE
 
-      - name: Install dependencies (baseline source)
-        run: |
-          cd studio-source
-          npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
+      - name: Package immutable source snapshot
+        run: tar --exclude=studio-source/node_modules --exclude=studio-source/.git --exclude=studio-source/dist -czf artifacts/studio-source.tar.gz studio-source
 
-      - name: Run Phase 1.2 tests (baseline source)
-        continue-on-error: true
-        run: |
-          cd studio-source
-          set +e
-          npm test 2>&1 | tee ../artifacts/test.log
-          echo ${PIPESTATUS[0]} > ../artifacts/test.exit
-
-      - name: Run TypeScript check (baseline source)
-        continue-on-error: true
-        run: |
-          cd studio-source
-          set +e
-          npm run lint 2>&1 | tee ../artifacts/lint.log
-          echo ${PIPESTATUS[0]} > ../artifacts/lint.exit
-
-      - name: Run production build (baseline source)
-        continue-on-error: true
-        run: |
-          cd studio-source
-          set +e
-          npm run build 2>&1 | tee ../artifacts/build.log
-          echo ${PIPESTATUS[0]} > ../artifacts/build.exit
-
-      - name: Package exact source for repair/migration
-        if: always()
-        run: |
-          tar --exclude=studio-source/node_modules --exclude=studio-source/.git --exclude=studio-source/dist -czf artifacts/studio-source.tar.gz studio-source
-          cp studio-source/package.json artifacts/studio-package.json
-
-      - name: Upload source and baseline evidence
-        if: always()
+      - name: Upload pinned source evidence
         uses: actions/upload-artifact@v4
         with:
-          name: wet-paint-studio-source-audit
+          name: wet-paint-studio-pinned-source
           path: artifacts/
           retention-days: 30

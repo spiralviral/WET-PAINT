@@ -3,15 +3,33 @@ name: Validate local art pipeline
 on:
   push:
     branches:
+      - main
       - integration/studio-monorepo
     paths:
       - "tools/art-pipeline/**"
       - "art-workbench/**"
       - "public/assets/art/**"
       - "scripts/art-pipeline-preview.mjs"
+      - "scripts/studio-migration/**"
       - "package.json"
       - "package-lock.json"
       - "ART_PIPELINE.md"
+      - "docs/STUDIO_SOURCE_PROVENANCE.md"
+      - "README.md"
+      - ".github/workflows/art-pipeline-validation.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "tools/art-pipeline/**"
+      - "art-workbench/**"
+      - "public/assets/art/**"
+      - "scripts/art-pipeline-preview.mjs"
+      - "scripts/studio-migration/**"
+      - "package.json"
+      - "package-lock.json"
+      - "ART_PIPELINE.md"
+      - "docs/STUDIO_SOURCE_PROVENANCE.md"
       - "README.md"
       - ".github/workflows/art-pipeline-validation.yml"
   workflow_dispatch:
@@ -19,15 +37,20 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: art-pipeline-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate-art-pipeline:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - name: Check out integration branch
+      - name: Check out the triggering commit
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Node 22
         uses: actions/setup-node@v4
@@ -36,16 +59,16 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
-      - name: Install game dependencies
+      - name: Install game dependencies from the committed lockfile
         run: npm ci --legacy-peer-deps --no-audit --no-fund
 
-      - name: Install isolated VTracer dependency from committed lockfile
+      - name: Install isolated VTracer dependencies from its committed lockfile
         run: npm ci --prefix tools/art-pipeline --no-audit --no-fund
 
       - name: Test pipeline safety helpers
         run: npm test --prefix tools/art-pipeline
 
-      - name: Validate initial approved-asset manifest
+      - name: Validate approved-asset manifest
         run: npm run art:validate
 
       - name: Fetch immutable original Saltline reference image
@@ -91,7 +114,7 @@ jobs:
           npm install --legacy-peer-deps --no-save --no-package-lock --no-audit --no-fund playwright
           npx playwright install --with-deps chromium
 
-      - name: Render candidate preview for visual inspection
+      - name: Render candidate preview for inspection
         run: node scripts/art-pipeline-preview.mjs --input art-workbench/generated/saltline-underdrains.illustration.svg --output artifacts/saltline-underdrains-candidate.png
 
       - name: Exercise explicit test-only promotion and manifest validation
@@ -121,7 +144,7 @@ jobs:
           npm run art:validate
           test ! -e public/assets/art/test-vtracer-pipeline.svg
 
-      - name: Audit newly added repository source files against 500 lines
+      - name: Audit added and refactored source files against 500 lines
         run: node scripts/studio-migration/audit-added-source-line-limits.mjs
 
       - name: Build WET-PAINT production bundle

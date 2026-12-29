@@ -3,7 +3,7 @@ import test from 'node:test';
 import { mkdtemp, mkdir, symlink, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { assertNoSymlinkPath, assertSafeSvg, ensureSvgViewBox, isWithin } from '../asset-utils.mjs';
+import { assertNoSymlinkPath, assertSafeSvg, ensureSvgViewBox, isWithin, validateSceneTargetIds } from '../asset-utils.mjs';
 
 test('path containment rejects sibling traversal and accepts nested files', () => {
   const root = path.resolve('/tmp/art-workbench/source');
@@ -48,4 +48,36 @@ test('workbench path root and components reject symlinks', async () => {
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
+});
+
+
+test('scene target IDs map uniquely to declared game ArtIds', () => {
+  const manifest = { sceneTargets: [
+    { id: 'saltline-underdrains', storyArtId: 'saltline_underdrains', chapter: 2 },
+    { id: 'nacre-clinic', storyArtId: 'nacre_clinic', chapter: 3 },
+  ] };
+  const source = "export type ArtId = | 'title' | 'saltline_underdrains' | 'nacre_clinic';";
+  assert.deepEqual(validateSceneTargetIds(manifest, source), { gameArtIdCount: 3, sceneTargetCount: 2 });
+});
+
+test('scene target validation rejects duplicate IDs and duplicate Story ArtIds', () => {
+  const source = "export type ArtId = | 'saltline_underdrains';";
+  assert.throws(() => validateSceneTargetIds({ sceneTargets: [
+    { id: 'same', storyArtId: 'saltline_underdrains', chapter: 2 },
+    { id: 'same', storyArtId: 'saltline_underdrains', chapter: 2 },
+  ] }, source), /duplicate scene target ID/);
+  assert.throws(() => validateSceneTargetIds({ sceneTargets: [
+    { id: 'saltline-underdrains', storyArtId: 'saltline_underdrains', chapter: 2 },
+    { id: 'other-scene', storyArtId: 'saltline_underdrains', chapter: 3 },
+  ] }, source), /duplicate Story ArtId mapping/);
+});
+
+test('scene target validation rejects unknown game ArtIds and invalid chapters', () => {
+  const source = "export type ArtId = | 'title';";
+  assert.throws(() => validateSceneTargetIds({ sceneTargets: [
+    { id: 'saltline-underdrains', storyArtId: 'saltline_underdrains', chapter: 2 },
+  ] }, source), /unknown game ArtId/);
+  assert.throws(() => validateSceneTargetIds({ sceneTargets: [
+    { id: 'saltline-underdrains', storyArtId: 'saltline_underdrains', chapter: 6 },
+  ] }, "export type ArtId = | 'saltline_underdrains';"), /invalid chapter/);
 });

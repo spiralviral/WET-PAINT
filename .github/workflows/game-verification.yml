@@ -1,33 +1,56 @@
-name: Verify WET-PAINT game on integration
+name: Verify WET-PAINT game
 
 on:
   push:
     branches:
+      - main
       - integration/studio-monorepo
     paths:
       - "src/**"
       - "public/assets/aistudio/**"
-      - "public/assets/art/manifest.json"
+      - "public/assets/art/**"
       - "docs/WORLD_CANON.md"
+      - "docs/STUDIO_SOURCE_PROVENANCE.md"
       - "package.json"
       - "package-lock.json"
       - "vite.config.*"
       - "index.html"
+      - "scripts/studio-migration/**"
+      - ".github/workflows/game-verification.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "public/assets/aistudio/**"
+      - "public/assets/art/**"
+      - "docs/WORLD_CANON.md"
+      - "docs/STUDIO_SOURCE_PROVENANCE.md"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.*"
+      - "index.html"
+      - "scripts/studio-migration/**"
       - ".github/workflows/game-verification.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: game-verification-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Check out integration branch
+      - name: Check out the triggering commit
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Node 22
         uses: actions/setup-node@v4
@@ -36,8 +59,19 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
-      - name: Install game dependencies
+      - name: Install game dependencies from the committed lockfile
         run: npm ci --legacy-peer-deps --no-audit --no-fund
+
+      - name: Select source-diff baseline
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            echo "LINE_LIMIT_BASE=origin/main" >> "$GITHUB_ENV"
+          elif [[ "$GITHUB_EVENT_BEFORE" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "LINE_LIMIT_BASE=$GITHUB_EVENT_BEFORE" >> "$GITHUB_ENV"
+          else
+            echo "LINE_LIMIT_BASE=HEAD^" >> "$GITHUB_ENV"
+          fi
 
       - name: TypeScript
         run: npm run lint
@@ -48,5 +82,5 @@ jobs:
       - name: Production build
         run: npm run build
 
-      - name: Audit newly added repository source files against 500 lines
+      - name: Audit added and refactored source files against 500 lines
         run: node scripts/studio-migration/audit-added-source-line-limits.mjs

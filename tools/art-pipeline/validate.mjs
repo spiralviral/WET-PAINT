@@ -2,7 +2,7 @@
 import { readFile, readdir, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assertNoSymlinkPath, sha256, assertSafeSvg, readJson } from './asset-utils.mjs';
+import { assertNoSymlinkPath, sha256, assertSafeSvg, readJson, validateSceneTargetIds } from './asset-utils.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PUBLIC_ROOT = path.join(ROOT, 'public/assets/art');
@@ -29,6 +29,10 @@ async function main() {
   if (!manifest || manifest.schemaVersion !== '1.0.0' || !Array.isArray(manifest.assets)) {
     throw new Error('Missing or invalid public/assets/art/manifest.json.');
   }
+
+  const gameTypes = await readFile(path.join(ROOT, 'src/types/game.ts'), 'utf8');
+  const idSummary = validateSceneTargetIds(manifest, gameTypes);
+  console.log('Validated ' + idSummary.sceneTargetCount + ' scene target IDs against ' + idSummary.gameArtIdCount + ' game ArtIds.');
 
   const ids = new Set();
   const registeredFiles = new Set();

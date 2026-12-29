@@ -1,0 +1,8 @@
+{
+  "repository": "spiralviral/wet-paint-studio",
+  "commit": "2166fdcc9a3090b4a03a3198614bea36a81d2558",
+  "sourceBranchAtPin": "main",
+  "commitDate": "2026-12-28T20:48:57Z",
+  "integratedWorkspaceVersion": "1.3.0",
+  "rationale": "Exact upstream Studio revision recorded by the successful monorepo migration audit. Update only through a deliberate source review and migration verification."
+}
