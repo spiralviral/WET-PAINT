@@ -1,91 +1,79 @@
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { compareSourceManifests, validateCanonReferences } from './studio-migration/canon-sync-core.mjs';
 import path from 'node:path';
 
 import { GAME_VERSION, DIFFICULTY, TRAIT_META, SKILL_META, CITY_RULES, PART3_NOTES, REFRAIN,
   STARTING_WITNESSES, MAX_POCKETS, STARTING_TRUST, DEBT_PER_BURDEN, TRAIT_MIN, TRAIT_MAX,
-  TRUST_MIN, TRUST_MAX } from '../game-source/src/data/rules';
-import { STARTING_LIES, STARTING_BURDENS, OPENING_ITEMS, SCAR_TABLE } from '../game-source/src/data/itemsAndScars';
-import { RELICS } from '../game-source/src/data/relics';
-import { CANVASES } from '../game-source/src/data/canvases';
-import { RUMOURS } from '../game-source/src/data/rumours';
-import { THIRTIETH_CLUES } from '../game-source/src/data/thirtiethName';
-import { COMPANION_PROFILES } from '../game-source/src/data/companions';
-import { PROTAGONIST, CAST } from '../game-source/src/data/characters';
-import { CITY_LOCATIONS, NIGHT_FACTIONS } from '../game-source/src/data/cityTime';
-import { ENCOUNTER_DEFS, GRID_SIZE, GRID_MOVE_RANGE, COVER_DEFENSE_BONUS } from '../game-source/src/data/encountersData';
-import { ENDINGS_IN_ORDER } from '../game-source/src/data/endings';
-import { REPLAY_MODES } from '../game-source/src/data/replayModes';
-import { FIVE_LIES } from '../game-source/src/data/alignmentAndJournal';
+  TRUST_MIN, TRUST_MAX } from '../src/data/rules';
+import { STARTING_LIES, STARTING_BURDENS, OPENING_ITEMS, SCAR_TABLE } from '../src/data/itemsAndScars';
+import { RELICS } from '../src/data/relics';
+import { CANVASES } from '../src/data/canvases';
+import { RUMOURS } from '../src/data/rumours';
+import { THIRTIETH_CLUES } from '../src/data/thirtiethName';
+import { COMPANION_PROFILES } from '../src/data/companions';
+import { PROTAGONIST, CAST } from '../src/data/characters';
+import { CITY_LOCATIONS, NIGHT_FACTIONS } from '../src/data/cityTime';
+import { ENCOUNTER_DEFS, GRID_SIZE, GRID_MOVE_RANGE, COVER_DEFENSE_BONUS, GALLERY_COVER_TILES, GALLERY_EXIT_TILES, GALLERY_ENEMY_UNITS, GALLERY_SCENERY_TRICKS } from '../src/data/encountersData';
+import { ENDINGS_IN_ORDER } from '../src/data/endings';
+import { REPLAY_MODES } from '../src/data/replayModes';
+import { FIVE_LIES } from '../src/data/alignmentAndJournal';
 
 const studioRoot = path.resolve(process.argv[2] ?? 'tools/wet-paint-studio');
 const canonDir = path.join(studioRoot, 'public/canon');
-const sourceRoot = path.resolve('game-source');
-const sourceCommitSha = 'f753b066f6d502480db6d16ee3e544b8461c1127';
-const sourceBranch = 'work/okafor-scene-art-studio-v2';
-const sourceCommitDate = '2026-12-28T23:48:17Z';
-const sourceCommitMessage = 'canon: establish Milo Okafor and Veyra Quay as active story';
+const sourceRoot = path.resolve('.');
+const git = (args: string[], fallback: string) => {
+  try { return execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim() || fallback; }
+  catch { return fallback; }
+};
+const sourceCommitSha = git(['rev-parse', 'HEAD'], process.env.GITHUB_SHA || '0000000000000000000000000000000000000000');
+const sourceBranch = git(['branch', '--show-current'], process.env.GITHUB_REF_NAME || 'working-tree');
+const sourceCommitDate = git(['log', '-1', '--format=%cI'], new Date().toISOString());
+const sourceCommitMessage = git(['log', '-1', '--format=%s'], 'WET-PAINT working tree sync');
 
-const sourceDefinitions = [
-  ['public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md', 'Canonical Story Bible · Version 3.3'],
-  ['docs/WORLD_CANON.md', 'Current WET-PAINT world canon'],
-  ['src/types/game.ts', 'Game type contracts'],
-  ['src/data/rules.ts', 'Core rules and starting values'],
-  ['src/data/itemsAndScars.ts', 'Pockets, lies, burdens and scars'],
-  ['src/data/relics.ts', 'Relics'],
-  ['src/data/canvases.ts', 'Canvases'],
-  ['src/data/rumours.ts', 'Rumours'],
-  ['src/data/thirtiethName.ts', 'Thirtieth Name clues'],
-  ['src/data/companions.ts', 'Companion profiles and rescue scenes'],
-  ['src/data/characters.ts', 'Protagonist and cast'],
-  ['src/data/cityTime.ts', 'Locations and night factions'],
-  ['src/data/encountersData.ts', 'Encounter definitions and encounter cards'],
-  ['src/data/endings.ts', 'Ending evaluation and epilogue'],
-  ['src/data/replayModes.ts', 'Replay modes'],
-  ['src/data/story.ts', 'Opening and Chapter 1 playable story graph'],
-  ['src/data/chapter1Extended.ts', 'Extended Chapter 1 story graph'],
-  ['src/data/chapters2to5.ts', 'Aggregated Chapters 2–5 story graph'],
-  ['src/data/alignmentAndJournal.ts', 'Five lies, party and companion narrative rules'],
-  ['src/data/chapterSeedVariations.ts', 'Seeded chapter variations and betrayal vignettes'],
-  ['src/data/encounters.ts', 'Encounter construction and encounter helpers'],
-  ['src/game/engine.ts', 'Core state transition engine'],
-  ['src/game/alignmentLogic.ts', 'Alignment and lie logic'],
-  ['src/game/canvasesLogic.ts', 'Canvas mechanics'],
-  ['src/game/cityTimeLogic.ts', 'City movement and night phase'],
-  ['src/game/companionLogic.ts', 'Companion behaviour and orders'],
-  ['src/game/extraCombatEngine.ts', 'Grid and card encounter mechanics'],
-  ['src/game/rng.ts', 'Deterministic random stream'],
-  ['src/game/storage.ts', 'Save and migration implementation'],
-  ['src/data/chapter2Nodes.ts', 'Chapter 2 playable story graph'],
-  ['src/data/chapter3Nodes.ts', 'Chapter 3 playable story graph'],
-  ['src/data/chapter4Nodes.ts', 'Chapter 4 playable story graph'],
-  ['src/data/chapter5Nodes.ts', 'Chapter 5 playable story graph'],
-  ['src/data/chapter5Betrayals.ts', 'Chapter 5 companion betrayal scenes'],
-  ['src/data/chapterReactions.ts', 'Chapter 2–5 choice reaction text'],
-  ['src/data/endingNodes.ts', 'Playable ending scenes'],
-  ['src/data/directorLocationTables.ts', 'Procedural director location tables'],
-  ['src/data/directorQuestions.ts', 'Procedural director questions'],
-  ['src/data/saltlineResidents.ts', 'Saltline resident records and outcome flags'],
-  ['src/game/cardDuelEngine.ts', 'Registrar and Better Milo card duel engine'],
-  ['src/game/cardDuelRules.ts', 'Card duel rules and witness proof'],
-  ['src/game/chapter5BetrayalEngine.ts', 'Chapter 5 betrayal resolution'],
-  ['src/game/companionWarningEngine.ts', 'Companion warning system'],
-  ['src/game/drainRescueCompanions.ts', 'Underdrain rescue companion rules'],
-  ['src/game/drainRescueEngine.ts', 'Underdrain rescue state machine'],
-  ['src/game/drainRescueTactics.ts', 'Underdrain grid pathing and tactical intent'],
-  ['src/game/galleryEnemyTurn.ts', 'Gallery enemy turns'],
-  ['src/game/galleryGridEngine.ts', 'Gallery grid encounter state machine'],
-  ['src/game/galleryGridSupport.ts', 'Gallery grid support operations'],
-  ['src/game/galleryGuardSetup.ts', 'Gallery guard setup'],
-  ['src/game/galleryTactics.ts', 'Gallery tactical rules'],
-  ['src/game/proceduralDirector.ts', 'Procedural story director'],
-  ['src/game/seedVariationResolver.ts', 'Seed variation resolver'],
-  ['src/types/chapter5Betrayals.ts', 'Chapter 5 betrayal type contracts'],
-  ['src/types/drainRescue.ts', 'Underdrain rescue type contracts'],
-  ['src/types/proceduralDirector.ts', 'Procedural director type contracts'],
-  ['src/types/seedVariations.ts', 'Seed variation type contracts'],
-] as const;
+async function collectSourceFiles(dir: string): Promise<string[]> {
+  const entries = await readdir(path.join(sourceRoot, dir), { withFileTypes: true });
+  const result: string[] = [];
+  for (const entry of entries.sort((x, y) => x.name.localeCompare(y.name))) {
+    const candidate = path.posix.join(dir, entry.name);
+    if (entry.isDirectory()) result.push(...await collectSourceFiles(candidate));
+    else if (entry.isFile() && /\.tsx?$/.test(entry.name)) result.push(candidate);
+  }
+  return result;
+}
+const sourceDefinitions = [...new Set([
+  ...await collectSourceFiles('src'),
+  'public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md',
+  'public/assets/aistudio/historical/Wet_Paint_story_bible_v3-milo-dsouza-kajal-bunder.md',
+  'public/assets/art/manifest.json',
+  'docs/WORLD_CANON.md',
+  'package.json',
+])].sort().map((sourcePath) => [
+  sourcePath,
+  sourcePath.startsWith('src/data/') ? 'Game data and story canon'
+    : sourcePath.startsWith('src/types/') ? 'Game type contracts'
+    : sourcePath.startsWith('src/game/') ? 'Game mechanics and save implementation'
+    : sourcePath.startsWith('src/') ? 'Game source and UI contracts'
+    : sourcePath.includes('/historical/') ? 'Historical reference; not active canon'
+    : sourcePath === 'docs/WORLD_CANON.md' ? 'World canon'
+    : sourcePath === 'public/assets/art/manifest.json' ? 'Production art target manifest'
+    : sourcePath === 'package.json' ? 'Game package and dependency contract'
+    : 'Canonical Story Bible · Version 3.3',
+] as const);
 
+
+await mkdir(canonDir, { recursive: true });
+const previousManifestText = await readFile(path.join(canonDir, 'source-hashes.json'), 'utf8').catch(() => '');
+let previousManifest: any = null;
+try { previousManifest = previousManifestText ? JSON.parse(previousManifestText) : null; } catch { previousManifest = null; }
+const previousSnapshotHashes: Record<string, string> = {};
+for (const file of previousManifest?.files ?? []) {
+  try {
+    const bytes = await readFile(path.join(canonDir, 'source-files', file.path + '.txt'));
+    previousSnapshotHashes[file.path] = createHash('sha256').update(bytes).digest('hex');
+  } catch { /* missing snapshots are recorded as stale */ }
+}
 const sourceFiles = [];
 for (const [sourcePath, domain] of sourceDefinitions) {
   const bytes = await readFile(path.join(sourceRoot, sourcePath));
@@ -104,22 +92,23 @@ const manifest = {
   commitMessage: sourceCommitMessage,
   gameVersion: GAME_VERSION,
   manifestVersion: '1.3.0',
-  fetchedAt: new Date().toISOString(),
   files: sourceFiles,
 };
-await writeFile(path.join(canonDir, 'source-hashes.json'), JSON.stringify(manifest, null, 2) + '\n');
+const manifestText = JSON.stringify(manifest, null, 2) + '\n';
+await writeFile(path.join(canonDir, 'source-hashes.json'), manifestText);
+const sourceManifestSha256 = createHash('sha256').update(manifestText).digest('hex');
+const syncDiff = compareSourceManifests(previousManifest?.files ?? [], sourceFiles, previousSnapshotHashes);
 
-const storyPaths = [
-  'src/data/story.ts',
-  'src/data/chapter1Extended.ts',
-  'src/data/chapter2Nodes.ts',
-  'src/data/chapter3Nodes.ts',
-  'src/data/chapter4Nodes.ts',
-  'src/data/chapter5Nodes.ts',
-  'src/data/chapter5Betrayals.ts',
-  'src/data/chapterReactions.ts',
-  'src/data/endingNodes.ts',
-];
+const storyPaths = ['src/data/story.ts', 'src/data/chapter1Extended.ts', 'src/data/chapters2to5.ts'];
+const artManifest = JSON.parse(await readFile(path.join(sourceRoot, 'public/assets/art/manifest.json'), 'utf8'));
+const gameTypesSource = await readFile(path.join(sourceRoot, 'src/types/game.ts'), 'utf8');
+const artUnion = gameTypesSource.match(/export type ArtId =([\s\S]*?);/)?.[1] ?? '';
+const validArtIds = new Set([...artUnion.matchAll(/'([^']+)'/g)].map((match) => match[1]));
+const storySourceText = (await Promise.all(storyPaths.map((sourcePath) => readFile(path.join(sourceRoot, sourcePath), 'utf8')))).join('\n');
+const assignedArtIds = new Set([...storySourceText.matchAll(/art:\s*'([^']+)'/g)].map((match) => match[1]));
+const canonReferenceIssues = validateCanonReferences(artManifest, validArtIds, assignedArtIds);
+if (canonReferenceIssues.length) throw new Error('Canon sync rejected invalid references: ' + canonReferenceIssues.join('; '));
+
 const bundle = {
   kind: 'wet_paint_playable_story_source',
   schemaVersion: '1.1.0',
@@ -253,6 +242,114 @@ const contract = [
   extractInterface('PocketItem'),
 ].join('\n\n') + '\n';
 await writeFile(path.join(canonDir, 'contracts.d.ts'), contract);
+
+await rm(path.join(canonDir, 'source-files'), { recursive: true, force: true });
+for (const [sourcePath] of sourceDefinitions) {
+  const bytes = await readFile(path.join(sourceRoot, sourcePath));
+  const snapshotPath = path.join(canonDir, 'source-files', sourcePath + '.txt');
+  await mkdir(path.dirname(snapshotPath), { recursive: true });
+  await writeFile(snapshotPath, bytes);
+}
+await mkdir(path.join(canonDir, 'historical'), { recursive: true });
+const historicalText = await readFile(path.join(sourceRoot, 'public/assets/aistudio/historical/Wet_Paint_story_bible_v3-milo-dsouza-kajal-bunder.md'), 'utf8');
+await writeFile(path.join(canonDir, 'historical/Wet_Paint_story_bible_v3-milo-dsouza-kajal-bunder.md'),
+  '> HISTORICAL — DO NOT USE AS ACTIVE CANON. Retained as immutable legacy reference.\n\n---\n\n' + historicalText);
+await copyFile(path.join(sourceRoot, 'public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md'), path.join(canonDir, 'Wet_Paint_story_bible_3e81b42c.md'));
+await copyFile(path.join(sourceRoot, 'docs/WORLD_CANON.md'), path.join(canonDir, 'WORLD_CANON.md'));
+await mkdir(path.join(studioRoot, 'public/manifest'), { recursive: true });
+await copyFile(path.join(sourceRoot, 'public/assets/art/manifest.json'), path.join(studioRoot, 'public/manifest/wet-paint-art-manifest.json'));
+await writeFile(path.join(studioRoot, 'public/manifest/wet-paint-art-manifest.meta.json'), JSON.stringify({
+  repository: 'spiralviral/WET-PAINT', path: 'public/assets/art/manifest.json',
+  sourceCommitSha, sourceBranch, sourceManifestSha256,
+}, null, 2) + '\n');
+
+await writeFile(path.join(studioRoot, 'src/data/currentSource.ts'), [
+  '// Generated from the checked-out WET-PAINT source tree.',
+  'export const CURRENT_SOURCE = ' + JSON.stringify({
+    repo: 'spiralviral/WET-PAINT', sourceBranch, sourceCommitSha, sourceCommitDate,
+    sourceCommitMessage, gameVersion: GAME_VERSION, sourceManifestSha256,
+    sourceManifestPath: 'public/canon/source-hashes.json',
+  }, null, 2) + ' as const;',
+  '',
+].join('\n'));
+await writeFile(path.join(studioRoot, 'src/data/encounterMapReference.ts'), [
+  '// Generated read-only encounter reference. Source game files are never changed.',
+  'export const ENCOUNTER_MAP_REFERENCE = ' + JSON.stringify({
+    gridSize: GRID_SIZE, moveRange: GRID_MOVE_RANGE, coverDefenseBonus: COVER_DEFENSE_BONUS,
+    coverTiles: GALLERY_COVER_TILES, exitTiles: GALLERY_EXIT_TILES,
+    enemyUnits: GALLERY_ENEMY_UNITS, scenery: GALLERY_SCENERY_TRICKS,
+    encounters: Object.values(ENCOUNTER_DEFS),
+    protagonist: { id: PROTAGONIST.id, name: PROTAGONIST.name, role: PROTAGONIST.role, city: PROTAGONIST.city, maxComposure: PROTAGONIST.maxComposure },
+    cast: CAST.map(({ id, name, role }) => ({ id, name, role })),
+  }, null, 2) + ' as const;',
+  '',
+].join('\n'));
+
+const characterDefaults = [
+  {
+    id: PROTAGONIST.id, name: PROTAGONIST.name, calling: PROTAGONIST.role,
+    pigment: 'WET-PAINT canonical cast', faction: PROTAGONIST.city, level: 1,
+    stats: PROTAGONIST.skills, hp: PROTAGONIST.maxComposure, maxHp: PROTAGONIST.maxComposure,
+    ink: 10, maxInk: 10, armor: 0, traits: ['protagonist'],
+    equipment: [], flaw: PROTAGONIST.wants, hook: PROTAGONIST.needs,
+    notes: PROTAGONIST.summary + '\n' + PROTAGONIST.heritageNote,
+    createdAt: new Date().toISOString(),
+  },
+  ...CAST.map((character) => ({
+    id: character.id, name: character.name, calling: character.role,
+    pigment: 'WET-PAINT canonical cast', faction: PROTAGONIST.city, level: 1,
+    stats: {}, hp: 8, maxHp: 8, ink: 10, maxInk: 10, armor: 0,
+    traits: [character.trustKey ? 'companion' : 'cast'],
+    equipment: [], flaw: 'Not recorded in the game source.',
+    hook: character.note, notes: character.heritageNote,
+    createdAt: new Date().toISOString(),
+  })),
+];
+await writeFile(path.join(studioRoot, 'src/data/wetPaintCharacterDefaults.ts'), [
+  "import type { CharacterRecord } from '../types/wetpaint';",
+  'export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = ' + JSON.stringify(characterDefaults, null, 2) + ';',
+  '',
+].join('\n'));
+await writeFile(path.join(studioRoot, 'src/data/defaultCharacters.ts'), [
+  "import { WET_PAINT_CHARACTER_DEFAULTS } from './wetPaintCharacterDefaults';",
+  'export const DEFAULT_CHARACTERS = WET_PAINT_CHARACTER_DEFAULTS;',
+  '',
+].join('\n'));
+
+const studioCanonPath = path.join(studioRoot, 'src/types/studioCanon.ts');
+const studioCanonText = await readFile(studioCanonPath, 'utf8');
+const withoutManualPins = studioCanonText.replace(/^export const PINNED_REPO_NAME[\s\S]*?export const PINNED_GAME_VERSION = [^\n]*\n/m, '');
+await writeFile(studioCanonPath, [
+  "import { CURRENT_SOURCE } from '../data/currentSource';",
+  'export const PINNED_REPO_NAME = CURRENT_SOURCE.repo;',
+  'export const PINNED_COMMIT_SHA = CURRENT_SOURCE.sourceCommitSha;',
+  'export const PINNED_COMMIT_DATE = CURRENT_SOURCE.sourceCommitDate;',
+  'export const PINNED_COMMIT_MESSAGE = CURRENT_SOURCE.sourceCommitMessage;',
+  'export const PINNED_GAME_VERSION = CURRENT_SOURCE.gameVersion;',
+  '',
+  withoutManualPins,
+].join('\n'));
+await writeFile(path.join(studioRoot, 'src/data/canonSnapshot.ts'), [
+  "import snapshot from '../../public/canon/canon-snapshot.json';",
+  "import sourceHashesManifest from '../../public/canon/source-hashes.json';",
+  "import { CURRENT_SOURCE } from './currentSource';",
+  "import type { GamePackCanon, SourceFileHash } from '../types/studioCanon';",
+  '',
+  'export const PINNED_SOURCE_MANIFEST = sourceHashesManifest;',
+  'export const PINNED_SOURCE_FILES: SourceFileHash[] = sourceHashesManifest.files.map((file: any) => ({ ...file }));',
+  'export function getPinnedFileHash(filePath: string): string | undefined { return PINNED_SOURCE_FILES.find((file) => file.path === filePath)?.sha256; }',
+  'export function createPinnedCanonSnapshot(): GamePackCanon { return structuredClone(snapshot) as GamePackCanon; }',
+  'export const CANON_SOURCE_COMMIT = CURRENT_SOURCE.sourceCommitSha;',
+  '',
+].join('\n'));
+
+const syncReport = {
+  sourceCommitSha, sourceBranch, sourceFileCount: sourceFiles.length,
+  ...syncDiff, invalidReferences: canonReferenceIssues,
+  sourceManifestSha256, generatedAt: new Date().toISOString(),
+};
+await writeFile(path.join(canonDir, 'source-sync-report.json'), JSON.stringify(syncReport, null, 2) + '\n');
+
 
 console.log(JSON.stringify({
   sourceCommitSha, gameVersion: GAME_VERSION, sourceFiles: sourceFiles.length,
