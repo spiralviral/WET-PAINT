@@ -81,7 +81,11 @@ import { reviewChangeSetOperations } from './gamePackOperationValidation';
 
 export { buildChatGptPrompt, buildGamePack, buildManifest, buildReviewedChangeReport } from './gamePackExports';
 export { applyAcceptedOperations } from './gamePackOperations';
-export { COLLECTION_ALLOWED_FIELDS, COLLECTION_ALLOWED_SOURCE_FILES, COLLECTION_TO_DEFAULT_FILE, COMMIT_SHA_RE, SHA256_HEX_RE } from './gamePackValidationSupport';
+export {
+  COLLECTION_ALLOWED_FIELDS, COLLECTION_ALLOWED_SOURCE_FILES, COLLECTION_TO_DEFAULT_FILE,
+  COMMIT_SHA_RE, SHA256_HEX_RE, containsForbiddenKey, computeFieldDiffs, getCurrentRecord,
+  isPlainObject, isSafeSourcePath, isValidJsonPrimitiveOrNested, parseSemverMajor, stableEquals,
+} from './gamePackValidationSupport';
 
 """+validate_header
 new_main+="  const { reviewed, added, modified, deleted } = reviewChangeSetOperations(cs, currentCanon, sourceFiles, hashMap, globalIssues, isStaleRevision);\n\n"
