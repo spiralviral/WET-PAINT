@@ -1,0 +1,354 @@
+{
+  "repo": "spiralviral/WET-PAINT",
+  "sourceBranch": "work/okafor-scene-art-studio-v2",
+  "commitSha": "f753b066f6d502480db6d16ee3e544b8461c1127",
+  "commitDate": "2026-12-28T23:48:17Z",
+  "commitMessage": "canon: establish Milo Okafor and Veyra Quay as active story",
+  "gameVersion": 2,
+  "manifestVersion": "1.3.0",
+  "fetchedAt": "2026-12-29T00:35:11.394Z",
+  "files": [
+    {
+      "path": "public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md",
+      "sha256": "4e01b99d6f7b39132c4e0fb58bcac95e4b6b57c2fe46d61bf7f28ce84f9ed4e6",
+      "byteLength": 32736,
+      "domain": "Canonical Story Bible · Version 3.3"
+    },
+    {
+      "path": "docs/WORLD_CANON.md",
+      "sha256": "b1d54330cda896b6713aab51d3ca9add378410754b4882448c0dc73ea57ce437",
+      "byteLength": 11037,
+      "domain": "Current WET-PAINT world canon"
+    },
+    {
+      "path": "src/types/game.ts",
+      "sha256": "c511b40b8d7612589a3f099e2ccec93a27dad9d3181e9587deb27818a83b0d02",
+      "byteLength": 11922,
+      "domain": "Game type contracts"
+    },
+    {
+      "path": "src/data/rules.ts",
+      "sha256": "c3ba0194c32deb50ce8a7a80b3a2146bc96a52b479845a680221d04c36c83cbf",
+      "byteLength": 3159,
+      "domain": "Core rules and starting values"
+    },
+    {
+      "path": "src/data/itemsAndScars.ts",
+      "sha256": "f97b9b8fedb19a7c496c9e11e5b1c0e7e3e5c5532f2b1e50a1bcba1f5a11c241",
+      "byteLength": 4856,
+      "domain": "Pockets, lies, burdens and scars"
+    },
+    {
+      "path": "src/data/relics.ts",
+      "sha256": "e903252a4068ec0dee977fb43ebb07b1497771b0a95329436f5a0bae17677cb4",
+      "byteLength": 1932,
+      "domain": "Relics"
+    },
+    {
+      "path": "src/data/canvases.ts",
+      "sha256": "d84c8cbdc0c9477604088843616cea4e684a6a6f6c445341ee989c63be088d33",
+      "byteLength": 4224,
+      "domain": "Canvases"
+    },
+    {
+      "path": "src/data/rumours.ts",
+      "sha256": "295db3ffa511d0266e3a3364b1b56cf9bb47ba88a7eb53d1c2b515e0adbb345c",
+      "byteLength": 3531,
+      "domain": "Rumours"
+    },
+    {
+      "path": "src/data/thirtiethName.ts",
+      "sha256": "0c7806ebe8264ee8f0c87e78f448d9a64a3ac5c44f5b44470d89712ec7d5658b",
+      "byteLength": 2068,
+      "domain": "Thirtieth Name clues"
+    },
+    {
+      "path": "src/data/companions.ts",
+      "sha256": "16bed7109785dedbe23592881029faa30b0ed2107019454432e6dbf6879d9730",
+      "byteLength": 12662,
+      "domain": "Companion profiles and rescue scenes"
+    },
+    {
+      "path": "src/data/characters.ts",
+      "sha256": "61ae32ae402b3333cdf5c562d71426c9e5c23352a5dd67459da6b096d1862155",
+      "byteLength": 6770,
+      "domain": "Protagonist and cast"
+    },
+    {
+      "path": "src/data/cityTime.ts",
+      "sha256": "a4618d1cad9b7865d9f78b42a1b302ed4418911c24b90a18157b662afd4fbc0e",
+      "byteLength": 6178,
+      "domain": "Locations and night factions"
+    },
+    {
+      "path": "src/data/encountersData.ts",
+      "sha256": "e0af6ecbfaf848a1209c3bf83af5ddda7fd530ca7da83938a0a049f1a2eda82d",
+      "byteLength": 8268,
+      "domain": "Encounter definitions and encounter cards"
+    },
+    {
+      "path": "src/data/endings.ts",
+      "sha256": "27f8086e0de425d9eb68c5e8ca69814629ee38232b32f65f647e6d732bc897ed",
+      "byteLength": 4899,
+      "domain": "Ending evaluation and epilogue"
+    },
+    {
+      "path": "src/data/replayModes.ts",
+      "sha256": "daf7bb579c8d935cb9c98fd5f3aa6f523143d402d4dad53192791055205d681b",
+      "byteLength": 3713,
+      "domain": "Replay modes"
+    },
+    {
+      "path": "src/data/story.ts",
+      "sha256": "891160b2513281012a6cb9bad4062dff0362b80a4b1a7a3ca7312535651de56c",
+      "byteLength": 11189,
+      "domain": "Opening and Chapter 1 playable story graph"
+    },
+    {
+      "path": "src/data/chapter1Extended.ts",
+      "sha256": "4711cefe911fee501ab8d11f31cc816f9573c36ac3e3d7ce99b5533948d327e3",
+      "byteLength": 18170,
+      "domain": "Extended Chapter 1 story graph"
+    },
+    {
+      "path": "src/data/chapters2to5.ts",
+      "sha256": "5944cfaf264751572a43fb7c3eb51a686f97f4be620fb1ec5b6e41c7621ce6cb",
+      "byteLength": 538,
+      "domain": "Aggregated Chapters 2–5 story graph"
+    },
+    {
+      "path": "src/data/alignmentAndJournal.ts",
+      "sha256": "3668361361b574efb2d414a0a947d37f71a0f281573bc2761e38a6490a33742a",
+      "byteLength": 20221,
+      "domain": "Five lies, party and companion narrative rules"
+    },
+    {
+      "path": "src/data/chapterSeedVariations.ts",
+      "sha256": "dd7c41d8459943c1ab3414e649bdbbb6bae96badf6e69bbd2154f480f6f910f1",
+      "byteLength": 5799,
+      "domain": "Seeded chapter variations and betrayal vignettes"
+    },
+    {
+      "path": "src/data/encounters.ts",
+      "sha256": "2bfa3ccf3f1d891e6ae3c5c04ef9f096087bc122772173b960b63a306f7fc5dc",
+      "byteLength": 6569,
+      "domain": "Encounter construction and encounter helpers"
+    },
+    {
+      "path": "src/game/engine.ts",
+      "sha256": "7f0d15a7a4bf6c898af4a32fadff3b267e82154bbe9957283ce4f62954fbaad0",
+      "byteLength": 46827,
+      "domain": "Core state transition engine"
+    },
+    {
+      "path": "src/game/alignmentLogic.ts",
+      "sha256": "25acce58a766362f470a14ff9ba82e680659c99948dba9162b361af5dac8cdf0",
+      "byteLength": 13003,
+      "domain": "Alignment and lie logic"
+    },
+    {
+      "path": "src/game/canvasesLogic.ts",
+      "sha256": "cf233c1a94c3612118b49e49f805db3ab695ad50e8a47e52694b0a58edff2868",
+      "byteLength": 8607,
+      "domain": "Canvas mechanics"
+    },
+    {
+      "path": "src/game/cityTimeLogic.ts",
+      "sha256": "ee1182f63292f1e05fa0c857c1444363e57a8398983aced2000a9b495eba918e",
+      "byteLength": 6847,
+      "domain": "City movement and night phase"
+    },
+    {
+      "path": "src/game/companionLogic.ts",
+      "sha256": "96495b308ae583b9d84bc54fff384cfd59a2d09d82b5ea4823de51ee14116135",
+      "byteLength": 8601,
+      "domain": "Companion behaviour and orders"
+    },
+    {
+      "path": "src/game/extraCombatEngine.ts",
+      "sha256": "30d655c88d80c8e2e06963d0f08be533060f8a24ccbe6f8e47de0cb0b79d7201",
+      "byteLength": 2072,
+      "domain": "Grid and card encounter mechanics"
+    },
+    {
+      "path": "src/game/rng.ts",
+      "sha256": "053efeaaa699af7b0914c3c51a1b3178ce495660bf71c4d1fce4b364797ec5c9",
+      "byteLength": 2631,
+      "domain": "Deterministic random stream"
+    },
+    {
+      "path": "src/game/storage.ts",
+      "sha256": "41df29503ade71a391c76909697f20b674a9a623ac380c0815b4408938cbdeff",
+      "byteLength": 5477,
+      "domain": "Save and migration implementation"
+    },
+    {
+      "path": "src/data/chapter2Nodes.ts",
+      "sha256": "c1b90aea3585b541de02e78931696eeb837039f5c793253fceac955a7c7e4291",
+      "byteLength": 16081,
+      "domain": "Chapter 2 playable story graph"
+    },
+    {
+      "path": "src/data/chapter3Nodes.ts",
+      "sha256": "ba6856224726af9bf0315c09cae538edb42242a997ec5cda0bca5a426d09c553",
+      "byteLength": 12395,
+      "domain": "Chapter 3 playable story graph"
+    },
+    {
+      "path": "src/data/chapter4Nodes.ts",
+      "sha256": "13d95a481b06368c906f2417eaac320c0e14e737c480d50d83d09d42421e046e",
+      "byteLength": 16567,
+      "domain": "Chapter 4 playable story graph"
+    },
+    {
+      "path": "src/data/chapter5Nodes.ts",
+      "sha256": "318c7dd629abe6d9c09fedf4cd0ecd4677411a76acb951209d3d89a69fe8c7d9",
+      "byteLength": 14818,
+      "domain": "Chapter 5 playable story graph"
+    },
+    {
+      "path": "src/data/chapter5Betrayals.ts",
+      "sha256": "44d6f4ce55eeae0d94fe2e97168bd618b11349847e2218467b4fbb96d9fb86b5",
+      "byteLength": 5615,
+      "domain": "Chapter 5 companion betrayal scenes"
+    },
+    {
+      "path": "src/data/chapterReactions.ts",
+      "sha256": "ec7cf32b8d8c97848fd17b72ef4e56c58ee608830737e4d2edb6418f886c848a",
+      "byteLength": 3174,
+      "domain": "Chapter 2–5 choice reaction text"
+    },
+    {
+      "path": "src/data/endingNodes.ts",
+      "sha256": "f0ae7f222c1576b8ca9f6d9edbd82e78e993b6b59be7f39d39caa851b707e842",
+      "byteLength": 7655,
+      "domain": "Playable ending scenes"
+    },
+    {
+      "path": "src/data/directorLocationTables.ts",
+      "sha256": "8139509ca13db5515cc030d06ac1d18df048dd25636377619b6848f777df2722",
+      "byteLength": 7093,
+      "domain": "Procedural director location tables"
+    },
+    {
+      "path": "src/data/directorQuestions.ts",
+      "sha256": "2457f0a5c1444c2a97122a8c18d7f09d80a4459a1a9468dd4c13c81b7a06c714",
+      "byteLength": 3865,
+      "domain": "Procedural director questions"
+    },
+    {
+      "path": "src/data/saltlineResidents.ts",
+      "sha256": "13a2d1076a7584e11eae04c0a74ecbf2a1054f283ec63b1aa17e6c0b951bec40",
+      "byteLength": 11368,
+      "domain": "Saltline resident records and outcome flags"
+    },
+    {
+      "path": "src/game/cardDuelEngine.ts",
+      "sha256": "69e6b1b81592e9b64a2ed97b82cb887d6eeed14e753c2a64544761398c73684a",
+      "byteLength": 16659,
+      "domain": "Registrar and Better Milo card duel engine"
+    },
+    {
+      "path": "src/game/cardDuelRules.ts",
+      "sha256": "0fe7e6529db08ff0b59011a0407af58db472aca353a6982c8e53a166886cd349",
+      "byteLength": 797,
+      "domain": "Card duel rules and witness proof"
+    },
+    {
+      "path": "src/game/chapter5BetrayalEngine.ts",
+      "sha256": "bb9e0781606e43f1fab1011ebaa13240ecda9bf76692dd651ab3b0083cbaaffa",
+      "byteLength": 4397,
+      "domain": "Chapter 5 betrayal resolution"
+    },
+    {
+      "path": "src/game/companionWarningEngine.ts",
+      "sha256": "a01ab4b29eced993150d870f61ab0e1c9853d409187240859f97269d15152bda",
+      "byteLength": 7823,
+      "domain": "Companion warning system"
+    },
+    {
+      "path": "src/game/drainRescueCompanions.ts",
+      "sha256": "0b9d18e7636da08cb1fa77dce39d75c6efa71ffa05434665c6471e93247041e7",
+      "byteLength": 2370,
+      "domain": "Underdrain rescue companion rules"
+    },
+    {
+      "path": "src/game/drainRescueEngine.ts",
+      "sha256": "e3592e5255c7ee941d2ee76d567cbfabc6246787e28b24aa7acfe2a827a257b9",
+      "byteLength": 18472,
+      "domain": "Underdrain rescue state machine"
+    },
+    {
+      "path": "src/game/drainRescueTactics.ts",
+      "sha256": "600b7d202ad26fd7cba6d23436407b95c4109b1546fa94c348d16c19e02d03ac",
+      "byteLength": 4548,
+      "domain": "Underdrain grid pathing and tactical intent"
+    },
+    {
+      "path": "src/game/galleryEnemyTurn.ts",
+      "sha256": "57446cbc2bbeb50b2f2c18d0dbf3cb7a92fbd79d3763b476013fd75d39a7121f",
+      "byteLength": 8094,
+      "domain": "Gallery enemy turns"
+    },
+    {
+      "path": "src/game/galleryGridEngine.ts",
+      "sha256": "36ea1dcc2e3b05ec02b46e8820ddc2d3e6a9deb1392b6813c45449146cdc0504",
+      "byteLength": 11783,
+      "domain": "Gallery grid encounter state machine"
+    },
+    {
+      "path": "src/game/galleryGridSupport.ts",
+      "sha256": "0d58b2b9aff9e18ef71e63f5cb92ff59a243b64d8a64b65b58016cf8a1b1a08d",
+      "byteLength": 7621,
+      "domain": "Gallery grid support operations"
+    },
+    {
+      "path": "src/game/galleryGuardSetup.ts",
+      "sha256": "8ec84c6e70462e6fd95dc87c8b42936994923e5e1ad923e6e76917a6e9fcc8f9",
+      "byteLength": 1496,
+      "domain": "Gallery guard setup"
+    },
+    {
+      "path": "src/game/galleryTactics.ts",
+      "sha256": "70354fc101919bee03d81aa445d3996b30d43145aca2a696aeb007fff571cce3",
+      "byteLength": 4224,
+      "domain": "Gallery tactical rules"
+    },
+    {
+      "path": "src/game/proceduralDirector.ts",
+      "sha256": "66694c62b630fa68fa96dac05d16b90aaf885faccef011242e275145cdedb184",
+      "byteLength": 3895,
+      "domain": "Procedural story director"
+    },
+    {
+      "path": "src/game/seedVariationResolver.ts",
+      "sha256": "d08b31425731ee4cf2a9530141fce3c91ecb68bf7c9d575a312af347ae1d5030",
+      "byteLength": 18677,
+      "domain": "Seed variation resolver"
+    },
+    {
+      "path": "src/types/chapter5Betrayals.ts",
+      "sha256": "52a2e77f0a1854dcc9a693670e0defb7425c4211c32a87dd9dbaea795ca51aa3",
+      "byteLength": 391,
+      "domain": "Chapter 5 betrayal type contracts"
+    },
+    {
+      "path": "src/types/drainRescue.ts",
+      "sha256": "9013455cf87d0d1e260bb06da1c8bea2d00a7d1d2aa0582b1be007a648fa44f3",
+      "byteLength": 1455,
+      "domain": "Underdrain rescue type contracts"
+    },
+    {
+      "path": "src/types/proceduralDirector.ts",
+      "sha256": "abfd0e2120ca048ca170bbdff78acfb63aa6972681a8e4d1391ca0ffbb78ca41",
+      "byteLength": 896,
+      "domain": "Procedural director type contracts"
+    },
+    {
+      "path": "src/types/seedVariations.ts",
+      "sha256": "fcdf32ff11951dce7a987b97495d766b1f50572b0795812294f01fbb2aef17e7",
+      "byteLength": 1158,
+      "domain": "Seed variation type contracts"
+    }
+  ]
+}

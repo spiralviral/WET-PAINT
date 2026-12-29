@@ -1,0 +1,13 @@
+{
+  "name": "Wet Paint Studio",
+  "description": "Local-first canon and Game Pack workbench with structured Scene Art vector editing and production asset export for WET-PAINT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "LOCAL_FIRST_STUDIO",
+    "CANON_BROWSER",
+    "GAME_PACK_EXCHANGE",
+    "SCENE_ART_STUDIO",
+    "LOCAL_MAP_EDITOR",
+    "THREE_JS_MINIATURES"
+  ]
+}
