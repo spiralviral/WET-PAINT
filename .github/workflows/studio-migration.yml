@@ -89,15 +89,20 @@ jobs:
       - name: Install isolated Studio dependencies
         working-directory: tools/wet-paint-studio
         run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
+      - name: Generate Saltline candidate source package (no image output)
+        run: ./tools/wet-paint-studio/node_modules/.bin/tsx scripts/studio-migration/generate-saltline-package.ts
       - name: Enforce 500-line source limit
         run: node scripts/studio-migration/check-line-limits.mjs tools/wet-paint-studio
       - name: Run canon, map, asset, backup and Scene Art tests
+        id: studio-tests
         working-directory: tools/wet-paint-studio
         run: npm test
-      - name: TypeScript check
+      - name: Studio TypeScript check
+        id: studio-typecheck
         working-directory: tools/wet-paint-studio
         run: npm run lint
-      - name: Production build
+      - name: Studio production build
+        id: studio-build
         working-directory: tools/wet-paint-studio
         run: npm run build
       - name: Install Chromium
@@ -106,6 +111,7 @@ jobs:
           npm install --no-save --no-package-lock --legacy-peer-deps playwright
           npx playwright install chromium --only-shell
       - name: Desktop and mobile browser smoke
+        id: studio-browser
         run: |
           set -euo pipefail
           cd tools/wet-paint-studio
@@ -118,12 +124,30 @@ jobs:
           curl --fail --silent http://127.0.0.1:4173/ > /dev/null
           cd ../..
           node scripts/studio-migration/browser-smoke.mjs
+      - name: Install game runtime dependencies
+        run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
+      - name: Run game engine regression tests
+        id: game-tests
+        run: npm test
+      - name: Game TypeScript check
+        id: game-typecheck
+        run: npm run lint
+      - name: Game production build
+        id: game-build
+        run: npm run build
       - name: Record actual result and capability limits
         if: success()
         env:
           WET_PAINT_SHA: ${{ steps.revisions.outputs.wet_paint }}
           STUDIO_SHA: ${{ steps.revisions.outputs.studio }}
           STUDIO_BRANCH: ${{ steps.revisions.outputs.studio_branch }}
+          STUDIO_TESTS: ${{ steps.studio-tests.outcome }}
+          STUDIO_TYPECHECK: ${{ steps.studio-typecheck.outcome }}
+          STUDIO_BUILD: ${{ steps.studio-build.outcome }}
+          STUDIO_BROWSER: ${{ steps.studio-browser.outcome }}
+          GAME_TESTS: ${{ steps.game-tests.outcome }}
+          GAME_TYPECHECK: ${{ steps.game-typecheck.outcome }}
+          GAME_BUILD: ${{ steps.game-build.outcome }}
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -157,10 +181,27 @@ jobs:
           fs.mkdirSync('docs', { recursive: true });
           fs.writeFileSync('docs/STUDIO_MIGRATION_AUDIT.md', rows.join('\n'));
           fs.writeFileSync('docs/STUDIO_TOOLS_ADAPTATION.md', rows.slice(rows.indexOf('## Tool adaptation and limits')).join('\n'));
+          fs.appendFileSync('docs/SALTLINE_ART_PRODUCTION_REPORT.md', [
+            '',
+            '## Automated verification results',
+            '',
+            '| Check | Result |',
+            '| --- | --- |',
+            '| Studio tests | ' + process.env.STUDIO_TESTS + ' |',
+            '| Studio TypeScript | ' + process.env.STUDIO_TYPECHECK + ' |',
+            '| Studio production build | ' + process.env.STUDIO_BUILD + ' |',
+            '| Studio desktop/mobile browser smoke (no screenshots) | ' + process.env.STUDIO_BROWSER + ' |',
+            '| Game engine regression tests | ' + process.env.GAME_TESTS + ' |',
+            '| Game TypeScript | ' + process.env.GAME_TYPECHECK + ' |',
+            '| Game production build | ' + process.env.GAME_BUILD + ' |',
+            '',
+            'These automated checks do not substitute for the absent scene illustration or visual-quality review. The target remains unproduced and not accepted.',
+            '',
+          ].join('\\n'));
           NODE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/wet-paint-studio docs/STUDIO_MIGRATION_AUDIT.md docs/STUDIO_TOOLS_ADAPTATION.md
+          git add tools/wet-paint-studio public/assets/art/candidates/saltline-underdrains docs/SALTLINE_ART_PRODUCTION_REPORT.md docs/STUDIO_MIGRATION_AUDIT.md docs/STUDIO_TOOLS_ADAPTATION.md
           if ! git diff --cached --quiet; then
             git commit -m "feat: sync WET-PAINT canon and adapt Studio tools"
             git push origin HEAD:integration/studio-monorepo
@@ -175,5 +216,7 @@ jobs:
             tools/wet-paint-studio/public/canon/source-hashes.json
             tools/wet-paint-studio/public/canon/source-files/
             studio-preview.log
+            public/assets/art/candidates/saltline-underdrains/
+            docs/SALTLINE_ART_PRODUCTION_REPORT.md
           if-no-files-found: warn
           retention-days: 30
