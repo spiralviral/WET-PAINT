@@ -94,7 +94,7 @@ const environmentReference = [
   '',
   '## Reference restrictions',
   '',
-  '- The original Gemini illustrations are reference-only and must remain byte-for-byte unchanged.',
+  '- The original Gemini illustrations are immutable reference-only material and must remain byte-for-byte unchanged; never copy, transform or rewrite the originals.',
   '- No reference image is copied into this candidate package. The tracked game-source tree contains no original Gemini WET-PAINT illustration file; the generic Studio interface backgrounds are not WET-PAINT art references.',
   '- The rejected Koru vector experiment and rejected dither/stipple/engraving/threshold experiments are excluded from this package and all runtime targets.',
   '',
