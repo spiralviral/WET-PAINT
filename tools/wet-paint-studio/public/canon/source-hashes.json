@@ -1,9 +1,9 @@
 {
   "repo": "spiralviral/WET-PAINT",
   "sourceBranch": "integration/studio-monorepo",
-  "commitSha": "760d0748948c91ff9c7a6b2a68c62293744b55a5",
-  "commitDate": "2026-12-29T07:48:32+05:30",
-  "commitMessage": "chore: remove obsolete cloud dependencies and document local setup",
+  "commitSha": "af57f06e4a81edce6a319cd4cd3d5247036b5a6d",
+  "commitDate": "2026-12-29T07:51:04+05:30",
+  "commitMessage": "ci: audit new source limits and generate isolated npm lockfiles",
   "gameVersion": 2,
   "manifestVersion": "1.3.0",
   "files": [
