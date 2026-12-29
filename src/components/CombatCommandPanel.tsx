@@ -405,6 +405,5 @@ export function CombatCommandPanel({
             onGiveOrder={onOrder}
           />
         </div>
-      </div>
   );
 }
