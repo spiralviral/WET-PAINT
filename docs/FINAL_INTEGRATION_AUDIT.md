@@ -2,76 +2,89 @@
 
 **Audit date:** 29 December 2026  
 **Repository:** `spiralviral/WET-PAINT`  
-**Working branch:** `integration/studio-monorepo`
+**Branch:** `integration/studio-monorepo`  
+**History merge:** `689a79a55d9da0254eb2b0cf384c6325798d6c69`  
+**Main parent:** `52cdf6f908c46e0337f9f89e0b891565c5d44e65`  
+**Draft PR:** [#3 — WET-PAINT monorepo integration](https://github.com/spiralviral/WET-PAINT/pull/3)
 
-## Result
+## Executive result
 
-The integration branch contains the five-chapter game implementation, local Studio, isolated VTracer authoring pipeline, source-derived canon synchronization and Saltline technical candidate package. Automated game, Studio and VTracer workflows passed. Final product acceptance is not granted.
+The complete integration tree is committed and pushed to `integration/studio-monorepo`. A two-parent, history-preserving merge commit records current main as an ancestor; the branch compares 103 commits ahead and zero behind at merge time. Main itself was not updated. Draft PR #3 is open, mergeable, unmerged and intentionally remains draft.
 
-## Verified workflow matrix
+Automated game, Studio and VTracer workflows passed. The integration is not yet a release-approved product: full UI campaign playthrough and human acceptance gates remain open.
 
-| Area | Workflow | Result |
+## Final verification matrix
+
+| Area | Workflow | Verified result |
 |---|---|---|
-| Game | [#52431267708](https://github.com/spiralviral/WET-PAINT/actions/runs/52431267708) | Passed |
-| Studio and Saltline package | [#52431267740](https://github.com/spiralviral/WET-PAINT/actions/runs/52431267740) | Passed |
-| VTracer pipeline | [#52397958802](https://github.com/spiralviral/WET-PAINT/actions/runs/52397958802) | Passed; sample trace rejected |
+| Game implementation | [#52432612633](https://github.com/spiralviral/WET-PAINT/actions/runs/52432612633) | Root `npm ci`, TypeScript, 93/93 tests, new-source 500-line audit and production build passed |
+| Studio and Saltline | [#52432751721](https://github.com/spiralviral/WET-PAINT/actions/runs/52432751721) | Studio/root `npm ci`, Studio tests, TypeScript, builds, game regressions and Chromium desktop/mobile/Scene Art import smoke passed |
+| VTracer | [#52432612609](https://github.com/spiralviral/WET-PAINT/actions/runs/52432612609) | Root + isolated VTracer `npm ci`, 5/5 pipeline tests, deterministic conversion, source hash protection, preview, temporary promotion/cleanup, strict validation and game build passed |
 
-### Game
+### Game details
 
-Exact commands at run #52431267708:
-- `npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund`
+Exact commands:
+- `npm ci --legacy-peer-deps --no-audit --no-fund`
 - `npm run lint`
-- `npm test` — **93/93 passed**
-- `npm run build` — passed.
+- `npm test` — 93 passed, 0 failed.
+- `npm run build`
+- `node scripts/studio-migration/audit-added-source-line-limits.mjs` — `newlyAddedOver500: []`.
 
-Tests cover Chapter 1–5 mechanics, deterministic seeded variation, drain rescue, gallery, Okoye duel, betrayal queue, story-node routing, endings, save/reload and v1 migration. A fixed-seed engine-level path spans drain rescue, gallery, betrayal and duel; it is not an uninterrupted full UI campaign.
+Coverage exercises five-chapter logic, seeded variation, drain rescue, gallery, Okoye duel, betrayal queue, story-node routing, endings, save/reload and migration/RNG invariants. A fixed-seed engine-level integration route runs through drain rescue, gallery, betrayals and duel. This does not replace a normal uninterrupted five-chapter UI playthrough.
 
-### Studio
+### Studio details
 
-Run #52431267740 passed Studio install, tests, type-check and production build. Tests exercise Scene Art persistence/reopen/vector operations/SVG structure, 8×8 map cells and contract, Saltline layout parity, asset manifest hashes, Game Pack/provenance, backups and canon sync. Chromium smoke passed at 1440×1000 and 390×844 with 64 cells, no horizontal overflow and no console errors. It reopened the empty Scene Art file at target `saltline-underdrains` (zero vector elements).
+Exact isolated package commands include:
+- From `tools/wet-paint-studio/`: `npm ci --legacy-peer-deps --no-audit --no-fund`, `npm test`, `npm run lint`, `npm run build`.
+- Root runtime after Studio checks: `npm ci --legacy-peer-deps --no-audit --no-fund`, `npm test`, `npm run lint`, `npm run build`.
 
-### VTracer
+Studio's 71 source files passed the 500-line source check. Test groups cover Scene Art vector edits/persistence/reopen/SVG structure and dimensions, Map Studio 8×8 geometry and IDs, Saltline source-layout parity, package/file hashes, backup provenance and stale rejection, canon sync and Game Pack schemas. Chromium confirmed 64 cells on 1440×1000 and 390×844 viewports, no horizontal overflow, no console errors, and reopened the empty Scene Art source at the Saltline target.
 
-Run #52397958802 ran:
-- `npm ci --prefix tools/art-pipeline`
-- `npm test --prefix tools/art-pipeline` — 5/5.
-- `npm run art:validate`.
-- Two matching `npm run art:vectorize` conversions of the immutable 1344×756 Saltline original, source hash before/after, SVG structure inspection, CI preview, temporary test-only promotion, cleanup, strict validation and game build.
+### VTracer details
 
-Output: 1,589,819 bytes; 7,371 paths; 1,139 groups; viewBox `0 0 1344 756`. The conversion is deterministic; its painterly tonal flattening was unacceptable. It remains CI evidence only and was not promoted or committed as runtime art.
+The successful VTracer run installed the root package and isolated `tools/art-pipeline/` package from their committed npm lockfiles, passed 5/5 safety helper tests, strict asset validation, repeat vectorization with matching outputs, immutable source hash check, SVG structure, browser preview, explicit temporary test-only promotion, cleanup and game build.
 
-## Game, Studio and asset contracts
+The representative Saltline trace was 1,589,819 bytes, 7,371 paths and 1,139 groups (viewBox `0 0 1344 756`). It was deterministic but visually too dense and tonally flattened; rejected. The raster preview and generated vector candidate were CI-only temporary evidence, not committed/approved game art.
 
-- Root art manifest has an empty `assets` array; all scene targets remain `unproduced`.
-- Saltline package is in `public/assets/art/candidates/saltline-underdrains/` with source map, contract mirror, empty editable Scene Art scaffold, environmental reference, rubric and SHA-256 manifest.
-- IDs are `saltline-underdrains`, `saltline_underdrains` and `ch2_drain_rescue`.
-- Original Gemini images are immutable references; none is copied into runtime assets. Koru vector and rejected dither/stipple/engraving/threshold experiments are excluded.
-- Studio map is an authoring parity mirror. Game retains ownership of `DrainRescueState`, rescue actions, pursuer logic, tide and RNG. Extensions do not create runtime mechanics.
+## Source size and legacy exceptions
 
-## Source-size review
+The Studio source limit checks 71 Studio source files and reports zero violations. A repository-wide audit rejects newly added source files over 500 lines. The clue-inset was split into `src/components/ClueInsetPanel.tsx`; `SceneArt.tsx` is 468 lines and `StoryView.tsx` is 492.
 
-Studio source-limit check enforces 500 lines or fewer. The clue-inset was split out of `SceneArt.tsx`; current SceneArt is 468 lines and StoryView is 492. A repository-level audit now checks newly added source files separately.
+Existing root legacy modules remain over 500 lines and are not newly added by this integration pass:
+- `src/components/SideLedgerModal.tsx`: 1,544.
+- `src/game/engine.ts`: 1,477.
+- `src/game/sound.ts`: 1,302.
+- `src/App.tsx`: 1,266.
+- `src/components/Portraits.tsx`: 872.
+- `src/components/CombatView.tsx`: 736.
 
-Known pre-existing root monoliths remain above 500 lines: `SideLedgerModal.tsx` (1,544), `src/game/engine.ts` (1,477), `src/game/sound.ts` (1,302), `src/App.tsx` (1,266), `Portraits.tsx` (872) and `CombatView.tsx` (736). They are legacy debt, not new modules introduced by this final audit; do not expand them without a split plan.
+They are recorded as legacy debt and must not be expanded without a focused split. The audit does not claim every historical root module is under 500 lines.
 
-## Dependencies, setup and secret screening
+## Dependency, secret and generated-file audit
 
-Root references to `@google/genai`, Express and dotenv were absent; these dependencies, `@types/express` and unused `autoprefixer` were removed. The root package is now named `wet-paint`. The root `.env.example` contains no dummy API credentials. VTracer and Studio remain isolated subpackages.
+- Removed unused root `@google/genai`, Express, dotenv, `@types/express` and `autoprefixer`; root app renamed from `react-example` to `wet-paint`.
+- Added committed root `package-lock.json` and isolated Studio `tools/wet-paint-studio/package-lock.json`; VTracer retains its independent lockfile.
+- VTracer remains isolated; no art-pipeline package is imported by game runtime. Studio dependencies remain inside its subpackage.
+- Root `.env.example` now states that no API keys, OAuth or cloud service is required. GitHub code-search queries for `GoogleGenAI`, `@google/genai`, `AIza` and API/private-key/credential patterns returned no indexed matches. The tracked tree has example env files, no live `.env` or private-key file. This is repository screening, not a guarantee about all historical Git objects.
+- Root `.gitignore` excludes `node_modules`, build/dist, coverage, local env files and `art-workbench/generated/` outputs. Generated temporary VTracer outputs were not committed.
+- Root README now contains independent Node 22/npm game, Studio and VTracer install/test/build instructions.
 
-GitHub code searches for `GoogleGenAI`, `@google/genai`, `AIza` and API/private-key/credential terms returned no indexed matches. Tracked files contain environment-example files only, not live credentials or private-key files. This is repository screening, not a guarantee about all historical Git objects.
+## Assets, canon and runtime boundary
 
-Local setup is documented in root README. CI generates and commits root and Studio npm lockfiles before moving to `npm ci`; VTracer already has a pinned lockfile. Studio's upstream Bun lock remains for source history, while npm is the monorepo CI contract.
+- Root art manifest has an empty `assets` array; every scene target remains `unproduced`.
+- Saltline package contains the real 8×8 map source, separate contract mirror, empty 1600×900 Scene Art JSON scaffold, environmental reference, rubric, manifest and SHA-256 checksums.
+- Saltline IDs: `saltline-underdrains`, `saltline_underdrains`, `ch2_drain_rescue`.
+- Original Gemini images remain immutable references and were not copied into the runtime package or altered.
+- Koru vector and rejected dither/stipple/engraving/threshold treatments remain excluded.
+- Map terrain/objectives/interactables are Studio extension metadata. Game logic and save state remain in `DrainRescueState`; Studio exports do not mutate game runtime or RNG.
+- Integration canon is Story Bible 3.3 / Milo Okafor / Veyra Quay; main's prior Story Bible 3 / Milo D’Souza / Tank Bunder delta remains visible in PR #3 for review.
 
-## History and release blockers
+## Deliberately outstanding release gates
 
-The content-level review of six main-only commits found 90/121 affected paths identical, 28 later integration versions, and three superseded main-only paths (standalone Scene Art workflow, ClueInsetPanel placement and old line-limit test). A history-preserving merge commit into the integration branch remains to record Git ancestry; main must remain unchanged.
+1. No uninterrupted human five-chapter UI playthrough has been performed.
+2. Narrative/canon, audio and physical-device reviews remain required.
+3. Saltline has no illustration, accepted SVG/PNG, screenshots or visual rubric scores. The scene remains `unproduced`.
+4. Scene Art SVG serialization and editable documents are tested; a Saltline scene image has not been exported or wired into runtime.
+5. The Studio map is an authoring parity mirror; runtime does not yet consume terrain, obstacles, objectives or interactables.
 
-Remaining gates:
-1. Finish history reconciliation on the integration branch.
-2. Complete uninterrupted five-chapter UI campaign.
-3. Complete human narrative/audio/physical-device review.
-4. Produce and review Saltline art separately; score each visual rubric criterion at least 4/5 before promotion.
-5. Wire accepted scene art into runtime only after explicit approval.
-6. Split legacy root monoliths when substantially refactored next.
-
-**Disposition:** automated integration checks pass. Final release, campaign and art acceptance remain open; Saltline remains unproduced and unaccepted.
+**Final status:** commits pushed to integration; current main ancestry reconciled; PR #3 open as draft and unmerged; CI matrix green. Runtime art and release acceptance remain deliberately incomplete.

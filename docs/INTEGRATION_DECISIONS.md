@@ -15,7 +15,7 @@ This record establishes the technical integration boundaries. It does not approv
 
 ## 2. Branch and history policy
 
-- All integration work uses the single branch `integration/studio-monorepo`. Any remaining ancestry reconciliation is performed by a history-preserving merge commit on the integration branch only.
+- All integration work uses the single branch `integration/studio-monorepo`. The current `main` head is recorded as the second parent of history-preserving merge commit `689a79a55d9da0254eb2b0cf384c6325798d6c69` on this branch. Main itself was not changed.
 - Never commit directly to `main`.
 - Do not force-push, rebase, reset shared history, rewrite history, delete source branches or merge into `main`.
 - The source repositories and working branches are retained as audit evidence. Phase 0–7 work has been selectively integrated and re-verified; source branches remain unmodified.

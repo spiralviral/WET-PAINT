@@ -2,47 +2,50 @@
 
 **Snapshot:** 29 December 2026  
 **Branch:** `integration/studio-monorepo`  
-**Disposition:** Automated engineering checks pass; release approval remains open.
+**Disposition:** Automated engineering checks pass; product-release sign-off remains open.
 
 ## Game workflow
 
-[Run #52431267708](https://github.com/spiralviral/WET-PAINT/actions/runs/52431267708) passed on Node 22.
+[Run #52432612633](https://github.com/spiralviral/WET-PAINT/actions/runs/52432612633) passed on Node 22 using the committed root npm lockfile.
 
 Exact commands:
-- `npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund`
+- `npm ci --legacy-peer-deps --no-audit --no-fund`
 - `npm run lint`
 - `npm test` — **93/93 passed**
-- `npm run build` — passed.
+- `npm run build)
+- `node scripts/studio-migration/audit-added-source-line-limits.mjs` — no newly added source file over 500 lines.
 
-Coverage includes Chapter 1–5 systems, seeded variation, drain rescue, gallery, Okoye duel, betrayal queue, story return routing, endings, save/reload, v1 migration and RNG preservation. A fixed-seed engine-level integration path traverses drain rescue, gallery, betrayals and duel. It is not a complete UI campaign playthrough.
+Tests cover Chapter 1–5 systems, seeded variation, drain rescue, gallery, Okoye duel, betrayal queue, story routing, endings, JSON save/reload and v1 migration/RNG preservation. A fixed-seed engine-level path traverses drain rescue, gallery, betrayals and duel. It is not an uninterrupted UI campaign.
 
 ## Studio workflow
 
-[Run #52431267740](https://github.com/spiralviral/WET-PAINT/actions/runs/52431267740) passed:
-- Studio tests, TypeScript check and production build.
-- Scene Art editing, persistence/reopen, vector operations, SVG structure and export-dimension tests.
-- Map dimensions/cells/IDs/provenance, Saltline map parity and manifest hash tests.
-- Game Pack/source provenance, stale backup rejection and canon-sync comparison tests.
-- Chromium smoke at 1440×1000 and 390×844: 64 map cells at both sizes, no horizontal overflow or browser-console errors.
-- Scene Art JSON reopened at target `saltline-underdrains`; zero elements, as expected for this empty scaffold.
+[Run #52432751721](https://github.com/spiralviral/WET-PAINT/actions/runs/52432751721) passed:
+- Isolated Studio install: `npm ci --legacy-peer-deps --no-audit --no-fund` in `tools/wet-paint-studio/`.
+- Root install: `npm ci --legacy-peer-deps --no-audit --no-fund`.
+- `npm test`, `npm run lint`, `npm run build` in Studio.
+- Game `npm test`, `npm run lint`, `npm run build`.
+- Studio line check over 71 source files; no violations.
+- Repository added-source line audit; no newly added module above 500 lines.
+- Chromium browser smoke at 1440×1000 and 390×844: 64 map cells at both sizes, no horizontal overflow and no console errors. Scene Art source import reopened target `saltline-underdrains` with zero elements.
+
+Studio automated checks cover Scene Art persistence/reopen/vector operations/SVG serialization, map dimensions/cells/IDs/provenance, Saltline layout parity, candidate file hashes, Game Pack/source compatibility, backup staleness and canon-sync comparisons.
 
 ## VTracer workflow
 
-[Run #52397958802](https://github.com/spiralviral/WET-PAINT/actions/runs/52397958802) passed:
-- `npm ci --prefix tools/art-pipeline`
+[Run #52432612609](https://github.com/spiralviral/WET-PAINT/actions/runs/52432612609) passed:
+- `npm ci --legacy-peer-deps --no-audit --no-fund`
+- `npm ci --prefix tools/art-pipeline --no-audit --no-fund`
 - `npm test --prefix tools/art-pipeline` — 5/5.
 - `npm run art:validate`.
-- Two identical `npm run art:vectorize` conversions of the unchanged 1344×756 Saltline source.
-- SHA-256 before/after check, SVG structure review, browser candidate preview, temporary test-only promotion, cleanup, strict validation and game build.
+- Two matching `npm run art:vectorize` conversions of the immutable 1344×756 Saltline source.
+- Source SHA-256 before/after; SVG structure; candidate preview; test-only promotion, validation and cleanup; game build.
 
-Trace: 1,589,819 bytes, 7,371 paths, 1,139 groups. It was reproducible but flattened painterly tone and was rejected. Nothing was promoted or committed as game art.
+Trace: 1,589,819 bytes, 7,371 paths and 1,139 groups. It was reproducible but flattened painterly tone, so it was rejected. It is not a runtime asset. The CI preview was temporary evidence; no game-scene image was committed.
 
-## Not verified / remaining release gates
+## Remaining release gates
 
 - No uninterrupted human five-chapter UI playthrough has been performed.
-- No physical-device, narrative, audio-listening or human artwork approval is claimed.
-- Scene Art supports editable vector documents and tested SVG serialization. Saltline's document is intentionally empty; no scene illustration, SVG/PNG output or screenshot was created.
-- Saltline map data is an authoring parity mirror. Runtime retains the dedicated `DrainRescueState`; Studio extension metadata does not change game mechanics.
-- Main and integration ancestry must still be reconciled on the integration branch; green CI does not satisfy that Git-history review.
-
-Do not promote Saltline or claim release sign-off from these automated checks.
+- No physical-device acceptance, narrative review, audio-listening review or artwork approval is claimed.
+- Scene Art document editing and SVG serialization are tested; Saltline's source is an empty scaffold. No scene PNG/SVG or screenshots were committed.
+- Saltline's map is an authoring mirror. Runtime retains dedicated `DrainRescueState`; Studio terrain/objectives/interactables do not alter gameplay.
+- The integration branch has main in its ancestry via merge commit `689a79a55d9da0254eb2b0cf384c6325798d6c69`; [draft PR #3](https://github.com/spiralviral/WET-PAINT/pull/3) remains unmerged.
