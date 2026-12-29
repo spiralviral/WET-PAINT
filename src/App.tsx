@@ -43,7 +43,7 @@ import {
   resolveBargain,
   resolveEnemyTurn,
   resolveMenuCompanionOrder,
-  resolveNiraTurn,
+  resolveAoifeTurn,
   resolvePlayerLook,
   resolvePlayerRun,
   resolvePlayerStrike,
@@ -56,7 +56,7 @@ import {
   cardBargain,
   cardGiveOrder,
   cardUseScenery,
-  gridArrestBrant,
+  
   gridAttackEnemy,
   gridBargain,
   gridEndTurn,
@@ -406,7 +406,7 @@ export default function App() {
       const timer = window.setTimeout(() => {
         setGame((prev) => {
           if (!prev || prev.screen !== 'COMBAT' || prev.combat?.turn !== 'nira') return prev;
-          const next = resolveNiraTurn(prev);
+          const next = resolveAoifeTurn(prev);
           if (next.screen === 'SUMMARY') sound.success();
           return next;
         });
@@ -474,11 +474,11 @@ export default function App() {
         const next = applyStoryChoice(prev, choice);
         if (choice.id === 'ch2_start_grid_fight') {
           sound.dice();
-          return startGridGalleryEncounter(next, 'drain_chase');
+          return startGridGalleryEncounter(next);
         }
         if (choice.id === 'ch4_start_grid_brant') {
           sound.dice();
-          return startGridGalleryEncounter(next, 'brant_gallery');
+          return startGridGalleryEncounter(next);
         }
         if (choice.id === 'ch3_start_card_duel') {
           sound.dice();
@@ -719,11 +719,6 @@ export default function App() {
   const handleGridBargain = useCallback((accept: boolean) => {
     sound.click();
     setGame((prev) => (prev ? gridBargain(prev, accept) : prev));
-  }, []);
-
-  const handleGridArrestBrant = useCallback(() => {
-    sound.success();
-    setGame((prev) => (prev ? gridArrestBrant(prev) : prev));
   }, []);
 
   const handlePlayCard = useCallback(
@@ -1144,7 +1139,6 @@ export default function App() {
                 onEndTurn={handleGridEndTurn}
                 onBargain={handleGridBargain}
                 onRescue={handleUniversalRescue}
-                onArrestBrant={handleGridArrestBrant}
               />
             )}
 

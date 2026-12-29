@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import {
-  ASHAMED_TRUTHS,
+  YUKIMED_TRUTHS,
   CARD_SCENERY_TRICK,
   MILO_CARDS,
-  SABLE_SCENERY_TRICK,
+  OKOYE_SCENERY_TRICK,
 } from '../data/encountersData';
 import { RESCUE_SCENES, type CompanionId } from '../data/companions';
 import type { NightBleedId } from '../game/nightBleed';
@@ -74,9 +74,9 @@ export function CardDuelView({
           ? 'steady'
           : 'alert';
 
-  const isSable = duel.opponentId === 'sable';
-  const sceneryTrick = isSable ? SABLE_SCENERY_TRICK : CARD_SCENERY_TRICK;
-  const unusedAshamed = ASHAMED_TRUTHS.map((text, idx) => ({ text, idx })).filter(
+  const isOkoye = duel.opponent === 'okoye';
+  const sceneryTrick = isOkoye ? OKOYE_SCENERY_TRICK : CARD_SCENERY_TRICK;
+  const unusedAshamed = YUKIMED_TRUTHS.map((text, idx) => ({ text, idx })).filter(
     (item) => !duel.ashamedUsedIndices.includes(item.idx)
   );
 
@@ -86,15 +86,13 @@ export function CardDuelView({
       <div className="panel-frame px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-2.5">
           <h2 className="font-display text-2xl font-black">
-            {isSable ? 'Card Duel — Registrar Sable' : 'Card Duel — The Better Milo'}
+            {isOkoye ? 'Card Duel — Registrar Okoye' : 'Card Duel — The Better Milo'}
           </h2>
           <span aria-hidden="true">·</span>
           <span className="font-mono text-sm font-bold tabular-nums">Exchange {duel.round}</span>
         </div>
         <div className="font-mono text-xs font-bold tabular-nums">
           Composure {state.composure}/{state.maxComposure} · Debt {state.debt}
-          {isSable ? ` · Holds ${duel.sableHolds ?? 0}/3 (−1 W on 3rd)` : ''}
-          {duel.proofBonusReady ? ' · Truth hits 6 (Proof)' : ''}
           {duel.silenceActive ? ' · Silence ready' : ''}
         </div>
       </div>
@@ -103,8 +101,8 @@ export function CardDuelView({
       <div className="grid gap-4 md:grid-cols-2">
         <div className="panel-frame p-4 flex items-center gap-4">
           <Portrait
-            who={isSable ? 'sable' : 'better_milo'}
-            expression={isSable ? (duel.enemyResolve <= 3 ? 'shaken' : 'guarded') : betterExp}
+            who={isOkoye ? 'sable' : 'better_milo'}
+            expression={isOkoye ? (duel.enemyResolve <= 3 ? 'shaken' : 'guarded') : betterExp}
             size="lg"
             bleed={bleed}
             bleedIntensity={bleedIntensity}
@@ -118,7 +116,7 @@ export function CardDuelView({
             </div>
             <PipBar value={duel.enemyResolve} max={duel.maxEnemyResolve} red={duel.enemyResolve <= 4} />
             <p className="font-mono text-xs font-bold uppercase">
-              Resolve · {isSable ? (duel.enemyResolve <= 3 ? 'shaken' : 'guarded') : betterExp}
+              Resolve · {isOkoye ? (duel.enemyResolve <= 3 ? 'shaken' : 'guarded') : betterExp}
             </p>
             {duel.lastEnemyCard && (
               <p className="caption-box-tight px-3 py-1.5 text-xs font-bold">
@@ -138,7 +136,7 @@ export function CardDuelView({
           />
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex justify-between items-baseline">
-              <h3 className="font-display text-xl font-bold">Milo D’Souza</h3>
+              <h3 className="font-display text-xl font-bold">Milo Okafor</h3>
               <span className="font-mono text-sm font-black tabular-nums">
                 {duel.playerResolve}/{duel.maxPlayerResolve}
               </span>
@@ -189,7 +187,7 @@ export function CardDuelView({
             <Portrait who="biscuit" expression="barking" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
             <div>
               <h3 className="font-display text-2xl font-black">Resolve broken</h3>
-              <p className="text-sm">Run the short rescue scene as Nira or Biscuit.</p>
+              <p className="text-sm">Run the short rescue scene as Aoife or Biscuit.</p>
             </div>
           </div>
           <div className="grid gap-2.5 sm:grid-cols-2">
