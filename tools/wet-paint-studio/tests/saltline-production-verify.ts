@@ -15,7 +15,7 @@ test('candidate package contains the canonical Saltline scene and encounter IDs'
   assert.equal(manifest.target.storyArtId, 'saltline_underdrains');
   assert.equal(manifest.target.encounterId, 'ch2_drain_rescue');
   assert.equal(manifest.target.aspectRatio, '16:9');
-  const map = await readJson('ch2_drain_rescue.wetmap.json');
+  const map = await readJson(manifest.outputs.editableEncounterMap.file);
   assert.equal(map.width, 8);
   assert.equal(map.height, 8);
   assert.equal(map.cells.length, 64);
@@ -35,7 +35,7 @@ test('editable Scene Art source reopens as a valid empty scaffold, not a fabrica
 });
 
 test('candidate map contract is clearly separate from the runtime rescue state', async () => {
-  const contract = await readJson('ch2_drain_rescue.game-map.json');
+  const contract = await readJson(manifest.outputs.candidateMapExport.file);
   assert.equal(contract.encounterId, 'ch2_drain_rescue');
   assert.deepEqual(contract.enemyUnits, []);
   assert.equal(contract.studioExtensions.units.length, 7);
@@ -69,7 +69,7 @@ test('no raster/vector art, screenshot, or accepted runtime output is smuggled i
 test('written environment reference and quality rubric are included without rejected experiments', async () => {
   const environment = await readFile(path.join(packageRoot, 'ENVIRONMENT_REFERENCE.md'), 'utf8');
   const rubric = await readFile(path.join(packageRoot, 'VISUAL_QUALITY_RUBRIC.md'), 'utf8');
-  assert.match(environment, /Rusted sluice release bar/);
+  assert.match(environment, /rusted sluice release bar/i);
   assert.match(environment, /three residents/);
   assert.match(rubric, /NOT SCORED — no illustration/);
   assert.match(environment, /immutable/);

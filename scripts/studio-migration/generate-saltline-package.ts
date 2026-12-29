@@ -19,6 +19,7 @@ const source = {
 };
 
 // The bottom tide row is row 7 (linear cell index 56 at x=0); preserve the game layout verbatim.
+// Candidate tests resolve artifact names from production-manifest.json rather than duplicate slug rules.
 const map = createStarterWetPaintMap(ENCOUNTER_MAP_REFERENCE, source, generatedAt);
 const mapIssues = validateWetPaintMap(map);
 if (mapIssues.length) throw new Error('Saltline source map failed validation: ' + mapIssues.join(' '));
