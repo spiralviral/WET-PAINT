@@ -72,7 +72,7 @@ test('Saltline export is a parity mirror, not a fabricated generic grid-combat d
   assert.equal(contract.studioExtensions.units.length, 7);
   assert.equal(contract.studioExtensions.objectives.length, 7);
   assert.equal(contract.studioExtensions.interactables.length, 3);
-  assert.equal(contract.studioExtensions.cells[7].terrain, 'water');
+  assert.equal(contract.studioExtensions.cells[56].terrain, 'water');
 });
 
 test('cell editing preserves IDs and current source provenance can reject stale snapshots', () => {
