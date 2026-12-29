@@ -7,8 +7,8 @@
 - Target scene: `saltline-underdrains` · Story ArtId: `saltline_underdrains` · Chapter 2.
 - Encounter: `ch2_drain_rescue` · story node: `ch2_grid_chase` · location time: 11:40 PM.
 - Source repository: `spiralviral/WET-PAINT`.
-- Source branch: `integration/studio-monorepo` · source commit: `3e258ca5775d2537859da7cad2f68d73cc0bf590`.
-- Source manifest: `public/canon/source-hashes.json` · SHA-256: `932e5e47021cc1a4dd841502f89e5c4068cdcca612df5f43eefced9157b58a70`.
+- Source branch: `integration/studio-monorepo` · source commit: `cc8bbf9d21b68551ddaf2c338b982f1bf1be03e1`.
+- Source manifest: `public/canon/source-hashes.json` · SHA-256: `aa2fee7d18984bd9f35cf7210d99b199e9139e4281e8d96d61e6eb4c99244c2d`.
 
 The game source remains authoritative. The written environmental reference is based on the active Story Bible 3.3, `docs/WORLD_CANON.md`, the Chapter 2 StoryNode, the rescue engine and its tactics module. The canonical target in `public/assets/art/manifest.json` remains `unproduced`; its `assets` array remains empty.
 
@@ -69,7 +69,7 @@ Composition, readability, palette consistency, environmental coherence and in-ga
 - The map document is an authoring mirror; the game renderer still reads the engine-owned state. Terrain, objectives and interactables in Studio metadata do not become new runtime mechanics.
 - This vertical slice has **not passed the end-to-end production-art gate**. Do not create dozens of further scene assets or mark the target produced until the illustration exists, passes the rubric and is explicitly reviewed.
 
-Package manifest SHA-256: `7fee206741887a9fc5b1e52f63ceb42b7cb40f2614479d5f6f57d0d3fe47bdb5`.
+Package manifest SHA-256: `daa7633167c8da8e393aeccd7174a6a9346f03daa43c977660e88c1f6ef0004f`.
 
 
 ## Automated verification results

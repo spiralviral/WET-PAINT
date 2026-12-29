@@ -25,7 +25,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Last night erased.",
     "hook": "To become someone whose word holds.",
     "notes": "Sees what has been painted over. Cannot say a plain thing when a better one is available.\nMixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "nira",
@@ -47,7 +47,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Works claims for flood families. Her brother Idris is officially twelve years dead. Joins scripted scenes and takes no party slot.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "kamat",
@@ -69,7 +69,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Found the original register. Dead on the bare floor of 19 Orison Quay in pale foundry mud.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "more",
@@ -91,7 +91,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Senior officer at the door. Follows Deputy Registrar Elias Ndlovu’s stamp unless someone gives him a reason not to.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "jadhav",
@@ -113,7 +113,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Sweating through the dark composite weave of his Civic Police uniform. Watches the stairs and counts months to his transfer.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "anu",
@@ -135,7 +135,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Not a fighter. Her missed call sits on the cracked phone screen at 7:00 AM.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "kale",
@@ -157,7 +157,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Dry and exact. Values evidence and law. Notices if the ledger page goes missing.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "philo",
@@ -179,7 +179,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Runs The Lattice Room and every argument in it. Values honesty.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "latch",
@@ -201,7 +201,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Talks too fast. Values loyalty and freedom.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "asha",
@@ -223,7 +223,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Values solidarity.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "biscuit",
@@ -245,7 +245,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Born from a child’s lie. Values kindness and promises.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "zoya",
@@ -267,7 +267,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Saw Deputy Registrar Ndlovu carrying something heavy on the roofline.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "pillai",
@@ -289,7 +289,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Cannot say anything untrue. Pays in exact change.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "kabir",
@@ -311,7 +311,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Officially twelve years dead. In truth, hiding with the Saltline Terraces survivors.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "sable",
@@ -333,7 +333,7 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Signed the false resident list and uses the Compact’s global record system to make it appear true.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   },
   {
     "id": "brant",
@@ -355,6 +355,6 @@ export const WET_PAINT_CHARACTER_DEFAULTS: CharacterRecord[] = [
     "flaw": "Not recorded in the game source.",
     "hook": "Killed Pavel Costa and controls the local enforcement team.",
     "notes": "Mixed-ancestry family history with multiple migration routes; the public name does not define the person’s full lineage.",
-    "createdAt": "2026-12-29T03:31:04.140Z"
+    "createdAt": "2026-12-29T03:33:33.411Z"
   }
 ];

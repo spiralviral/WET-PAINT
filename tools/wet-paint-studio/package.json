@@ -9,11 +9,10 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx tests/phase1-verify.ts && tsx tests/source-provenance-verify.ts && tsx tests/scene-art-verify.ts && tsx tests/wetpaint-map-verify.ts && tsx tests/saltline-production-verify.ts && tsx tests/backup-provenance-verify.ts && node --test ../../scripts/studio-migration/canon-sync-core.test.mjs && node ../../scripts/studio-migration/check-line-limits.mjs ."
+    "test": "tsx tests/phase1-verify.ts && tsx tests/source-provenance-verify.ts && tsx tests/scene-art-verify.ts && tsx tests/wetpaint-map-verify.ts && tsx tests/saltline-production-verify.ts && tsx tests/backup-provenance-verify.ts && node --test ../../scripts/studio-migration/canon-sync-core.test.mjs && node --test ../../scripts/studio-migration/audit-added-source-line-limits.test.mjs && node ../../scripts/studio-migration/check-line-limits.mjs ."
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
-    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.1.1",
     "lucide-react": "^0.546.0",
     "react": "^19.0.1",
@@ -28,6 +27,7 @@
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "@types/three": "^0.188.0"
   }
 }
