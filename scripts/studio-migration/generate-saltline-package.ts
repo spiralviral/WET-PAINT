@@ -21,6 +21,7 @@ const source = {
 // The bottom tide row is row 7 (linear cell index 56 at x=0); preserve the game layout verbatim.
 // Candidate tests resolve artifact names from production-manifest.json rather than duplicate slug rules.
 // Keep environmental prose checks tied to the written reference's established wording.
+// Map editor scenario JSX closes its conditional panel before the independent cast controls.
 const map = createStarterWetPaintMap(ENCOUNTER_MAP_REFERENCE, source, generatedAt);
 const mapIssues = validateWetPaintMap(map);
 if (mapIssues.length) throw new Error('Saltline source map failed validation: ' + mapIssues.join(' '));
