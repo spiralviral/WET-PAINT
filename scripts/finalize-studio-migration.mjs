@@ -118,7 +118,7 @@ await edit('src/types/storyProposal.ts', (raw) => {
     "  { path: 'src/data/chapter5Nodes.ts', scope: 'Chapter 5 narrative nodes', indexedInPhase1Manifest: true },",
     "  { path: 'src/data/chapter5Betrayals.ts', scope: 'Chapter 5 companion betrayal scenes', indexedInPhase1Manifest: true },",
     "  { path: 'src/data/chapterReactions.ts', scope: 'Chapter 2–5 scene reactions', indexedInPhase1Manifest: true },",
-    "  { path: 'src/data/endingNodes.ts', scope: 'Playable ending scenes', indexedInPhase1Manifest: true },"
+    "  { path: 'src/data/endingNodes.ts', scope: 'Playable ending scenes', indexedInPhase1Manifest: true },",
     '] as const;',
     '',
   ].join('\n');

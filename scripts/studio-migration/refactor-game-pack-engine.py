@@ -68,6 +68,7 @@ p.with_name('gamePackManifest.ts').write_text(
 exports_module="""import type { CanonManifest, GamePack, GamePackCanon, ProposedChangeSet, ProposedOperation, SourceFileHash } from '../types/studioCanon';
 import { GAME_PACK_SCHEMA_VERSION, PINNED_COMMIT_DATE, PINNED_COMMIT_MESSAGE, PINNED_COMMIT_SHA, PINNED_GAME_VERSION, PINNED_REPO_NAME, PINNED_SOURCE_BRANCH } from '../types/studioCanon';
 import { buildManifest } from './gamePackManifest';
+export { buildManifest };
 
 """+export_block.replace(manifest_func,'')
 p.with_name('gamePackExports.ts').write_text(exports_module)

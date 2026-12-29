@@ -82,6 +82,7 @@ jobs:
 
       - name: Generate the source-pinned canon, hashes, story bundle and contracts
         run: |
+          set -euo pipefail
           ./studio-source/node_modules/.bin/tsx scripts/generate-studio-canon.ts tools/wet-paint-studio | tee artifacts/canon-generation.json
           node scripts/finalize-studio-migration.mjs tools/wet-paint-studio | tee artifacts/migration-finalizer.json
           node scripts/studio-migration/update-phase1-tests.mjs tools/wet-paint-studio
@@ -92,19 +93,27 @@ jobs:
         run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
 
       - name: Enforce the 500-line source-file limit
-        run: node scripts/studio-migration/check-line-limits.mjs tools/wet-paint-studio | tee artifacts/source-line-audit.json
+        run: |
+          set -euo pipefail
+          node scripts/studio-migration/check-line-limits.mjs tools/wet-paint-studio | tee artifacts/source-line-audit.json
 
       - name: Run Phase 1.2 and source provenance tests
         working-directory: tools/wet-paint-studio
-        run: npm test 2>&1 | tee ../../artifacts/npm-test.log
+        run: |
+          set -euo pipefail
+          npm test 2>&1 | tee ../../artifacts/npm-test.log
 
       - name: Run TypeScript check
         working-directory: tools/wet-paint-studio
-        run: npm run lint 2>&1 | tee ../../artifacts/typescript.log
+        run: |
+          set -euo pipefail
+          npm run lint 2>&1 | tee ../../artifacts/typescript.log
 
       - name: Run production build
         working-directory: tools/wet-paint-studio
-        run: npm run build 2>&1 | tee ../../artifacts/production-build.log
+        run: |
+          set -euo pipefail
+          npm run build 2>&1 | tee ../../artifacts/production-build.log
 
       - name: Install Playwright Chromium
         working-directory: tools/wet-paint-studio
@@ -114,6 +123,7 @@ jobs:
 
       - name: Run desktop and mobile browser smoke checks
         run: |
+          set -euo pipefail
           cd tools/wet-paint-studio
           npm run preview -- --host 127.0.0.1 --port 4173 > ../../artifacts/studio-preview.log 2>&1 &
           echo $! > ../../artifacts/studio-preview.pid
