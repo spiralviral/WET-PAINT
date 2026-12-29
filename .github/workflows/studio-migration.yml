@@ -9,6 +9,9 @@ on:
       - "scripts/studio-migration/**"
       - "scripts/generate-studio-canon.ts"
       - "scripts/finalize-studio-migration.mjs"
+      - "tools/wet-paint-studio/src/**"
+      - "tools/wet-paint-studio/tests/**"
+      - "tools/wet-paint-studio/package.json"
   workflow_dispatch:
 
 permissions:

@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit --jsx react-jsx --target ES2022 --module ESNext --moduleResolution Bundler --allowSyntheticDefaultImports --esModuleInterop --skipLibCheck --strict --lib ES2022,DOM src/App.tsx",
+    "lint": "tsc --noEmit --ignoreConfig --jsx react-jsx --target ES2022 --module ESNext --moduleResolution Bundler --allowSyntheticDefaultImports --esModuleInterop --skipLibCheck --strict --lib ES2022,DOM src/App.tsx",
     "art:vectorize": "node tools/art-pipeline/vectorize.mjs",
     "art:promote": "node tools/art-pipeline/promote.mjs",
     "art:validate": "node tools/art-pipeline/validate.mjs",

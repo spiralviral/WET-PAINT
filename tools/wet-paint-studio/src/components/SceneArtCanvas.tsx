@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { SceneArtDocument, SceneArtElement } from '../types/sceneArt';
-import { moveElements, updateElement } from '../lib/sceneArtDocument';
+import { updateElement } from '../lib/sceneArtDocument';
 
 interface SceneArtCanvasProps {
   document: SceneArtDocument;
