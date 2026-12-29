@@ -6,6 +6,9 @@ on:
       - integration/studio-monorepo
     paths:
       - ".github/workflows/studio-migration.yml"
+      - "scripts/studio-migration/**"
+      - "scripts/generate-studio-canon.ts"
+      - "scripts/finalize-studio-migration.mjs"
   workflow_dispatch:
 
 permissions:

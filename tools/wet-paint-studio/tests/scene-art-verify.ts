@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import type { SceneArtStorage } from '../src/lib/sceneArtPersistence';
-import { addElement, createSceneElement, createStarterScene, deleteElements, groupElements, moveElements, orderElement, scaleElement, ungroupElements, updateElement } from '../src/lib/sceneArtDocument';
+import { addElement, addLayer, createSceneElement, createStarterScene, deleteElements, groupElements, moveElements, orderElement, reorderLayer, scaleElement, ungroupElements, updateElement, updateLayer } from '../src/lib/sceneArtDocument';
 import { loadSceneDocument, listSceneDocuments, parseSceneDocument, saveSceneDocument, serializeSceneDocument } from '../src/lib/sceneArtPersistence';
 import { computeExportDimensions, createAssetPackageMetadata, safeSceneFilename, sceneDocumentToSvg } from '../src/lib/sceneArtExport';
 import type { SceneArtTarget } from '../src/types/sceneArt';
@@ -17,6 +17,18 @@ const target: SceneArtTarget = {
 };
 const storage = new MemoryStorage();
 let document = createStarterScene(target, '2026-12-29T00:00:00.000Z');
+const originalLayerOrder = document.layers.map((layer) => layer.id);
+document = addLayer(document, 'Water reflections');
+const newLayer = document.layers[document.layers.length - 1];
+document = updateLayer(document, newLayer.id, { name: 'Rain reflections', opacity: 0.65 });
+assert.equal(document.layers.find((layer) => layer.id === newLayer.id)?.name, 'Rain reflections');
+assert.equal(document.layers.find((layer) => layer.id === newLayer.id)?.opacity, 0.65);
+document = reorderLayer(document, newLayer.id, 'back');
+assert.equal(document.layers[0].id, newLayer.id);
+document = reorderLayer(document, newLayer.id, 'front');
+assert.equal(document.layers[document.layers.length - 1].id, newLayer.id);
+assert.equal(originalLayerOrder.length, 4);
+
 const baselineCount = document.elements.length;
 assert.ok(baselineCount >= 15, 'starter illustration should contain a composed multi-object scene');
 
@@ -34,6 +46,15 @@ assert.equal(document.elements.find((item) => item.id === rectangle.id)?.fill, '
 const first = document.elements[0].id;
 document = orderElement(document, rectangle.id, 'front');
 assert.equal(document.elements[document.elements.length - 1].id, rectangle.id);
+
+const pathElement = createSceneElement('path', document.layers[1].id, 'test-path');
+document = addElement(document, pathElement);
+document = scaleElement(document, pathElement.id, 2, 3);
+const scaledPath = document.elements.find((item) => item.id === pathElement.id);
+assert.equal(scaledPath?.width, 360);
+assert.equal(scaledPath?.height, 360);
+assert.equal(scaledPath?.baseWidth, 180);
+assert.equal(scaledPath?.baseHeight, 120);
 
 const second = document.elements[1].id;
 document = groupElements(document, [first, second, rectangle.id], 'group-test');
@@ -59,6 +80,8 @@ const svg = sceneDocumentToSvg(document);
 assert.ok(svg.includes('width="1600" height="900" viewBox="0 0 1600 900"'));
 assert.ok(svg.includes('data-element-id="' + rectangle.id + '"'));
 assert.ok(svg.includes('data-layer-name="Architecture"'));
+assert.ok(svg.includes('data-element-id="test-path"'));
+assert.ok(svg.includes('scale(2 3)'));
 
 const safeName = safeSceneFilename('Saltline / Underdrains: Rain & Rust', target.id, 'svg');
 assert.equal(safeName, 'saltline-underdrains-rain-rust-saltline-underdrains.svg');

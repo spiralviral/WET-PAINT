@@ -4,7 +4,7 @@ import type { SceneArtDocument, SceneArtElement, SceneArtManifest } from '../typ
 import { SceneArtCanvas } from './SceneArtCanvas';
 import {
   addElement, addLayer, addReusableElement, createSceneElement, createStarterScene,
-  deleteElements, groupElements, orderElement, ungroupElements, updateElement, updateLayer,
+  deleteElements, groupElements, orderElement, reorderLayer, ungroupElements, updateElement, updateLayer,
 } from '../lib/sceneArtDocument';
 import { listSceneDocuments, loadSceneDocument, parseSceneDocument, saveSceneDocument, serializeSceneDocument } from '../lib/sceneArtPersistence';
 import {
@@ -171,6 +171,8 @@ export const SceneArtStudio: React.FC = () => {
   };
   const updateSelected = (patch: Partial<SceneArtElement>) => {
     if (!doc || selectedIds.length !== 1) return;
+    const item = doc.elements.find((entry) => entry.id === selectedIds[0]);
+    if (!item || doc.layers.find((layer) => layer.id === item.layerId)?.locked) return;
     updateDoc(updateElement(doc, selectedIds[0], patch));
   };
   const addReusable = (kind: 'archway' | 'warehouse' | 'lamp' | 'tree' | 'crane') => {
@@ -181,6 +183,7 @@ export const SceneArtStudio: React.FC = () => {
     setSelectedIds(next.elements.filter((item) => item.groupId === lastGroup).map((item) => item.id));
   };
   const selectedOne = selected[0];
+  const activeLayer = layers.find((layer) => layer.id === activeLayerId);
 
   if (!doc) return <div className="p-8 text-[#e5dac6]">Loading local Scene Art manifest… {manifestError}</div>;
 
@@ -231,6 +234,23 @@ export const SceneArtStudio: React.FC = () => {
               <button title={layer.locked ? 'Unlock layer' : 'Lock layer'} onClick={() => updateDoc(updateLayer(doc, layer.id, { locked: !layer.locked }))} className="px-1 text-[10px]">{layer.locked ? '🔒' : '◇'}</button>
               <span className="px-1 text-[10px] text-[#849394]">{index + 1}</span>
             </div>)}
+            {activeLayer && <div className="mt-3 border-t border-[#405056] pt-3">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest">Active layer</h2>
+              <input aria-label="Layer name" value={activeLayer.name}
+                onChange={(event) => updateDoc(updateLayer(doc, activeLayer.id, { name: event.target.value }))}
+                className="w-full rounded border border-[#59676a] bg-[#10191d] p-2 text-xs text-[#f0e7d8]" />
+              <label className="mt-2 block text-[10px] text-[#adb8b1]">Layer opacity · {Math.round(activeLayer.opacity * 100)}%
+                <input aria-label="Layer opacity" type="range" min="0.05" max="1" step="0.05" value={activeLayer.opacity}
+                  onChange={(event) => updateDoc(updateLayer(doc, activeLayer.id, { opacity: Number(event.target.value) }))}
+                  className="w-full" />
+              </label>
+              <div className="mt-2 grid grid-cols-2 gap-1">
+                <button onClick={() => updateDoc(reorderLayer(doc, activeLayer.id, 'up'))}
+                  className="rounded border border-[#59676a] px-2 py-1 text-[10px]">Layer up ↑</button>
+                <button onClick={() => updateDoc(reorderLayer(doc, activeLayer.id, 'down'))}
+                  className="rounded border border-[#59676a] px-2 py-1 text-[10px]">Layer down ↓</button>
+              </div>
+            </div>}
             <h2 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-widest">Reusable elements</h2>
             <div className="grid grid-cols-2 gap-1">{(['archway', 'warehouse', 'lamp', 'tree', 'crane'] as const).map((item) =>
               <button key={item} onClick={() => addReusable(item)} className="rounded border border-[#59676a] px-2 py-2 text-left text-[11px] capitalize hover:bg-[#344449]">+ {item}</button>)}</div>
@@ -246,8 +266,8 @@ export const SceneArtStudio: React.FC = () => {
                 <button disabled={selectedIds.length < 2} onClick={() => { const next = groupElements(doc, selectedIds); updateDoc(next); }} className="rounded border border-[#59676a] px-2 py-1 disabled:opacity-40">Group</button>
                 <button disabled={selectedIds.length === 0} onClick={() => updateDoc(ungroupElements(doc, selectedIds))} className="rounded border border-[#59676a] px-2 py-1 disabled:opacity-40">Ungroup</button>
                 <button disabled={!selectedIds.length} onClick={() => { updateDoc(deleteElements(doc, selectedIds)); setSelectedIds([]); }} className="rounded border border-[#8b5448] px-2 py-1 disabled:opacity-40"><Trash2 size={13} className="inline" /></button>
-                <button disabled={!selectedIds[0]} onClick={() => updateDoc(orderElement(doc, selectedIds[0], 'backward'))} className="rounded border border-[#59676a] px-2 py-1 disabled:opacity-40">↓</button>
-                <button disabled={!selectedIds[0]} onClick={() => updateDoc(orderElement(doc, selectedIds[0], 'forward'))} className="rounded border border-[#59676a] px-2 py-1 disabled:opacity-40">↑</button>
+                <button disabled={!selectedIds[0]} onClick={() => updateDoc(orderElement(doc, selectedIds[0], 'back'))} className="rounded border border-[#59676a] px-2 py-1 disabled:opacity-40">Back</button>
+                <button disabled={!selectedIds[0]} onClick={() => updateDoc(orderElement(doc, selectedIds[0], 'front'))} className="rounded border border-[#59676a] px-2 py-1 disabled:opacity-40">Front</button>
               </div>
             </div>
             <div className="min-h-0 flex-1"><SceneArtCanvas document={doc} selectedIds={selectedIds} onSelect={setSelectedIds} onChange={setDoc} /></div>

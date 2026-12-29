@@ -1,20 +1,45 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = path.resolve(process.argv[2] || 'tools/wet-paint-studio');
-const test = await readFile(path.join(root, 'tests/phase1-verify.ts'), 'utf8');
-const assertions = [
-  "assert.equal(baseCanon.characters.length, 16);",
-  "name, 'Milo Okafor'",
-  "name, 'Aoife Mensah'",
-  "Room 19 · Orison Quay",
-  "Veyra Quay",
-  "public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md",
-  "playable-story-source.json",
+const testPath = path.join(root, 'tests/phase1-verify.ts');
+let test = await readFile(testPath, 'utf8');
+
+const replacements = [
+  ["work/gpt-visual-audio", "work/okafor-scene-art-studio-v2"],
+  ["Add dramatic combat encounter design standard", "canon: establish Milo Okafor and Veyra Quay as active story"],
+  ["assert.ok(fs.existsSync('public/canon/PHASE0_ASSET_MANIFEST.md') && fs.existsSync('public/canon/PHASE0_INTEGRATION_CONTRACT.md'));",
+   "assert.ok(fs.existsSync('public/canon/WORLD_CANON.md'));"],
+  ["assert.ok(prompt.includes('PHASE0_ASSET_MANIFEST.md') && prompt.includes('PHASE0_INTEGRATION_CONTRACT.md'));",
+   "assert.ok(!prompt.includes('PHASE0_ASSET_MANIFEST.md') && !prompt.includes('PHASE0_INTEGRATION_CONTRACT.md'));"],
+  ["Refine Tank Bunder description", "Refine Orison Quay landing description"],
+  ["assert.equal(PINNED_SOURCE_FILES.length, 28);", "assert.equal(PINNED_SOURCE_FILES.length, 56);"],
+  ["assert.equal(pack.manifest.files.length, 28);", "assert.equal(pack.manifest.files.length, 56);"],
 ];
-const missing = assertions.filter((text) => !test.includes(text));
-if (missing.length) throw new Error('Phase 1 canon assertions are missing: ' + missing.join('; '));
-for (const stale of ["Milo D’Souza", 'Kajal Bunder', '19 Tank Bunder']) {
-  if (test.includes(stale)) throw new Error('Superseded D’Souza/Kajal story remains active in tests: ' + stale);
+for (const [before, after] of replacements) {
+  if (!test.includes(before)) throw new Error('Missing Phase 1 test migration anchor: ' + before);
+  test = test.replaceAll(before, after);
 }
-console.log(JSON.stringify({ canonicalStory: 'Milo Okafor / 19 Orison Quay / Veyra Quay', validatedAssertions: assertions.length }, null, 2));
+const required = [
+  "assert.equal(baseCanon.characters.find((r) => r.id === 'milo')?.name, 'Milo Okafor');",
+  "assert.equal(baseCanon.cityLocations[0].name, 'Room 19 · Orison Quay');",
+  "assert.equal(rawManifest.sourceBranch, 'work/okafor-scene-art-studio-v2');",
+  "assert.equal(storyBundle.files.length, 9);",
+  "assert.equal(pack.manifest.sourceCommitMessage, 'canon: establish Milo Okafor and Veyra Quay as active story');",
+  "assert.ok(!prompt.includes('PHASE0_ASSET_MANIFEST.md')",
+  "src/data/chapter5Nodes.ts",
+  "src/data/endingNodes.ts",
+];
+const missing = required.filter((item) => !test.includes(item));
+if (missing.length) throw new Error('Phase 1 canon assertions are missing: ' + missing.join('; '));
+for (const stale of ['work/gpt-visual-audio', 'Add dramatic combat encounter design standard', 'Milo D’Souza', 'Kajal Bunder', '19 Tank Bunder']) {
+  if (test.includes(stale)) throw new Error('Superseded active canon reference remains in Phase 1 tests: ' + stale);
+}
+await writeFile(testPath, test);
+console.log(JSON.stringify({
+  canonicalStory: 'Milo Okafor / 19 Orison Quay / Veyra Quay',
+  sourceBranch: 'work/okafor-scene-art-studio-v2',
+  sourceFiles: 56,
+  storyBundleFiles: 9,
+  historicalStory: 'D’Souza / Kajal Bunder archived only',
+}, null, 2));

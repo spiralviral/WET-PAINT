@@ -13,7 +13,8 @@ export function computeExportDimensions(doc: SceneArtDocument, scale = 1): { wid
 function renderElement(item: SceneArtElement): string {
   const common = ' data-element-id="' + escapeXml(item.id) + '" data-group-id="' + escapeXml(item.groupId || '') +
     '" opacity="' + item.opacity + '" transform="translate(' + item.x + ' ' + item.y + ') rotate(' +
-    item.rotation + ' ' + item.width / 2 + ' ' + item.height / 2 + ')"';
+    item.rotation + ' ' + item.width / 2 + ' ' + item.height / 2 + ')' +
+    ((item.kind === 'path' || item.kind === 'polygon') ? ' scale(' + item.width / (item.baseWidth || item.width) + ' ' + item.height / (item.baseHeight || item.height) + ')' : '') + '"';
   const style = ' fill="' + escapeXml(item.fill) + '" stroke="' + escapeXml(item.stroke) +
     '" stroke-width="' + item.strokeWidth + '" stroke-linejoin="round" stroke-linecap="round"';
   if (item.kind === 'rect') return '<rect' + common + ' width="' + item.width + '" height="' + item.height + '"' + style + '/>';

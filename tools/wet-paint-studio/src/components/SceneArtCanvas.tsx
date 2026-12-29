@@ -25,7 +25,8 @@ function ElementShape({ item, onPointerDown }: { item: SceneArtElement; onPointe
     strokeWidth: item.strokeWidth,
     strokeLinejoin: 'round' as const,
     strokeLinecap: 'round' as const,
-    transform: 'translate(' + item.x + ' ' + item.y + ') rotate(' + item.rotation + ' ' + item.width / 2 + ' ' + item.height / 2 + ')',
+    transform: 'translate(' + item.x + ' ' + item.y + ') rotate(' + item.rotation + ' ' + item.width / 2 + ' ' + item.height / 2 + ')' +
+      ((item.kind === 'path' || item.kind === 'polygon') ? ' scale(' + item.width / (item.baseWidth || item.width) + ' ' + item.height / (item.baseHeight || item.height) + ')' : ''),
     onPointerDown: (event: ReactPointerEvent<SVGElement>) => onPointerDown(event, item.id),
     style: { cursor: item.locked ? 'not-allowed' : 'move' },
   };

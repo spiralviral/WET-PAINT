@@ -27,7 +27,7 @@ const sourceCommitDate = '2026-12-28T23:48:17Z';
 const sourceCommitMessage = 'canon: establish Milo Okafor and Veyra Quay as active story';
 
 const sourceDefinitions = [
-  ['public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md', 'Canonical Story Bible · Version 3'],
+  ['public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md', 'Canonical Story Bible · Version 3.3'],
   ['src/types/game.ts', 'Game type contracts'],
   ['src/data/rules.ts', 'Core rules and starting values'],
   ['src/data/itemsAndScars.ts', 'Pockets, lies, burdens and scars'],
@@ -55,6 +55,34 @@ const sourceDefinitions = [
   ['src/game/extraCombatEngine.ts', 'Grid and card encounter mechanics'],
   ['src/game/rng.ts', 'Deterministic random stream'],
   ['src/game/storage.ts', 'Save and migration implementation'],
+  ['src/data/chapter2Nodes.ts', 'Chapter 2 playable story graph'],
+  ['src/data/chapter3Nodes.ts', 'Chapter 3 playable story graph'],
+  ['src/data/chapter4Nodes.ts', 'Chapter 4 playable story graph'],
+  ['src/data/chapter5Nodes.ts', 'Chapter 5 playable story graph'],
+  ['src/data/chapter5Betrayals.ts', 'Chapter 5 companion betrayal scenes'],
+  ['src/data/chapterReactions.ts', 'Chapter 2–5 choice reaction text'],
+  ['src/data/endingNodes.ts', 'Playable ending scenes'],
+  ['src/data/directorLocationTables.ts', 'Procedural director location tables'],
+  ['src/data/directorQuestions.ts', 'Procedural director questions'],
+  ['src/data/saltlineResidents.ts', 'Saltline resident records and outcome flags'],
+  ['src/game/cardDuelEngine.ts', 'Registrar and Better Milo card duel engine'],
+  ['src/game/cardDuelRules.ts', 'Card duel rules and witness proof'],
+  ['src/game/chapter5BetrayalEngine.ts', 'Chapter 5 betrayal resolution'],
+  ['src/game/companionWarningEngine.ts', 'Companion warning system'],
+  ['src/game/drainRescueCompanions.ts', 'Underdrain rescue companion rules'],
+  ['src/game/drainRescueEngine.ts', 'Underdrain rescue state machine'],
+  ['src/game/drainRescueTactics.ts', 'Underdrain grid pathing and tactical intent'],
+  ['src/game/galleryEnemyTurn.ts', 'Gallery enemy turns'],
+  ['src/game/galleryGridEngine.ts', 'Gallery grid encounter state machine'],
+  ['src/game/galleryGridSupport.ts', 'Gallery grid support operations'],
+  ['src/game/galleryGuardSetup.ts', 'Gallery guard setup'],
+  ['src/game/galleryTactics.ts', 'Gallery tactical rules'],
+  ['src/game/proceduralDirector.ts', 'Procedural story director'],
+  ['src/game/seedVariationResolver.ts', 'Seed variation resolver'],
+  ['src/types/chapter5Betrayals.ts', 'Chapter 5 betrayal type contracts'],
+  ['src/types/drainRescue.ts', 'Underdrain rescue type contracts'],
+  ['src/types/proceduralDirector.ts', 'Procedural director type contracts'],
+  ['src/types/seedVariations.ts', 'Seed variation type contracts'],
 ] as const;
 
 const sourceFiles = [];
@@ -83,7 +111,13 @@ await writeFile(path.join(canonDir, 'source-hashes.json'), JSON.stringify(manife
 const storyPaths = [
   'src/data/story.ts',
   'src/data/chapter1Extended.ts',
-  'src/data/chapters2to5.ts',
+  'src/data/chapter2Nodes.ts',
+  'src/data/chapter3Nodes.ts',
+  'src/data/chapter4Nodes.ts',
+  'src/data/chapter5Nodes.ts',
+  'src/data/chapter5Betrayals.ts',
+  'src/data/chapterReactions.ts',
+  'src/data/endingNodes.ts',
 ];
 const bundle = {
   kind: 'wet_paint_playable_story_source',
