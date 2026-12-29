@@ -6,11 +6,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SlidersHorizontal, Volume2, VolumeX } from 'lucide-react';
 import { AudioMixerModal } from './components/AudioMixerModal';
+import { useDrainRescueActions } from './hooks/useDrainRescueActions';
 import { CardDuelView } from './components/CardDuelView';
 import { ChapterSelectModal, type Chapter1JumpTarget } from './components/ChapterSelectModal';
 import { CityMapModal } from './components/CityMapModal';
 import { CombatView } from './components/CombatView';
 import { GridCombatView } from './components/GridCombatView';
+import { DrainRescueView } from './components/DrainRescueView';
 import { SaveLoadModal } from './components/SaveLoadModal';
 import { SideLedgerModal } from './components/SideLedgerModal';
 import { StoryView } from './components/StoryView';
@@ -43,7 +45,7 @@ import {
   resolveBargain,
   resolveEnemyTurn,
   resolveMenuCompanionOrder,
-  resolveNiraTurn,
+  resolveAoifeTurn,
   resolvePlayerLook,
   resolvePlayerRun,
   resolvePlayerStrike,
@@ -56,7 +58,6 @@ import {
   cardBargain,
   cardGiveOrder,
   cardUseScenery,
-  gridArrestBrant,
   gridAttackEnemy,
   gridBargain,
   gridEndTurn,
@@ -68,6 +69,7 @@ import {
   startCardDuelEncounter,
   startGridGalleryEncounter,
 } from './game/extraCombatEngine';
+import { startDrainRescueEncounter } from './game/drainRescueEngine';
 import type { CanvasId } from './data/canvases';
 import { CH5_BETRAYAL_VIGNETTES } from './data/chapterSeedVariations';
 import type { CityLocationId } from './data/cityTime';
@@ -110,6 +112,7 @@ export default function App() {
   const [starterParty, setStarterParty] = useState<CompanionId[]>(['kale', 'philo']);
   const [replayMode, setReplayMode] = useState<ReplayModeId>('standard');
   const [game, setGame] = useState<GameState | null>(null);
+  const drainActions = useDrainRescueActions(setGame);
   const [slots, setSlots] = useState<SaveSlotSummary[]>(() => listSaveSlots());
   const [modal, setModal] = useState<ActiveModal>(null);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
@@ -406,7 +409,7 @@ export default function App() {
       const timer = window.setTimeout(() => {
         setGame((prev) => {
           if (!prev || prev.screen !== 'COMBAT' || prev.combat?.turn !== 'nira') return prev;
-          const next = resolveNiraTurn(prev);
+          const next = resolveAoifeTurn(prev);
           if (next.screen === 'SUMMARY') sound.success();
           return next;
         });
@@ -474,11 +477,11 @@ export default function App() {
         const next = applyStoryChoice(prev, choice);
         if (choice.id === 'ch2_start_grid_fight') {
           sound.dice();
-          return startGridGalleryEncounter(next, 'drain_chase');
+          return startDrainRescueEncounter(next);
         }
         if (choice.id === 'ch4_start_grid_brant') {
           sound.dice();
-          return startGridGalleryEncounter(next, 'brant_gallery');
+          return startGridGalleryEncounter(next);
         }
         if (choice.id === 'ch3_start_card_duel') {
           sound.dice();
@@ -719,11 +722,6 @@ export default function App() {
   const handleGridBargain = useCallback((accept: boolean) => {
     sound.click();
     setGame((prev) => (prev ? gridBargain(prev, accept) : prev));
-  }, []);
-
-  const handleGridArrestBrant = useCallback(() => {
-    sound.success();
-    setGame((prev) => (prev ? gridArrestBrant(prev) : prev));
   }, []);
 
   const handlePlayCard = useCallback(
@@ -1132,7 +1130,16 @@ export default function App() {
               />
             )}
 
-            {game.screen === 'GRID_COMBAT' && (
+            {game.screen === 'GRID_COMBAT' && game.drainRescue && (
+              <DrainRescueView
+                state={game}
+                bleed={activeBleed}
+                bleedIntensity={bleedIntensity}
+                {...drainActions}
+              />
+            )}
+
+            {game.screen === 'GRID_COMBAT' && !game.drainRescue && (
               <GridCombatView
                 state={game}
                 bleed={activeBleed}
@@ -1144,7 +1151,6 @@ export default function App() {
                 onEndTurn={handleGridEndTurn}
                 onBargain={handleGridBargain}
                 onRescue={handleUniversalRescue}
-                onArrestBrant={handleGridArrestBrant}
               />
             )}
 

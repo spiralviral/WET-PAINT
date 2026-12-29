@@ -9,7 +9,7 @@ import type { CompanionId } from '../data/companions';
 import { evaluateEndings } from '../data/endings';
 import { DRY_MONTH_BLOCKED_CHOICES, PLAIN_SPEECH_BLOCKED_CHOICES } from '../data/replayModes';
 import { THIRTIETH_NAME_SCENE } from '../data/thirtiethName';
-import { getDynamicNiraSubtitle } from '../game/alignmentLogic';
+import { getDynamicAoifeSubtitle } from '../game/alignmentLogic';
 import type { NightBleedId } from '../game/nightBleed';
 import { getSceneAtmosphereProfile } from '../game/sceneProfiles';
 import type { GameState, StoryChoice, StoryNode } from '../types/game';
@@ -324,7 +324,7 @@ export function StoryView({
                 );
               }
               if (line.kind === 'dialogue') {
-                const isNira = (line.speaker ?? '').includes('Nira');
+                const isNira = (line.speaker ?? '').includes('Aoife') || (line.speaker ?? '').includes('Nira');
                 const who = resolvePortraitWho(line.speaker);
                 return (
                   <div
@@ -342,7 +342,7 @@ export function StoryView({
                     <div className="min-w-0">
                       <p className="font-mono text-xs font-bold uppercase tracking-wide">
                         {line.speaker}
-                        {isNira ? ` (${niraExp}) · ${getDynamicNiraSubtitle(state)}` : ''}
+                        {isNira ? ` (${niraExp}) · ${getDynamicAoifeSubtitle(state)}` : ''}
                       </p>
                       <p className="mt-1.5 font-display text-[18px] leading-relaxed font-bold">
                         {displayText}

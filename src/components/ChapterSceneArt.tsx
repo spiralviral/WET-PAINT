@@ -1,10 +1,8 @@
-import type { ArtId } from '../types/game';
-
 /**
  * Bespoke 1-bit animated SVG comic scenes for Chapters 2–5 and all 5 Endings.
  * Pure #000000 ink, #FFFFFF rim light, and #E01616 strictly for blood/magic/Nira/lies.
  */
-export function ChapterSceneSvg({ art }: { art: ArtId }) {
+export function ChapterSceneSvg({ art }: { art: string }) {
   switch (art) {
     case 'ch2_station':
       return (

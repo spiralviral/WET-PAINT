@@ -41,7 +41,7 @@ export type AnyExpression =
 export function resolvePortraitWho(speaker?: string): PortraitWho {
   const s = (speaker ?? '').toLowerCase();
   if (s.includes('better milo')) return 'better_milo';
-  if (s.includes('nira')) return 'nira';
+  if (s.includes('aoife') || s.includes('nira')) return 'nira';
   if (s.includes('more')) return 'more';
   if (s.includes('jadhav')) return 'jadhav';
   if (s.includes('biscuit')) return 'biscuit';

@@ -2,6 +2,7 @@ import type { GameState, PartyMode, ReplayModeId } from '../types/game';
 import { OPENING_NODES } from '../data/story';
 import { createNewGame, startPoliceEncounter } from './engine';
 import { startCardDuelEncounter, startGridGalleryEncounter } from './extraCombatEngine';
+import { startDrainRescueEncounter } from './drainRescueEngine';
 import { getTodaysRainSeed } from './rng';
 import type { CompanionId } from '../data/companions';
 
@@ -122,7 +123,7 @@ export function buildChapterFixture(
       },
     };
     state = withoutLieIds(state, ['lie_room19']);
-    return startGridGalleryEncounter(state, 'drain_chase');
+    return startDrainRescueEncounter(state);
   }
   if (target === 'preset_brant_gallery_direct') {
     state = {
@@ -145,7 +146,7 @@ export function buildChapterFixture(
     };
     state = withClue(state, 'clue_ledger_page', 'Fresh ledger page', 'Torn page naming Deputy Brant.', 'Room 19');
     state = withClue(state, 'item_proof_order', 'Signed gate order', 'Sable’s original twelve-year-old order.', 'Sluice archive');
-    return startGridGalleryEncounter(state, 'brant_gallery');
+    return startGridGalleryEncounter(state);
   }
   if (target === 'preset_sable_weakened') {
     state = {

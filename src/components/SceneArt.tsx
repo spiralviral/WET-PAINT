@@ -13,7 +13,7 @@ interface SceneArtProps {
   label?: string;
 }
 
-function modeForArt(art: ArtId): DitherSceneMode {
+function modeForArt(art: string): DitherSceneMode {
   if (art === 'title' || art === 'lodger_seawall' || art.startsWith('end_')) return 'sky';
   if (art === 'flat_fan' || art === 'philos_bar' || art === 'ch2_pillai' || art === 'ch3_breakfast' || art === 'ch4_sable_veranda') return 'fan_light';
   if (art === 'room19_inside' || art === 'room19_door' || art === 'nira_interlude' || art === 'ch4_records' || art === 'ch4_mural' || art === 'ch4_gallery' || art === 'ch2_refuge') return 'room_blinds';
