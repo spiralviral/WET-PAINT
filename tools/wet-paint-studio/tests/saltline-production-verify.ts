@@ -69,7 +69,7 @@ test('no raster/vector art, screenshot, or accepted runtime output is smuggled i
 test('written environment reference and quality rubric are included without rejected experiments', async () => {
   const environment = await readFile(path.join(packageRoot, 'ENVIRONMENT_REFERENCE.md'), 'utf8');
   const rubric = await readFile(path.join(packageRoot, 'VISUAL_QUALITY_RUBRIC.md'), 'utf8');
-  assert.match(environment, /rusted sluice release bar/i);
+  assert.match(environment, /rusted release bar/i);
   assert.match(environment, /three residents/);
   assert.match(rubric, /NOT SCORED — no illustration/);
   assert.match(environment, /immutable/);
