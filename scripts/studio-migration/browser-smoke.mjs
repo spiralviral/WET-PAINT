@@ -1,4 +1,4 @@
-import { chromium } from 'playwright';
+import { chromium } from '../../tools/wet-paint-studio/node_modules/playwright/index.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
