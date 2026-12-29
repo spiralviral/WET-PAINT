@@ -17,8 +17,11 @@ const replacements = [
   ["assert.equal(pack.manifest.files.length, 28);", "assert.equal(pack.manifest.files.length, 57);"],
 ];
 for (const [before, after] of replacements) {
-  if (!test.includes(before)) throw new Error('Missing Phase 1 test migration anchor: ' + before);
-  test = test.replaceAll(before, after);
+  if (test.includes(before)) {
+    test = test.replaceAll(before, after);
+  } else if (!test.includes(after)) {
+    throw new Error('Missing Phase 1 migration anchor and expected destination text: ' + before);
+  }
 }
 const required = [
   "assert.equal(baseCanon.characters.find((r) => r.id === 'milo')?.name, 'Milo Okafor');",
