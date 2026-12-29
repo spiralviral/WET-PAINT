@@ -1,31 +1,11 @@
-name: Verify Scene Art Studio
+name: Verify Scene Art Studio (shared local Studio verification)
 
 on:
-  push:
-    branches: [work/complete-scene-art-studio, main]
-    paths:
-      - 'tools/wet-paint-studio/**'
-      - '.github/workflows/scene-art-studio.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  scene-art-studio:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install isolated Studio dependencies
-        working-directory: tools/wet-paint-studio
-        run: npm install --no-audit --no-fund
-      - name: Document and provenance tests
-        working-directory: tools/wet-paint-studio
-        run: npm test
-      - name: Type-check and production build
-        working-directory: tools/wet-paint-studio
-        run: npm run build
+  studio-verification:
+    uses: ./.github/workflows/studio-migration.yml

@@ -1,41 +1,28 @@
-# WET-PAINT — Scene Art Studio
+# Wet Paint Studio
 
-A local-first scene illustration editor for producing layered, editable WET-PAINT environments. It runs as an independent Vite application inside this repository. It does not call Gemini, Google AI Studio, an image API or any paid/cloud service.
+Standalone local-first authoring and canon workbench for spiralviral/WET-PAINT. Run from this directory with the isolated package and lockfile. No remote model service, API key or cloud backend is required.
 
-## Run locally
+## Install and run
 
-From the repository root:
-
-```sh
-cd tools/wet-paint-studio
-npm install
+```bash
+npm ci --legacy-peer-deps
 npm run dev
 ```
 
-Open the local address printed by Vite. Production verification:
+Run verification/build:
 
-```sh
+```bash
 npm test
+npm run lint
 npm run build
-npm run preview
 ```
 
-## Scene workflow
+## Canon sync
 
-1. Choose a scene target loaded from `public/manifest/wet-paint-art-manifest.json`. It is copied from WET-PAINT's real `public/assets/art/manifest.json`; the adjacent metadata records its source commit, path and Git blob.
-2. Set 16:9, 4:3, 1:1 or 9:16 dimensions, or enter a custom canvas size.
-3. Compose with editable layers, rectangles, ellipses, paths, polygons and text. Add layers; select, hide or lock them; move objects between layers in the inspector.
-4. Add reusable grouped archways, warehouses, lamps, trees and cranes. Their constituent vector shapes remain separately editable.
-5. Select and drag objects, resize, group/ungroup, reorder or delete. Edit names, path data, polygon points, position, dimensions, rotation, fill, stroke, stroke width and palette colours.
-6. Save to browser local storage. Download the complete editable `.sceneart.json` document, or reopen one using **Open .sceneart.json**.
-7. Export SVG or 2× PNG for runtime use. Export a separate asset-package metadata JSON with target scene/story-art IDs, dimensions, output filenames and provenance.
+The monorepo integration workflow reads the current WET-PAINT integration tree, computes SHA-256 hashes and UTF-8 byte lengths, updates byte-for-byte read-only source snapshots and structured canon JSON, and generates `currentSource.ts` plus `source-sync-report.json`. The report detects additions, removals, changed content, missing/stale snapshots, digest mismatches and invalid ArtId/scene-target references. The generator writes only inside Studio; it never modifies game source.
 
-## Source vs runtime assets
+## Asset workflow
 
-- **Editable source:** JSON keeps canvas dimensions, background, palette, ordered layers, typed vector geometry, IDs, groups, visibility/lock state and provenance.
-- **Runtime exports:** SVG and PNG are generated from the editable source. Export never overwrites the source and never promotes an asset to the game manifest. Runtime promotion remains a separate review and art-pipeline step.
-- **Local-first:** the app reads its local static manifest copy. Editing, persistence and export execute in the browser; no remote model or API is used.
+Exports carry stable candidate IDs and source commit/manifest provenance. Candidate exports never edit the root art manifest or become accepted merely because export succeeds. Original Gemini images remain immutable references; rejected Koru vector and dither/stipple/engraving/threshold treatments remain outside runtime assets.
 
-## Verification
-
-`npm test` covers composed-scene creation, geometry edits, ordering, grouping, deletion, save/reopen, JSON import/export, SVG dimensions and structure, safe filenames, package metadata/provenance, exact manifest sync and the 500-line file limit. `npm run build` type-checks and builds the standalone app.
+See `docs/ROADMAP.md` for current tool support and limitations. Miniature Studio currently exports PNG snapshots only, not GLB/GLTF.

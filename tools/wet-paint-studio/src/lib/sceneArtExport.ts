@@ -13,7 +13,8 @@ export function computeExportDimensions(doc: SceneArtDocument, scale = 1): { wid
 function renderElement(item: SceneArtElement): string {
   const common = ' data-element-id="' + escapeXml(item.id) + '" data-group-id="' + escapeXml(item.groupId || '') +
     '" opacity="' + item.opacity + '" transform="translate(' + item.x + ' ' + item.y + ') rotate(' +
-    item.rotation + ' ' + item.width / 2 + ' ' + item.height / 2 + ')"';
+    item.rotation + ' ' + item.width / 2 + ' ' + item.height / 2 + ')' +
+    ((item.kind === 'path' || item.kind === 'polygon') ? ' scale(' + item.width / (item.baseWidth || item.width) + ' ' + item.height / (item.baseHeight || item.height) + ')' : '') + '"';
   const style = ' fill="' + escapeXml(item.fill) + '" stroke="' + escapeXml(item.stroke) +
     '" stroke-width="' + item.strokeWidth + '" stroke-linejoin="round" stroke-linecap="round"';
   if (item.kind === 'rect') return '<rect' + common + ' width="' + item.width + '" height="' + item.height + '"' + style + '/>';
@@ -58,7 +59,7 @@ export function createAssetPackageMetadata(
   return {
     schemaVersion: '1.0.0',
     packageType: 'wet-paint-scene-art',
-    sourceDocument: base + '.sceneart.json',
+    sourceDocument: safeSceneFilename(doc.title, target.id, 'sceneart.json'),
     targetSceneId: target.id,
     storyArtId: target.storyArtId,
     title: doc.title,
@@ -77,10 +78,10 @@ export async function sceneSvgToPng(svg: string, width: number, height: number):
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
   try {
     const image = new Image();
+    image.src = url;
     await new Promise<void>((resolve, reject) => {
       image.onload = () => resolve();
       image.onerror = () => reject(new Error('Could not rasterize the SVG scene.'));
-      image.src = url;
     });
     const canvas = document.createElement('canvas');
     canvas.width = width;

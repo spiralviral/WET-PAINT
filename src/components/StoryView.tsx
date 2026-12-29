@@ -15,7 +15,8 @@ import { getSceneAtmosphereProfile } from '../game/sceneProfiles';
 import type { GameState, StoryChoice, StoryNode } from '../types/game';
 import { DiceStrip } from './DiceToast';
 import { Portrait, resolvePortraitWho, type MiloExpression, type NiraExpression } from './Portraits';
-import { ClueInsetPanel, SceneArt } from './SceneArt';
+import { ClueInsetPanel } from './ClueInsetPanel';
+import { SceneArt } from './SceneArt';
 
 interface StoryViewProps {
   state: GameState;
@@ -324,8 +325,8 @@ export function StoryView({
                 );
               }
               if (line.kind === 'dialogue') {
-                const isNira = /(?:Aoife|Nira)/i.test(line.speaker ?? '');
-                const who = resolvePortraitWho(isNira ? 'Nira' : line.speaker);
+                const isNira = (line.speaker ?? '').includes('Aoife') || (line.speaker ?? '').includes('Nira');
+                const who = resolvePortraitWho(line.speaker);
                 return (
                   <div
                     key={line.id}

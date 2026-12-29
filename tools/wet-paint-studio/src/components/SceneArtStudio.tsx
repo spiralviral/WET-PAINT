@@ -4,7 +4,7 @@ import type { SceneArtDocument, SceneArtElement, SceneArtManifest } from '../typ
 import { SceneArtCanvas } from './SceneArtCanvas';
 import {
   addElement, addLayer, addReusableElement, createSceneElement, createStarterScene,
-  deleteElements, groupElements, orderElement, ungroupElements, updateElement, updateLayer,
+  deleteElements, groupElements, orderElement, reorderLayer, ungroupElements, updateElement, updateLayer,
 } from '../lib/sceneArtDocument';
 import { listSceneDocuments, loadSceneDocument, parseSceneDocument, saveSceneDocument, serializeSceneDocument } from '../lib/sceneArtPersistence';
 import {
@@ -49,12 +49,14 @@ export const SceneArtStudio: React.FC = () => {
       if (!active) return;
       const parsed = data as SceneArtManifest;
       setManifest(parsed);
-      setManifestCommit(typeof meta.commit === 'string' ? meta.commit : 'unknown');
+      const sourceCommit = typeof meta.sourceCommitSha === 'string' ? meta.sourceCommitSha
+        : typeof meta.commit === 'string' ? meta.commit : 'unknown';
+      setManifestCommit(sourceCommit);
       if (!Array.isArray(parsed.sceneTargets) || parsed.sceneTargets.length === 0) setManifestError('The current WET-PAINT manifest contains no sceneTargets.');
       else {
         const target = parsed.sceneTargets[0];
         const initial = createStarterScene(target);
-        initial.provenance.sourceManifestCommit = typeof meta.commit === 'string' ? meta.commit : 'unknown';
+        initial.provenance.sourceManifestCommit = sourceCommit;
         setDoc(initial);
         setAspect(target.aspectRatio || '16:9');
         setCustomWidth(initial.width);
@@ -86,12 +88,8 @@ export const SceneArtStudio: React.FC = () => {
   const changeTarget = (targetId: string) => {
     const target = targets.find((item) => item.id === targetId);
     if (!doc || !target) return;
-    const preset = ASPECTS.find((item) => item.value === target.aspectRatio);
-    updateDoc({ ...doc, targetSceneId: target.id, title: target.title,
-      ...(preset ? { width: preset.width, height: preset.height } : {}),
-      provenance: { ...doc.provenance, sourceManifestCommit: manifestCommit } });
-    if (preset) { setCustomWidth(preset.width); setCustomHeight(preset.height); setAspect(preset.value); }
-    else setAspect('custom');
+    updateDoc({ ...doc, targetSceneId: target.id, title: target.title, provenance: { ...doc.provenance, sourceManifestCommit: manifestCommit } });
+    setAspect(target.aspectRatio || '16:9');
   };
   const save = () => {
     if (!doc) return;
@@ -175,6 +173,8 @@ export const SceneArtStudio: React.FC = () => {
   };
   const updateSelected = (patch: Partial<SceneArtElement>) => {
     if (!doc || selectedIds.length !== 1) return;
+    const item = doc.elements.find((entry) => entry.id === selectedIds[0]);
+    if (!item || doc.layers.find((layer) => layer.id === item.layerId)?.locked) return;
     updateDoc(updateElement(doc, selectedIds[0], patch));
   };
   const addReusable = (kind: 'archway' | 'warehouse' | 'lamp' | 'tree' | 'crane') => {
@@ -185,6 +185,7 @@ export const SceneArtStudio: React.FC = () => {
     setSelectedIds(next.elements.filter((item) => item.groupId === lastGroup).map((item) => item.id));
   };
   const selectedOne = selected[0];
+  const activeLayer = layers.find((layer) => layer.id === activeLayerId);
 
   if (!doc) return <div className="p-8 text-[#e5dac6]">Loading local Scene Art manifest… {manifestError}</div>;
 
@@ -235,10 +236,32 @@ export const SceneArtStudio: React.FC = () => {
               <button title={layer.locked ? 'Unlock layer' : 'Lock layer'} onClick={() => updateDoc(updateLayer(doc, layer.id, { locked: !layer.locked }))} className="px-1 text-[10px]">{layer.locked ? '🔒' : '◇'}</button>
               <span className="px-1 text-[10px] text-[#849394]">{index + 1}</span>
             </div>)}
+            {activeLayer && <div className="mt-3 border-t border-[#405056] pt-3">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest">Active layer</h2>
+              <input aria-label="Layer name" value={activeLayer.name}
+                onChange={(event) => updateDoc(updateLayer(doc, activeLayer.id, { name: event.target.value }))}
+                className="w-full rounded border border-[#59676a] bg-[#10191d] p-2 text-xs text-[#f0e7d8]" />
+              <label className="mt-2 block text-[10px] text-[#adb8b1]">Layer opacity · {Math.round(activeLayer.opacity * 100)}%
+                <input aria-label="Layer opacity" type="range" min="0.05" max="1" step="0.05" value={activeLayer.opacity}
+                  onChange={(event) => updateDoc(updateLayer(doc, activeLayer.id, { opacity: Number(event.target.value) }))}
+                  className="w-full" />
+              </label>
+              <div className="mt-2 grid grid-cols-2 gap-1">
+                <button onClick={() => updateDoc(reorderLayer(doc, activeLayer.id, 'up'))}
+                  className="rounded border border-[#59676a] px-2 py-1 text-[10px]">Layer up ↑</button>
+                <button onClick={() => updateDoc(reorderLayer(doc, activeLayer.id, 'down'))}
+                  className="rounded border border-[#59676a] px-2 py-1 text-[10px]">Layer down ↓</button>
+              </div>
+            </div>}
             <h2 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-widest">Reusable elements</h2>
             <div className="grid grid-cols-2 gap-1">{(['archway', 'warehouse', 'lamp', 'tree', 'crane'] as const).map((item) =>
               <button key={item} onClick={() => addReusable(item)} className="rounded border border-[#59676a] px-2 py-2 text-left text-[11px] capitalize hover:bg-[#344449]">+ {item}</button>)}</div>
             <h2 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-widest">Palette</h2>
+            <label className="mb-3 block text-[10px] text-[#adb8b1]">Canvas background
+              <input aria-label="Canvas background" type="color" value={doc.background}
+                onChange={(event) => updateDoc({ ...doc, background: event.target.value })}
+                className="mt-1 h-8 w-full" />
+            </label>
             <div className="flex flex-wrap gap-2">{doc.palette.map((color, index) => <button key={color + index} title={color} onClick={() => updateSelected({ fill: color })}
               className="h-7 w-7 rounded-sm border border-white/30" style={{ backgroundColor: color }} />)}</div>
             <input aria-label="Palette colour" type="color" value={doc.palette[0] || '#c14e3d'} onChange={(event) => updateDoc({ ...doc, palette: [event.target.value, ...doc.palette.slice(1)] })} className="mt-2 h-8 w-full" />
@@ -250,8 +273,8 @@ export const SceneArtStudio: React.FC = () => {
                 <button disabled={selectedIds.length < 2} onClick={() => { const next = groupElements(doc, selectedIds); updateDoc(next); }} className="rounded border border-[#59676a] px-2 py-1 disabled:opacity-40">Group</button>
                 <button disabled={selectedIds.length === 0} onClick={() => updateDoc(ungroupElements(doc, selectedIds))} className="rounded border border-[#59676a] px-2 py-1 disabled:opacity-40">Ungroup</button>
                 <button disabled={!selectedIds.length} onClick={() => { updateDoc(deleteElements(doc, selectedIds)); setSelectedIds([]); }} className="rounded border border-[#8b5448] px-2 py-1 disabled:opacity-40"><Trash2 size={13} className="inline" /></button>
-                <button disabled={!selectedIds[0]} onClick={() => updateDoc(orderElement(doc, selectedIds[0], 'backward'))} className="rounded border border-[#59676a] px-2 py-1 disabled:opacity-40">↓</button>
-                <button disabled={!selectedIds[0]} onClick={() => updateDoc(orderElement(doc, selectedIds[0], 'forward'))} className="rounded border border-[#59676a] px-2 py-1 disabled:opacity-40">↑</button>
+                <button disabled={!selectedIds[0]} onClick={() => updateDoc(orderElement(doc, selectedIds[0], 'back'))} className="rounded border border-[#59676a] px-2 py-1 disabled:opacity-40">Back</button>
+                <button disabled={!selectedIds[0]} onClick={() => updateDoc(orderElement(doc, selectedIds[0], 'front'))} className="rounded border border-[#59676a] px-2 py-1 disabled:opacity-40">Front</button>
               </div>
             </div>
             <div className="min-h-0 flex-1"><SceneArtCanvas document={doc} selectedIds={selectedIds} onSelect={setSelectedIds} onChange={setDoc} /></div>
@@ -268,11 +291,6 @@ export const SceneArtStudio: React.FC = () => {
               {selectedOne.kind === 'text' && <><label className="mb-2 block text-[10px] text-[#adb8b1]">Text<input value={selectedOne.text || ''} onChange={(event) => updateSelected({ text: event.target.value })} className="mt-1 w-full rounded border border-[#59676a] bg-[#10191d] p-2 text-xs text-[#f0e7d8]" /></label><label className="mb-2 block text-[10px] text-[#adb8b1]">Font size<input type="number" min="8" max="200" value={selectedOne.fontSize || 32} onChange={(event) => updateSelected({ fontSize: Number(event.target.value) })} className="mt-1 w-full rounded border border-[#59676a] bg-[#10191d] p-2 text-xs text-[#f0e7d8]" /></label></>}
               {selectedOne.kind === 'path' && <label className="mb-2 block text-[10px] text-[#adb8b1]">Path geometry<textarea value={selectedOne.pathData || ''} onChange={(event) => updateSelected({ pathData: event.target.value })} rows={4} className="mt-1 w-full rounded border border-[#59676a] bg-[#10191d] p-2 text-[10px] text-[#f0e7d8]" /></label>}
               {selectedOne.kind === 'polygon' && <label className="mb-2 block text-[10px] text-[#adb8b1]">Polygon points<textarea value={selectedOne.points || ''} onChange={(event) => updateSelected({ points: event.target.value })} rows={3} className="mt-1 w-full rounded border border-[#59676a] bg-[#10191d] p-2 text-[10px] text-[#f0e7d8]" /></label>}
-              <label className="mb-2 block text-[10px] text-[#adb8b1]">Layer
-                <select aria-label="Object layer" value={selectedOne.layerId} onChange={(event) => updateSelected({ layerId: event.target.value })} className="mt-1 w-full rounded border border-[#59676a] bg-[#10191d] p-2 text-xs text-[#f0e7d8]">
-                  {layers.map((layer) => <option key={layer.id} value={layer.id}>{layer.name}</option>)}
-                </select>
-              </label>
               <div className="grid grid-cols-2 gap-2">
                 {(['x', 'y', 'width', 'height', 'rotation'] as const).map((field) => <label key={field} className="text-[10px] capitalize text-[#adb8b1]">{field}
                   <input type="number" value={selectedOne[field]} onChange={(event) => updateSelected({ [field]: Number(event.target.value) })} className="mt-1 w-full rounded border border-[#59676a] bg-[#10191d] p-2 text-xs text-[#f0e7d8]" /></label>)}

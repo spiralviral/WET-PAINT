@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "wet-paint.encounter-map/v1",
+  "assetId": "candidate-encounter-map-json-saltline-underdrains-chapter-2-rescue",
+  "assetStatus": "candidate",
+  "kind": "encounter-map-json",
+  "title": "Saltline Underdrains · Chapter 2 Rescue",
+  "output": {
+    "fileName": "saltline-underdrains-chapter-2-rescue-ch2_drain_rescue.game-map.json",
+    "format": "json",
+    "width": 8,
+    "height": 8
+  },
+  "targetSceneId": "saltline-underdrains",
+  "storyArtId": "saltline_underdrains",
+  "provenance": {
+    "repository": "spiralviral/WET-PAINT",
+    "sourceCommitSha": "2940a7a3e70684eb5df1ef3ba51d41b935949e1c",
+    "sourceManifestSha256": "817d627b2778420187e9fa018f671ec672446c20e9ab634372912292904d3c62",
+    "sourceManifestPath": "public/canon/source-hashes.json"
+  },
+  "exportedAt": "2026-12-29T07:53:58+05:30",
+  "encounterId": "ch2_drain_rescue"
+}

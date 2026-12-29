@@ -1,0 +1,641 @@
+{
+  "repo": "spiralviral/WET-PAINT",
+  "sourceBranch": "integration/studio-monorepo",
+  "commitSha": "2940a7a3e70684eb5df1ef3ba51d41b935949e1c",
+  "commitDate": "2026-12-29T07:53:58+05:30",
+  "commitMessage": "compat: retain superseded Studio validation entry points",
+  "gameVersion": 2,
+  "manifestVersion": "1.3.0",
+  "files": [
+    {
+      "path": "docs/WORLD_CANON.md",
+      "sha256": "b1d54330cda896b6713aab51d3ca9add378410754b4882448c0dc73ea57ce437",
+      "byteLength": 11037,
+      "domain": "World canon"
+    },
+    {
+      "path": "package.json",
+      "sha256": "e6724b805b465ddacf1849d8f98705b389617243f294d5ace67595b0ac8dfeda",
+      "byteLength": 1154,
+      "domain": "Game package and dependency contract"
+    },
+    {
+      "path": "public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md",
+      "sha256": "4e01b99d6f7b39132c4e0fb58bcac95e4b6b57c2fe46d61bf7f28ce84f9ed4e6",
+      "byteLength": 32736,
+      "domain": "Canonical Story Bible · Version 3.3"
+    },
+    {
+      "path": "public/assets/aistudio/historical/Wet_Paint_story_bible_v3-milo-dsouza-kajal-bunder.md",
+      "sha256": "bf78bb8281a27bf1e109dceb64447f6af7b4d94bf5afd84eda03775d1b323f44",
+      "byteLength": 27475,
+      "domain": "Historical reference; not active canon"
+    },
+    {
+      "path": "public/assets/art/manifest.json",
+      "sha256": "4fef5ba41745c8a470539d79095f8e5272c3bdbea11accf8bbe2cc488eb2ab90",
+      "byteLength": 1865,
+      "domain": "Production art target manifest"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "7484108f323ece2f8b7c674fd021cdcaceffb6492ee6b80f6ffe275684adf714",
+      "byteLength": 43761,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/AnimatedDie.tsx",
+      "sha256": "50324d884bdde9f77f856607c7f1e464267948f0bbd16773429487e3c159378e",
+      "byteLength": 4033,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/AudioMixerModal.tsx",
+      "sha256": "0e828a08a853b2609f5c5d06f0eb19f43d465c15f08fdc1387b36dcfb83ec62d",
+      "byteLength": 11778,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/CardDuelView.tsx",
+      "sha256": "0afa5d6018407d5e8b26a8e88f8c794d365dafc61111c2236f4cbf8a5f465c0a",
+      "byteLength": 13837,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/ChapterSceneArt.tsx",
+      "sha256": "50f195d2bd59498ea0150df89b2caeed994398b2f2e22e23f4ac471c04770a04",
+      "byteLength": 18399,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/ChapterSelectModal.tsx",
+      "sha256": "c3d44a6605c2564add0f9ed88b43af32cf36b6eb18cb8a55c0c96c697379178e",
+      "byteLength": 9203,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/CityMapModal.tsx",
+      "sha256": "4571ad0cdfbb0f47da777ace658d68bba8b519cb1072e66566ae7e07aa13e4e6",
+      "byteLength": 8021,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/ClueInsetPanel.tsx",
+      "sha256": "4b7498216b975df3d4368215c864f90011ff91cacea7bf9c683ff1a0fd455870",
+      "byteLength": 6466,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/CombatView.tsx",
+      "sha256": "dfd2e4551e2dfeeef0154290ac13443dd24cb81ebf1fee765abe5c48b6ddc899",
+      "byteLength": 29828,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/CompanionOrderPanel.tsx",
+      "sha256": "1b144a9e711b0e916350bb5661ad1807d3570be8e027fbb72038de4e5f91575b",
+      "byteLength": 4792,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/DiceToast.tsx",
+      "sha256": "9981a4a0489a89758c6ce243686155fa40eebc6f6d9fcf9336cb898cc0144ef1",
+      "byteLength": 2009,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/DitherCanvas.tsx",
+      "sha256": "884767c8554be7b0873de60e73d2247020c22a1acc0514750005357a2e05310a",
+      "byteLength": 7810,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/DrainRescueView.tsx",
+      "sha256": "178a276d6a2fecf7e20b72f0850c3dcdc955c100825fe11a33d171a652a591b9",
+      "byteLength": 10164,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/GridCombatView.tsx",
+      "sha256": "4089e6ba7dbb3a43de3afb7836d960b6670b896b8ed5ca049d520d3f44e99697",
+      "byteLength": 14459,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/Portraits.tsx",
+      "sha256": "c77ce83376df84c94a73fc4ceb16bb961f61447503f40566f9f60f1db903feb5",
+      "byteLength": 40023,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/SaveLoadModal.tsx",
+      "sha256": "acc46115ca2dc56897b1c49388d166709ab985b93c54a56caac8171e315e97a3",
+      "byteLength": 5629,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/SceneArt.tsx",
+      "sha256": "416d55a2e5d78f32fd80486903dc5275a7b3ac271d1de47b299b46669d88b56d",
+      "byteLength": 26952,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/SideLedgerModal.tsx",
+      "sha256": "86367ee5b72f7283b5fc74a2ed95bd9e7b9a77404d0d1dda3356ff20b0d1f109",
+      "byteLength": 75506,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/StoryView.tsx",
+      "sha256": "0a416635729bba41d25462a16e92f34243f104265bf7b14fb2e28a12d93be60f",
+      "byteLength": 20925,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/SummaryView.tsx",
+      "sha256": "027bcb01e0126cf51fa1be7892ee31a702817667fba14ca916768146dd5d1fda",
+      "byteLength": 14755,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/TitleScreen.tsx",
+      "sha256": "8e7185d9cbc976729608f244d3c04b23b83f682c9c6d48ef43cec5563a78ae44",
+      "byteLength": 20871,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/TutorialModal.tsx",
+      "sha256": "ecf4ef173767fdeda918ad10e985279459caf9f9ca5151d31edd017d34a197bd",
+      "byteLength": 5687,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/WarningSceneModal.tsx",
+      "sha256": "a18f1bfc6237684001edba0f4c37ab7c5a9fb0d6654270acdc70cba504ebbbc1",
+      "byteLength": 3281,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/data/alignmentAndJournal.ts",
+      "sha256": "3668361361b574efb2d414a0a947d37f71a0f281573bc2761e38a6490a33742a",
+      "byteLength": 20221,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/canvases.ts",
+      "sha256": "d84c8cbdc0c9477604088843616cea4e684a6a6f6c445341ee989c63be088d33",
+      "byteLength": 4224,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/chapter1Extended.ts",
+      "sha256": "4711cefe911fee501ab8d11f31cc816f9573c36ac3e3d7ce99b5533948d327e3",
+      "byteLength": 18170,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/chapter2Nodes.ts",
+      "sha256": "c1b90aea3585b541de02e78931696eeb837039f5c793253fceac955a7c7e4291",
+      "byteLength": 16081,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/chapter3Nodes.ts",
+      "sha256": "ba6856224726af9bf0315c09cae538edb42242a997ec5cda0bca5a426d09c553",
+      "byteLength": 12395,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/chapter4Nodes.ts",
+      "sha256": "13d95a481b06368c906f2417eaac320c0e14e737c480d50d83d09d42421e046e",
+      "byteLength": 16567,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/chapter5Betrayals.ts",
+      "sha256": "44d6f4ce55eeae0d94fe2e97168bd618b11349847e2218467b4fbb96d9fb86b5",
+      "byteLength": 5615,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/chapter5Nodes.ts",
+      "sha256": "318c7dd629abe6d9c09fedf4cd0ecd4677411a76acb951209d3d89a69fe8c7d9",
+      "byteLength": 14818,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/chapterReactions.ts",
+      "sha256": "ec7cf32b8d8c97848fd17b72ef4e56c58ee608830737e4d2edb6418f886c848a",
+      "byteLength": 3174,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/chapterSeedVariations.ts",
+      "sha256": "dd7c41d8459943c1ab3414e649bdbbb6bae96badf6e69bbd2154f480f6f910f1",
+      "byteLength": 5799,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/chapters2to5.ts",
+      "sha256": "5944cfaf264751572a43fb7c3eb51a686f97f4be620fb1ec5b6e41c7621ce6cb",
+      "byteLength": 538,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/characters.ts",
+      "sha256": "61ae32ae402b3333cdf5c562d71426c9e5c23352a5dd67459da6b096d1862155",
+      "byteLength": 6770,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/cityTime.ts",
+      "sha256": "a4618d1cad9b7865d9f78b42a1b302ed4418911c24b90a18157b662afd4fbc0e",
+      "byteLength": 6178,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/companions.ts",
+      "sha256": "16bed7109785dedbe23592881029faa30b0ed2107019454432e6dbf6879d9730",
+      "byteLength": 12662,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/directorLocationTables.ts",
+      "sha256": "8139509ca13db5515cc030d06ac1d18df048dd25636377619b6848f777df2722",
+      "byteLength": 7093,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/directorQuestions.ts",
+      "sha256": "2457f0a5c1444c2a97122a8c18d7f09d80a4459a1a9468dd4c13c81b7a06c714",
+      "byteLength": 3865,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/encounters.ts",
+      "sha256": "2bfa3ccf3f1d891e6ae3c5c04ef9f096087bc122772173b960b63a306f7fc5dc",
+      "byteLength": 6569,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/encountersData.ts",
+      "sha256": "e0af6ecbfaf848a1209c3bf83af5ddda7fd530ca7da83938a0a049f1a2eda82d",
+      "byteLength": 8268,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/endingNodes.ts",
+      "sha256": "f0ae7f222c1576b8ca9f6d9edbd82e78e993b6b59be7f39d39caa851b707e842",
+      "byteLength": 7655,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/endings.ts",
+      "sha256": "27f8086e0de425d9eb68c5e8ca69814629ee38232b32f65f647e6d732bc897ed",
+      "byteLength": 4899,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/itemsAndScars.ts",
+      "sha256": "f97b9b8fedb19a7c496c9e11e5b1c0e7e3e5c5532f2b1e50a1bcba1f5a11c241",
+      "byteLength": 4856,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/relics.ts",
+      "sha256": "e903252a4068ec0dee977fb43ebb07b1497771b0a95329436f5a0bae17677cb4",
+      "byteLength": 1932,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/replayModes.ts",
+      "sha256": "daf7bb579c8d935cb9c98fd5f3aa6f523143d402d4dad53192791055205d681b",
+      "byteLength": 3713,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/rules.ts",
+      "sha256": "c3ba0194c32deb50ce8a7a80b3a2146bc96a52b479845a680221d04c36c83cbf",
+      "byteLength": 3159,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/rumours.ts",
+      "sha256": "295db3ffa511d0266e3a3364b1b56cf9bb47ba88a7eb53d1c2b515e0adbb345c",
+      "byteLength": 3531,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/saltlineResidents.ts",
+      "sha256": "13a2d1076a7584e11eae04c0a74ecbf2a1054f283ec63b1aa17e6c0b951bec40",
+      "byteLength": 11368,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/story.ts",
+      "sha256": "891160b2513281012a6cb9bad4062dff0362b80a4b1a7a3ca7312535651de56c",
+      "byteLength": 11189,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/data/thirtiethName.ts",
+      "sha256": "0c7806ebe8264ee8f0c87e78f448d9a64a3ac5c44f5b44470d89712ec7d5658b",
+      "byteLength": 2068,
+      "domain": "Game data and story canon"
+    },
+    {
+      "path": "src/game/alignmentLogic.ts",
+      "sha256": "25acce58a766362f470a14ff9ba82e680659c99948dba9162b361af5dac8cdf0",
+      "byteLength": 13003,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/canvasesLogic.ts",
+      "sha256": "cf233c1a94c3612118b49e49f805db3ab695ad50e8a47e52694b0a58edff2868",
+      "byteLength": 8607,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/cardDuelEngine.test.ts",
+      "sha256": "31ed48fff555d43133a0837b6b1dee8b0b90c8adbb481de9a7131c704c58b951",
+      "byteLength": 7496,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/cardDuelEngine.ts",
+      "sha256": "69e6b1b81592e9b64a2ed97b82cb887d6eeed14e753c2a64544761398c73684a",
+      "byteLength": 16659,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/cardDuelRules.ts",
+      "sha256": "0fe7e6529db08ff0b59011a0407af58db472aca353a6982c8e53a166886cd349",
+      "byteLength": 797,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/chapter4Gallery.test.ts",
+      "sha256": "5046291a39497d1201de2c119767fb2786987ec713af73f52d9525b534927461",
+      "byteLength": 1333,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/chapter5BetrayalEngine.test.ts",
+      "sha256": "ef51f09fb28a77d16890f6c17956af93e97ca233eb01375a71b0fd980512d67e",
+      "byteLength": 10626,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/chapter5BetrayalEngine.ts",
+      "sha256": "bb9e0781606e43f1fab1011ebaa13240ecda9bf76692dd651ab3b0083cbaaffa",
+      "byteLength": 4397,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/chapterFixtures.ts",
+      "sha256": "c2dbef0ee25ba91cd2458e0ee7e376c18bcdc4bebe86e8838bc90c0921b2fda7",
+      "byteLength": 14231,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/cityTimeLogic.ts",
+      "sha256": "ee1182f63292f1e05fa0c857c1444363e57a8398983aced2000a9b495eba918e",
+      "byteLength": 6847,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/companionLogic.ts",
+      "sha256": "96495b308ae583b9d84bc54fff384cfd59a2d09d82b5ea4823de51ee14116135",
+      "byteLength": 8601,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/companionWarningEngine.ts",
+      "sha256": "a01ab4b29eced993150d870f61ab0e1c9853d409187240859f97269d15152bda",
+      "byteLength": 7823,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/drainRescueCompanions.ts",
+      "sha256": "0b9d18e7636da08cb1fa77dce39d75c6efa71ffa05434665c6471e93247041e7",
+      "byteLength": 2370,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/drainRescueEngine.test.ts",
+      "sha256": "6c89b65e20c4e1d90acf135f91944b370c245d7ce14bcf0a59b7c6cf3d316827",
+      "byteLength": 8363,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/drainRescueEngine.ts",
+      "sha256": "5acd41f6005e2ddf44a034bbc1d561d25963ee130f30b45b8ca2bc21ae423b3f",
+      "byteLength": 17852,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/drainRescueLayout.test.ts",
+      "sha256": "be95e84611c6a4252f37ecfb83f36ccb72f27f544160534dd50179010201231d",
+      "byteLength": 1423,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/drainRescueLayout.ts",
+      "sha256": "e3becdede039199026fc88facc2820c51cd34fe8481bfa8e567fbae16573f7bf",
+      "byteLength": 1391,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/drainRescueTactics.ts",
+      "sha256": "9ca8f79ee5e4cab16ee70fab032d969a30ff32e6b18a0cf1e0b17b71b4bbcc4f",
+      "byteLength": 4692,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/engine.ts",
+      "sha256": "7f0d15a7a4bf6c898af4a32fadff3b267e82154bbe9957283ce4f62954fbaad0",
+      "byteLength": 46827,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/extraCombatEngine.ts",
+      "sha256": "30d655c88d80c8e2e06963d0f08be533060f8a24ccbe6f8e47de0cb0b79d7201",
+      "byteLength": 2072,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/galleryEnemyTurn.ts",
+      "sha256": "57446cbc2bbeb50b2f2c18d0dbf3cb7a92fbd79d3763b476013fd75d39a7121f",
+      "byteLength": 8094,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/galleryGridEngine.ts",
+      "sha256": "36ea1dcc2e3b05ec02b46e8820ddc2d3e6a9deb1392b6813c45449146cdc0504",
+      "byteLength": 11783,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/galleryGridSupport.ts",
+      "sha256": "0d58b2b9aff9e18ef71e63f5cb92ff59a243b64d8a64b65b58016cf8a1b1a08d",
+      "byteLength": 7621,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/galleryGuardSetup.test.ts",
+      "sha256": "4cd1d863faac1d44cd766e91096f214830156a7d953c5ada5bf5cd1f8f39c708",
+      "byteLength": 2428,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/galleryGuardSetup.ts",
+      "sha256": "8ec84c6e70462e6fd95dc87c8b42936994923e5e1ad923e6e76917a6e9fcc8f9",
+      "byteLength": 1496,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/galleryTactics.test.ts",
+      "sha256": "c95760d0e5abf530813c4321c13f4a54e495edab05ab1951932b23ff2038ccad",
+      "byteLength": 5508,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/galleryTactics.ts",
+      "sha256": "70354fc101919bee03d81aa445d3996b30d43145aca2a696aeb007fff571cce3",
+      "byteLength": 4224,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/nightBleed.ts",
+      "sha256": "06b2c4736f7277be26cc69d231b35d80a543d3b170667ab92d0c28fcde7b193e",
+      "byteLength": 2203,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/phase7Director.test.ts",
+      "sha256": "342265bc483e7c8be7e9d3191e7ccdeb106e91081ad053394c5ab5c8ec2228e5",
+      "byteLength": 8497,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/phase7ReleaseCandidate.test.ts",
+      "sha256": "862d8fa4a0d1437e56bf28b159fed7b00d9cd0a77b77ec058439e54abaa2dd73",
+      "byteLength": 14879,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/proceduralDirector.ts",
+      "sha256": "66694c62b630fa68fa96dac05d16b90aaf885faccef011242e275145cdedb184",
+      "byteLength": 3895,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/relicsLogic.ts",
+      "sha256": "081aca8796296da0d9c9649be4015e6976352ac6759674830c09f06fdcdc3973",
+      "byteLength": 5245,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/rng.ts",
+      "sha256": "053efeaaa699af7b0914c3c51a1b3178ce495660bf71c4d1fce4b364797ec5c9",
+      "byteLength": 2631,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/rumoursLogic.ts",
+      "sha256": "0ab2865a8e4d43da40e9f17dbfcd29f8887d00c3cef025f4faffcdf0820624f6",
+      "byteLength": 6115,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/saltlineResidents.test.ts",
+      "sha256": "740ccbdb5784bc3e4295f213e494113b3f859458c9e8a8afa64a0c2bdcc54ed4",
+      "byteLength": 9304,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/saveMigrations.ts",
+      "sha256": "5dd9df8e9db153392d37d54e51c924e0651f001b83616e796019022b10b2e3e8",
+      "byteLength": 3853,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/sceneProfiles.ts",
+      "sha256": "3b29b8633ac0cc87e72107fbf2b58098477a99036adacf7be022fa41938498e1",
+      "byteLength": 8127,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/seedVariationResolver.ts",
+      "sha256": "d08b31425731ee4cf2a9530141fce3c91ecb68bf7c9d575a312af347ae1d5030",
+      "byteLength": 18677,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/seededDirector.test.ts",
+      "sha256": "c6cb3cae86482260055d0d58cd8369b74737eabbad94ee11b5804543083870ac",
+      "byteLength": 12711,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/sound.ts",
+      "sha256": "5088dfb1624615dd676e61b0d503a783b21ccd440223395ec4ef956e24a7cf25",
+      "byteLength": 44258,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/storage.ts",
+      "sha256": "41df29503ade71a391c76909697f20b674a9a623ac380c0815b4408938cbdeff",
+      "byteLength": 5477,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/thirtiethNameLogic.ts",
+      "sha256": "6c48aa4ff8404cdd27e3a671489a87e4a853e734270457e2dce69bfe40f1a485",
+      "byteLength": 3042,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/hooks/useDrainRescueActions.ts",
+      "sha256": "aed6f696f80cd8a5da3a0f822dd751f326a61887a17b97702e54df89041e47d4",
+      "byteLength": 1535,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3",
+      "byteLength": 159,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/types/chapter5Betrayals.ts",
+      "sha256": "52a2e77f0a1854dcc9a693670e0defb7425c4211c32a87dd9dbaea795ca51aa3",
+      "byteLength": 391,
+      "domain": "Game type contracts"
+    },
+    {
+      "path": "src/types/drainRescue.ts",
+      "sha256": "9013455cf87d0d1e260bb06da1c8bea2d00a7d1d2aa0582b1be007a648fa44f3",
+      "byteLength": 1455,
+      "domain": "Game type contracts"
+    },
+    {
+      "path": "src/types/game.ts",
+      "sha256": "c511b40b8d7612589a3f099e2ccec93a27dad9d3181e9587deb27818a83b0d02",
+      "byteLength": 11922,
+      "domain": "Game type contracts"
+    },
+    {
+      "path": "src/types/proceduralDirector.ts",
+      "sha256": "abfd0e2120ca048ca170bbdff78acfb63aa6972681a8e4d1391ca0ffbb78ca41",
+      "byteLength": 896,
+      "domain": "Game type contracts"
+    },
+    {
+      "path": "src/types/seedVariations.ts",
+      "sha256": "fcdf32ff11951dce7a987b97495d766b1f50572b0795812294f01fbb2aef17e7",
+      "byteLength": 1158,
+      "domain": "Game type contracts"
+    }
+  ]
+}

@@ -6,11 +6,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SlidersHorizontal, Volume2, VolumeX } from 'lucide-react';
 import { AudioMixerModal } from './components/AudioMixerModal';
+import { useDrainRescueActions } from './hooks/useDrainRescueActions';
 import { CardDuelView } from './components/CardDuelView';
 import { ChapterSelectModal, type Chapter1JumpTarget } from './components/ChapterSelectModal';
 import { CityMapModal } from './components/CityMapModal';
 import { CombatView } from './components/CombatView';
 import { GridCombatView } from './components/GridCombatView';
+import { DrainRescueView } from './components/DrainRescueView';
 import { SaveLoadModal } from './components/SaveLoadModal';
 import { SideLedgerModal } from './components/SideLedgerModal';
 import { StoryView } from './components/StoryView';
@@ -56,7 +58,6 @@ import {
   cardBargain,
   cardGiveOrder,
   cardUseScenery,
-  
   gridAttackEnemy,
   gridBargain,
   gridEndTurn,
@@ -68,6 +69,7 @@ import {
   startCardDuelEncounter,
   startGridGalleryEncounter,
 } from './game/extraCombatEngine';
+import { startDrainRescueEncounter } from './game/drainRescueEngine';
 import type { CanvasId } from './data/canvases';
 import { CH5_BETRAYAL_VIGNETTES } from './data/chapterSeedVariations';
 import type { CityLocationId } from './data/cityTime';
@@ -110,6 +112,7 @@ export default function App() {
   const [starterParty, setStarterParty] = useState<CompanionId[]>(['kale', 'philo']);
   const [replayMode, setReplayMode] = useState<ReplayModeId>('standard');
   const [game, setGame] = useState<GameState | null>(null);
+  const drainActions = useDrainRescueActions(setGame);
   const [slots, setSlots] = useState<SaveSlotSummary[]>(() => listSaveSlots());
   const [modal, setModal] = useState<ActiveModal>(null);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
@@ -474,7 +477,7 @@ export default function App() {
         const next = applyStoryChoice(prev, choice);
         if (choice.id === 'ch2_start_grid_fight') {
           sound.dice();
-          return startGridGalleryEncounter(next);
+          return startDrainRescueEncounter(next);
         }
         if (choice.id === 'ch4_start_grid_brant') {
           sound.dice();
@@ -1127,7 +1130,16 @@ export default function App() {
               />
             )}
 
-            {game.screen === 'GRID_COMBAT' && (
+            {game.screen === 'GRID_COMBAT' && game.drainRescue && (
+              <DrainRescueView
+                state={game}
+                bleed={activeBleed}
+                bleedIntensity={bleedIntensity}
+                {...drainActions}
+              />
+            )}
+
+            {game.screen === 'GRID_COMBAT' && !game.drainRescue && (
               <GridCombatView
                 state={game}
                 bleed={activeBleed}

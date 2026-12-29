@@ -1,0 +1,238 @@
+name: Sync and verify WET-PAINT Studio
+on:
+  push:
+    branches: [integration/studio-monorepo]
+    paths:
+      - ".github/workflows/studio-migration.yml"
+      - "scripts/studio-migration/**"
+      - "scripts/generate-studio-canon.ts"
+      - "scripts/generate-wetpaint-studio-defaults.ts"
+      - "scripts/finalize-studio-migration.mjs"
+      - "src/**"
+      - "public/assets/aistudio/**"
+      - "public/assets/art/manifest.json"
+      - "docs/WORLD_CANON.md"
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: write
+concurrency:
+  group: wet-paint-studio-migration-integration
+  cancel-in-progress: false
+jobs:
+  migrate-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out WET-PAINT integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: integration/studio-monorepo
+          fetch-depth: 0
+      - name: Check out current Studio source repository main
+        uses: actions/checkout@v4
+        with:
+          repository: spiralviral/wet-paint-studio
+          ref: main
+          path: studio-source
+          persist-credentials: false
+      - name: Record source revisions
+        id: revisions
+        run: |
+          echo "wet_paint=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "studio=$(git -C studio-source rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "studio_branch=$(git -C studio-source branch --show-current)" >> "$GITHUB_OUTPUT"
+      - name: Set up Node 22 and Python 3.12
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install refactor dependencies
+        working-directory: studio-source
+        run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
+      - name: Refactor oversized source components before migration
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/studio-migration/refactor-visual.py
+          python -m py_compile scripts/studio-migration/refactor-game-pack-engine.py
+          python -m py_compile scripts/studio-migration/refactor-studio-views.py
+          python scripts/studio-migration/refactor-visual.py studio-source
+          python scripts/studio-migration/refactor-game-pack-engine.py studio-source
+          python scripts/studio-migration/refactor-studio-views.py studio-source
+      - name: Stage Studio source under the monorepo
+        run: |
+          mkdir -p tools/wet-paint-studio
+          tar --exclude=.git --exclude=node_modules --exclude=dist -C studio-source -cf - . | tar -C tools/wet-paint-studio -xf -
+          rm -rf tools/wet-paint-studio/node_modules tools/wet-paint-studio/dist
+      - name: Integrate local Scene Art Studio
+        run: node scripts/studio-migration/integrate-scene-art.mjs tools/wet-paint-studio
+      - name: Generate current source canon, manifests and Studio defaults
+        run: |
+          set -euo pipefail
+          ./studio-source/node_modules/.bin/tsx scripts/generate-studio-canon.ts tools/wet-paint-studio
+          ./studio-source/node_modules/.bin/tsx scripts/generate-wetpaint-studio-defaults.ts tools/wet-paint-studio
+      - name: Finalize local-only package and roadmap
+        run: node scripts/finalize-studio-migration.mjs tools/wet-paint-studio
+      - name: Integrate 8x8 encounter Map Studio
+        run: node scripts/studio-migration/integrate-wetpaint-map.mjs tools/wet-paint-studio
+      - name: Integrate candidate asset packaging
+        run: node scripts/studio-migration/integrate-asset-workflow.mjs tools/wet-paint-studio
+      - name: Integrate backup and stale Game Pack protection
+        run: node scripts/studio-migration/integrate-backup-provenance.mjs tools/wet-paint-studio
+      - name: Replace generic RPG workspace defaults
+        run: node scripts/studio-migration/integrate-wetpaint-workspace.mjs tools/wet-paint-studio
+      - name: Align baseline fixtures with current Okafor canon
+        run: node scripts/studio-migration/update-phase1-tests.mjs tools/wet-paint-studio
+
+      - name: Generate or verify isolated Studio npm lockfile
+        working-directory: tools/wet-paint-studio
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --legacy-peer-deps --no-audit --no-fund
+          else
+            npm install --package-lock-only --legacy-peer-deps --no-audit --no-fund
+            npm ci --legacy-peer-deps --no-audit --no-fund
+          fi
+      - name: Generate Saltline candidate source package (no image output)
+        run: ./tools/wet-paint-studio/node_modules/.bin/tsx scripts/studio-migration/generate-saltline-package.ts
+      - name: Enforce 500-line source limit
+        run: node scripts/studio-migration/check-line-limits.mjs tools/wet-paint-studio
+      - name: Audit newly added repository source files
+        run: node scripts/studio-migration/audit-added-source-line-limits.mjs
+      - name: Run canon, map, asset, backup and Scene Art tests
+        id: studio-tests
+        working-directory: tools/wet-paint-studio
+        run: npm test
+      - name: Studio TypeScript check
+        id: studio-typecheck
+        working-directory: tools/wet-paint-studio
+        run: npm run lint
+      - name: Studio production build
+        id: studio-build
+        working-directory: tools/wet-paint-studio
+        run: npm run build
+      - name: Install Chromium
+        working-directory: tools/wet-paint-studio
+        run: |
+          npm install --no-save --no-package-lock --legacy-peer-deps playwright
+          npx playwright install chromium --only-shell
+      - name: Desktop and mobile browser smoke
+        id: studio-browser
+        run: |
+          set -euo pipefail
+          cd tools/wet-paint-studio
+          npm run preview -- --host 127.0.0.1 --port 4173 > ../../studio-preview.log 2>&1 &
+          echo $! > ../../studio-preview.pid
+          for attempt in $(seq 1 60); do
+            curl --fail --silent http://127.0.0.1:4173/ > /dev/null && break
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/ > /dev/null
+          cd ../..
+          node scripts/studio-migration/browser-smoke.mjs
+      - name: Generate root npm lockfile and verify install
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --legacy-peer-deps --no-audit --no-fund
+          else
+            npm install --package-lock-only --legacy-peer-deps --no-audit --no-fund
+            npm ci --legacy-peer-deps --no-audit --no-fund
+          fi
+      - name: Run game engine regression tests
+        id: game-tests
+        run: npm test
+      - name: Game TypeScript check
+        id: game-typecheck
+        run: npm run lint
+      - name: Game production build
+        id: game-build
+        run: npm run build
+      - name: Record actual result and capability limits
+        if: success()
+        env:
+          WET_PAINT_SHA: ${{ steps.revisions.outputs.wet_paint }}
+          STUDIO_SHA: ${{ steps.revisions.outputs.studio }}
+          STUDIO_BRANCH: ${{ steps.revisions.outputs.studio_branch }}
+          STUDIO_TESTS: ${{ steps.studio-tests.outcome }}
+          STUDIO_TYPECHECK: ${{ steps.studio-typecheck.outcome }}
+          STUDIO_BUILD: ${{ steps.studio-build.outcome }}
+          STUDIO_BROWSER: ${{ steps.studio-browser.outcome }}
+          GAME_TESTS: ${{ steps.game-tests.outcome }}
+          GAME_TYPECHECK: ${{ steps.game-typecheck.outcome }}
+          GAME_BUILD: ${{ steps.game-build.outcome }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const report = JSON.parse(fs.readFileSync('tools/wet-paint-studio/public/canon/source-sync-report.json', 'utf8'));
+          const rows = [
+            '# WET-PAINT Studio Migration Audit', '',
+            'Automated tests, TypeScript, production build, 500-line source audit and Chromium desktop/mobile smoke passed in this run.', '',
+            'WET-PAINT integration source: ' + process.env.WET_PAINT_SHA,
+            'Studio source repository: spiralviral/wet-paint-studio',
+            'Studio source branch: ' + process.env.STUDIO_BRANCH,
+            'Studio source commit: ' + process.env.STUDIO_SHA,
+            'Generated canon commit: ' + report.sourceCommitSha,
+            'Source manifest SHA-256: ' + report.sourceManifestSha256,
+            'Scanned source files: ' + report.sourceFileCount,
+            'Added: ' + report.addedFiles.length + ' · changed: ' + report.changedFiles.length + ' · removed: ' + report.removedFiles.length,
+            'Hash mismatches: ' + report.hashMismatches.length + ' · missing snapshots: ' + report.missingSnapshots.length + ' · stale snapshots: ' + report.staleStudioSnapshots.length,
+            'Invalid canon references: ' + report.invalidReferences.length,
+            '',
+            '## Tool adaptation and limits',
+            '- Canon, Character, Rulebook, Chronicle and Game Pack defaults are generated from current WET-PAINT source data.',
+            '- Canon sync uses the checked-out working tree at every run and writes only under tools/wet-paint-studio; no manually maintained remote SHA is primary authority.',
+            '- Map Studio defaults to 8×8; generic maps remain available. The export separates game-consumed fields from terrain/objective/interactable authoring extensions.',
+            '- Pixel Card exports PNG candidate packages; Miniature Studio exports PNG snapshots only, not GLB/GLTF.',
+            '- Game Pack apply and backup restore reject stale source-manifest provenance.',
+            '- Asset export never approves or promotes work into the active game manifest.',
+            '',
+            'Original Gemini illustrations remain immutable reference material. Rejected Koru vector and dither/stipple/engraving/threshold experiments remain out of runtime assets.',
+            '',
+            'Remaining game integration: terrain, cell obstacles, objectives and interactables remain authoring-only map extensions until separately implemented in game runtime.',
+          ];
+          fs.mkdirSync('docs', { recursive: true });
+          fs.writeFileSync('docs/STUDIO_MIGRATION_AUDIT.md', rows.join('\n'));
+          fs.writeFileSync('docs/STUDIO_TOOLS_ADAPTATION.md', rows.slice(rows.indexOf('## Tool adaptation and limits')).join('\n'));
+          fs.appendFileSync('docs/SALTLINE_ART_PRODUCTION_REPORT.md', [
+            '',
+            '## Automated verification results',
+            '',
+            '| Check | Result |',
+            '| --- | --- |',
+            '| Studio tests | ' + process.env.STUDIO_TESTS + ' |',
+            '| Studio TypeScript | ' + process.env.STUDIO_TYPECHECK + ' |',
+            '| Studio production build | ' + process.env.STUDIO_BUILD + ' |',
+            '| Studio desktop/mobile browser smoke (no screenshots) | ' + process.env.STUDIO_BROWSER + ' |',
+            '| Game engine regression tests | ' + process.env.GAME_TESTS + ' |',
+            '| Game TypeScript | ' + process.env.GAME_TYPECHECK + ' |',
+            '| Game production build | ' + process.env.GAME_BUILD + ' |',
+            '',
+            'These automated checks do not substitute for the absent scene illustration or visual-quality review. The target remains unproduced and not accepted.',
+            '',
+          ].join('\n'));
+          NODE
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json tools/wet-paint-studio/package-lock.json tools/wet-paint-studio public/assets/art/candidates/saltline-underdrains docs/SALTLINE_ART_PRODUCTION_REPORT.md docs/STUDIO_MIGRATION_AUDIT.md docs/STUDIO_TOOLS_ADAPTATION.md
+          if ! git diff --cached --quiet; then
+            git commit -m "feat: sync WET-PAINT canon and adapt Studio tools"
+            git push origin HEAD:integration/studio-monorepo
+          fi
+      - name: Upload source sync and browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wet-paint-studio-adaptation-evidence
+          path: |
+            tools/wet-paint-studio/public/canon/source-sync-report.json
+            tools/wet-paint-studio/public/canon/source-hashes.json
+            tools/wet-paint-studio/public/canon/source-files/
+            studio-preview.log
+            public/assets/art/candidates/saltline-underdrains/
+            docs/SALTLINE_ART_PRODUCTION_REPORT.md
+          if-no-files-found: warn
+          retention-days: 30

@@ -2,6 +2,7 @@ import type { GameState, PartyMode, ReplayModeId } from '../types/game';
 import { OPENING_NODES } from '../data/story';
 import { createNewGame, startPoliceEncounter } from './engine';
 import { startCardDuelEncounter, startGridGalleryEncounter } from './extraCombatEngine';
+import { startDrainRescueEncounter } from './drainRescueEngine';
 import { getTodaysRainSeed } from './rng';
 import type { CompanionId } from '../data/companions';
 
@@ -122,7 +123,7 @@ export function buildChapterFixture(
       },
     };
     state = withoutLieIds(state, ['lie_room19']);
-    return startGridGalleryEncounter(state);
+    return startDrainRescueEncounter(state);
   }
   if (target === 'preset_brant_gallery_direct') {
     state = {

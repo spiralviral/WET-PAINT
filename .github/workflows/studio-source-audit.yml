@@ -1,0 +1,102 @@
+name: Studio source verification and handoff
+
+on:
+  push:
+    branches:
+      - integration/studio-monorepo
+    paths:
+      - ".github/workflows/studio-source-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-studio-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out WET-PAINT integration branch
+        uses: actions/checkout@v4
+
+      - name: Check out the exact Studio source revision
+        uses: actions/checkout@v4
+        with:
+          repository: spiralviral/wet-paint-studio
+          ref: a3d594be382fbb0b5f529307b0458faa71c193e4
+          path: studio-source
+          persist-credentials: false
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Record source inventory and baseline
+        run: |
+          mkdir -p artifacts
+          git -C studio-source rev-parse HEAD | tee artifacts/studio-source-commit.txt
+          node --input-type=module <<'NODE'
+          import { readdir, readFile, stat } from 'node:fs/promises';
+          import path from 'node:path';
+          const root = 'studio-source';
+          const files = [];
+          async function walk(dir) {
+            for (const entry of await readdir(dir, { withFileTypes: true })) {
+              if (['node_modules', '.git', 'dist'].includes(entry.name)) continue;
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) await walk(full);
+              else if (/\\.(tsx?|jsx?)$/.test(entry.name)) {
+                const content = await readFile(full, 'utf8');
+                files.push({path: full, lines: content.split(/\\r?\\n/).length, bytes: (await stat(full)).size});
+              }
+            }
+          }
+          await walk(root);
+          files.sort((a,b) => a.path.localeCompare(b.path));
+          await (await import('node:fs/promises')).writeFile('artifacts/source-line-counts.json', JSON.stringify(files, null, 2) + '\\n');
+          console.log(JSON.stringify({sourceFiles: files.length, over500: files.filter(f => f.lines > 500)}, null, 2));
+          NODE
+
+      - name: Install dependencies (baseline source)
+        run: |
+          cd studio-source
+          npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
+
+      - name: Run Phase 1.2 tests (baseline source)
+        continue-on-error: true
+        run: |
+          cd studio-source
+          set +e
+          npm test 2>&1 | tee ../artifacts/test.log
+          echo ${PIPESTATUS[0]} > ../artifacts/test.exit
+
+      - name: Run TypeScript check (baseline source)
+        continue-on-error: true
+        run: |
+          cd studio-source
+          set +e
+          npm run lint 2>&1 | tee ../artifacts/lint.log
+          echo ${PIPESTATUS[0]} > ../artifacts/lint.exit
+
+      - name: Run production build (baseline source)
+        continue-on-error: true
+        run: |
+          cd studio-source
+          set +e
+          npm run build 2>&1 | tee ../artifacts/build.log
+          echo ${PIPESTATUS[0]} > ../artifacts/build.exit
+
+      - name: Package exact source for repair/migration
+        if: always()
+        run: |
+          tar --exclude=studio-source/node_modules --exclude=studio-source/.git --exclude=studio-source/dist -czf artifacts/studio-source.tar.gz studio-source
+          cp studio-source/package.json artifacts/studio-package.json
+
+      - name: Upload source and baseline evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wet-paint-studio-source-audit
+          path: artifacts/
+          retention-days: 30

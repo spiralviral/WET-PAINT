@@ -1,0 +1,724 @@
+{
+  "schemaVersion": "wet-paint.encounter-map/v1",
+  "id": "saltline-underdrains-ch2-drain-rescue-v1",
+  "name": "Saltline Underdrains · Chapter 2 Rescue",
+  "encounterId": "ch2_drain_rescue",
+  "targetSceneId": "saltline-underdrains",
+  "storyArtId": "saltline_underdrains",
+  "width": 8,
+  "height": 8,
+  "cells": [
+    {
+      "x": 0,
+      "y": 0,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "terrain": "floor",
+      "obstacle": "none"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "terrain": "water",
+      "obstacle": "none"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "terrain": "water",
+      "obstacle": "none"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "terrain": "water",
+      "obstacle": "none"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "terrain": "water",
+      "obstacle": "none"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "terrain": "water",
+      "obstacle": "none"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "terrain": "water",
+      "obstacle": "none"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "terrain": "water",
+      "obstacle": "none"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "terrain": "water",
+      "obstacle": "none"
+    }
+  ],
+  "coverTiles": [],
+  "exitTiles": [
+    {
+      "x": 6,
+      "y": 0
+    },
+    {
+      "x": 7,
+      "y": 0
+    },
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 0,
+      "y": 1
+    }
+  ],
+  "units": [
+    {
+      "id": "milo",
+      "name": "Milo Okafor",
+      "team": "player",
+      "x": 3,
+      "y": 7,
+      "hp": 10,
+      "maxHp": 10,
+      "nerve": 0,
+      "maxNerve": 0,
+      "move": 3,
+      "range": 0,
+      "damageMin": 0,
+      "damageMax": 0,
+      "vitalLabel": "Composure",
+      "notes": "Composure is a read-only reference; this map introduces no HP or combat rule."
+    },
+    {
+      "id": "resident-left",
+      "name": "Resident 1 · left",
+      "team": "resident",
+      "x": 2,
+      "y": 3,
+      "hp": 0,
+      "maxHp": 0,
+      "nerve": 0,
+      "maxNerve": 0,
+      "move": 0,
+      "range": 0,
+      "damageMin": 0,
+      "damageMax": 0,
+      "notes": "Rescue objective, not a combat unit. Status and witness outcomes remain in DrainRescueState."
+    },
+    {
+      "id": "resident-middle",
+      "name": "Resident 2 · middle",
+      "team": "resident",
+      "x": 3,
+      "y": 3,
+      "hp": 0,
+      "maxHp": 0,
+      "nerve": 0,
+      "maxNerve": 0,
+      "move": 0,
+      "range": 0,
+      "damageMin": 0,
+      "damageMax": 0,
+      "notes": "Rescue objective, not a combat unit. Status and witness outcomes remain in DrainRescueState."
+    },
+    {
+      "id": "resident-right",
+      "name": "Resident 3 · right",
+      "team": "resident",
+      "x": 4,
+      "y": 3,
+      "hp": 0,
+      "maxHp": 0,
+      "nerve": 0,
+      "maxNerve": 0,
+      "move": 0,
+      "range": 0,
+      "damageMin": 0,
+      "damageMax": 0,
+      "notes": "Rescue objective, not a combat unit. Status and witness outcomes remain in DrainRescueState."
+    },
+    {
+      "id": "lantern",
+      "name": "Lantern bearer",
+      "team": "enemy",
+      "x": 0,
+      "y": 1,
+      "hp": 4,
+      "maxHp": 4,
+      "nerve": 0,
+      "maxNerve": 0,
+      "move": 1,
+      "range": 1,
+      "damageMin": 0,
+      "damageMax": 0,
+      "encounterRole": "lantern_bearer",
+      "notes": "Dedicated DrainPursuerState; generic GridUnitDef fields are not used by this encounter."
+    },
+    {
+      "id": "blocker",
+      "name": "Stair blocker",
+      "team": "enemy",
+      "x": 6,
+      "y": 2,
+      "hp": 4,
+      "maxHp": 4,
+      "nerve": 0,
+      "maxNerve": 0,
+      "move": 1,
+      "range": 1,
+      "damageMin": 0,
+      "damageMax": 0,
+      "encounterRole": "stair_blocker",
+      "notes": "Dedicated DrainPursuerState; generic GridUnitDef fields are not used by this encounter."
+    },
+    {
+      "id": "cutter",
+      "name": "Sluice cutter",
+      "team": "enemy",
+      "x": 7,
+      "y": 3,
+      "hp": 3,
+      "maxHp": 3,
+      "nerve": 0,
+      "maxNerve": 0,
+      "move": 1,
+      "range": 1,
+      "damageMin": 0,
+      "damageMax": 0,
+      "encounterRole": "resident_cutter",
+      "notes": "Dedicated DrainPursuerState; generic GridUnitDef fields are not used by this encounter."
+    }
+  ],
+  "objectives": [
+    {
+      "id": "rescue-resident-left",
+      "kind": "rescue",
+      "label": "Rescue resident 1 · left",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "id": "rescue-resident-middle",
+      "kind": "rescue",
+      "label": "Rescue resident 2 · middle",
+      "x": 3,
+      "y": 3
+    },
+    {
+      "id": "rescue-resident-right",
+      "kind": "rescue",
+      "label": "Rescue resident 3 · right",
+      "x": 4,
+      "y": 3
+    },
+    {
+      "id": "escape-route-0",
+      "kind": "escape",
+      "label": "North stairs",
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "escape-route-1",
+      "kind": "escape",
+      "label": "North stairs",
+      "x": 7,
+      "y": 0
+    },
+    {
+      "id": "escape-route-2",
+      "kind": "escape",
+      "label": "Latch west back grate",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "escape-route-3",
+      "kind": "escape",
+      "label": "Latch west back grate",
+      "x": 0,
+      "y": 1
+    }
+  ],
+  "interactables": [
+    {
+      "id": "sluice-release-bar",
+      "kind": "gate",
+      "label": "Rusted sluice release bar",
+      "x": 3,
+      "y": 4,
+      "effect": "Adjacent action opens the sluice; each trapped resident is pulled through separately."
+    },
+    {
+      "id": "dry-mill-plank",
+      "kind": "plank",
+      "label": "Dry mill plank",
+      "x": 3,
+      "y": 5,
+      "effect": "Adjacent action braces the plank and delays the next tide surge by one turn."
+    },
+    {
+      "id": "latch-west-back-grate",
+      "kind": "gate",
+      "label": "Latch back grate",
+      "x": 0,
+      "y": 1,
+      "effect": "Requires Latch as an active party member; enables the west exits."
+    }
+  ],
+  "scenario": {
+    "encounterId": "ch2_drain_rescue",
+    "gridSize": 8,
+    "miloStart": {
+      "x": 3,
+      "y": 7
+    },
+    "residents": [
+      {
+        "id": "left",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "id": "middle",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "id": "right",
+        "x": 4,
+        "y": 3
+      }
+    ],
+    "pursuers": [
+      {
+        "id": "lantern",
+        "label": "Lantern bearer",
+        "role": "lantern_bearer",
+        "x": 0,
+        "y": 1,
+        "hp": 4,
+        "maxHp": 4,
+        "intent": "approach_milo",
+        "intentText": "Sweeps the culvert and closes on Milo."
+      },
+      {
+        "id": "blocker",
+        "label": "Stair blocker",
+        "role": "stair_blocker",
+        "x": 6,
+        "y": 2,
+        "hp": 4,
+        "maxHp": 4,
+        "intent": "take_stairs",
+        "intentText": "Moves to block the north stairs."
+      },
+      {
+        "id": "cutter",
+        "label": "Sluice cutter",
+        "role": "resident_cutter",
+        "x": 7,
+        "y": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "intent": "approach_resident",
+        "intentText": "Moves to cut off the nearest trapped resident."
+      }
+    ],
+    "rescueGate": {
+      "x": 3,
+      "y": 4
+    },
+    "plankPoint": {
+      "x": 3,
+      "y": 5
+    },
+    "mainExits": [
+      {
+        "x": 6,
+        "y": 0
+      },
+      {
+        "x": 7,
+        "y": 0
+      }
+    ],
+    "backExits": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 1
+      }
+    ],
+    "tide": {
+      "initialRow": 7,
+      "roundsUntilSurge": 2,
+      "intervalTurns": 2,
+      "rowsPerSurge": 1
+    },
+    "movement": {
+      "miloMaxManhattanDistance": 3,
+      "actionsPerTurn": 1
+    },
+    "costs": {
+      "witnessesPerResidentLost": 2,
+      "composurePerFloodedSurge": 1
+    },
+    "pursuerTurnOrder": [
+      "blocker",
+      "cutter",
+      "lantern"
+    ]
+  },
+  "provenance": {
+    "repository": "spiralviral/WET-PAINT",
+    "sourceCommitSha": "2940a7a3e70684eb5df1ef3ba51d41b935949e1c",
+    "sourceManifestSha256": "817d627b2778420187e9fa018f671ec672446c20e9ab634372912292904d3c62",
+    "sourceManifestPath": "public/canon/source-hashes.json",
+    "generatedAt": "2026-12-29T07:53:58+05:30"
+  }
+}

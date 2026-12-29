@@ -16,7 +16,7 @@ export function createSceneDocument(target: SceneArtTarget, now = new Date().toI
     id,
     title: target.title || 'Untitled Scene',
     targetSceneId: target.id,
-    width: target.aspectRatio === '9:16' ? 900 : 1600,
+    width: target.aspectRatio === '9:16' ? 900 : target.aspectRatio === '1:1' ? 1200 : target.aspectRatio === '4:3' ? 1200 : 1600,
     height: target.aspectRatio === '9:16' ? 1600 : target.aspectRatio === '1:1' ? 1200 : 900,
     background: '#D6C6A7',
     palette: [...DEFAULT_SCENE_PALETTE],
@@ -39,13 +39,17 @@ export function createSceneDocument(target: SceneArtTarget, now = new Date().toI
   };
 }
 
+function canEditElement(doc: SceneArtDocument, item: SceneArtElement): boolean {
+  return !item.locked && !doc.layers.find((layer) => layer.id === item.layerId)?.locked;
+}
+
 function element(
   id: string, layerId: string, name: string, kind: SceneArtElement['kind'],
   x: number, y: number, width: number, height: number, fill: string, stroke = 'none',
   strokeWidth = 0, pathData?: string, points?: string,
 ): SceneArtElement {
   return {
-    id, layerId, name, kind, x, y, width, height, rotation: 0, fill, stroke,
+    id, layerId, name, kind, x, y, width, height, baseWidth: width, baseHeight: height, rotation: 0, fill, stroke,
     strokeWidth, opacity: 1, visible: true, locked: false, pathData, points,
   };
 }
@@ -80,7 +84,7 @@ export function createStarterScene(target: SceneArtTarget, now = new Date().toIS
 
 export function createSceneElement(kind: SceneArtElement['kind'], layerId: string, id = makeSceneId('object')): SceneArtElement {
   const common = { id, layerId, name: 'New ' + kind, kind, x: 520, y: 360, width: 180, height: 120,
-    rotation: 0, fill: '#C14E3D', stroke: '#25353A', strokeWidth: 4, opacity: 1, visible: true, locked: false } as SceneArtElement;
+    rotation: 0, baseWidth: 180, baseHeight: 120, fill: '#C14E3D', stroke: '#25353A', strokeWidth: 4, opacity: 1, visible: true, locked: false } as SceneArtElement;
   if (kind === 'text') return { ...common, text: 'New inscription', fontSize: 34, fill: '#26383B', stroke: 'none', strokeWidth: 0 };
   if (kind === 'path') return { ...common, pathData: 'M0 100 C40 0 130 0 180 100' };
   if (kind === 'polygon') return { ...common, points: '0,120 90,0 180,120' };
@@ -92,24 +96,24 @@ export function addElement(doc: SceneArtDocument, item: SceneArtElement): SceneA
 }
 
 export function updateElement(doc: SceneArtDocument, id: string, patch: Partial<SceneArtElement>): SceneArtDocument {
-  return touch({ ...doc, elements: doc.elements.map((item) => item.id === id && !item.locked
+  return touch({ ...doc, elements: doc.elements.map((item) => item.id === id && canEditElement(doc, item)
     ? { ...item, ...patch, id: item.id, layerId: item.layerId } : item) });
 }
 
 export function moveElements(doc: SceneArtDocument, ids: string[], dx: number, dy: number): SceneArtDocument {
   const selected = new Set(ids);
-  return touch({ ...doc, elements: doc.elements.map((item) => selected.has(item.id) && !item.locked
+  return touch({ ...doc, elements: doc.elements.map((item) => selected.has(item.id) && canEditElement(doc, item)
     ? { ...item, x: item.x + dx, y: item.y + dy } : item) });
 }
 
 export function scaleElement(doc: SceneArtDocument, id: string, sx: number, sy: number): SceneArtDocument {
-  return touch({ ...doc, elements: doc.elements.map((item) => item.id === id && !item.locked
+  return touch({ ...doc, elements: doc.elements.map((item) => item.id === id && canEditElement(doc, item)
     ? { ...item, width: Math.max(4, item.width * sx), height: Math.max(4, item.height * sy) } : item) });
 }
 
 export function orderElement(doc: SceneArtDocument, id: string, direction: 'forward' | 'backward' | 'front' | 'back'): SceneArtDocument {
   const from = doc.elements.findIndex((item) => item.id === id);
-  if (from < 0) return doc;
+  if (from < 0 || !canEditElement(doc, doc.elements[from])) return doc;
   const elements = [...doc.elements];
   const [item] = elements.splice(from, 1);
   const to = direction === 'front' ? elements.length : direction === 'back' ? 0
@@ -131,12 +135,23 @@ export function ungroupElements(doc: SceneArtDocument, ids: string[]): SceneArtD
 
 export function deleteElements(doc: SceneArtDocument, ids: string[]): SceneArtDocument {
   const selected = new Set(ids);
-  return touch({ ...doc, elements: doc.elements.filter((item) => !selected.has(item.id) || item.locked) });
+  return touch({ ...doc, elements: doc.elements.filter((item) => !selected.has(item.id) || !canEditElement(doc, item)) });
 }
 
 export function addLayer(doc: SceneArtDocument, name: string): SceneArtDocument {
   const id = makeSceneId('layer');
   return touch({ ...doc, layers: [...doc.layers, { id, name, visible: true, locked: false, opacity: 1 }] });
+}
+
+export function reorderLayer(doc: SceneArtDocument, id: string, direction: 'up' | 'down' | 'front' | 'back'): SceneArtDocument {
+  const from = doc.layers.findIndex((layer) => layer.id === id);
+  if (from < 0) return doc;
+  const layers = [...doc.layers];
+  const [layer] = layers.splice(from, 1);
+  const to = direction === 'front' ? layers.length : direction === 'back' ? 0
+    : Math.max(0, Math.min(layers.length, from + (direction === 'up' ? 1 : -1)));
+  layers.splice(to, 0, layer);
+  return touch({ ...doc, layers });
 }
 
 export function updateLayer(doc: SceneArtDocument, id: string, patch: Partial<SceneArtLayer>): SceneArtDocument {
@@ -146,7 +161,6 @@ export function updateLayer(doc: SceneArtDocument, id: string, patch: Partial<Sc
 export function addReusableElement(doc: SceneArtDocument, kind: 'archway' | 'warehouse' | 'lamp' | 'tree' | 'crane'): SceneArtDocument {
   const groupId = makeSceneId('group');
   const layerId = doc.layers.find((layer) => layer.name === 'Architecture')?.id || doc.layers[0]?.id || 'layer-architecture';
-  const start = doc.elements.length;
   const items: SceneArtElement[] = [];
   const push = (name: string, shape: SceneArtElement) => items.push({ ...shape, id: makeSceneId('object'), layerId, groupId, name });
   if (kind === 'archway') {

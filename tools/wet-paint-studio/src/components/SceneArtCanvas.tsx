@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { SceneArtDocument, SceneArtElement } from '../types/sceneArt';
-import { moveElements, updateElement } from '../lib/sceneArtDocument';
+import { updateElement } from '../lib/sceneArtDocument';
 
 interface SceneArtCanvasProps {
   document: SceneArtDocument;
@@ -25,7 +25,8 @@ function ElementShape({ item, onPointerDown }: { item: SceneArtElement; onPointe
     strokeWidth: item.strokeWidth,
     strokeLinejoin: 'round' as const,
     strokeLinecap: 'round' as const,
-    transform: 'translate(' + item.x + ' ' + item.y + ') rotate(' + item.rotation + ' ' + item.width / 2 + ' ' + item.height / 2 + ')',
+    transform: 'translate(' + item.x + ' ' + item.y + ') rotate(' + item.rotation + ' ' + item.width / 2 + ' ' + item.height / 2 + ')' +
+      ((item.kind === 'path' || item.kind === 'polygon') ? ' scale(' + item.width / (item.baseWidth || item.width) + ' ' + item.height / (item.baseHeight || item.height) + ')' : ''),
     onPointerDown: (event: ReactPointerEvent<SVGElement>) => onPointerDown(event, item.id),
     style: { cursor: item.locked ? 'not-allowed' : 'move' },
   };
@@ -87,9 +88,10 @@ export const SceneArtCanvas: React.FC<SceneArtCanvasProps> = ({ document: doc, s
   return (
     <div className="relative flex min-h-[420px] h-full w-full items-center justify-center overflow-auto bg-[#1b2427] p-5">
       <svg ref={svgRef} data-testid="scene-art-canvas" viewBox={'0 0 ' + doc.width + ' ' + doc.height}
-        width="100%" height="100%" preserveAspectRatio="xMidYMid meet"
-        className="max-h-full max-w-full border border-[#7d8988] shadow-2xl touch-none"
-        style={{ aspectRatio: doc.width + '/' + doc.height, background: doc.background }}
+        width={doc.width} height={doc.height} preserveAspectRatio="xMidYMid meet"
+        className="block max-h-full max-w-full border border-[#7d8988] shadow-2xl touch-none"
+        style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%',
+          aspectRatio: doc.width + '/' + doc.height, background: doc.background }}
         onPointerDown={() => onSelect([])} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp}>
         <defs>
           <pattern id="scene-grid" width="40" height="40" patternUnits="userSpaceOnUse">

@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "wet-paint.production-art-candidate/v1",
+  "packageId": "saltline-underdrains-chapter-2",
+  "packageStatus": "candidate-authoring-package-not-accepted",
+  "accepted": false,
+  "target": {
+    "sceneTargetId": "saltline-underdrains",
+    "storyArtId": "saltline_underdrains",
+    "chapter": 2,
+    "encounterId": "ch2_drain_rescue",
+    "title": "Saltline Underdrains",
+    "aspectRatio": "16:9"
+  },
+  "source": {
+    "repository": "spiralviral/WET-PAINT",
+    "branch": "integration/studio-monorepo",
+    "commitSha": "2940a7a3e70684eb5df1ef3ba51d41b935949e1c",
+    "commitDate": "2026-12-29T07:53:58+05:30",
+    "sourceManifestPath": "public/canon/source-hashes.json",
+    "sourceManifestSha256": "817d627b2778420187e9fa018f671ec672446c20e9ab634372912292904d3c62"
+  },
+  "sourceReferences": [
+    {
+      "file": "src/data/chapter2Nodes.ts",
+      "anchor": "ch2_grid_chase",
+      "role": "story node, location, clock and ArtId"
+    },
+    {
+      "file": "src/game/drainRescueLayout.ts",
+      "anchor": "DRAIN_RESCUE_LAYOUT",
+      "role": "shared rescue geometry and opening telegraphs"
+    },
+    {
+      "file": "src/game/drainRescueEngine.ts",
+      "anchor": "startDrainRescueEncounter",
+      "role": "authoritative initial state and rescue logic"
+    },
+    {
+      "file": "src/game/drainRescueTactics.ts",
+      "anchor": "BOARD_SIZE / RESCUE_GATE / PLANK_POINT / exits",
+      "role": "runtime tactical board geometry"
+    },
+    {
+      "file": "src/components/DrainRescueView.tsx",
+      "anchor": "drain-rescue-board",
+      "role": "existing in-game 8×8 renderer"
+    },
+    {
+      "file": "public/assets/art/manifest.json",
+      "anchor": "saltline-underdrains",
+      "role": "canonical production-art target"
+    },
+    {
+      "file": "public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md",
+      "anchor": "Chapter 2 / Saltline",
+      "role": "narrative and setting context"
+    },
+    {
+      "file": "docs/WORLD_CANON.md",
+      "anchor": "Veyra Quay / Saltline Terraces / Saltline Underdrains",
+      "role": "canonical terminology and setting"
+    }
+  ],
+  "outputs": {
+    "editableSceneArtSource": {
+      "file": "Saltline_Underdrains.sceneart.json",
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "format": "json",
+      "state": "empty editable scaffold; 0 vector elements; no illustration produced"
+    },
+    "editableEncounterMap": {
+      "file": "saltline-underdrains-chapter-2-rescue-ch2_drain_rescue.wetmap.json",
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "format": "json",
+      "state": "64-cell source map with game-derived coordinates and scenario metadata"
+    },
+    "candidateMapExport": {
+      "file": "saltline-underdrains-chapter-2-rescue-ch2_drain_rescue.game-map.json",
+      "dimensions": {
+        "width": 8,
+        "height": 8
+      },
+      "format": "json",
+      "state": "authoring parity mirror; not consumed by runtime"
+    },
+    "environmentalReference": {
+      "file": "ENVIRONMENT_REFERENCE.md",
+      "format": "markdown"
+    },
+    "visualQualityRubric": {
+      "file": "VISUAL_QUALITY_RUBRIC.md",
+      "format": "markdown",
+      "score": "not-scored-no-illustration"
+    }
+  },
+  "palette": {
+    "illustration": [
+      "#000000",
+      "#FFFFFF",
+      "#E01616"
+    ],
+    "existingTacticalUi": [
+      "#11191D",
+      "#263C46",
+      "#D7C7A8",
+      "#E31E24"
+    ],
+    "rule": "Scene illustration and tactical UI palettes are documented separately; no new renderer palette is introduced."
+  },
+  "provenanceClasses": {
+    "referenceMaterial": "original Gemini art remains immutable and is not copied, transformed or embedded in this package",
+    "editableSource": [
+      "Saltline_Underdrains.sceneart.json",
+      "saltline-underdrains-chapter-2-rescue-ch2_drain_rescue.wetmap.json"
+    ],
+    "generatedCandidate": [
+      "saltline-underdrains-chapter-2-rescue-ch2_drain_rescue.game-map.json",
+      "saltline-underdrains-chapter-2-rescue-ch2_drain_rescue.map.asset.json",
+      "Saltline_Underdrains.sceneart.asset.json"
+    ],
+    "acceptedRuntimeOutput": []
+  },
+  "rejectedMaterialExcluded": [
+    "Koru vector experiment",
+    "dither treatment",
+    "stipple treatment",
+    "engraving treatment",
+    "threshold treatment"
+  ],
+  "exports": {
+    "svg": null,
+    "png": null,
+    "screenshots": [],
+    "reason": "The user explicitly requested that no images be made."
+  },
+  "runtime": {
+    "sceneArtRendererChanged": false,
+    "rootArtManifestChanged": false,
+    "gameplayLogicChanged": false,
+    "encounterStateImportedFromStudio": false,
+    "note": "The shared game-side layout module is the authority; this package is an authoring mirror only."
+  },
+  "acceptance": {
+    "status": "blocked-not-accepted",
+    "visualQualityScores": "not-scored",
+    "productionIllustration": "not-produced",
+    "desktopMobileVisualInspection": "not-performed",
+    "requiredNextGate": "Create the actual illustration under a separate image-authoring instruction, inspect it at game sizes, and obtain human approval before manifest promotion."
+  },
+  "fileHashes": {
+    "algorithm": "SHA-256",
+    "manifestDoesNotHashItself": true,
+    "files": [
+      {
+        "file": "ENVIRONMENT_REFERENCE.md",
+        "format": "md",
+        "dimensions": null,
+        "bytes": 3553,
+        "sha256": "b27fa32cb911f65bc4e05abc940ee813669cced472dbc5f670c86e528001f4e8",
+        "classification": "written-reference"
+      },
+      {
+        "file": "README.md",
+        "format": "md",
+        "dimensions": null,
+        "bytes": 684,
+        "sha256": "68ae927fcffa25eeea27487cc2b9c813bdcafa5f3a7f877365bba4fd39b5c33a",
+        "classification": "written-reference"
+      },
+      {
+        "file": "Saltline_Underdrains.sceneart.asset.json",
+        "format": "json",
+        "dimensions": null,
+        "bytes": 860,
+        "sha256": "52a72096e614bbab0d89f9d334283eab285796652d4574ec18c12134d37f7f34",
+        "classification": "editable-source-or-source-metadata"
+      },
+      {
+        "file": "Saltline_Underdrains.sceneart.json",
+        "format": "json",
+        "dimensions": {
+          "width": 1600,
+          "height": 900,
+          "aspectRatio": "16:9"
+        },
+        "bytes": 1400,
+        "sha256": "cdb6b88e7a7a6b2fd2c044ef6efac7145e335923a96c4f3bf81fefdf07222e57",
+        "classification": "editable-source-or-source-metadata"
+      },
+      {
+        "file": "saltline-underdrains-chapter-2-rescue-ch2_drain_rescue.game-map.json",
+        "format": "json",
+        "dimensions": {
+          "width": 8,
+          "height": 8,
+          "unit": "cells"
+        },
+        "bytes": 14375,
+        "sha256": "498408c574654fff1015697c7e07a284dea3c02c333e2b5afb3241d0e245bdaf",
+        "classification": "candidate-map-export"
+      },
+      {
+        "file": "saltline-underdrains-chapter-2-rescue-ch2_drain_rescue.map.asset.json",
+        "format": "json",
+        "dimensions": null,
+        "bytes": 867,
+        "sha256": "e1682d062edeea46d75a98928fecccf0d710d13ce33f1f1301882361a186d389",
+        "classification": "candidate-metadata"
+      },
+      {
+        "file": "saltline-underdrains-chapter-2-rescue-ch2_drain_rescue.wetmap.json",
+        "format": "json",
+        "dimensions": {
+          "width": 8,
+          "height": 8,
+          "unit": "cells"
+        },
+        "bytes": 13247,
+        "sha256": "ef37b6c927b89fb417d79510b3fbfc3bbd37e5dd7415aa6dbf9bcd9469db61ee",
+        "classification": "editable-map-source"
+      },
+      {
+        "file": "VISUAL_QUALITY_RUBRIC.md",
+        "format": "md",
+        "dimensions": null,
+        "bytes": 2402,
+        "sha256": "12ccf2304b8847ebc535ece352231b46ffbbc509179764a0a943c373e825bce7",
+        "classification": "written-reference"
+      }
+    ]
+  }
+}

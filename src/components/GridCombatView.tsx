@@ -23,7 +23,6 @@ interface GridCombatViewProps {
   onEndTurn: () => void;
   onBargain: (accept: boolean) => void;
   onRescue: (choiceId: string) => void;
-  onArrestBrant?: () => void;
 }
 
 export function GridCombatView({
@@ -37,7 +36,6 @@ export function GridCombatView({
   onEndTurn,
   onBargain,
   onRescue,
-  onArrestBrant,
 }: GridCombatViewProps) {
   const grid = state.gridCombat;
   if (!grid) return null;
@@ -65,6 +63,7 @@ export function GridCombatView({
         </div>
         <div className="font-mono text-xs font-bold tabular-nums">
           Cover +{COVER_DEFENSE_BONUS} DEF · Mood {grid.mood.mood} ({grid.mood.total})
+
           {grid.breakerCut ? ' · Lights cut' : ''}
         </div>
       </div>
@@ -85,7 +84,11 @@ export function GridCombatView({
                   const inAttackRange =
                     Boolean(unit && unit.team === 'enemy' && milo && !grid.hasActed && manhattan(milo.x, milo.y, x, y) <= milo.range);
 
-                  let cellClass = 'border border-[#FFFFFF] bg-[#000000] text-[#FFFFFF]';
+                  const flooded = false;
+
+                  let cellClass = flooded
+                    ? 'border border-[#FFFFFF] dither-25 bg-[#000000] text-[#FFFFFF]'
+                    : 'border border-[#FFFFFF] bg-[#000000] text-[#FFFFFF]';
                   if (cover) cellClass = 'border-2 border-[#FFFFFF] dither-50 text-[#000000]';
                   else if (exit) cellClass = 'border-2 border-[#E01616] bg-[#000000] text-[#FFFFFF]';
                   else if (canMoveHere) cellClass = 'border-2 border-[#FFFFFF] bg-[#FFFFFF] text-[#000000]';
@@ -116,11 +119,13 @@ export function GridCombatView({
                       title={
                         unit
                           ? `${unit.name} (${unit.hp}/${unit.maxHp} HP${unit.inCover ? ', +3 cover' : ''})`
-                          : cover
+                            : cover
                               ? `${coverLabelAt(x, y)} (+${COVER_DEFENSE_BONUS} DEF cover)`
                               : exit
                                 ? 'North Exit — step here to escape'
-                                : `(${x + 1}, ${y + 1})`
+                                : flooded
+                                  ? 'Rising monsoon water'
+                                  : `(${x + 1}, ${y + 1})`
                       }
                     >
                       {unit ? (
@@ -142,7 +147,7 @@ export function GridCombatView({
                         </span>
                       ) : (
                         <span className="text-[9px] font-bold opacity-80">
-                          {canMoveHere ? '·' : ''}
+                          {flooded ? '~' : canMoveHere ? '·' : ''}
                         </span>
                       )}
                     </button>
@@ -152,7 +157,9 @@ export function GridCombatView({
             </div>
             <p className="mt-3 font-mono text-xs font-bold">
               White = reachable (4) · +3C = cover (+3 def) · Red = enemy · EXIT = escape north
+
             </p>
+
           </div>
 
           <AnimatedDie roll={state.latestRoll} seed={state.seed} rollCount={state.rng.rollCount} />
@@ -191,11 +198,11 @@ export function GridCombatView({
           {grid.turn === 'rescue' && (
             <div className="panel-frame-red p-4 space-y-3">
               <div className="flex items-center gap-3">
-                <Portrait who="nira" expression="angry" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
+                <Portrait who="nira" label="Aoife Mensah portrait" expression="angry" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
                 <Portrait who="biscuit" expression="barking" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
                 <div>
                   <h3 className="font-display text-xl font-black">Milo is down</h3>
-                  <p className="text-xs">Run the rescue scene as Nira or Biscuit.</p>
+                  <p className="text-xs">Run the rescue scene as Aoife or Biscuit.</p>
                 </div>
               </div>
               <div className="space-y-2">
@@ -227,7 +234,6 @@ export function GridCombatView({
                     End Turn
                   </button>
                 </div>
-
 
                 {/* Enemy attack buttons */}
                 <div className="space-y-2">

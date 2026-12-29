@@ -5,6 +5,7 @@ import {
   MILO_CARDS,
   OKOYE_SCENERY_TRICK,
 } from '../data/encountersData';
+import { getOkoyeWitnessCountdown, hasOkoyeTruthProof } from '../game/cardDuelRules';
 import { RESCUE_SCENES, type CompanionId } from '../data/companions';
 import type { NightBleedId } from '../game/nightBleed';
 import type { GameState } from '../types/game';
@@ -93,6 +94,8 @@ export function CardDuelView({
         </div>
         <div className="font-mono text-xs font-bold tabular-nums">
           Composure {state.composure}/{state.maxComposure} · Debt {state.debt}
+          {isOkoye ? ` · Witness countdown ${getOkoyeWitnessCountdown(duel)}/3` : ''}
+          {isOkoye && hasOkoyeTruthProof(state) ? ' · Register proof ready' : ''}
           {duel.silenceActive ? ' · Silence ready' : ''}
         </div>
       </div>
@@ -102,6 +105,7 @@ export function CardDuelView({
         <div className="panel-frame p-4 flex items-center gap-4">
           <Portrait
             who={isOkoye ? 'sable' : 'better_milo'}
+            label={isOkoye ? 'Regional Registrar Marek Okoye portrait' : 'The Better Milo portrait'}
             expression={isOkoye ? (duel.enemyResolve <= 3 ? 'shaken' : 'guarded') : betterExp}
             size="lg"
             bleed={bleed}
@@ -183,7 +187,7 @@ export function CardDuelView({
       {duel.turn === 'rescue' && (
         <div className="panel-frame-red p-5 space-y-3">
           <div className="flex items-center gap-3">
-            <Portrait who="nira" expression="angry" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
+            <Portrait who="nira" label="Aoife Mensah portrait" expression="angry" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
             <Portrait who="biscuit" expression="barking" size="sm" bleed={bleed} bleedIntensity={bleedIntensity} />
             <div>
               <h3 className="font-display text-2xl font-black">Resolve broken</h3>

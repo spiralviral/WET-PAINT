@@ -10,6 +10,8 @@ export interface SceneArtElement {
   y: number;
   width: number;
   height: number;
+  baseWidth?: number;
+  baseHeight?: number;
   rotation: number;
   fill: string;
   stroke: string;
