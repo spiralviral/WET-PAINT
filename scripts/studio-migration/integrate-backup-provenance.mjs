@@ -212,7 +212,7 @@ const provenanceTest = [
 "assert.equal(bundle.sourceCommitSha, CURRENT_SOURCE.sourceCommitSha);",
 "assert.deepEqual(bundle.files.map((file: { path: string }) => file.path), ['src/data/story.ts', 'src/data/chapter1Extended.ts', 'src/data/chapters2to5.ts']);",
 "const canon = createPinnedCanonSnapshot();",
-"assert.ok(canon.characters.some((character: { id: string; name: string; city?: string }) => character.id === 'milo' && character.name === 'Milo Okafor' && character.city === 'Veyra Quay'));",
+"assert.ok(canon.characters.some((character) => character.id === 'milo' && character.name === 'Milo Okafor' && character.city === 'Veyra Quay'));",
 "assert.ok(readFileSync('public/canon/Wet_Paint_story_bible_3e81b42c.md', 'utf8').includes('Milo Okafor'));",
 "assert.ok(readFileSync('public/canon/historical/Wet_Paint_story_bible_v3-milo-dsouza-kajal-bunder.md', 'utf8').includes('HISTORICAL'));",
 "const gameArtManifest = JSON.parse(readFileSync('../../public/assets/art/manifest.json', 'utf8'));",

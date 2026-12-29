@@ -10,6 +10,7 @@ import {
   updateWetPaintCell,
   validateWetPaintMap,
   wetPaintMapFileName,
+  type WetPaintEncounterMap,
 } from '../src/lib/wetPaintEncounterMap';
 
 const source = {
@@ -88,7 +89,8 @@ test('cell editing preserves IDs and current source provenance can reject stale 
 });
 
 test('invalid dimensions, incomplete cells, duplicate actors, bounds and provenance are rejected', () => {
-  assert.ok(validateWetPaintMap({ ...map, height: 12 }).some((issue) => issue.includes('exactly 8×8')));
+  const invalidHeight = { ...map, height: 12 } as unknown as WetPaintEncounterMap;
+  assert.ok(validateWetPaintMap(invalidHeight).some((issue) => issue.includes('exactly 8×8')));
   assert.ok(validateWetPaintMap({ ...map, cells: map.cells.slice(1) }).some((issue) => issue.includes('64 cell')));
   assert.ok(validateWetPaintMap({
     ...map, units: [{ ...map.units[0], x: 9 }, ...map.units.slice(1)],

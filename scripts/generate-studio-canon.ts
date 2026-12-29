@@ -324,6 +324,7 @@ const withoutManualPins = studioCanonText.replace(/^export const PINNED_REPO_NAM
 await writeFile(studioCanonPath, [
   "import { CURRENT_SOURCE } from '../data/currentSource';",
   'export const PINNED_REPO_NAME = CURRENT_SOURCE.repo;',
+  'export const PINNED_SOURCE_BRANCH = CURRENT_SOURCE.sourceBranch;',
   'export const PINNED_COMMIT_SHA = CURRENT_SOURCE.sourceCommitSha;',
   'export const PINNED_COMMIT_DATE = CURRENT_SOURCE.sourceCommitDate;',
   'export const PINNED_COMMIT_MESSAGE = CURRENT_SOURCE.sourceCommitMessage;',

@@ -99,10 +99,10 @@ export interface WetPaintMapReference {
   gridSize: number;
   moveRange: number;
   coverDefenseBonus: number;
-  coverTiles: { x: number; y: number; label: string }[];
-  exitTiles: { x: number; y: number }[];
-  enemyUnits: WetPaintUnit[];
-  encounters: { id: string; title: string; mode: string; location: string }[];
+  coverTiles: ReadonlyArray<{ x: number; y: number; label: string }>;
+  exitTiles: ReadonlyArray<{ x: number; y: number }>;
+  enemyUnits: ReadonlyArray<WetPaintUnit>;
+  encounters: ReadonlyArray<{ id: string; title: string; mode: string; location: string }>;
   protagonist: { id: string; name: string; role: string; maxComposure: number };
   cast: ReadonlyArray<{ id: string; name: string; role: string }>;
   saltlineRescue?: SaltlineRescueReference;
