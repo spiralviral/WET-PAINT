@@ -15,15 +15,14 @@ This record establishes the technical integration boundaries. It does not approv
 
 ## 2. Branch and history policy
 
-- All integration work uses the single branch `integration/studio-monorepo`, created from current `WET-PAINT/main`.
+- All integration work uses the single branch `integration/studio-monorepo`. Any remaining ancestry reconciliation is performed by a history-preserving merge commit on the integration branch only.
 - Never commit directly to `main`.
 - Do not force-push, rebase, reset shared history, rewrite history, delete source branches or merge into `main`.
-- The source repositories and working branches are retained as audit evidence until their work has been independently reconciled and ported.
-- The Phase 0–7 game branch is diverged from current main. Its changes must be selectively ported and re-verified against the current base; do not merge the entire branch or assume its old PR base is current.
+- The source repositories and working branches are retained as audit evidence. Phase 0–7 work has been selectively integrated and re-verified; source branches remain unmodified.
 
 ## 3. Canon and gameplay decisions
 
-**No canon promotion is made by this audit.** Current WET-PAINT main contains Story Bible Version 3; the Phase 0–7 candidate and Studio source snapshot contain Version 3.3. The changes include protagonist identity and location-name differences (Milo D’Souza / Tank Bunder versus Milo Okafor / Orison Quay). This mismatch is a blocking reconciliation task. A pinned Studio manifest cannot make an unmerged story revision authoritative.
+**Integration-branch canon:** Story Bible Version 3.3, Milo Okafor, 19 Orison Quay and Veyra Quay are the source snapshot implemented and verified on `integration/studio-monorepo`. `main` still contains the earlier Version 3 / Milo D’Souza / Tank Bunder snapshot. This story/canon delta is visible for review in the integration PR and requires review before any merge into main.
 
 When gameplay work is ported:
 
@@ -40,7 +39,7 @@ When gameplay work is ported:
 - Do not introduce a Gemini dependency, another AI API, API keys, OAuth, a backend server, cloud persistence or a network service requirement.
 - Preserve IndexedDB/localStorage workspace behaviour, backups, revisions, stale-pin protection, hash validation, destination/field allowlists and explicit per-operation selection.
 - Studio remains read-only with respect to the game repository. Its export/import workflow produces packages and reviewed proposals; applying a proposal to game source remains a separate WET-PAINT integration action.
-- Rebuild Studio's pinned source manifest, contracts and playable-story snapshot only after WET-PAINT's integrated canon and source revision are settled. Do not keep the current visual-branch pin as the monorepo's authority.
+- Studio's source manifest, contracts and playable-story snapshot are regenerated from the checked-out integration working tree; the current source tree, not a visual-branch SHA, is authoritative.
 - Preserve the existing Bun lockfile and validate Bun/npm installation before changing lockfile strategy. Keep the Studio dependency lock inside the Studio directory.
 
 ## 5. Art-pipeline boundaries
@@ -98,3 +97,4 @@ The local art pipeline has been selectively integrated and technically validated
 The Saltline Underdrains source conversion passed determinism and validation checks but its 1.59 MB / 7,371-path / 1,139-group output visually flattened the original painterly atmosphere. It is rejected as runtime art and was not promoted into the committed manifest. The production manifest remains empty. Koru vector artwork and rejected stipple, dither, engraving and threshold experiments remain excluded.
 
 The earlier audit's statement that the VTracer package had no lockfile and had not been run is superseded by this validation update. The tool itself is now integrated and verified; this does not close the separate game or Studio workstreams or approve any generated artwork.
+
