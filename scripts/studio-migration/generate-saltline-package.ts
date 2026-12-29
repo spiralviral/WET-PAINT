@@ -18,6 +18,7 @@ const source = {
   sourceManifestPath: CURRENT_SOURCE.sourceManifestPath,
 };
 
+// The bottom tide row is row 7 (linear cell index 56 at x=0); preserve the game layout verbatim.
 const map = createStarterWetPaintMap(ENCOUNTER_MAP_REFERENCE, source, generatedAt);
 const mapIssues = validateWetPaintMap(map);
 if (mapIssues.length) throw new Error('Saltline source map failed validation: ' + mapIssues.join(' '));
