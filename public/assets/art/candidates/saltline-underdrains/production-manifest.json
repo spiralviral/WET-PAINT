@@ -14,10 +14,10 @@
   "source": {
     "repository": "spiralviral/WET-PAINT",
     "branch": "integration/studio-monorepo",
-    "commitSha": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
-    "commitDate": "2026-12-29T07:42:42+05:30",
+    "commitSha": "760d0748948c91ff9c7a6b2a68c62293744b55a5",
+    "commitDate": "2026-12-29T07:48:32+05:30",
     "sourceManifestPath": "public/canon/source-hashes.json",
-    "sourceManifestSha256": "22d496e0498d3eaac33637e443971e7ec4fc63e8acb2c56175fe67a80d34733f"
+    "sourceManifestSha256": "cd8b605956bbbffc6d6c62143b7ab38d5789c8ce4ac4b91bb41cedeef0740611"
   },
   "sourceReferences": [
     {
@@ -178,7 +178,7 @@
         "format": "json",
         "dimensions": null,
         "bytes": 860,
-        "sha256": "47267566354207616a1c96fa203a1861055e4c6f94d9f5e5b14b487410c114e6",
+        "sha256": "b66699ad04f03f50a44cc7775de439a758da13283df9f0d3afb021cfb8c817ce",
         "classification": "editable-source-or-source-metadata"
       },
       {
@@ -190,7 +190,7 @@
           "aspectRatio": "16:9"
         },
         "bytes": 1400,
-        "sha256": "11b13e25086e35f60c952994f9f9e14ca4848af69bf4e019b221cd6ad71ad7cc",
+        "sha256": "129b4cb56ec959f4c4929889e1e246b893fc505a28b2d747e54206fc051903db",
         "classification": "editable-source-or-source-metadata"
       },
       {
@@ -210,7 +210,7 @@
         "format": "json",
         "dimensions": null,
         "bytes": 867,
-        "sha256": "6699f7bea2eea275a2f3e22e018537d7987c7626f174035d2817416914e09da4",
+        "sha256": "4cd81ea4d58ffb9023ac1dbcd4a8457ebb3c1c29f54d85393cbd1a09d9d54d40",
         "classification": "candidate-metadata"
       },
       {
@@ -222,7 +222,7 @@
           "unit": "cells"
         },
         "bytes": 13247,
-        "sha256": "c091a14db5a95e387684e1bd9a8cceffa17e7f2a2a068e98cb88989eb17a7ab9",
+        "sha256": "8b35b7148b0d7a1f1710fd7f25a661e3668c0d95af600006afaeb9328b82b188",
         "classification": "editable-map-source"
       },
       {
