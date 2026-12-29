@@ -13,6 +13,7 @@ on:
       - "public/assets/art/manifest.json"
       - "docs/WORLD_CANON.md"
       - "package.json"
+      - "package-lock.json"
   workflow_dispatch:
 permissions:
   contents: write
@@ -86,13 +87,21 @@ jobs:
       - name: Align baseline fixtures with current Okafor canon
         run: node scripts/studio-migration/update-phase1-tests.mjs tools/wet-paint-studio
 
-      - name: Install isolated Studio dependencies
+      - name: Generate or verify isolated Studio npm lockfile
         working-directory: tools/wet-paint-studio
-        run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --legacy-peer-deps --no-audit --no-fund
+          else
+            npm install --package-lock-only --legacy-peer-deps --no-audit --no-fund
+            npm ci --legacy-peer-deps --no-audit --no-fund
+          fi
       - name: Generate Saltline candidate source package (no image output)
         run: ./tools/wet-paint-studio/node_modules/.bin/tsx scripts/studio-migration/generate-saltline-package.ts
       - name: Enforce 500-line source limit
         run: node scripts/studio-migration/check-line-limits.mjs tools/wet-paint-studio
+      - name: Audit newly added repository source files
+        run: node scripts/studio-migration/audit-added-source-line-limits.mjs
       - name: Run canon, map, asset, backup and Scene Art tests
         id: studio-tests
         working-directory: tools/wet-paint-studio
@@ -124,8 +133,14 @@ jobs:
           curl --fail --silent http://127.0.0.1:4173/ > /dev/null
           cd ../..
           node scripts/studio-migration/browser-smoke.mjs
-      - name: Install game runtime dependencies
-        run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
+      - name: Generate root npm lockfile and verify install
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --legacy-peer-deps --no-audit --no-fund
+          else
+            npm install --package-lock-only --legacy-peer-deps --no-audit --no-fund
+            npm ci --legacy-peer-deps --no-audit --no-fund
+          fi
       - name: Run game engine regression tests
         id: game-tests
         run: npm test
@@ -201,7 +216,7 @@ jobs:
           NODE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/wet-paint-studio public/assets/art/candidates/saltline-underdrains docs/SALTLINE_ART_PRODUCTION_REPORT.md docs/STUDIO_MIGRATION_AUDIT.md docs/STUDIO_TOOLS_ADAPTATION.md
+          git add package-lock.json tools/wet-paint-studio/package-lock.json tools/wet-paint-studio public/assets/art/candidates/saltline-underdrains docs/SALTLINE_ART_PRODUCTION_REPORT.md docs/STUDIO_MIGRATION_AUDIT.md docs/STUDIO_TOOLS_ADAPTATION.md
           if ! git diff --cached --quiet; then
             git commit -m "feat: sync WET-PAINT canon and adapt Studio tools"
             git push origin HEAD:integration/studio-monorepo

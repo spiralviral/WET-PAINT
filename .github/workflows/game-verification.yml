@@ -10,6 +10,7 @@ on:
       - "public/assets/art/manifest.json"
       - "docs/WORLD_CANON.md"
       - "package.json"
+      - "package-lock.json"
       - "vite.config.*"
       - "index.html"
       - ".github/workflows/game-verification.yml"
@@ -25,6 +26,8 @@ jobs:
     steps:
       - name: Check out integration branch
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node 22
         uses: actions/setup-node@v4
@@ -45,18 +48,5 @@ jobs:
       - name: Production build
         run: npm run build
 
-      - name: Source file limits for newly added game modules
-        shell: bash
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          paths = [
-              Path('src/components/DrainRescueView.tsx'),
-              Path('src/hooks/useDrainRescueActions.ts'),
-          ]
-          failures = [(str(path), len(path.read_text().splitlines())) for path in paths
-                      if path.exists() and len(path.read_text().splitlines()) > 500]
-          if failures:
-              raise SystemExit('New source files exceed 500 lines: ' + repr(failures))
-          print('New game source files are within the 500-line limit.')
-          PY
+      - name: Audit newly added repository source files against 500 lines
+        run: node scripts/studio-migration/audit-added-source-line-limits.mjs

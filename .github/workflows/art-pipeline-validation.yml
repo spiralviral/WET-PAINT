@@ -10,6 +10,7 @@ on:
       - "public/assets/art/**"
       - "scripts/art-pipeline-preview.mjs"
       - "package.json"
+      - "package-lock.json"
       - "ART_PIPELINE.md"
       - "README.md"
       - ".github/workflows/art-pipeline-validation.yml"
@@ -25,6 +26,8 @@ jobs:
     steps:
       - name: Check out integration branch
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node 22
         uses: actions/setup-node@v4
@@ -117,6 +120,9 @@ jobs:
           NODE
           npm run art:validate
           test ! -e public/assets/art/test-vtracer-pipeline.svg
+
+      - name: Audit newly added repository source files against 500 lines
+        run: node scripts/studio-migration/audit-added-source-line-limits.mjs
 
       - name: Build WET-PAINT production bundle
         run: npm run build
