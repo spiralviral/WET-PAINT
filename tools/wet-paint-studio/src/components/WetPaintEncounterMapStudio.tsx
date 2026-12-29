@@ -5,6 +5,7 @@ import {
   toWETPaintGameContract,
   updateWetPaintCell,
   validateWetPaintMap,
+  isWetPaintMapSourceCurrent,
   wetPaintMapFileName,
   type WetPaintEncounterMap,
   type WetPaintInteractableKind,
@@ -18,12 +19,12 @@ import { CURRENT_SOURCE } from '../data/currentSource';
 import { ENCOUNTER_MAP_REFERENCE } from '../data/encounterMapReference';
 import { createAssetPackageMetadata } from '../lib/assetPackage';
 
-const STORAGE_KEY = 'wet-paint-studio:encounter-map:v1';
+const STORAGE_KEY = 'wet-paint-studio:encounter-map:saltline-v1';
 const TERRAIN: { id: WetPaintTerrain; label: string; color: string }[] = [
-  { id: 'floor', label: 'Floor', color: '#d8d3c8' },
-  { id: 'stone', label: 'Stone', color: '#94989b' },
-  { id: 'water', label: 'Water', color: '#7896a8' },
-  { id: 'flood', label: 'Flood', color: '#526f80' },
+  { id: 'floor', label: 'Floor', color: '#11191d' },
+  { id: 'stone', label: 'Stone', color: '#526066' },
+  { id: 'water', label: 'Water', color: '#263c46' },
+  { id: 'flood', label: 'Flood', color: '#263c46' },
   { id: 'void', label: 'Void', color: '#181a1b' },
 ];
 
@@ -39,20 +40,25 @@ const sourceMeta = {
 function loadSavedMap(): WetPaintEncounterMap {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw) as WetPaintEncounterMap;
-  } catch { /* corrupted local draft falls back to the source-derived starter */ }
-  return createStarterWetPaintMap(ENCOUNTER_MAP_REFERENCE, sourceMeta);
+    if (raw) {
+      const saved = JSON.parse(raw) as WetPaintEncounterMap;
+      if (!validateWetPaintMap(saved).length && isWetPaintMapSourceCurrent(saved, sourceMeta) &&
+          saved.encounterId === 'ch2_drain_rescue' && saved.targetSceneId === 'saltline-underdrains') return saved;
+    }
+  } catch { /* stale or malformed drafts fall back to current source-derived data */ }
+  return createStarterWetPaintMap(ENCOUNTER_MAP_REFERENCE, sourceMeta, CURRENT_SOURCE.sourceCommitDate);
 }
 
 export const WetPaintEncounterMapStudio: React.FC = () => {
   const [doc, setDoc] = useState<WetPaintEncounterMap>(() => loadSavedMap());
   const [tool, setTool] = useState<Tool>('terrain');
   const [terrain, setTerrain] = useState<WetPaintTerrain>('stone');
-  const [obstacle, setObstacle] = useState<'none' | 'wall' | 'barrier' | 'pillar'>('wall');
-  const [objectiveKind, setObjectiveKind] = useState<WetPaintObjectiveKind>('evidence');
-  const [interactableKind, setInteractableKind] = useState<WetPaintInteractableKind>('switch');
+  const [obstacle, setObstacle] = useState<'none' | 'wall' | 'barrier' | 'pillar'>('none');
+  const [objectiveKind, setObjectiveKind] = useState<WetPaintObjectiveKind>('rescue');
+  const [interactableKind, setInteractableKind] = useState<WetPaintInteractableKind>('gate');
   const [selectedUnitId, setSelectedUnitId] = useState<string>('milo');
-  const [status, setStatus] = useState('8×8 tactical map · current WET-PAINT encounter contract');
+  const [placementTeam, setPlacementTeam] = useState<'player' | 'companion' | 'enemy' | 'resident'>('companion');
+  const [status, setStatus] = useState('Saltline Underdrains · Chapter 2 rescue · source-derived layout');
   const [showExtensions, setShowExtensions] = useState(true);
 
   const issues = useMemo(() => validateWetPaintMap(doc), [doc]);
@@ -68,14 +74,14 @@ export const WetPaintEncounterMapStudio: React.FC = () => {
     if (tool === 'terrain') {
       update(updateWetPaintCell(doc, x, y, { terrain }));
     } else if (tool === 'obstacle') {
-      update(updateWetPaintCell(doc, x, y, { obstacle: obstacle === 'none' ? 'wall' : obstacle }));
+      update(updateWetPaintCell(doc, x, y, { obstacle }));
     } else if (tool === 'cover') {
       const present = doc.coverTiles.some((tile) => tile.x === x && tile.y === y);
       const coverTiles = present ? doc.coverTiles.filter((tile) => !(tile.x === x && tile.y === y))
         : [...doc.coverTiles, { x, y, label: 'Display case' }];
       update({ ...doc, coverTiles, interactables: present
         ? doc.interactables.filter((item) => !(item.x === x && item.y === y && item.kind === 'cover'))
-        : [...doc.interactables, { id: makeId('int'), kind: 'cover', label: 'Display case', x, y, effect: 'Cover grants +3 defence in the current gallery rules.' }] });
+        : [...doc.interactables, { id: makeId('int'), kind: 'cover', label: 'Display case', x, y, effect: 'Studio-only cover annotation; the Chapter 2 rescue has no gallery cover bonus.' }] });
     } else if (tool === 'exit') {
       const present = doc.exitTiles.some((tile) => tile.x === x && tile.y === y);
       update({ ...doc, exitTiles: present ? doc.exitTiles.filter((tile) => !(tile.x === x && tile.y === y)) : [...doc.exitTiles, { x, y }] });
@@ -102,9 +108,9 @@ export const WetPaintEncounterMapStudio: React.FC = () => {
       return;
     }
     const unit: WetPaintUnit = {
-      id: entry.id, name: entry.name, team: entry.id === 'milo' ? 'player' : 'companion',
+      id: entry.id, name: entry.name, team: entry.id === 'milo' ? 'player' : placementTeam,
       x: 0, y: 7, hp: 8, maxHp: 8, nerve: 8, maxNerve: 8,
-      move: ENCOUNTER_MAP_REFERENCE.moveRange, range: 2, damageMin: 1, damageMax: 3,
+      move: ENCOUNTER_MAP_REFERENCE.saltlineRescue?.movement.miloMaxManhattanDistance ?? ENCOUNTER_MAP_REFERENCE.moveRange, range: 2, damageMin: 1, damageMax: 3,
     };
     update({ ...doc, units: [...doc.units, unit] });
     setSelectedUnitId(unit.id);
@@ -114,8 +120,12 @@ export const WetPaintEncounterMapStudio: React.FC = () => {
 
   const removeUnit = (id: string) => update({ ...doc, units: doc.units.filter((unit) => unit.id !== id) });
   const save = () => {
+    if (issues.length || !isWetPaintMapSourceCurrent(doc, sourceMeta)) {
+      setStatus('Cannot save: map validation or source provenance is invalid.');
+      return;
+    }
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(doc));
-    setStatus('Editable map saved locally.');
+    setStatus('Editable Saltline map saved locally.');
   };
   const exportMap = () => {
     const contract = toWETPaintGameContract(doc);
@@ -139,6 +149,8 @@ export const WetPaintEncounterMapStudio: React.FC = () => {
         const next = JSON.parse(String(reader.result)) as WetPaintEncounterMap;
         const validation = validateWetPaintMap(next);
         if (validation.length) throw new Error(validation.join(' '));
+        if (!isWetPaintMapSourceCurrent(next, sourceMeta)) throw new Error('Stale source manifest; this map cannot reopen as current work.');
+        if (next.encounterId !== 'ch2_drain_rescue' || next.targetSceneId !== 'saltline-underdrains') throw new Error('This file is not the Chapter 2 Saltline rescue map.');
         update(next);
         setStatus('Editable source reopened and validated.');
       } catch (error) { setStatus(error instanceof Error ? error.message : 'Invalid map file.'); }
@@ -149,7 +161,7 @@ export const WetPaintEncounterMapStudio: React.FC = () => {
 
   const tools: { id: Tool; label: string }[] = [
     { id: 'terrain', label: 'Terrain' }, { id: 'obstacle', label: 'Obstacle' },
-    { id: 'cover', label: 'Cover' }, { id: 'exit', label: 'Exit' },
+    { id: 'cover', label: 'Cover marker' }, { id: 'exit', label: 'Exit' },
     { id: 'objective', label: 'Objective' }, { id: 'interactable', label: 'Interactable' },
     { id: 'unit', label: 'Unit placement' },
   ];
@@ -166,7 +178,7 @@ export const WetPaintEncounterMapStudio: React.FC = () => {
     const exit = doc.exitTiles.some((item) => item.x === x && item.y === y);
     const cover = doc.coverTiles.some((item) => item.x === x && item.y === y);
     const interactable = doc.interactables.find((item) => item.x === x && item.y === y);
-    return unit ? unit.name.split(' ').slice(-1)[0].slice(0, 6).toUpperCase()
+    return unit ? (unit.team === 'player' ? 'MILO' : unit.team === 'resident' ? 'RES' : unit.name.split(' ').slice(-1)[0].slice(0, 6).toUpperCase())
       : objective ? objective.kind.toUpperCase().slice(0, 5)
       : exit ? 'EXIT' : cover ? 'COVER' : interactable ? interactable.kind.toUpperCase().slice(0, 5) : '';
   };
@@ -176,7 +188,7 @@ export const WetPaintEncounterMapStudio: React.FC = () => {
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#43484a] px-5 py-3">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#e01616]">WET-PAINT · Game-format editor</p>
-          <h2 className="font-display text-xl font-semibold">8×8 Encounter Map</h2>
+          <h2 className="font-display text-xl font-semibold">Saltline Underdrains · Chapter 2 Rescue</h2>
           <p className="text-xs text-[#a9aaa6]">{doc.name} · {doc.encounterId} · source {doc.provenance.sourceCommitSha.slice(0, 8)}</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -192,7 +204,8 @@ export const WetPaintEncounterMapStudio: React.FC = () => {
         {tool === 'terrain' && <select aria-label="Terrain type" value={terrain} onChange={(event) => setTerrain(event.target.value as WetPaintTerrain)} className="bg-[#21272a] border border-[#596164] rounded px-2 py-1 text-xs">{TERRAIN.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select>}
         {tool === 'obstacle' && <select aria-label="Obstacle type" value={obstacle} onChange={(event) => setObstacle(event.target.value as typeof obstacle)} className="bg-[#21272a] border border-[#596164] rounded px-2 py-1 text-xs">{['none', 'wall', 'barrier', 'pillar'].map((item) => <option key={item} value={item}>{item}</option>)}</select>}
         {tool === 'objective' && <select aria-label="Objective type" value={objectiveKind} onChange={(event) => setObjectiveKind(event.target.value as WetPaintObjectiveKind)} className="bg-[#21272a] border border-[#596164] rounded px-2 py-1 text-xs">{['escape', 'rescue', 'evidence', 'hold'].map((item) => <option key={item} value={item}>{item}</option>)}</select>}
-        {tool === 'interactable' && <select aria-label="Interactable type" value={interactableKind} onChange={(event) => setInteractableKind(event.target.value as WetPaintInteractableKind)} className="bg-[#21272a] border border-[#596164] rounded px-2 py-1 text-xs">{['cover', 'switch', 'gate', 'evidence', 'ladder'].map((item) => <option key={item} value={item}>{item}</option>)}</select>}
+        {tool === 'interactable' && <select aria-label="Interactable type" value={interactableKind} onChange={(event) => setInteractableKind(event.target.value as WetPaintInteractableKind)} className="bg-[#21272a] border border-[#596164] rounded px-2 py-1 text-xs">{['cover', 'switch', 'gate', 'evidence', 'ladder', 'plank'].map((item) => <option key={item} value={item}>{item}</option>)}</select>}
+        {tool === 'unit' && <select aria-label="New unit team" value={placementTeam} onChange={(event) => setPlacementTeam(event.target.value as typeof placementTeam)} className="bg-[#21272a] border border-[#596164] rounded px-2 py-1 text-xs"><option value="companion">Companion</option><option value="enemy">Enemy</option><option value="resident">Resident</option><option value="player">Player</option></select>}
         {tool === 'unit' && <select aria-label="Selected unit" value={selectedUnitId} onChange={(event) => setSelectedUnitId(event.target.value)} className="bg-[#21272a] border border-[#596164] rounded px-2 py-1 text-xs">{doc.units.map((unit) => <option key={unit.id} value={unit.id}>{unit.name}</option>)}</select>}
       </div>
       <div className="grid min-h-0 flex-1 gap-4 overflow-auto p-4 xl:grid-cols-[minmax(460px,1fr)_300px]">
@@ -206,19 +219,25 @@ export const WetPaintEncounterMapStudio: React.FC = () => {
                 return <button key={index} type="button" onClick={() => handleCell(x, y)}
                   title={`Cell ${x + 1},${y + 1} · ${marker || 'empty'}`}
                   className="aspect-square min-h-[42px] rounded-sm border border-[#17191a] font-mono text-[9px] font-bold hover:outline hover:outline-2 hover:outline-[#e01616]"
-                  style={{ backgroundColor: cellColor(x, y), color: unit?.team === 'enemy' ? '#fff' : '#15191b' }}>
+                  style={{ backgroundColor: cellColor(x, y), color: unit?.team === 'enemy' ? '#fff' : unit?.team === 'resident' ? '#d7c7a8' : '#f1eee7' }}>
                   {marker || `${x + 1},${y + 1}`}
                 </button>;
               })}
             </div>
           </div>
-          <p className="max-w-[660px] text-xs leading-relaxed text-[#b8bbb9]">Game preview: the 8×8 tactical board uses cover tiles, exit tiles and GridUnitDef enemy placements from the current WET-PAINT contract. Terrain, obstacles, objectives and interactables are preserved as studio extensions until the game engine formally consumes them.</p>
+          <p className="max-w-[660px] text-xs leading-relaxed text-[#b8bbb9]">Source parity preview: this 8×8 board mirrors the real ch2_drain_rescue encounter. The game retains ownership of DrainRescueState, pursuer AI, tide progression and RNG; this map is not imported as runtime state.</p>
           <div className="flex flex-wrap gap-3 text-[10px] text-[#c7c5bd]">{TERRAIN.map((item) => <span key={item.id} className="flex items-center gap-1"><i className="h-3 w-3 rounded-sm" style={{ backgroundColor: item.color }} />{item.label}</span>)}</div>
         </section>
         <aside className="space-y-4">
           <div className="rounded border border-[#43484a] p-3">
             <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide">Encounter and characters</h3>
-            <label className="mb-2 block text-[11px] text-[#b8bbb9]">Encounter id<select value={doc.encounterId} onChange={(event) => update({ ...doc, encounterId: event.target.value })} className="mt-1 w-full bg-[#21272a] border border-[#596164] rounded p-2 text-xs">{ENCOUNTER_MAP_REFERENCE.encounters.map((encounter) => <option key={encounter.id} value={encounter.id}>{encounter.title} · {encounter.mode}</option>)}</select></label>
+            <p className="mb-2 text-[11px] text-[#b8bbb9]">Encounter id · <strong className="text-[#eee]">{doc.encounterId}</strong></p>
+            {doc.scenario && <div className="mb-3 space-y-1 text-[10px] text-[#c6c7c2]">
+              <p>Milo start · {doc.scenario.miloStart.x + 1},{doc.scenario.miloStart.y + 1} · move {doc.scenario.movement.miloMaxManhattanDistance}</p>
+              <p>Resident slots · {doc.scenario.residents.map((resident) => resident.id).join(', ')} · sluice {doc.scenario.rescueGate.x + 1},{doc.scenario.rescueGate.y + 1}</p>
+              <p>Plank · {doc.scenario.plankPoint.x + 1},{doc.scenario.plankPoint.y + 1} · initial tide row {doc.scenario.tide.initialRow + 1} / every {doc.scenario.tide.intervalTurns} turns</p>
+              <p>North exits · {doc.scenario.mainExits.map((exit) => (exit.x + 1) + ',' + (exit.y + 1)).join(' / ')} · west exits · {doc.scenario.backExits.map((exit) => (exit.x + 1) + ',' + (exit.y + 1)).join(' / ')}</p>
+            </div>
             <label className="block text-[11px] text-[#b8bbb9]">Add character<select value="" onChange={(event) => { const entry = ENCOUNTER_MAP_REFERENCE.cast.concat([{ id: ENCOUNTER_MAP_REFERENCE.protagonist.id, name: ENCOUNTER_MAP_REFERENCE.protagonist.name, role: ENCOUNTER_MAP_REFERENCE.protagonist.role }]).find((item) => item.id === event.target.value); if (entry) addCharacter(entry); }} className="mt-1 w-full bg-[#21272a] border border-[#596164] rounded p-2 text-xs"><option value="">Select from current WET-PAINT cast…</option>{[ENCOUNTER_MAP_REFERENCE.protagonist, ...ENCOUNTER_MAP_REFERENCE.cast].map((person) => <option key={person.id} value={person.id}>{person.name} — {person.role}</option>)}</select></label>
             <div className="mt-3 space-y-1">{doc.units.map((unit) => <div key={unit.id} className="flex items-center justify-between gap-2 text-[11px]"><button onClick={() => { setSelectedUnitId(unit.id); setTool('unit'); }} className="text-left">{unit.name} <span className="text-[#999]">({unit.team}, {unit.x + 1},{unit.y + 1})</span></button><button onClick={() => removeUnit(unit.id)} aria-label={`Remove ${unit.name}`} className="text-[#e77]">×</button></div>)}</div>
           </div>
