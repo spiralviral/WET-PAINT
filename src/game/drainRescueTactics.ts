@@ -3,12 +3,14 @@ import type {
   DrainRescueState,
   DrainResidentState,
 } from '../types/drainRescue';
+import { DRAIN_RESCUE_LAYOUT } from './drainRescueLayout';
 
-export const BOARD_SIZE = 8;
-export const RESCUE_GATE = { x: 3, y: 4 };
-export const PLANK_POINT = { x: 3, y: 5 };
-export const MAIN_EXITS = [{ x: 6, y: 0 }, { x: 7, y: 0 }];
-export const BACK_EXITS = [{ x: 0, y: 0 }, { x: 0, y: 1 }];
+export { DRAIN_RESCUE_LAYOUT };
+export const BOARD_SIZE = DRAIN_RESCUE_LAYOUT.gridSize;
+export const RESCUE_GATE = DRAIN_RESCUE_LAYOUT.rescueGate;
+export const PLANK_POINT = DRAIN_RESCUE_LAYOUT.plankPoint;
+export const MAIN_EXITS = DRAIN_RESCUE_LAYOUT.mainExits;
+export const BACK_EXITS = DRAIN_RESCUE_LAYOUT.backExits;
 
 export function distance(ax: number, ay: number, bx: number, by: number): number {
   return Math.abs(ax - bx) + Math.abs(ay - by);

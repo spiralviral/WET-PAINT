@@ -19,6 +19,7 @@ import { ENCOUNTER_DEFS, GRID_SIZE, GRID_MOVE_RANGE, COVER_DEFENSE_BONUS, GALLER
 import { ENDINGS_IN_ORDER } from '../src/data/endings';
 import { REPLAY_MODES } from '../src/data/replayModes';
 import { FIVE_LIES } from '../src/data/alignmentAndJournal';
+import { DRAIN_RESCUE_LAYOUT } from '../src/game/drainRescueTactics';
 
 const studioRoot = path.resolve(process.argv[2] ?? 'tools/wet-paint-studio');
 const canonDir = path.join(studioRoot, 'public/canon');
@@ -278,6 +279,7 @@ await writeFile(path.join(studioRoot, 'src/data/encounterMapReference.ts'), [
     gridSize: GRID_SIZE, moveRange: GRID_MOVE_RANGE, coverDefenseBonus: COVER_DEFENSE_BONUS,
     coverTiles: GALLERY_COVER_TILES, exitTiles: GALLERY_EXIT_TILES,
     enemyUnits: GALLERY_ENEMY_UNITS, scenery: GALLERY_SCENERY_TRICKS,
+    saltlineRescue: { encounterId: 'ch2_drain_rescue', ...DRAIN_RESCUE_LAYOUT },
     encounters: Object.values(ENCOUNTER_DEFS),
     protagonist: { id: PROTAGONIST.id, name: PROTAGONIST.name, role: PROTAGONIST.role, city: PROTAGONIST.city, maxComposure: PROTAGONIST.maxComposure },
     cast: CAST.map(({ id, name, role }) => ({ id, name, role })),
