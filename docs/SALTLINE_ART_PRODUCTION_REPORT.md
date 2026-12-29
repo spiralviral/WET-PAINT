@@ -7,8 +7,8 @@
 - Target scene: `saltline-underdrains` · Story ArtId: `saltline_underdrains` · Chapter 2.
 - Encounter: `ch2_drain_rescue` · story node: `ch2_grid_chase` · location time: 11:40 PM.
 - Source repository: `spiralviral/WET-PAINT`.
-- Source branch: `integration/studio-monorepo` · source commit: `04b0d8533180ffcd4af4b242f7ff3473050b5e21`.
-- Source manifest: `public/canon/source-hashes.json` · SHA-256: `f8366c6b84bae8208bc3f7997b13e390553353138376620765073e7d62727eac`.
+- Source branch: `integration/studio-monorepo` · source commit: `c2e7a439c74382a32cbe5ea610dbf8e69abeb5ab`.
+- Source manifest: `public/canon/source-hashes.json` · SHA-256: `9c45bcad7b96d908bc808bddf7d2586629e3ed94a794266d89d00eceb02d26b7`.
 
 The game source remains authoritative. The written environmental reference is based on the active Story Bible 3.3, `docs/WORLD_CANON.md`, the Chapter 2 StoryNode, the rescue engine and its tactics module. The canonical target in `public/assets/art/manifest.json` remains `unproduced`; its `assets` array remains empty.
 
@@ -69,6 +69,19 @@ Composition, readability, palette consistency, environmental coherence and in-ga
 - The map document is an authoring mirror; the game renderer still reads the engine-owned state. Terrain, objectives and interactables in Studio metadata do not become new runtime mechanics.
 - This vertical slice has **not passed the end-to-end production-art gate**. Do not create dozens of further scene assets or mark the target produced until the illustration exists, passes the rubric and is explicitly reviewed.
 
-Package manifest SHA-256: `82eb618ad64f2c3b9a5313659a12432b12a3d47dc0bce619e3b7f5e09a4f97ff`.
+Package manifest SHA-256: `976f067576bbdb962fa683ef359703ca58e395865fea3d2269feb2e9353d8c3e`.
 
-\n## Automated verification results\n\n| Check | Result |\n| --- | --- |\n| Studio tests | success |\n| Studio TypeScript | success |\n| Studio production build | success |\n| Studio desktop/mobile browser smoke (no screenshots) | success |\n| Game engine regression tests | success |\n| Game TypeScript | success |\n| Game production build | success |\n\nThese automated checks do not substitute for the absent scene illustration or visual-quality review. The target remains unproduced and not accepted.\n
+
+## Automated verification results
+
+| Check | Result |
+| --- | --- |
+| Studio tests | success |
+| Studio TypeScript | success |
+| Studio production build | success |
+| Studio desktop/mobile browser smoke (no screenshots) | success |
+| Game engine regression tests | success |
+| Game TypeScript | success |
+| Game production build | success |
+
+These automated checks do not substitute for the absent scene illustration or visual-quality review. The target remains unproduced and not accepted.

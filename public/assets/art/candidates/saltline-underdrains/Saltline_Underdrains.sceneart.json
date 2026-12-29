@@ -42,12 +42,12 @@
     }
   ],
   "elements": [],
-  "createdAt": "2026-12-29T07:27:22+05:30",
-  "updatedAt": "2026-12-29T07:27:22+05:30",
+  "createdAt": "2026-12-29T07:30:46+05:30",
+  "updatedAt": "2026-12-29T07:30:46+05:30",
   "provenance": {
     "sourceRepository": "spiralviral/WET-PAINT",
     "sourceManifestPath": "public/canon/source-hashes.json",
-    "sourceManifestCommit": "04b0d8533180ffcd4af4b242f7ff3473050b5e21",
+    "sourceManifestCommit": "c2e7a439c74382a32cbe5ea610dbf8e69abeb5ab",
     "createdBy": "Wet Paint Studio",
     "editorVersion": "scene-art-studio/1.0.0"
   },

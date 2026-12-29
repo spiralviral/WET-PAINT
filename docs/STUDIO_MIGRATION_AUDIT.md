@@ -2,12 +2,12 @@
 
 Automated tests, TypeScript, production build, 500-line source audit and Chromium desktop/mobile smoke passed in this run.
 
-WET-PAINT integration source: 04b0d8533180ffcd4af4b242f7ff3473050b5e21
+WET-PAINT integration source: c2e7a439c74382a32cbe5ea610dbf8e69abeb5ab
 Studio source repository: spiralviral/wet-paint-studio
 Studio source branch: main
 Studio source commit: 2166fdcc9a3090b4a03a3198614bea36a81d2558
-Generated canon commit: 04b0d8533180ffcd4af4b242f7ff3473050b5e21
-Source manifest SHA-256: f8366c6b84bae8208bc3f7997b13e390553353138376620765073e7d62727eac
+Generated canon commit: c2e7a439c74382a32cbe5ea610dbf8e69abeb5ab
+Source manifest SHA-256: 9c45bcad7b96d908bc808bddf7d2586629e3ed94a794266d89d00eceb02d26b7
 Scanned source files: 104
 Added: 89 · changed: 15 · removed: 0
 Hash mismatches: 0 · missing snapshots: 89 · stale snapshots: 0
