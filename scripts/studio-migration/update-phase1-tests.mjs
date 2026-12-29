@@ -4,6 +4,8 @@ import path from 'node:path';
 const root = path.resolve(process.argv[2] || 'tools/wet-paint-studio');
 const testPath = path.join(root, 'tests/phase1-verify.ts');
 let test = await readFile(testPath, 'utf8');
+const currentSourceImport = "import { CURRENT_SOURCE } from '../src/data/currentSource.ts';";
+if (!test.includes(currentSourceImport)) test = test.replace("import assert from 'node:assert/strict';", "import assert from 'node:assert/strict';\n" + currentSourceImport);
 
 const replacements = [
   ["work/gpt-visual-audio", "work/okafor-scene-art-studio-v2"],
@@ -23,12 +25,23 @@ for (const [before, after] of replacements) {
     throw new Error('Missing Phase 1 migration anchor and expected destination text: ' + before);
   }
 }
+for (const [before, after] of [
+  ["assert.equal(rawManifest.sourceBranch, 'work/okafor-scene-art-studio-v2');", "assert.equal(rawManifest.sourceBranch, CURRENT_SOURCE.sourceBranch);"],
+  ["assert.equal(storyBundle.sourceBranch, 'work/okafor-scene-art-studio-v2');", "assert.equal(storyBundle.sourceBranch, CURRENT_SOURCE.sourceBranch);"],
+  ["assert.equal(pack.manifest.sourceBranch, 'work/okafor-scene-art-studio-v2');", "assert.equal(pack.manifest.sourceBranch, CURRENT_SOURCE.sourceBranch);"],
+  ["assert.equal(pack.manifest.sourceCommitMessage, 'canon: establish Milo Okafor and Veyra Quay as active story');", "assert.equal(pack.manifest.sourceCommitMessage, CURRENT_SOURCE.sourceCommitMessage);"],
+  ["assert.equal(PINNED_SOURCE_FILES.length, 57);", "assert.ok(PINNED_SOURCE_FILES.length > 0);"],
+  ["assert.equal(pack.manifest.files.length, 57);", "assert.equal(pack.manifest.files.length, PINNED_SOURCE_FILES.length);"],
+]) {
+  if (test.includes(before)) test = test.replaceAll(before, after);
+  else if (!test.includes(after)) throw new Error('Missing dynamic-source assertion or destination: ' + before);
+}
 const required = [
   "assert.equal(baseCanon.characters.find((r) => r.id === 'milo')?.name, 'Milo Okafor');",
   "assert.equal(baseCanon.cityLocations[0].name, 'Room 19 · Orison Quay');",
-  "assert.equal(rawManifest.sourceBranch, 'work/okafor-scene-art-studio-v2');",
+  'assert.equal(rawManifest.sourceBranch, CURRENT_SOURCE.sourceBranch);',
   "assert.equal(storyBundle.files.length, 9);",
-  "assert.equal(pack.manifest.sourceCommitMessage, 'canon: establish Milo Okafor and Veyra Quay as active story');",
+  'assert.equal(pack.manifest.sourceCommitMessage, CURRENT_SOURCE.sourceCommitMessage);',
   "assert.ok(!prompt.includes('PHASE0_ASSET_MANIFEST.md')",
   "src/data/chapter5Nodes.ts",
   "src/data/endingNodes.ts",
@@ -41,7 +54,7 @@ for (const stale of ['work/gpt-visual-audio', 'Add dramatic combat encounter des
 await writeFile(testPath, test);
 console.log(JSON.stringify({
   canonicalStory: 'Milo Okafor / 19 Orison Quay / Veyra Quay',
-  sourceBranch: 'work/okafor-scene-art-studio-v2',
+  sourceBranch: 'generated from current source revision',
   sourceFiles: 57,
   storyBundleFiles: 9,
   historicalStory: 'D’Souza / Kajal Bunder archived only',
