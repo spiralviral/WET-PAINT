@@ -167,7 +167,7 @@ export function useCampaignActions(options: CampaignActionsOptions) {
       });
       setModal(null);
       setSeedInput(next.seed);
-      lastFoleyNodeRef.current = null;
+      resetSceneFoley();
       if (next.screen === 'COMBAT' || next.screen === 'GRID_COMBAT' || next.screen === 'CARD_DUEL') {
         sound.dice();
       } else if (next.screen === 'SUMMARY') {

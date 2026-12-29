@@ -3,6 +3,7 @@ import type { GameState } from '../types/game';
 import { NIGHT_BLEEDS, type NightBleedId } from '../game/nightBleed';
 import { getSceneAtmosphereProfile } from '../game/sceneProfiles';
 import { sound } from '../game/sound';
+import type { MusicMood } from '../game/soundTypes';
 
 export function useSceneAudioEffects(game: GameState | null) {
   // Night colour-bleed & ordered-dither warp controller (bleeds in, holds, drains back to B&W+red)

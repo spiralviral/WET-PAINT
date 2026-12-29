@@ -172,7 +172,7 @@ export function SideLedgerModal({
           {tab === 'relics' && <RelicsTab state={state} onUseRelic={onUseRelic} onRechargeRelic={onRechargeRelic} />}
 
           {/* TAB 3C: CANVASES (PART 3) */}
-          {tab === 'canvases' && <CanvasesTab state={state} onPaintCanvas={onPaintCanvas} onUseCanvas={onUseCanvas} />}
+          {tab === 'canvases' && <CanvasesTab state={state} onPaintCanvas={onPaintCanvas} onUseCanvas={onUseCanvas} onDropItem={onDropItem} />}
 
           {/* TAB 3D: RUMOURS (PART 3) */}
           {tab === 'rumours' && <RumoursTab state={state} onRepeatRumour={onRepeatRumour} onConfessRumour={onConfessRumour} />}

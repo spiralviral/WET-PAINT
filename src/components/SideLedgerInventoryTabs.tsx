@@ -1,4 +1,5 @@
 
+import { AnimatedDie } from './AnimatedDie';
 import { CANVASES, type CanvasId } from '../data/canvases';
 import { RELICS, type RelicId } from '../data/relics';
 import { canPaintCanvas, getCarriedCanvasCount, hasCanvas } from '../game/canvasesLogic';
@@ -140,8 +141,8 @@ export function RelicsTab({ state, onUseRelic, onRechargeRelic }: RelicsProps) {
   );
 }
 
-type CanvasesProps = Pick<SideLedgerModalProps, 'state' | 'onPaintCanvas' | 'onUseCanvas'>;
-export function CanvasesTab({ state, onPaintCanvas, onUseCanvas }: CanvasesProps) {
+type CanvasesProps = Pick<SideLedgerModalProps, 'state' | 'onPaintCanvas' | 'onUseCanvas' | 'onDropItem'>;
+export function CanvasesTab({ state, onPaintCanvas, onUseCanvas, onDropItem }: CanvasesProps) {
   const carriedCanvases = getCarriedCanvasCount(state);
   const used = getPocketSlotsUsed(state.pockets);
   return (

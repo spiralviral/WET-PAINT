@@ -40,6 +40,10 @@ export interface AppViewProps {
   replayMode: ReplayModeId;
   setReplayMode: Dispatch<SetStateAction<ReplayModeId>>;
   game: GameState | null;
+  setGame: Dispatch<SetStateAction<GameState | null>>;
+  triggerBleed: (id: NightBleedId) => void;
+  setGame: Dispatch<SetStateAction<GameState | null>>;
+  triggerBleed: (id: NightBleedId) => void;
   slots: SaveSlotSummary[];
   modal: ActiveModal;
   setModal: Dispatch<SetStateAction<ActiveModal>>;
@@ -107,7 +111,7 @@ export interface AppViewProps {
 export function AppView(props: AppViewProps) {
   const {
     screenMode,setScreenMode,seedInput,setSeedInput,trustPreset,setTrustPreset,partyMode,starterParty,
-    replayMode,setReplayMode,game,slots,modal,setModal,saveMessage,muted,activeBleed,bleedIntensity,
+    replayMode,setReplayMode,game,setGame,slots,modal,setModal,saveMessage,muted,activeBleed,bleedIntensity,triggerBleed,
     drainActions,refreshSlots,openSaveLoad,toggleMute,
     handleStarterPartyMode,handleToggleStarterParty,handleStartNewGame,handleLaunchTestEncounter,
     handleReplaySameSeed,handleSaveSlot,handleLoadSlot,handleDeleteSlot,handleAdvanceLine,

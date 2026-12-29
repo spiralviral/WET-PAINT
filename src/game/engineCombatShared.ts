@@ -69,7 +69,7 @@ export function activeEnemies(combat: CombatState): EnemyState[] {
   return combat.enemies.filter((e) => e.status === 'active' || e.status === 'shaken');
 }
 
-function finishCombat(state: GameState, outcome: CombatOutcome): GameState {
+export function finishCombat(state: GameState, outcome: CombatOutcome): GameState {
   const copy = OUTCOME_COPY[outcome];
   const combat = state.combat
     ? {
@@ -113,7 +113,7 @@ function finishCombat(state: GameState, outcome: CombatOutcome): GameState {
   };
 }
 
-function runNerveChecks(input: GameState, firstFallTriggeredNow: boolean): GameState {
+export function runNerveChecks(input: GameState, firstFallTriggeredNow: boolean): GameState {
   let state = input;
   if (!state.combat) return state;
 

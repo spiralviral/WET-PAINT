@@ -1,7 +1,8 @@
 
 import type { Dispatch, SetStateAction } from 'react';
 import { CAST } from '../data/characters';
-import { COMPANION_PROFILES, RECRUITABLE_COMPANIONS } from '../data/companions';
+import { COMPANION_PROFILES } from '../data/companions';
+import { RECRUITABLE_COMPANIONS } from '../data/alignmentAndJournal';
 import { CITY_RULES, PART3_NOTES } from '../data/rules';
 import { PARTY_MODE_META } from '../data/alignmentAndJournal';
 import { NIGHT_BLEEDS, NIGHT_BLEED_ORDER } from '../game/nightBleed';
@@ -9,6 +10,13 @@ import type { PartyMode } from '../types/game';
 import type { SideLedgerModalProps } from './SideLedgerTabTypes';
 import { Portrait, type BetterMiloExpression, type BiscuitExpression, type JadhavExpression, type MiloExpression, type MoreExpression, type NiraExpression } from './Portraits';
 import type { CompanionId } from '../data/companions';
+
+const MILO_EXPS: MiloExpression[] = ['hungover', 'alert', 'lying', 'hurt', 'steady'];
+const NIRA_EXPS: NiraExpression[] = ['guarded', 'angry', 'searching', 'soft'];
+const MORE_EXPS: MoreExpression[] = ['stern', 'suspicious', 'shaken', 'struck'];
+const JADHAV_EXPS: JadhavExpression[] = ['tense', 'nervous', 'shaken', 'resigned'];
+const BISCUIT_EXPS: BiscuitExpression[] = ['alert', 'smug', 'barking', 'sad'];
+const BETTER_EXPS: BetterMiloExpression[] = ['composed', 'smug', 'shaken', 'cracked'];
 
 type PartyProps = Pick<SideLedgerModalProps, 'state' | 'onSetPartyMode' | 'onTogglePartyMember' | 'onAdvanceRotation'>;
 export function PartyTab({ state, onSetPartyMode, onTogglePartyMember, onAdvanceRotation }: PartyProps) {

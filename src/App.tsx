@@ -112,6 +112,8 @@ export default function App() {
       replayMode={replayMode}
       setReplayMode={setReplayMode}
       game={game}
+      setGame={setGame}
+      triggerBleed={sceneAudio.triggerBleed}
       slots={slots}
       modal={modal}
       setModal={setModal}
@@ -120,9 +122,6 @@ export default function App() {
       activeBleed={sceneAudio.activeBleed}
       bleedIntensity={sceneAudio.bleedIntensity}
       drainActions={drainActions}
-      refreshSlots={session.refreshSlots}
-      openSaveLoad={session.openSaveLoad}
-      toggleMute={session.toggleMute}
       {...session}
       {...story}
       {...combat}

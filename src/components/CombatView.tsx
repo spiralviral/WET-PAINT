@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { RESCUE_SCENES } from '../data/companions';
+import { RESCUE_SCENES, type CompanionId } from '../data/companions';
 import { SCENE_TRICKS, TALK_OPTIONS } from '../data/encounters';
 import { getEffectiveSkill } from '../game/engine';
 import type { NightBleedId } from '../game/nightBleed';
@@ -7,6 +7,7 @@ import type { CombatMenuCategory, EnemyState, GameState } from '../types/game';
 import { AnimatedDie } from './AnimatedDie';
 import { CombatEnemyPanel } from './CombatEnemyPanel';
 import { CombatCommandPanel } from './CombatCommandPanel';
+import type { MiloExpression, NiraExpression } from './Portraits';
 
 interface CombatViewProps {
   state: GameState;

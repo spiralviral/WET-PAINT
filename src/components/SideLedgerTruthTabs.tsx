@@ -2,12 +2,15 @@
 import { RUMOURS, RUMOUR_AUDIENCES } from '../data/rumours';
 import { THIRTIETH_CLUES, THIRTIETH_NAME_SCENE } from '../data/thirtiethName';
 import { countUnconfessedRumourLies, getRumourCount, isRumourConfessed, isRumourTrue } from '../game/rumoursLogic';
+import { getPocketSlotsUsed } from '../game/engine';
 import { countThirtiethClues, getThirtiethCluesFound, isThirtiethNameRestored, isThirtiethNameRevealed } from '../game/thirtiethNameLogic';
 import type { SideLedgerModalProps } from './SideLedgerTabTypes';
 
 type RumoursProps = Pick<SideLedgerModalProps, 'state' | 'onRepeatRumour' | 'onConfessRumour'>;
 export function RumoursTab({ state, onRepeatRumour, onConfessRumour }: RumoursProps) {
   const unconfessedRumours = countUnconfessedRumourLies(state);
+  const used = getPocketSlotsUsed(state.pockets);
+  const isPlainSpeech = state.replayMode === 'plain_speech';
   return (
             <div className="space-y-5">
               <div className="caption-box p-4 space-y-1">
