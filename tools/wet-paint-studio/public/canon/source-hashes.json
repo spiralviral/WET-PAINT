@@ -1,9 +1,9 @@
 {
   "repo": "spiralviral/WET-PAINT",
   "sourceBranch": "integration/studio-monorepo",
-  "commitSha": "c26f0e3959e78d6ed5dd5629d4f362569f475387",
-  "commitDate": "2026-12-29T08:25:39+05:30",
-  "commitMessage": "ci: fix pinned Studio inventory and provenance triggers",
+  "commitSha": "f2e69af1c954617f1ddc28d25e53c0a3ad04c981",
+  "commitDate": "2026-12-29T08:28:20+05:30",
+  "commitMessage": "ci: verify source provenance changes on every validation track",
   "gameVersion": 2,
   "manifestVersion": "1.3.0",
   "files": [
