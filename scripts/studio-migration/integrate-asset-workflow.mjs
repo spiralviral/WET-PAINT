@@ -152,7 +152,7 @@ export function makeCandidateAssetId(kind: string, name: string): string {
 }
 export function createAssetPackageMetadata(input: {
   kind: string; name: string; fileName: string; format: string;
-  width?: number | null; height?: number | null; targetSceneId?: string | null;
+  width?: number | null; height?: number | null; targetSceneId?: string | null; storyArtId?: string | null;
   sourceCommitSha: string; sourceManifestSha256: string; extra?: Record<string, unknown>;
 }) {
   if (!/^[a-f0-9]{40}$/.test(input.sourceCommitSha)) throw new Error('Invalid source commit provenance.');
@@ -164,6 +164,7 @@ export function createAssetPackageMetadata(input: {
     kind: input.kind, title: input.name,
     output: { fileName: input.fileName, format: input.format, width: input.width ?? null, height: input.height ?? null },
     targetSceneId: input.targetSceneId ?? null,
+    storyArtId: input.storyArtId ?? null,
     provenance: { repository: CURRENT_SOURCE.repo, sourceCommitSha: input.sourceCommitSha,
       sourceManifestSha256: input.sourceManifestSha256, sourceManifestPath: CURRENT_SOURCE.sourceManifestPath },
     ...(input.extra ?? {}),
@@ -171,7 +172,7 @@ export function createAssetPackageMetadata(input: {
 }
 export function createStudioAssetPackage(input: {
   kind: string; name: string; fileName: string; format: string;
-  width?: number | null; height?: number | null; targetSceneId?: string | null;
+  width?: number | null; height?: number | null; targetSceneId?: string | null; storyArtId?: string | null;
   extra?: Record<string, unknown>;
 }) {
   return createAssetPackageMetadata({ ...input,

@@ -137,7 +137,7 @@ export function createStarterWetPaintMap(
     schemaVersion: WET_PAINT_MAP_SCHEMA, id: 'wet-paint-gallery-8x8', name: 'Koru Bellhouse Gallery',
     encounterId: reference.encounters.find((item) => item.mode === 'grid')?.id ?? 'test_grid_gallery',
     targetSceneId: null, storyArtId: null, width: GRID_SIZE, height: GRID_SIZE, cells,
-    coverTiles: structuredClone(reference.coverTiles), exitTiles: structuredClone(reference.exitTiles), units,
+    coverTiles: reference.coverTiles.map((tile) => ({ ...tile })), exitTiles: reference.exitTiles.map((tile) => ({ ...tile })), units,
     objectives: reference.exitTiles.map((tile, index) => ({
       id: 'objective-exit-' + index, kind: 'escape', label: 'North exit ' + (index + 1), x: tile.x, y: tile.y,
     })),
@@ -305,9 +305,9 @@ export function createWetPaintMapMetadata(map: WetPaintEncounterMap, jsonFileNam
     height: GRID_SIZE,
     sourceCommitSha: map.provenance.sourceCommitSha,
     sourceManifestSha256: map.provenance.sourceManifestSha256,
+    targetSceneId: map.targetSceneId,
+    storyArtId: map.storyArtId,
     extra: {
-      targetSceneId: map.targetSceneId,
-      storyArtId: map.storyArtId,
       exportedAt,
       encounterId: map.encounterId,
       schemaVersion: WET_PAINT_MAP_SCHEMA,
