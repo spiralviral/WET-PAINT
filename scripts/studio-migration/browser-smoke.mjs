@@ -116,10 +116,11 @@ try {
   const metadataDownload = await metadataDownloadPromise;
   await metadataDownload.saveAs(path.join('artifacts', 'scene-art-asset-metadata.json'));
   const metadata = JSON.parse(await fs.readFile(path.join('artifacts', 'scene-art-asset-metadata.json'), 'utf8'));
-  if (metadata.targetSceneId !== originalTarget || metadata.files.editableSource !== saved.doc.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + originalTarget + '.sceneart.json') {
-    if (metadata.targetSceneId !== originalTarget || !metadata.files.editableSource.endsWith('.sceneart.json')) {
-      throw new Error('Scene Art package metadata is missing target/provenance or editable-source identity.');
-    }
+  if (metadata.targetSceneId !== originalTarget || !metadata.files.editableSource.endsWith('.sceneart.json') ||
+      metadata.provenance.sourceRepository !== 'spiralviral/WET-PAINT' ||
+      metadata.provenance.sourceManifestPath !== 'public/assets/art/manifest.json' ||
+      metadata.provenance.sourceManifestCommit !== 'f753b066f6d502480db6d16ee3e544b8461c1127') {
+    throw new Error('Scene Art package metadata is missing target, editable-source identity or exact manifest provenance.');
   }
   await page.screenshot({ path: 'artifacts/scene-art-studio-edited.png', fullPage: true });
 

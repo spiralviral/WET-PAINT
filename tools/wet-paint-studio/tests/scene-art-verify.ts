@@ -88,6 +88,10 @@ assert.equal(safeName, 'saltline-underdrains-rain-rust-saltline-underdrains.svg'
 const metadata = createAssetPackageMetadata(document, target, '2026-12-29T01:00:00.000Z');
 assert.equal(metadata.targetSceneId, target.id);
 assert.equal(metadata.storyArtId, target.storyArtId);
+assert.equal(metadata.provenance.sourceRepository, 'spiralviral/WET-PAINT');
+assert.equal(metadata.provenance.sourceManifestPath, 'public/assets/art/manifest.json');
+assert.equal(metadata.provenance.sourceManifestCommit, 'unknown');
+assert.equal(metadata.provenance.editorVersion, 'scene-art-studio/1.0.0');
 assert.equal(metadata.dimensions.width, 1600);
 assert.ok(metadata.files.editableSource.endsWith('.sceneart.json'));
 assert.ok(metadata.files.svg.endsWith('.svg'));
