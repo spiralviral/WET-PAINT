@@ -63,25 +63,25 @@ Composition, readability, palette consistency, environmental coherence and in-ga
 
 ## Verification and remaining limitations
 
-- Package generation validated all 64 cell records, uniqueness, actor and objective bounds, canonical IDs and source provenance before writing the package.
-- Studio unit tests, TypeScript check, production build, browser smoke and game engine tests/build must be recorded by CI after package creation; see the CI verification section appended to this report.
-- No SVG, PNG or screenshot exists in the package. Therefore illustration readability, actual image display sizing, crisp raster exports, scene renderer mapping, running-game visual fit and visual approval have not been performed.
-- The map document is an authoring mirror; the game renderer still reads the engine-owned state. Terrain, objectives and interactables in Studio metadata do not become new runtime mechanics.
-- This vertical slice has **not passed the end-to-end production-art gate**. Do not create dozens of further scene assets or mark the target produced until the illustration exists, passes the rubric and is explicitly reviewed.
-
-Package manifest SHA-256: `c04df0e9b3915f3a24831ecac62f9fa23e547ab5b1f06e446ba8d5c3ce3ad9f1`.
-
+- Package generation validates all 64 cell records, uniqueness, actor/objective bounds, canonical IDs and current source provenance before writing the candidate files.
+- Studio candidate-map, package-manifest/hash, provenance and Scene Art parser tests passed in [Studio integration run #52432751721](https://github.com/spiralviral/WET-PAINT/actions/runs/52432751721). The Studio 71-source check, TypeScript check and production build passed.
+- Chromium desktop/mobile smoke in that run found all 64 map cells at 1440×1000 and 390×844, no horizontal overflow, no console errors and successfully reopened the empty Scene Art source at target `saltline-underdrains`. The smoke created zero images and zero screenshots.
+- The game regression suite passed 93/93 tests and the game TypeScript/build passed in [game run #52432612633](https://github.com/spiralviral/WET-PAINT/actions/runs/52432612633).
+- The separate VTracer workflow [#52432612609](https://github.com/spiralviral/WET-PAINT/actions/runs/52432612609) confirmed deterministic conversion and source-image immutability. Its generated trace was rejected for visual quality; no conversion output was promoted.
+- No Saltline SVG, PNG or screenshot exists in the candidate package because image creation was explicitly excluded. Consequently image readability, crisp export quality, actual image display fit, scene-renderer mapping and human visual approval have not been performed.
+- The map document is an authoring parity mirror; the game renderer continues to use the engine-owned rescue state. Terrain, objectives and interactables in Studio extension data do not become new game mechanics.
+- This vertical slice has **not passed the end-to-end production-art gate**. Do not mark the scene produced or expand into further scene assets until its illustration exists, passes the visual rubric and is explicitly approved.
 
 ## Automated verification results
 
 | Check | Result |
 | --- | --- |
-| Studio tests | success |
-| Studio TypeScript | success |
-| Studio production build | success |
-| Studio desktop/mobile browser smoke (no screenshots) | success |
-| Game engine regression tests | success |
-| Game TypeScript | success |
-| Game production build | success |
-
-These automated checks do not substitute for the absent scene illustration or visual-quality review. The target remains unproduced and not accepted.
+| Saltline map tests | 6/6 passed |
+| Candidate package/hash tests | 6/6 passed |
+| Backup provenance tests | 2/2 passed |
+| Canon sync tests | 3/3 passed |
+| Game regression tests | 93/93 passed |
+| Studio TypeScript / build | passed |
+| Game TypeScript / build | passed |
+| Desktop/mobile browser smoke and Scene Art source import | passed |
+| VTracer representative conversion | technically reproducible; visually rejected |

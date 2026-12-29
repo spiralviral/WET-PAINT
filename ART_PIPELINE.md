@@ -34,3 +34,10 @@ The validation workflow installs the isolated package, vectorizes the original S
 On 29 December 2026, [integration workflow run #4](https://github.com/spiralviral/WET-PAINT/actions/runs/52397958802) passed dependency install, pipeline safety tests, source preservation, repeated real-image vectorization with identical output hashes, browser preview render, temporary promotion and post-promotion validation, strict cleanup validation, and the WET-PAINT production build.
 
 The Saltline Underdrains `illustration` trace produced a 1,589,819-byte SVG (7,371 paths / 1,139 groups). Visual inspection found it too dense and tonally flattened relative to the original painterly raster. It was rejected for runtime use. No production asset was promoted and the committed manifest remains empty.
+
+
+## Final integration re-verification
+
+After the root and isolated npm lockfiles were committed, the integration art workflow was re-run with `npm ci` for both the game and VTracer subpackage: [run #52432612609](https://github.com/spiralviral/WET-PAINT/actions/runs/52432612609). It passed the five safety tests, strict manifest validation, repeated conversion hash comparison, immutable-source hash comparison, browser preview, temporary `validation-test-only` promotion/cleanup, added-source 500-line audit and production build. The representative Saltline vector remains rejected; the runtime manifest remains empty.
+
+Studio's dependency lock and full tool matrix also passed on [run #52432751721](https://github.com/spiralviral/WET-PAINT/actions/runs/52432751721). The game-only lockfile verification passed on [run #52432612633](https://github.com/spiralviral/WET-PAINT/actions/runs/52432612633).
