@@ -3,8 +3,8 @@
   "schemaVersion": "1.1.0",
   "sourceRepo": "spiralviral/WET-PAINT",
   "sourceBranch": "integration/studio-monorepo",
-  "sourceCommitSha": "cc8bbf9d21b68551ddaf2c338b982f1bf1be03e1",
-  "sourceCommitDate": "2026-12-29T09:02:47+05:30",
+  "sourceCommitSha": "4e48bbb630955a562a272ee6c6b362f2e6a4822f",
+  "sourceCommitDate": "2026-12-29T14:34:44+05:30",
   "gameVersion": 2,
   "warning": "Read-only source snapshot for review. These TypeScript files are not imported by the Studio runtime and are never edited by Studio.",
   "files": [

@@ -1,9 +1,9 @@
 {
   "repo": "spiralviral/WET-PAINT",
   "sourceBranch": "integration/studio-monorepo",
-  "commitSha": "cc8bbf9d21b68551ddaf2c338b982f1bf1be03e1",
-  "commitDate": "2026-12-29T09:02:47+05:30",
-  "commitMessage": "build(studio): preserve local dependency and workspace policies",
+  "commitSha": "4e48bbb630955a562a272ee6c6b362f2e6a4822f",
+  "commitDate": "2026-12-29T14:34:44+05:30",
+  "commitMessage": "fix(app): deduplicate extracted view props",
   "gameVersion": 2,
   "manifestVersion": "1.3.0",
   "files": [
@@ -39,14 +39,20 @@
     },
     {
       "path": "src/App.tsx",
-      "sha256": "7484108f323ece2f8b7c674fd021cdcaceffb6492ee6b80f6ffe275684adf714",
-      "byteLength": 43761,
+      "sha256": "fc4a80fa19ba083737f7c3108243a9c85bcb22d17bda977ec29d5c6061c2285e",
+      "byteLength": 5316,
       "domain": "Game source and UI contracts"
     },
     {
       "path": "src/components/AnimatedDie.tsx",
       "sha256": "50324d884bdde9f77f856607c7f1e464267948f0bbd16773429487e3c159378e",
       "byteLength": 4033,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/AppView.tsx",
+      "sha256": "4c9b9b2b95c5a32bf2b261af321973164f8b2356123877d93eabf2dcd558d58a",
+      "byteLength": 19643,
       "domain": "Game source and UI contracts"
     },
     {
@@ -86,9 +92,27 @@
       "domain": "Game source and UI contracts"
     },
     {
+      "path": "src/components/CombatCommandPanel.tsx",
+      "sha256": "b296b4e3c88e3c02df67d4c86bbc4720cddaaeecae5108b5b7aa7053a754aaf4",
+      "byteLength": 19671,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/CombatEnemyPanel.tsx",
+      "sha256": "d8d100d14efc28cb8877b2d1d0791d134343f81793941455310b4b19f1dc3fe0",
+      "byteLength": 3415,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/CombatPrimitives.tsx",
+      "sha256": "98fa9f5c98e1a05a928d8c5e274f4670f4c9eba48f841c0589d6973d4e154f4a",
+      "byteLength": 1801,
+      "domain": "Game source and UI contracts"
+    },
+    {
       "path": "src/components/CombatView.tsx",
-      "sha256": "dfd2e4551e2dfeeef0154290ac13443dd24cb81ebf1fee765abe5c48b6ddc899",
-      "byteLength": 29828,
+      "sha256": "b51913f96c76e44931de401632a9d6c2b77428bd7be88b097962491b98983b9b",
+      "byteLength": 7315,
       "domain": "Game source and UI contracts"
     },
     {
@@ -123,8 +147,14 @@
     },
     {
       "path": "src/components/Portraits.tsx",
-      "sha256": "c77ce83376df84c94a73fc4ceb16bb961f61447503f40566f9f60f1db903feb5",
-      "byteLength": 40023,
+      "sha256": "856ebc2b3f16bd10499fc2f6991c36ddf1f728f7cc6482df72dc37fa5700de48",
+      "byteLength": 5710,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/PrimaryPortraits.tsx",
+      "sha256": "b462f96b878b73506912b564b16e630e5d4d1bb15a43ac55e14d6ef6e1241057",
+      "byteLength": 18374,
       "domain": "Game source and UI contracts"
     },
     {
@@ -140,9 +170,45 @@
       "domain": "Game source and UI contracts"
     },
     {
+      "path": "src/components/SecondaryPortraits.tsx",
+      "sha256": "66675de0bf543ea52959367fdeb9c0ef3f2ba0871b9ef57386a62483a5a6dad0",
+      "byteLength": 5864,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/SideLedgerInventoryTabs.tsx",
+      "sha256": "46f40e8de48318f976350b37e6a71e73b3096f87f8958cf2b591ba8eccb927cd",
+      "byteLength": 17520,
+      "domain": "Game source and UI contracts"
+    },
+    {
       "path": "src/components/SideLedgerModal.tsx",
-      "sha256": "86367ee5b72f7283b5fc74a2ed95bd9e7b9a77404d0d1dda3356ff20b0d1f109",
-      "byteLength": 75506,
+      "sha256": "3058094f629ec37d91c6e67625ed6fff878f0ec0965955bcfe5302f3bbb1fbcc",
+      "byteLength": 8796,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/SideLedgerPrimaryTabs.tsx",
+      "sha256": "c5755a05ce9d9e4edaac5b33e55c0c695fbdce0489bf8561cc77bbea098d2cf3",
+      "byteLength": 21898,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/SideLedgerSupportTabs.tsx",
+      "sha256": "6e4033475da2d392c859d5fc186a7f41106bcb27e355f1e2f07a3f5b59237df7",
+      "byteLength": 17891,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/SideLedgerTabTypes.ts",
+      "sha256": "6426b42d30d01460471686a5a9a7dc144c6ce4ebf1ee283fcdcd3cc0e382fdbf",
+      "byteLength": 1450,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/SideLedgerTruthTabs.tsx",
+      "sha256": "7ac20bb0e125e279676ccf08fe48025a1c9e042d5371d0a740ad27a4d9523530",
+      "byteLength": 15887,
       "domain": "Game source and UI contracts"
     },
     {
@@ -155,6 +221,12 @@
       "path": "src/components/SummaryView.tsx",
       "sha256": "027bcb01e0126cf51fa1be7892ee31a702817667fba14ca916768146dd5d1fda",
       "byteLength": 14755,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/components/SupportPortraits.tsx",
+      "sha256": "3a43020ff63f7e51bd37777686efaca58e0b7488eb063944417b71d18e83b7f0",
+      "byteLength": 10703,
       "domain": "Game source and UI contracts"
     },
     {
@@ -453,8 +525,38 @@
     },
     {
       "path": "src/game/engine.ts",
-      "sha256": "7f0d15a7a4bf6c898af4a32fadff3b267e82154bbe9957283ce4f62954fbaad0",
-      "byteLength": 46827,
+      "sha256": "905fdc3ff3209919cf18820fb4b7ee75f33a92dc19202d6b85cfb21fac251cd4",
+      "byteLength": 180,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/engineCombatActions.ts",
+      "sha256": "7c7bca4919aab1b8f4ae29612d1761b1c76768eb573ea55e808880f568b54d65",
+      "byteLength": 13818,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/engineCombatShared.ts",
+      "sha256": "14f91275af364bedb533c445a629fb0a0de67538cab56e448cfef92e64159d60",
+      "byteLength": 5995,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/engineCombatTurns.ts",
+      "sha256": "39c719d5db04fb89f05aa14e4f8bef0e462af7d32a66ba603e69497fd431152d",
+      "byteLength": 8270,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/engineCore.ts",
+      "sha256": "b1e164177a64544ff9b58774b6e194fb90795fb1ed8eb73bb7d693d3267046ea",
+      "byteLength": 14733,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/engineEncounters.ts",
+      "sha256": "c604a618e182e5fa33d3cea7853375407ab5b4f38dcf28a342c65ab24312c4a5",
+      "byteLength": 10948,
       "domain": "Game mechanics and save implementation"
     },
     {
@@ -579,8 +681,38 @@
     },
     {
       "path": "src/game/sound.ts",
-      "sha256": "5088dfb1624615dd676e61b0d503a783b21ccd440223395ec4ef956e24a7cf25",
-      "byteLength": 44258,
+      "sha256": "1ecafc2a32f9c4b78017fb2fd8e688a6b37d3493fbc9fce6ca929417d48b062e",
+      "byteLength": 163,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/soundCore.ts",
+      "sha256": "82b6b99843f7d7bf3c993a4fc58faa193f1d48a7b56db3a3f7b4af1022cd4dcc",
+      "byteLength": 8691,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/soundEffects.ts",
+      "sha256": "6f9baeeeb6a6d05941ac128b157ad5e8e49916434f939f2d6a88b270975a41bb",
+      "byteLength": 14900,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/soundMusic.ts",
+      "sha256": "3f289a81ae7e0c894aab7726d7d6bd5295df811c6f55d61d52f38a1dbb4f33c5",
+      "byteLength": 16407,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/soundMusicData.ts",
+      "sha256": "67f751f80d5b814ec2cfa1dcc0595b93856fc489523e8078c06d44b192a2193f",
+      "byteLength": 2473,
+      "domain": "Game mechanics and save implementation"
+    },
+    {
+      "path": "src/game/soundTypes.ts",
+      "sha256": "9b710ae511ee6cd6b233a991e4a384485debbcf02c028ebb107f95c87c67ebe5",
+      "byteLength": 2619,
       "domain": "Game mechanics and save implementation"
     },
     {
@@ -596,9 +728,45 @@
       "domain": "Game mechanics and save implementation"
     },
     {
+      "path": "src/hooks/useAppEffects.ts",
+      "sha256": "e35d31e0891872add7cdbf3be588ff258f997e7043d3439c1b3603baf782f180",
+      "byteLength": 2800,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/hooks/useCampaignActions.ts",
+      "sha256": "0e314eab229658e0690a01173661baeaaff857344527029d45e60f9134ac0d32",
+      "byteLength": 6919,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/hooks/useCombatActions.ts",
+      "sha256": "5165482e2b48bf9d7ef9d2191f7c59dd60e2e24fdc6a8266f75e26698654fb21",
+      "byteLength": 6708,
+      "domain": "Game source and UI contracts"
+    },
+    {
       "path": "src/hooks/useDrainRescueActions.ts",
       "sha256": "aed6f696f80cd8a5da3a0f822dd751f326a61887a17b97702e54df89041e47d4",
       "byteLength": 1535,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/hooks/useSceneAudioEffects.ts",
+      "sha256": "d20bfc4f1ed6692b0e8efa5ddc6c2809a70445e18289b7275eabe2ca90e720cc",
+      "byteLength": 3858,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/hooks/useSessionActions.ts",
+      "sha256": "be456694b3a766e593b005cbc17a7fc7102c88ce46c35c5e1ffea9be91f1701d",
+      "byteLength": 5753,
+      "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/hooks/useStoryActions.ts",
+      "sha256": "531f0be6eacddb38fd83374e92c2cc6f3d3a4daa7f59788d55b4d0a161f725df",
+      "byteLength": 5182,
       "domain": "Game source and UI contracts"
     },
     {
@@ -606,6 +774,12 @@
       "sha256": "30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3",
       "byteLength": 159,
       "domain": "Game source and UI contracts"
+    },
+    {
+      "path": "src/types/app.ts",
+      "sha256": "5261d31604b3e5fd920f584161be141cbba39c29f725246626df983bf1355cc6",
+      "byteLength": 210,
+      "domain": "Game type contracts"
     },
     {
       "path": "src/types/chapter5Betrayals.ts",
