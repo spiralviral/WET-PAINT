@@ -24,6 +24,7 @@ export interface GridUnitDef {
   range: number;
   damageMin: number;
   damageMax: number;
+  role?: 'commander' | 'protector' | 'flanker' | 'interceptor' | 'breaker';
 }
 
 export interface CardDef {
@@ -61,20 +62,20 @@ export const ENCOUNTER_DEFS: Record<EncounterDef['id'], EncounterDef> = {
     id: 'ch1_police_fight',
     mode: 'menu',
     title: 'The Police Arrive',
-    subtitle: 'Menu scuffle · 19 Tank Bunder',
-    location: '19 Tank Bunder · Doorway',
+    subtitle: 'Menu scuffle · 19 Orison Quay',
+    location: '19 Orison Quay · Doorway',
     clockLabel: '7:48 AM',
-    summary: 'Strike (always lands), Talk, Look, Scene / Item, or Run against Constables More and Jadhav.',
+    summary: 'Strike (always lands), Talk, Look, Scene / Item, or Run against Civic Wardens More and Petrov.',
     sceneryTip: 'Rain bucket, jammed door latch, and pipe-knocking work without a roll.',
   },
   test_grid_gallery: {
     id: 'test_grid_gallery',
     mode: 'grid',
-    title: 'Bellhouse Gallery',
+    title: 'Koru Koru Bellhouse Gallery',
     subtitle: '8×8 grid tactics · Cover +3 defence',
-    location: 'Bellhouse Gallery',
+    location: 'Koru Koru Bellhouse Gallery',
     clockLabel: '11:20 PM',
-    summary: 'Test set-piece: 8×8 floor, move 4, display cases grant +3 defence. Deputy Brant and two guards hold the exits.',
+    summary: 'Test set-piece: 8×8 floor, move 4, display cases grant +3 defence. Deputy Registrar Elias Ndlovu and two guards hold the exits.',
     sceneryTip: 'Cut the gallery breaker or topple a display case with no roll.',
   },
   test_card_better_milo: {
@@ -82,7 +83,7 @@ export const ENCOUNTER_DEFS: Record<EncounterDef['id'], EncounterDef> = {
     mode: 'cards',
     title: 'The Better Milo',
     subtitle: 'Card duel · 10 Resolve each',
-    location: 'Nira’s Breakfast Table',
+    location: 'Aoife’s Breakfast Table',
     clockLabel: '9:15 AM',
     summary: 'Argument duel: Truth, Lie, Bluff (d20 vs 12), Threat, and Silence against the rested double.',
     sceneryTip: 'Notice he never sweats — works with no roll to cut his Resolve.',
@@ -93,7 +94,7 @@ export const GRID_SIZE = 8;
 export const GRID_MOVE_RANGE = 4;
 export const COVER_DEFENSE_BONUS = 3;
 
-/** 8×8 Bellhouse Gallery set piece map with display cases as cover (+3 defence). */
+/** 8×8 Koru Koru Bellhouse Gallery set piece map with display cases as cover (+3 defence). */
 export const GALLERY_COVER_TILES: Array<{ x: number; y: number; label: string }> = [
   { x: 2, y: 2, label: 'Case' },
   { x: 5, y: 2, label: 'Case' },
@@ -111,8 +112,9 @@ export const GALLERY_EXIT_TILES: Array<{ x: number; y: number }> = [
 export const GALLERY_ENEMY_UNITS: GridUnitDef[] = [
   {
     id: 'brant',
-    name: 'Deputy Brant',
+    name: 'Deputy Registrar Elias Ndlovu',
     team: 'enemy',
+    role: 'commander',
     x: 4,
     y: 1,
     hp: 9,
@@ -126,8 +128,9 @@ export const GALLERY_ENEMY_UNITS: GridUnitDef[] = [
   },
   {
     id: 'guard_a',
-    name: 'Guard Naik',
+    name: 'Guard Tomas Adeyemi',
     team: 'enemy',
+    role: 'protector',
     x: 1,
     y: 2,
     hp: 6,
@@ -141,10 +144,43 @@ export const GALLERY_ENEMY_UNITS: GridUnitDef[] = [
   },
   {
     id: 'guard_b',
-    name: 'Guard Sawle',
+    name: 'Guard Amina Volkov',
     team: 'enemy',
+    role: 'flanker',
     x: 6,
     y: 2,
+    hp: 6,
+    maxHp: 6,
+    nerve: 4,
+    maxNerve: 4,
+    move: 4,
+    range: 2,
+    damageMin: 1,
+    damageMax: 3,
+  },
+  {
+    id: 'guard_c',
+    name: 'Guard Ivo Mensah',
+    team: 'enemy',
+    role: 'interceptor',
+    x: 1,
+    y: 4,
+    hp: 6,
+    maxHp: 6,
+    nerve: 4,
+    maxNerve: 4,
+    move: 4,
+    range: 2,
+    damageMin: 1,
+    damageMax: 3,
+  },
+  {
+    id: 'guard_d',
+    name: 'Guard Leena Das',
+    team: 'enemy',
+    role: 'breaker',
+    x: 6,
+    y: 4,
     hp: 6,
     maxHp: 6,
     nerve: 4,
@@ -161,7 +197,7 @@ export const GALLERY_SCENERY_TRICKS = [
     id: 'breaker_switch',
     label: 'Kill the gallery light breaker',
     detail: 'Drop half the hall into hard solid shadow.',
-    effectText: 'No roll · −2 nerve to all guards & blinds Brant’s next shot.',
+    effectText: 'No roll · −2 nerve to all guards & blinds Ndlovu’s next shot.',
   },
   {
     id: 'topple_case',
@@ -213,8 +249,8 @@ export const MILO_CARDS: CardDef[] = [
   },
 ];
 
-export const ASHAMED_TRUTHS = [
-  'I painted over the Salt Chawl hoardings and never asked who lived behind them.',
+export const YUKIMED_TRUTHS = [
+  'I painted over the Saltline Terraces hoardings and never asked who lived behind them.',
   'I haven’t been off the drink at all. Not even one full week.',
   'I kept talking last night because silence scares me more than lying.',
 ];
@@ -229,7 +265,7 @@ export const BETTER_MILO_CARDS: EnemyCardDef[] = [
   {
     id: 'clean_hands',
     label: 'Clean Hands',
-    text: '“I signed Sable’s statement with a dry pen. Nobody screamed.”',
+    text: '“I signed Okoye’s statement with a dry pen. Nobody screamed.”',
     damage: 3,
   },
   {
@@ -247,6 +283,34 @@ export const BETTER_MILO_CARDS: EnemyCardDef[] = [
   },
 ];
 
+export const OKOYE_CARDS: EnemyCardDef[] = [
+  {
+    id: 'order',
+    label: 'Order',
+    text: '“A deed is how a stranger proves a room is theirs. Without a record, who is allowed to belong?”',
+    damage: 2,
+  },
+  {
+    id: 'peace',
+    label: 'Peace',
+    text: '“The city will ask which records can be trusted. Fear will not wait for the answer.”',
+    damage: 1,
+  },
+  {
+    id: 'necessity',
+    label: 'Necessity',
+    text: '“You have proved what I signed. You have not made its correction painless.”',
+    damage: 3,
+  },
+  {
+    id: 'grief',
+    label: 'Grief',
+    text: '“I knew their names. I said them every night for a year. Then one night I missed one, and slept.”',
+    damage: 2,
+    special: 'heal_self',
+  },
+];
+
 export const CARD_SCENERY_TRICK = {
   id: 'never_sweats',
   label: 'Point at his dry collar — he never sweats',
@@ -254,77 +318,9 @@ export const CARD_SCENERY_TRICK = {
   effectText: 'No roll · −2 Resolve to the Better Milo.',
 };
 
-export const SABLE_CARDS: EnemyCardDef[] = [
-  {
-    id: 'order',
-    label: 'Order',
-    text: '“Without a ledger, every house in Kajal Bunder collapses into a shouting match.”',
-    damage: 2,
-  },
-  {
-    id: 'peace',
-    label: 'Peace',
-    text: '“Twelve dry monsoons. Nobody rioted because nobody had to look beneath the paint.”',
-    damage: 2,
-    special: 'heal_self',
-  },
-  {
-    id: 'necessity',
-    label: 'Necessity',
-    text: '“You think you invented compromise? Look at your own pocket.”',
-    damage: 3,
-  },
-  {
-    id: 'grief',
-    label: 'Grief',
-    text: '“I learned all twenty-nine names by heart. One night I missed one, and slept.”',
-    damage: 3,
-  },
-];
-
-export const SABLE_SCENERY_TRICK = {
-  id: 'ink_secret',
-  label: 'Invoke Pillai’s rule — withdraw your belief aloud',
-  detail: 'Official ink only holds while people agree not to look behind it.',
-  effectText: 'No roll · −2 Resolve to Registrar Sable.',
+export const OKOYE_SCENERY_TRICK = {
+  id: 'bell_roll_call',
+  label: 'Point to the names waiting beneath the bell',
+  detail: 'The roll continues below. The names are not an abstraction while people wait to hear them.',
+  effectText: 'No roll · −2 Resolve to Okoye.',
 };
-
-export const DRAIN_RESIDENTS_BASE: Array<{ id: string; name: string; x: number; y: number }> = [
-  { id: 'res_1', name: 'Meera Joshi', x: 1, y: 5 },
-  { id: 'res_2', name: 'Raju Kulkarni', x: 4, y: 5 },
-  { id: 'res_3', name: 'Tani Parab', x: 6, y: 4 },
-];
-
-export const BRANT_EXTRA_GUARDS: GridUnitDef[] = [
-  {
-    id: 'guard_c',
-    name: 'Guard Patkar',
-    team: 'enemy',
-    x: 2,
-    y: 1,
-    hp: 6,
-    maxHp: 6,
-    nerve: 4,
-    maxNerve: 4,
-    move: 4,
-    range: 2,
-    damageMin: 1,
-    damageMax: 3,
-  },
-  {
-    id: 'guard_d',
-    name: 'Guard Rane',
-    team: 'enemy',
-    x: 6,
-    y: 1,
-    hp: 6,
-    maxHp: 6,
-    nerve: 4,
-    maxNerve: 4,
-    move: 4,
-    range: 2,
-    damageMin: 1,
-    damageMax: 3,
-  },
-];
-

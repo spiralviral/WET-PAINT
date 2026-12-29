@@ -47,7 +47,7 @@ export const ENDINGS_IN_ORDER: EndingDef[] = [
     id: 'better_man',
     title: 'The Better Man',
     needs: 'Forced when unconfessed lies (+1 if Debt ≥ 5) total 3 or more',
-    lastImage: 'The double at Nira’s door, Milo’s reflection shouting.',
+    lastImage: 'The double at Aoife’s door, Milo’s reflection shouting.',
     note: 'Includes one final Truth card scene: played, Milo gets his body back, but the night’s proof is lost.',
   },
 ];
@@ -77,7 +77,7 @@ export function evaluateEndings(state: GameState): EndingEvaluation {
   const debtPenalty = state.debt >= 5 ? 1 : 0;
   const totalEffectiveLies = unconfessedLies + debtPenalty;
   const biscuitSurvives = state.trust.biscuit >= 7;
-  const niraFinalLine = getNiraFinalLine(state.trust.nira);
+  const niraFinalLine = getAoifeFinalLine(state.trust.nira);
   const nameRestored = Boolean(state.flags.thirtieth_name_restored);
 
   if (totalEffectiveLies >= 3) {
@@ -120,7 +120,7 @@ export function evaluateEndings(state: GameState): EndingEvaluation {
   };
 }
 
-export function getNiraFinalLine(niraTrust: number): string {
+export function getAoifeFinalLine(niraTrust: number): string {
   if (niraTrust >= 7) {
     return 'She sits down beside him on the sea wall.';
   }

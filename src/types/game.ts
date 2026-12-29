@@ -1,3 +1,9 @@
+import type { DrainRescueState } from './drainRescue';
+import type { ProceduralDirectorState } from './proceduralDirector';
+import type { Chapter5BetrayalState } from './chapter5Betrayals';
+import type { PoliceRoute, SeedVariations } from './seedVariations';
+export type { PoliceRoute, SeedVariations } from './seedVariations';
+
 export type ScreenId = 'TITLE' | 'NEW_GAME' | 'STORY' | 'COMBAT' | 'GRID_COMBAT' | 'CARD_DUEL' | 'SUMMARY';
 
 export type TraitKey = 'law' | 'good' | 'honesty' | 'mercy' | 'greed' | 'self';
@@ -18,14 +24,12 @@ export interface PendingWarningScene {
   promiseLabel: string;
   dismissLabel: string;
 }
-
 export interface CompanionComment {
   companionId: string;
   name: string;
   text: string;
   tone: 'approve' | 'warn' | 'clash';
 }
-
 export interface CityMoveEntry {
   id: number;
   day: number;
@@ -147,15 +151,6 @@ export interface RollLogEntry {
   atScene: string;
 }
 
-export type PoliceRoute = 'stairs' | 'roof' | 'both';
-
-export interface SeedVariations {
-  zoyaParty: 'wedding' | 'wake' | 'film wrap';
-  policeRoute: PoliceRoute;
-  receiptDrink: string;
-  receiptPartner: string;
-}
-
 export interface ChoiceEffect {
   traits?: Partial<Traits>;
   trust?: Partial<TrustMap>;
@@ -177,6 +172,8 @@ export interface StoryChoice {
   nextNodeId?: string;
   startCombat?: boolean;
   requiresFlag?: keyof Flags;
+  requiresFlags?: (keyof Flags)[];
+  requiresPartyMember?: string;
   hideIfFlag?: keyof Flags;
   isInspect?: boolean;
   inspectText?: string;
@@ -198,30 +195,12 @@ export type ArtId =
   | 'zoya_silhouette'
   | 'nira_interlude'
   | 'lodger_seawall'
-  | 'ch2_station'
-  | 'ch2_pillai'
-  | 'ch2_orchard'
-  | 'ch2_drains'
-  | 'ch2_refuge'
-  | 'ch3_breakfast'
-  | 'ch3_clinic'
-  | 'ch3_cinema'
-  | 'ch3_duel'
-  | 'ch4_safehouse'
-  | 'ch4_sluice'
-  | 'ch4_records'
-  | 'ch4_mural'
-  | 'ch4_gallery'
-  | 'ch4_sable_veranda'
-  | 'ch5_steps'
-  | 'ch5_belfry'
-  | 'ch5_bell_roll'
-  | 'end_names_read'
-  | 'end_official_truth'
-  | 'end_broken_bell'
-  | 'end_new_registrar'
-  | 'end_better_man';
-
+  | 'mistral_orchard'
+  | 'saltline_underdrains'
+  | 'nacre_clinic'
+  | 'serein_cinema'
+  | 'nacre_sluice_archive'
+  | 'koru_bell_tower';
 export interface StoryLine {
   id: string;
   kind: 'caption' | 'narration' | 'dialogue' | 'message';
@@ -347,25 +326,20 @@ export interface GridUnitState {
   firstFallChecked: boolean;
   halfStrengthChecked: boolean;
   inCover: boolean;
+  role?: 'commander' | 'protector' | 'flanker' | 'interceptor' | 'breaker';
 }
 
-export interface GridResidentState {
-  id: string;
-  name: string;
-  x: number;
-  y: number;
-  rescued: boolean;
-  lost: boolean;
+export interface GalleryEnemyIntent {
+  unitId: string;
+  targetId: string;
+  targetX: number;
+  targetY: number;
+  action: 'advance' | 'hold' | 'attack' | 'intercept' | 'block_exit';
+  description: string;
 }
 
 export interface GridCombatState {
   encounterId: 'test_grid_gallery';
-  variant?: 'gallery' | 'drain_chase' | 'brant_gallery';
-  waterRow?: number;
-  residents?: GridResidentState[];
-  evidenceCount?: number;
-  brantArrested?: boolean;
-  actionsLeft?: number;
   round: number;
   turn: 'player' | 'enemy' | 'rescue';
   units: GridUnitState[];
@@ -388,13 +362,13 @@ export interface GridCombatState {
   outcome: CombatOutcome | null;
   log: CombatLogEntry[];
   nextEntryId: number;
+  enemyIntents?: GalleryEnemyIntent[];
 }
 
 export interface CardDuelState {
   encounterId: 'test_card_better_milo';
-  opponentId?: 'better_milo' | 'sable';
-  sableHolds?: number;
-  proofBonusReady?: boolean;
+  opponent?: 'better_milo' | 'okoye';
+  completedEnemyTurns?: number;
   round: number;
   turn: 'player' | 'enemy' | 'rescue';
   playerResolve: number;
@@ -439,6 +413,7 @@ export interface GameState {
   clockLabel: string;
   location: string;
   variations: SeedVariations;
+  proceduralDirector: ProceduralDirectorState;
   traits: Traits;
   skills: Skills;
   skillPenalties: Partial<Skills>;
@@ -452,7 +427,10 @@ export interface GameState {
   companionStatus: Record<string, CompanionStatus>;
   companionWarned: Record<string, boolean>;
   liesCountToPhilo: number;
+  liesCountToMina: number;
   pendingWarning: PendingWarningScene | null;
+  pendingWarningQueue?: PendingWarningScene[];
+  chapter5Betrayals?: Chapter5BetrayalState;
   recentComments: CompanionComment[];
   objectionNote: string | null;
   majorChoicesMade: number;
@@ -485,6 +463,7 @@ export interface GameState {
   } | null;
   combat: CombatState | null;
   gridCombat?: GridCombatState | null;
+  drainRescue?: DrainRescueState | null;
   cardDuel?: CardDuelState | null;
   lastOutcome?: CombatOutcome | null;
   rollLog: RollLogEntry[];

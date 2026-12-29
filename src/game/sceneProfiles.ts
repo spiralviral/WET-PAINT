@@ -76,7 +76,7 @@ const CHAPTER_DEFAULTS: Record<number, SceneAtmosphereProfile> = {
     soundProfile: 'room_tram',
     insetPair: [
       { kind: 'mud', label: 'Pale foundry mud on shoes' },
-      { kind: 'stamp', label: 'Deputy Brant’s early red stamp' },
+      { kind: 'stamp', label: 'Deputy Ndlovu’s early red stamp' },
     ],
     motionCue: 'rain_slant',
   },
@@ -88,7 +88,7 @@ const CHAPTER_DEFAULTS: Record<number, SceneAtmosphereProfile> = {
     soundProfile: 'rail_sluice',
     insetPair: [
       { kind: 'ticket', label: '8:10 local ticket punch' },
-      { kind: 'camera', label: 'Sable’s brass shutter lens' },
+      { kind: 'camera', label: 'Okoye’s brass shutter lens' },
     ],
     motionCue: 'tide',
     entryFoley: 'water_slosh',
@@ -140,7 +140,7 @@ const NODE_OVERRIDES: Record<string, Partial<SceneAtmosphereProfile>> = {
     rainIntensity: 0.3,
     motionCue: 'fan',
     insetPair: [
-      { kind: 'receipt', label: 'Philo’s bar receipt detail' },
+      { kind: 'receipt', label: 'Mina’s bar receipt detail' },
       { kind: 'nails', label: 'Red paint under Milo’s nails' },
     ],
   },
@@ -281,7 +281,7 @@ const NODE_OVERRIDES: Record<string, Partial<SceneAtmosphereProfile>> = {
     motionCue: 'calm',
     insetPair: [
       { kind: 'dry_boot', label: 'Dry boot beside calm morning water' },
-      { kind: 'bay_water', label: 'First light across Kajal Bunder bay' },
+      { kind: 'bay_water', label: 'First light across Veyra Quay bay' },
     ],
   },
   end_official_truth: {
@@ -322,7 +322,7 @@ const NODE_OVERRIDES: Record<string, Partial<SceneAtmosphereProfile>> = {
     rainIntensity: 0.42,
     motionCue: 'calm',
     insetPair: [
-      { kind: 'collar', label: 'Dry collar at Nira’s doorway' },
+      { kind: 'collar', label: 'Dry collar at Aoife’s doorway' },
       { kind: 'line30', label: 'Line 30 kept blank behind glass' },
     ],
   },
@@ -334,7 +334,7 @@ const NODE_OVERRIDES: Record<string, Partial<SceneAtmosphereProfile>> = {
     entryFoley: 'coins',
     insetPair: [
       { kind: 'dry_boot', label: 'Exact change on concrete seawall' },
-      { kind: 'bay_water', label: 'Sunrise across Kajal Bunder bay' },
+      { kind: 'bay_water', label: 'Sunrise across Veyra Quay bay' },
     ],
   },
 };
