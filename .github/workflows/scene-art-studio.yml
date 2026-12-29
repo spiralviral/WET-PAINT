@@ -1,0 +1,11 @@
+name: Verify Scene Art Studio (shared local Studio verification)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  studio-verification:
+    uses: ./.github/workflows/studio-migration.yml
