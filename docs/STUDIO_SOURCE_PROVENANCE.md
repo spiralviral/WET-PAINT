@@ -50,3 +50,24 @@ The following evidence was recorded on 29 December 2026:
 The generator commit changes source-synchronised canon snapshots, Studio-generated data/defaults, Saltline candidate metadata and the associated reports. It does not change game mechanics, save schemas, RNG, accepted runtime artwork or the root art manifest. The migration job ran the Studio/game tests, type checks, production builds and desktop/mobile browser smoke against the generated workspace before committing those generated outputs.
 
 The provenance document is included in the path filters for the read-only workflows. Changes to this source pin/evidence record therefore trigger the same game, Studio, VTracer and source-inventory checks on the triggering commit.
+
+## Latest post-pin CI verification
+
+**WET-PAINT commit used for this verification:** `f2e69af1c954617f1ddc28d25e53c0a3ad04c981`  
+**Generated Studio snapshot commit:** `2d1d449705b5c9f194eb34b91a1c301219c329dd`  
+**Upstream Studio pin:** `2166fdcc9a3090b4a03a3198614bea36a81d2558`
+
+The following runs completed successfully on the provenance-update commit:
+
+| Validation | Push run | Pull-request run |
+| --- | --- | --- |
+| Game tests, TypeScript and build | [#52437232762](https://github.com/spiralviral/WET-PAINT/actions/runs/52437232762) | [#52437239386](https://github.com/spiralviral/WET-PAINT/actions/runs/52437239386) |
+| Studio tests, TypeScript, build and desktop/mobile browser smoke | [#52437232760](https://github.com/spiralviral/WET-PAINT/actions/runs/52437232760) | [#52437239392](https://github.com/spiralviral/WET-PAINT/actions/runs/52437239392) |
+| VTracer/art pipeline validation | [#52437232766](https://github.com/spiralviral/WET-PAINT/actions/runs/52437232766) | [#52437239337](https://github.com/spiralviral/WET-PAINT/actions/runs/52437239337) |
+| Pinned Studio source inventory | [#52437232679](https://github.com/spiralviral/WET-PAINT/actions/runs/52437232679) | [#52437239332](https://github.com/spiralviral/WET-PAINT/actions/runs/52437239332) |
+
+The pinned migration and generated-workspace verification passed in [run #52437232855](https://github.com/spiralviral/WET-PAINT/actions/runs/52437232855), including source refactoring, canon sync, both committed-lockfile installs, Studio and game tests/type checks/builds, and desktop/mobile browser smoke. It committed the generated workspace as `2d1d449`.
+
+The `f2e69af` to `2d1d449` comparison contains only regenerated canon snapshots, Studio-generated defaults, Saltline candidate metadata and reports. No game source, save schema, encounter logic, RNG, accepted runtime art or root art manifest changed. The migration workflow tests the generated workspace before its generated-output commit; the read-only push/PR workflows then validate the user-authored integration commit.
+
+This record is evidence of the pinned source and exact checks above. It does not represent the Saltline scene as illustrated or accepted.
