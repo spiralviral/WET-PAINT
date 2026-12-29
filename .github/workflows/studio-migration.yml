@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: spiralviral/WET-PAINT
-          ref: c3a57fe4af985257a34ead2bb203e521f340f823
+          ref: f753b066f6d502480db6d16ee3e544b8461c1127
           path: game-source
           persist-credentials: false
 
@@ -64,13 +64,22 @@ jobs:
           mkdir -p tools/wet-paint-studio
           tar --exclude=.git --exclude=node_modules --exclude=dist -C studio-source -cf - . | tar -C tools/wet-paint-studio -xf -
           rm -rf tools/wet-paint-studio/node_modules tools/wet-paint-studio/dist
-          mkdir -p artifacts
+          mkdir -p tools/wet-paint-studio/public/manifest artifacts
+          cp game-source/public/assets/art/manifest.json tools/wet-paint-studio/public/manifest/wet-paint-art-manifest.json
+          cat > tools/wet-paint-studio/public/manifest/wet-paint-art-manifest.meta.json <<'EOF'
+          {
+            "repository": "spiralviral/WET-PAINT",
+            "path": "public/assets/art/manifest.json",
+            "commit": "f753b066f6d502480db6d16ee3e544b8461c1127"
+          }
+          EOF
 
       - name: Generate the source-pinned canon, hashes, story bundle and contracts
         run: |
           ./studio-source/node_modules/.bin/tsx scripts/generate-studio-canon.ts tools/wet-paint-studio | tee artifacts/canon-generation.json
           node scripts/finalize-studio-migration.mjs tools/wet-paint-studio | tee artifacts/migration-finalizer.json
           node scripts/studio-migration/update-phase1-tests.mjs tools/wet-paint-studio
+          node scripts/studio-migration/integrate-scene-art.mjs tools/wet-paint-studio
 
       - name: Install migrated Studio dependencies
         working-directory: tools/wet-paint-studio
@@ -116,64 +125,56 @@ jobs:
           cat > docs/STUDIO_MIGRATION_AUDIT.md <<'EOF'
           # Wet Paint Studio Migration Audit
 
-          Status: migrated and automated verification passed.
+          Status: automated validation gate records the actual result of each run. The migration is not considered complete until this workflow passes.
 
           ## Source revisions
 
-          - Studio source repository: spiralviral/wet-paint-studio
-          - Actual Studio source commit inspected and migrated: a3d594be382fbb0b5f529307b0458faa71c193e4 (work/gpt-phase1-2-canon-sync).
-          - WET-PAINT canon/source pin: c3a57fe4af985257a34ead2bb203e521f340f823 (integration/studio-monorepo, 28 December 2026, docs: reconcile audit snapshot with VTracer validation).
-          - Game version: 2.
-          - Governing narrative: Story Bible Version 3 — Milo D’Souza, 19 Tank Bunder, Kajal Bunder.
+          - Studio source: spiralviral/wet-paint-studio, exact commit a3d594be382fbb0b5f529307b0458faa71c193e4.
+          - WET-PAINT game/canon source: commit f753b066f6d502480db6d16ee3e544b8461c1127, dated 28 December 2026.
+          - Canon source branch: work/okafor-scene-art-studio-v2.
+          - Active narrative: Story Bible Version 3.3 — Milo Okafor, 19 Orison Quay, Veyra Quay.
+          - Superseded Milo D’Souza / 19 Tank Bunder / Kajal Bunder story is preserved only under public/canon/historical/ and is excluded from the active story snapshot, prompt, and exports.
+          - Active World Canon: docs/WORLD_CANON.md at the same commit.
+          - The scene target picker receives the actual public/assets/art/manifest.json from the same commit, with source path and commit recorded in a sidecar.
 
-          ## Baseline findings
+          ## Studio migration and architecture
 
-          The Studio source branch was 51 commits ahead of its own main and had no open PR. Its Phase 1.2 work had not been locally or CI verified. The first baseline verification found the package identity react-example, a stale V3.3 source pin (2ee01cd31d761134db39d4f8653f1a9519feb72d), an outdated 28-file manifest, and three mismatched story-bundle content hashes despite the local contract fixture agreeing with the stale manifest. The old snapshot described Milo Okafor / 19 Orison Quay / Veyra Quay; it did not match the current WET-PAINT integration source.
+          - Studio remains a separate local application under tools/wet-paint-studio/ with its own package manifest and dependencies.
+          - No Gemini, OpenAI, Anthropic, model API, API key, OAuth, cloud backend or paid service is required.
+          - Over-limit components, renderers, data modules and utilities are split into focused modules. The automated source audit fails if any owned source file exceeds 500 lines.
+          - The game runtime and Studio source are isolated; Studio does not import the game runtime or mutate game source.
+          - The current WET-PAINT art manifest has sceneTargets but no approved assets. The Scene Art Studio exports editable source and candidate SVG/PNG packages; exporting does not approve or promote an asset.
 
-          Baseline checks against the exact Studio source commit:
-          - Dependency installation: passed.
-          - TypeScript check: passed.
-          - Production build: passed.
-          - Phase 1.2 tests: failed on a playable-story bundle SHA-256 mismatch.
-          - Browser verification: not run on the unmodified source.
+          ## Scene Art Studio
 
-          ## Repairs made
+          The Studio includes a local-first vector document editor with:
+          - manifest-selected scene target and provenance pin;
+          - editable canvas dimensions and aspect ratios;
+          - ordered, lockable and hideable layers;
+          - editable rect, ellipse, path, polygon, line and text objects;
+          - drag selection and movement, multi-select, resize, numeric geometry, colour/stroke, grouping, ungrouping, deletion and front/back ordering;
+          - reusable harbour scene elements and a WET-PAINT-oriented layered starter composition;
+          - local save/reopen, JSON import/export and preservation of vector/layer/group structure;
+          - standalone production SVG, 2× PNG and asset-package metadata exports, separate from the editable source document.
 
-          - Re-pinned Studio to WET-PAINT integration source commit c3a57fe4..., leaving main unchanged.
-          - Regenerated the canon snapshot from the actual WET-PAINT source modules, not from Studio’s previous fixtures.
-          - Rebuilt the SHA-256 manifest with 28 current source paths and UTF-8 byte lengths, and stored byte-for-byte source snapshots for independent verification.
-          - Replaced the stale nine-file playable-story bundle with the three aggregate story modules that exist at the pinned WET-PAINT source commit: story.ts, chapter1Extended.ts, and chapters2to5.ts.
-          - Regenerated the read-only TypeScript story contracts from the pinned WET-PAINT game types.
-          - Moved the previous V3.3 Story Bible, V2.1 World Canon, Phase 0 asset manifest, Phase 0 integration contract, old source hashes, old playable bundle and old contracts into public/canon/historical/phase0-2026-12-28/, each clearly labelled historical and excluded from the current export.
-          - Renamed package identity to wet-paint-studio; updated the Bun workspace identity; removed Gemini server-side capability metadata and API-key / Cloud Run environment requirements.
-          - Split oversized components, renderers, utilities, data and Game Pack engine modules into cohesive files. The CI source-limit scan passed with every Studio-owned source file at or below 500 lines.
-          - Added independent byte-for-byte SHA-256, UTF-8 byte-length, source-path, pinned-commit and bundle-integrity tests.
+          ## Automated verification
 
-          ## Validation results
+          The workflow runs:
+          - source provenance and Phase 1 contract tests;
+          - Scene Art document operation, persistence/reopen, export dimensions, SVG structure, file naming and package metadata tests;
+          - TypeScript and production build;
+          - 500-line source audit;
+          - Chromium desktop browser flow: create scene, save, reload, reopen, edit, save, SVG export, PNG dimension verification and metadata export;
+          - mobile viewport smoke and runtime console/page error capture.
 
-          The current workflow executed:
-          - Dependency installation: passed.
-          - Phase 1.2 contract tests plus exhaustive source provenance tests: passed.
-          - TypeScript check: passed.
-          - Production build: passed.
-          - 500-line source audit: passed.
-          - Chromium desktop browser checks: passed for Canon Browser, Map Studio canvas, 3D Miniature canvas and Game Pack.
-          - Chromium mobile smoke at 390x844: passed navigation and horizontal-overflow checks.
-          - Console/page errors: none detected by the browser smoke script.
+          The audit is updated by successful CI only. A failed run leaves the last verified status intact and its raw logs/screenshots attached as a workflow artifact.
 
-          Screenshots and raw logs are attached to the wet-paint-studio-migration workflow artifact.
+          ## Art acceptance boundaries
 
-          ## Dependency and runtime isolation
-
-          Studio package dependencies are installed only under tools/wet-paint-studio; no Studio dependency is added to the WET-PAINT game runtime. No Gemini, OpenAI, Anthropic or other AI-provider SDK is present. Studio remains usable locally without a remote model API, API key, OAuth, backend or cloud service.
-
-          ## Scope boundaries and limitations
-
-          - Studio source snapshots are read-only; Studio does not import or execute the WET-PAINT game runtime and has no write-back path to the game repository.
-          - No game mechanics, save IDs, save migrations, RNG boundaries, or accepted game art were changed by this Studio migration.
-          - The old Gemini source illustrations remain immutable reference material only. Koru vector art and rejected dither, stipple, engraving and threshold treatments remain outside accepted runtime art.
-          - Automated browser checks use Chromium desktop and a 390x844 mobile viewport. Physical devices, alternate browsers, human usability review, creative quality judgement and final visual/art approval remain manual acceptance tasks.
-          - The baseline install/typecheck/build pass did not imply the baseline Phase 1.2 contract was correct; the bundle hash failure is explicitly recorded above.
+          - Original Gemini images remain immutable reference material.
+          - Rejected Koru vector art and rejected dither, stipple, engraving and threshold experiments remain outside accepted game assets.
+          - No generated/exported artwork is accepted into the game merely because the Studio can export it.
+          - Human visual review and approval of actual compositions remain separate from build and browser automation.
           EOF
 
           git config user.name "github-actions[bot]"

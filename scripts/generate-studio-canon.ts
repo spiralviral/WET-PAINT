@@ -21,10 +21,10 @@ import { FIVE_LIES } from '../game-source/src/data/alignmentAndJournal';
 const studioRoot = path.resolve(process.argv[2] ?? 'tools/wet-paint-studio');
 const canonDir = path.join(studioRoot, 'public/canon');
 const sourceRoot = path.resolve('game-source');
-const sourceCommitSha = 'c3a57fe4af985257a34ead2bb203e521f340f823';
-const sourceBranch = 'integration/studio-monorepo';
-const sourceCommitDate = '2026-12-28T22:24:37Z';
-const sourceCommitMessage = 'docs: reconcile audit snapshot with VTracer validation';
+const sourceCommitSha = 'f753b066f6d502480db6d16ee3e544b8461c1127';
+const sourceBranch = 'work/okafor-scene-art-studio-v2';
+const sourceCommitDate = '2026-12-28T23:48:17Z';
+const sourceCommitMessage = 'canon: establish Milo Okafor and Veyra Quay as active story';
 
 const sourceDefinitions = [
   ['public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md', 'Canonical Story Bible · Version 3'],
