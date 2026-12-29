@@ -3,8 +3,8 @@
     "gameTitle": "Wet Paint",
     "setting": "Veyra Quay",
     "repo": "spiralviral/WET-PAINT",
-    "commitSha": "7267e899d707afa61df59e350e54ae0bffab864d",
-    "commitDate": "2026-12-29T07:32:33+05:30",
+    "commitSha": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
+    "commitDate": "2026-12-29T07:42:42+05:30",
     "gameVersion": 2,
     "refrain": "Don’t say it if you can’t pay for it.",
     "difficulty": {
@@ -67,7 +67,7 @@
       "start": 0,
       "_meta": {
         "sourceFile": "src/data/rules.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -81,7 +81,7 @@
       "start": 0,
       "_meta": {
         "sourceFile": "src/data/rules.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -95,7 +95,7 @@
       "start": 0,
       "_meta": {
         "sourceFile": "src/data/rules.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -109,7 +109,7 @@
       "start": 0,
       "_meta": {
         "sourceFile": "src/data/rules.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -123,7 +123,7 @@
       "start": 0,
       "_meta": {
         "sourceFile": "src/data/rules.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -137,7 +137,7 @@
       "start": 0,
       "_meta": {
         "sourceFile": "src/data/rules.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -150,7 +150,7 @@
       "startingBonus": 4,
       "_meta": {
         "sourceFile": "src/data/rules.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -161,7 +161,7 @@
       "startingBonus": 3,
       "_meta": {
         "sourceFile": "src/data/rules.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -172,7 +172,7 @@
       "startingBonus": 1,
       "_meta": {
         "sourceFile": "src/data/rules.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -183,7 +183,7 @@
       "startingBonus": 0,
       "_meta": {
         "sourceFile": "src/data/rules.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -200,7 +200,7 @@
       "activePenaltyLabel": "Hands −1 until rest",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -215,7 +215,7 @@
       "activePenaltyLabel": "Strangers wary (−1 mood)",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -230,7 +230,7 @@
       "activePenaltyLabel": "Legs −1 this chapter",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -245,7 +245,7 @@
       "activePenaltyLabel": "Ringing ear",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -260,7 +260,7 @@
       "activePenaltyLabel": "Hands −1 until food & sleep",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -275,7 +275,7 @@
       "activePenaltyLabel": "Strangers wary (−1 mood)",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -291,7 +291,7 @@
       "source": "Chapter 1",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -305,7 +305,7 @@
       "source": "Chapter 2",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -319,7 +319,7 @@
       "source": "Chapter 3",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -333,7 +333,7 @@
       "source": "Chapter 4",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -347,7 +347,7 @@
       "source": "Chapter 5",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -361,7 +361,7 @@
       "source": "Opening morning",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -375,7 +375,7 @@
       "source": "Milo’s flat",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -389,7 +389,7 @@
       "source": "19 Orison Quay",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -403,7 +403,7 @@
       "source": "19 Orison Quay",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -417,7 +417,7 @@
       "source": "Milo’s flat",
       "_meta": {
         "sourceFile": "src/data/itemsAndScars.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -432,7 +432,7 @@
       "useText": "Thin enamel peels back cleanly under the cotton swab. Beneath the wet colour sits an earlier layer of lettering — older strokes somebody tried to paint out.",
       "_meta": {
         "sourceFile": "src/data/relics.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -445,7 +445,7 @@
       "useText": "The worn coin stops spinning flat. Nobody in Veyra Quay can pad an answer while it sits between you. If you are in a fight or duel, opponent nerve/Resolve drops by 2.",
       "_meta": {
         "sourceFile": "src/data/relics.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -458,7 +458,7 @@
       "useText": "Lime, tap water, and bleach. Not pretty, not magic, just enough cold air behind the eyes to keep standing.",
       "_meta": {
         "sourceFile": "src/data/relics.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -471,7 +471,7 @@
       "useText": "Stubby carpenter’s graphite scratches out a dry brick culvert behind the Saltline Terraces, clear of Deputy Registrar Elias Ndlovu’s stairs.",
       "_meta": {
         "sourceFile": "src/data/relics.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -493,7 +493,7 @@
       "burdenText": "The rain you pushed aside settles in your hem as heavy cold salt. Fills 1 pocket until scrubbed by food, water, and rest.",
       "_meta": {
         "sourceFile": "src/data/canvases.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -513,7 +513,7 @@
       "burdenText": "Milo tastes dry lime for hours after stepping clear of the brick. Fills 1 pocket until scrubbed by food, water, and rest.",
       "_meta": {
         "sourceFile": "src/data/canvases.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -533,7 +533,7 @@
       "burdenText": "For the rest of the day your own jaw locks into a stranger’s stare. Fills 1 pocket until scrubbed by food, water, and rest.",
       "_meta": {
         "sourceFile": "src/data/canvases.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -554,7 +554,7 @@
       "witnessDelta": 1,
       "_meta": {
         "sourceFile": "src/data/rumours.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -572,7 +572,7 @@
       "effectOnManifest": "Debt +1 · Adds 1 unconfessed lie burden.",
       "_meta": {
         "sourceFile": "src/data/rumours.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -591,7 +591,7 @@
       "witnessDelta": -1,
       "_meta": {
         "sourceFile": "src/data/rumours.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -609,7 +609,7 @@
       "effectOnManifest": "Debt +1 · Adds 1 unconfessed lie burden.",
       "_meta": {
         "sourceFile": "src/data/rumours.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -622,7 +622,7 @@
       "text": "A curling class photograph from Veyra Civic School. Bottom row, second from the left — a quiet boy with paint on both cuffs.",
       "_meta": {
         "sourceFile": "src/data/thirtiethName.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -633,7 +633,7 @@
       "text": "Under the fresh coat sits a charcoal waterline marked June ’98 — Saltline Terraces — Block 3. Someone painted out the room number after the flood.",
       "_meta": {
         "sourceFile": "src/data/thirtiethName.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -644,7 +644,7 @@
       "text": "Mina forgets herself while sliding a cold glass across the zinc: “Stop pacing like that, Mili.” Nobody outside the Saltline Terraces ever used that name.",
       "_meta": {
         "sourceFile": "src/data/thirtiethName.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -662,7 +662,7 @@
       "sharedMoveName": "Record for the Court",
       "_meta": {
         "sourceFile": "src/data/companions.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -678,7 +678,7 @@
       "sharedMoveName": "Badge & Warrant",
       "_meta": {
         "sourceFile": "src/data/companions.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -694,7 +694,7 @@
       "sharedMoveName": "House Rule",
       "_meta": {
         "sourceFile": "src/data/companions.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -710,7 +710,7 @@
       "sharedMoveName": "Bolt Hole",
       "_meta": {
         "sourceFile": "src/data/companions.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -726,7 +726,7 @@
       "sharedMoveName": "Pump Wall",
       "_meta": {
         "sourceFile": "src/data/companions.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -742,7 +742,7 @@
       "sharedMoveName": "Good Boy Alibi",
       "_meta": {
         "sourceFile": "src/data/companions.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -757,7 +757,7 @@
       "city": "Veyra Quay",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -768,7 +768,7 @@
       "note": "Works claims for flood families. Her brother Idris is officially twelve years dead. Joins scripted scenes and takes no party slot.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -779,7 +779,7 @@
       "note": "Found the original register. Dead on the bare floor of 19 Orison Quay in pale foundry mud.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -790,7 +790,7 @@
       "note": "Senior officer at the door. Follows Deputy Registrar Elias Ndlovu’s stamp unless someone gives him a reason not to.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -801,7 +801,7 @@
       "note": "Sweating through the dark composite weave of his Civic Police uniform. Watches the stairs and counts months to his transfer.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -812,7 +812,7 @@
       "note": "Not a fighter. Her missed call sits on the cracked phone screen at 7:00 AM.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -823,7 +823,7 @@
       "note": "Dry and exact. Values evidence and law. Notices if the ledger page goes missing.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -834,7 +834,7 @@
       "note": "Runs The Lattice Room and every argument in it. Values honesty.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -845,7 +845,7 @@
       "note": "Talks too fast. Values loyalty and freedom.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -856,7 +856,7 @@
       "note": "Values solidarity.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -867,7 +867,7 @@
       "note": "Born from a child’s lie. Values kindness and promises.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -878,7 +878,7 @@
       "note": "Saw Deputy Registrar Ndlovu carrying something heavy on the roofline.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -889,7 +889,7 @@
       "note": "Cannot say anything untrue. Pays in exact change.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -900,7 +900,7 @@
       "note": "Officially twelve years dead. In truth, hiding with the Saltline Terraces survivors.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -911,7 +911,7 @@
       "note": "Signed the false resident list and uses the Compact’s global record system to make it appear true.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -922,7 +922,7 @@
       "note": "Killed Pavel Costa and controls the local enforcement team.",
       "_meta": {
         "sourceFile": "src/data/characters.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -944,7 +944,7 @@
       "badEffectLabel": "Composure −1",
       "_meta": {
         "sourceFile": "src/data/cityTime.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -964,7 +964,7 @@
       "badEffectLabel": "Debt +1",
       "_meta": {
         "sourceFile": "src/data/cityTime.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -984,7 +984,7 @@
       "badEffectLabel": "Debt +1",
       "_meta": {
         "sourceFile": "src/data/cityTime.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1004,7 +1004,7 @@
       "badEffectLabel": "Self −1",
       "_meta": {
         "sourceFile": "src/data/cityTime.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1024,7 +1024,7 @@
       "badEffectLabel": "Witnesses −1",
       "_meta": {
         "sourceFile": "src/data/cityTime.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -1038,7 +1038,7 @@
       "effect": "The room exists, with a dead clerk in it.",
       "_meta": {
         "sourceFile": "src/data/alignmentAndJournal.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1050,7 +1050,7 @@
       "effect": "A smiling, unblinking Idris appears in the city.",
       "_meta": {
         "sourceFile": "src/data/alignmentAndJournal.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1062,7 +1062,7 @@
       "effect": "A rested, charming Better Milo arrives.",
       "_meta": {
         "sourceFile": "src/data/alignmentAndJournal.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1074,7 +1074,7 @@
       "effect": "The official version gains Milo’s brushwork.",
       "_meta": {
         "sourceFile": "src/data/alignmentAndJournal.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1086,7 +1086,7 @@
       "effect": "Milo’s own name joins the erased list.",
       "_meta": {
         "sourceFile": "src/data/alignmentAndJournal.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -1103,7 +1103,7 @@
       "sceneryTip": "Rain bucket, jammed door latch, and pipe-knocking work without a roll.",
       "_meta": {
         "sourceFile": "src/data/encountersData.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1118,7 +1118,7 @@
       "sceneryTip": "Cut the gallery breaker or topple a display case with no roll.",
       "_meta": {
         "sourceFile": "src/data/encountersData.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1133,7 +1133,7 @@
       "sceneryTip": "Notice he never sweats — works with no roll to cut his Resolve.",
       "_meta": {
         "sourceFile": "src/data/encountersData.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -1146,7 +1146,7 @@
       "lastImage": "Residents reading their own names into the rain.",
       "_meta": {
         "sourceFile": "src/data/endings.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1157,7 +1157,7 @@
       "lastImage": "A judge’s stamp over half a page.",
       "_meta": {
         "sourceFile": "src/data/endings.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1168,7 +1168,7 @@
       "lastImage": "Deeds and records bleaching blank across the city.",
       "_meta": {
         "sourceFile": "src/data/endings.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1179,7 +1179,7 @@
       "lastImage": "Milo offering someone tea.",
       "_meta": {
         "sourceFile": "src/data/endings.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1191,7 +1191,7 @@
       "note": "Includes one final Truth card scene: played, Milo gets his body back, but the night’s proof is lost.",
       "_meta": {
         "sourceFile": "src/data/endings.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }
@@ -1204,7 +1204,7 @@
       "detail": "All dialogue choices, nights, and custom run seeds available.",
       "_meta": {
         "sourceFile": "src/data/replayModes.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1215,7 +1215,7 @@
       "detail": "One lie from your last ending is already true when you wake up at 7:00 AM.",
       "_meta": {
         "sourceFile": "src/data/replayModes.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1226,7 +1226,7 @@
       "detail": "You never choose a lie, bluff, or false rumour. The city offers shortcuts instead.",
       "_meta": {
         "sourceFile": "src/data/replayModes.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1237,7 +1237,7 @@
       "detail": "Turn down every night and follow the sober route through. All clues remain reachable.",
       "_meta": {
         "sourceFile": "src/data/replayModes.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     },
@@ -1248,7 +1248,7 @@
       "detail": "Locks today’s shared seed so two players can compare routes, scars, and endings.",
       "_meta": {
         "sourceFile": "src/data/replayModes.ts",
-        "sourceCommit": "7267e899d707afa61df59e350e54ae0bffab864d",
+        "sourceCommit": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
         "canonStatus": "established"
       }
     }

@@ -1,9 +1,9 @@
 {
   "repo": "spiralviral/WET-PAINT",
   "sourceBranch": "integration/studio-monorepo",
-  "commitSha": "7267e899d707afa61df59e350e54ae0bffab864d",
-  "commitDate": "2026-12-29T07:32:33+05:30",
-  "commitMessage": "fix: preserve Scene Art provenance and test scaffold import",
+  "commitSha": "0810b6f8679eccc454b14e554e52975b6ebae7ba",
+  "commitDate": "2026-12-29T07:42:42+05:30",
+  "commitMessage": "refactor: separate clue inset scene component",
   "gameVersion": 2,
   "manifestVersion": "1.3.0",
   "files": [
@@ -80,6 +80,12 @@
       "domain": "Game source and UI contracts"
     },
     {
+      "path": "src/components/ClueInsetPanel.tsx",
+      "sha256": "4b7498216b975df3d4368215c864f90011ff91cacea7bf9c683ff1a0fd455870",
+      "byteLength": 6466,
+      "domain": "Game source and UI contracts"
+    },
+    {
       "path": "src/components/CombatView.tsx",
       "sha256": "dfd2e4551e2dfeeef0154290ac13443dd24cb81ebf1fee765abe5c48b6ddc899",
       "byteLength": 29828,
@@ -129,8 +135,8 @@
     },
     {
       "path": "src/components/SceneArt.tsx",
-      "sha256": "e03aa9f9ccf2cb9c02a31793185ae8d3475712251a66be09312540a9ceac3188",
-      "byteLength": 33418,
+      "sha256": "416d55a2e5d78f32fd80486903dc5275a7b3ac271d1de47b299b46669d88b56d",
+      "byteLength": 26952,
       "domain": "Game source and UI contracts"
     },
     {
@@ -141,8 +147,8 @@
     },
     {
       "path": "src/components/StoryView.tsx",
-      "sha256": "7ff86d4aa20157051a0d2e8c2b9a5b54a5f86316459dbbb61dc1a08195bcdcbd",
-      "byteLength": 20890,
+      "sha256": "0a416635729bba41d25462a16e92f34243f104265bf7b14fb2e28a12d93be60f",
+      "byteLength": 20925,
       "domain": "Game source and UI contracts"
     },
     {

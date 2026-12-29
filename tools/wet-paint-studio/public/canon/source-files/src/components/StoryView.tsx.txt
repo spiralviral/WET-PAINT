@@ -15,7 +15,8 @@ import { getSceneAtmosphereProfile } from '../game/sceneProfiles';
 import type { GameState, StoryChoice, StoryNode } from '../types/game';
 import { DiceStrip } from './DiceToast';
 import { Portrait, resolvePortraitWho, type MiloExpression, type NiraExpression } from './Portraits';
-import { ClueInsetPanel, SceneArt } from './SceneArt';
+import { ClueInsetPanel } from './ClueInsetPanel';
+import { SceneArt } from './SceneArt';
 
 interface StoryViewProps {
   state: GameState;
