@@ -2,7 +2,7 @@ from pathlib import Path
 import sys
 p=Path(sys.argv[1])/'src/lib/gamePackEngine.ts'
 s=p.read_text()
-const_start=s.index('export const SHA256_HEX_RE')
+const_start=s.index('const FORBIDDEN_KEYS')
 const_end=s.index('const RULES_STRING_ARRAY_FIELDS',const_start)
 const_block=s[const_start:const_end]
 for n in ['FORBIDDEN_KEYS','FORBIDDEN_EXEC_FIELDS','RECORD_ID_RE','VALID_COLLECTIONS','REQUIRED_FIELDS_ON_ADD']:
