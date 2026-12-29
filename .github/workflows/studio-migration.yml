@@ -197,7 +197,7 @@ jobs:
             '',
             'These automated checks do not substitute for the absent scene illustration or visual-quality review. The target remains unproduced and not accepted.',
             '',
-          ].join('\\n'));
+          ].join('\n'));
           NODE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
