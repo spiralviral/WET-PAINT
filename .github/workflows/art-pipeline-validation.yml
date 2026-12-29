@@ -14,6 +14,7 @@ on:
       - "package.json"
       - "package-lock.json"
       - "ART_PIPELINE.md"
+      - "docs/STUDIO_SOURCE_PROVENANCE.md"
       - "README.md"
       - ".github/workflows/art-pipeline-validation.yml"
   pull_request:
@@ -28,6 +29,7 @@ on:
       - "package.json"
       - "package-lock.json"
       - "ART_PIPELINE.md"
+      - "docs/STUDIO_SOURCE_PROVENANCE.md"
       - "README.md"
       - ".github/workflows/art-pipeline-validation.yml"
   workflow_dispatch:

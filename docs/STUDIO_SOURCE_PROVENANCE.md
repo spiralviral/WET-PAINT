@@ -32,3 +32,21 @@ Do not replace the SHA with `main`, a branch name, or a tag. To adopt a newer St
 7. Record the new source SHA and test evidence in this document and the migration report.
 
 A failed migration or missing lockfile must fail closed. CI must not silently generate a new lockfile or follow upstream `main`.
+
+## Last validated migration snapshot
+
+The following evidence was recorded on 29 December 2026:
+
+- Upstream source pin: `spiralviral/wet-paint-studio@2166fdcc9a3090b4a03a3198614bea36a81d2558`.
+- Integration source commit used by the successful pinned migration: `c26f0e3959e78d6ed5dd5629d4f362569f475387`.
+- Generated Studio snapshot commit: `942023857a60395730ed55f480c667da4da95e1e`.
+- Pinned migration and generated-workspace verification: [run #52436885547](https://github.com/spiralviral/WET-PAINT/actions/runs/52436885547) — passed.
+- Pinned source inventory: [run #52436885531](https://github.com/spiralviral/WET-PAINT/actions/runs/52436885531) — passed.
+- PR game verification: [run #52436906546](https://github.com/spiralviral/WET-PAINT/actions/runs/52436906546) — passed.
+- PR committed-Studio verification: [run #52436906515](https://github.com/spiralviral/WET-PAINT/actions/runs/52436906515) — passed.
+- PR VTracer validation: [run #52436906565](https://github.com/spiralviral/WET-PAINT/actions/runs/52436906565) — passed.
+- PR pinned-source audit: [run #52436906525](https://github.com/spiralviral/WET-PAINT/actions/runs/52436906525) — passed.
+
+The generator commit changes source-synchronised canon snapshots, Studio-generated data/defaults, Saltline candidate metadata and the associated reports. It does not change game mechanics, save schemas, RNG, accepted runtime artwork or the root art manifest. The migration job ran the Studio/game tests, type checks, production builds and desktop/mobile browser smoke against the generated workspace before committing those generated outputs.
+
+The provenance document is included in the path filters for the read-only workflows. Changes to this source pin/evidence record therefore trigger the same game, Studio, VTracer and source-inventory checks on the triggering commit.
