@@ -4,7 +4,7 @@ Standalone local-first authoring and canon workbench for spiralviral/WET-PAINT. 
 
 ## Run locally
 
-    npm ci --legacy-peer-deps
+    npm install
     npm run dev
     npm test
     npm run build

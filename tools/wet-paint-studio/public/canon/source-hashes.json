@@ -1,9 +1,9 @@
 {
   "repo": "spiralviral/WET-PAINT",
   "sourceBranch": "integration/studio-monorepo",
-  "commitSha": "f2e69af1c954617f1ddc28d25e53c0a3ad04c981",
-  "commitDate": "2026-12-29T08:28:20+05:30",
-  "commitMessage": "ci: verify source provenance changes on every validation track",
+  "commitSha": "3e258ca5775d2537859da7cad2f68d73cc0bf590",
+  "commitDate": "2026-12-29T09:00:38+05:30",
+  "commitMessage": "audit: enforce source limits and validate asset IDs",
   "gameVersion": 2,
   "manifestVersion": "1.3.0",
   "files": [
@@ -15,8 +15,8 @@
     },
     {
       "path": "package.json",
-      "sha256": "e6724b805b465ddacf1849d8f98705b389617243f294d5ace67595b0ac8dfeda",
-      "byteLength": 1154,
+      "sha256": "773e18e60f9b41ebd56f78c25b4440baaadbeb8351f02ccbda2a27661aed73ce",
+      "byteLength": 1229,
       "domain": "Game package and dependency contract"
     },
     {
