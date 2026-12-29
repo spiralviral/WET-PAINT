@@ -29,6 +29,7 @@ pkg.scripts = {
     'tsx tests/source-provenance-verify.ts',
     'tsx tests/scene-art-verify.ts',
     'tsx tests/wetpaint-map-verify.ts',
+    'tsx tests/saltline-production-verify.ts',
     'tsx tests/backup-provenance-verify.ts',
     'node --test ../../scripts/studio-migration/canon-sync-core.test.mjs',
     'node ../../scripts/studio-migration/check-line-limits.mjs .',
