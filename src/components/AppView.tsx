@@ -42,8 +42,6 @@ export interface AppViewProps {
   game: GameState | null;
   setGame: Dispatch<SetStateAction<GameState | null>>;
   triggerBleed: (id: NightBleedId) => void;
-  setGame: Dispatch<SetStateAction<GameState | null>>;
-  triggerBleed: (id: NightBleedId) => void;
   slots: SaveSlotSummary[];
   modal: ActiveModal;
   setModal: Dispatch<SetStateAction<ActiveModal>>;
