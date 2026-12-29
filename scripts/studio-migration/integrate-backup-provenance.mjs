@@ -149,9 +149,8 @@ await write('src/components/RevisionHistoryView.tsx', history);
 
 let packHub = await read('src/components/GamePackHub.tsx');
 packHub = requirePatch(packHub,
-  "import { validateAndDiffChangeSet } from '../lib/gamePackEngine';",
-  lines("import { validateAndDiffChangeSet } from '../lib/gamePackEngine';",
-        "import { CURRENT_SOURCE } from '../data/currentSource';"),
+  "} from '../lib/gamePackEngine';",
+  lines("} from '../lib/gamePackEngine';", "import { CURRENT_SOURCE } from '../data/currentSource';"),
   'Game Pack source manifest import');
 packHub = requirePatch(packHub,
 `    return validateAndDiffChangeSet(
