@@ -81,7 +81,7 @@ json_attribute = jsx.rfind('onClick=', 0, json_call)
 json_class = jsx.find('className=', json_call)
 if json_attribute < 0 or json_class < 0 or json_class < json_call:
     raise SystemExit('Could not isolate the complete Map Studio JSON export attribute')
-jsx = jsx[:json_attribute] + 'onClick={onExportJson}\\n            ' + jsx[json_class:]
+jsx = jsx[:json_attribute] + 'onClick={onExportJson} ' + jsx[json_class:]
 
 toolbar_header = """import React from 'react';
 import { Download, Eraser, Layers, MapPin, Plus, Printer, Redo2, Shuffle, Square, Stamp, Trash2, Type, Undo2, Upload } from 'lucide-react';
