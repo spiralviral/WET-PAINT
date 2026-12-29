@@ -1,9 +1,9 @@
 {
   "repo": "spiralviral/WET-PAINT",
   "sourceBranch": "integration/studio-monorepo",
-  "commitSha": "2940a7a3e70684eb5df1ef3ba51d41b935949e1c",
-  "commitDate": "2026-12-29T07:53:58+05:30",
-  "commitMessage": "compat: retain superseded Studio validation entry points",
+  "commitSha": "91d0e3e8a9942e5abe0e20e5effc53f9c74be5cf",
+  "commitDate": "2026-12-29T08:24:09+05:30",
+  "commitMessage": "ci: verify triggering refs and pin Studio migration source",
   "gameVersion": 2,
   "manifestVersion": "1.3.0",
   "files": [

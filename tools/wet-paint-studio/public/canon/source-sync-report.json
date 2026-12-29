@@ -1,5 +1,5 @@
 {
-  "sourceCommitSha": "2940a7a3e70684eb5df1ef3ba51d41b935949e1c",
+  "sourceCommitSha": "91d0e3e8a9942e5abe0e20e5effc53f9c74be5cf",
   "sourceBranch": "integration/studio-monorepo",
   "sourceFileCount": 105,
   "addedFiles": [
@@ -207,6 +207,6 @@
   "hashMismatches": [],
   "staleStudioSnapshots": [],
   "invalidReferences": [],
-  "sourceManifestSha256": "817d627b2778420187e9fa018f671ec672446c20e9ab634372912292904d3c62",
-  "generatedAt": "2026-12-29T02:24:22.136Z"
+  "sourceManifestSha256": "b580e8f99d599dae8d03e7cdb7f3f528323ebea8d10bfbfa9daa681cb0f43881",
+  "generatedAt": "2026-12-29T02:54:56.853Z"
 }

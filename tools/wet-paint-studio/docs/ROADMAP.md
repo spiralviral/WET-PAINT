@@ -4,10 +4,10 @@
 
 - Repository: spiralviral/WET-PAINT
 - Checked-out source branch: integration/studio-monorepo
-- Source commit: 2940a7a3e70684eb5df1ef3ba51d41b935949e1c
-- Source commit date: 2026-12-29T07:53:58+05:30
+- Source commit: 91d0e3e8a9942e5abe0e20e5effc53f9c74be5cf
+- Source commit date: 2026-12-29T08:24:09+05:30
 - Game version: 2
-- Source manifest SHA-256: 817d627b2778420187e9fa018f671ec672446c20e9ab634372912292904d3c62
+- Source manifest SHA-256: b580e8f99d599dae8d03e7cdb7f3f528323ebea8d10bfbfa9daa681cb0f43881
 - Canon and read-only Story Bible / World Canon are generated from the checked-out WET-PAINT tree.
 - Studio edits generated snapshots only. The source game tree is never changed by Studio or the sync generator.
 
