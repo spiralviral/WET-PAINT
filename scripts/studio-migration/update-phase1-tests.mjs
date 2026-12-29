@@ -13,8 +13,8 @@ const replacements = [
   ["assert.ok(prompt.includes('PHASE0_ASSET_MANIFEST.md') && prompt.includes('PHASE0_INTEGRATION_CONTRACT.md'));",
    "assert.ok(!prompt.includes('PHASE0_ASSET_MANIFEST.md') && !prompt.includes('PHASE0_INTEGRATION_CONTRACT.md'));"],
   ["Refine Tank Bunder description", "Refine Orison Quay landing description"],
-  ["assert.equal(PINNED_SOURCE_FILES.length, 28);", "assert.equal(PINNED_SOURCE_FILES.length, 56);"],
-  ["assert.equal(pack.manifest.files.length, 28);", "assert.equal(pack.manifest.files.length, 56);"],
+  ["assert.equal(PINNED_SOURCE_FILES.length, 28);", "assert.equal(PINNED_SOURCE_FILES.length, 57);"],
+  ["assert.equal(pack.manifest.files.length, 28);", "assert.equal(pack.manifest.files.length, 57);"],
 ];
 for (const [before, after] of replacements) {
   if (!test.includes(before)) throw new Error('Missing Phase 1 test migration anchor: ' + before);
@@ -39,7 +39,7 @@ await writeFile(testPath, test);
 console.log(JSON.stringify({
   canonicalStory: 'Milo Okafor / 19 Orison Quay / Veyra Quay',
   sourceBranch: 'work/okafor-scene-art-studio-v2',
-  sourceFiles: 56,
+  sourceFiles: 57,
   storyBundleFiles: 9,
   historicalStory: 'D’Souza / Kajal Bunder archived only',
 }, null, 2));

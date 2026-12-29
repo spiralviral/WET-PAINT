@@ -28,6 +28,7 @@ const sourceCommitMessage = 'canon: establish Milo Okafor and Veyra Quay as acti
 
 const sourceDefinitions = [
   ['public/assets/aistudio/Wet_Paint_story_bible_3e81b42c.md', 'Canonical Story Bible · Version 3.3'],
+  ['docs/WORLD_CANON.md', 'Current WET-PAINT world canon'],
   ['src/types/game.ts', 'Game type contracts'],
   ['src/data/rules.ts', 'Core rules and starting values'],
   ['src/data/itemsAndScars.ts', 'Pockets, lies, burdens and scars'],

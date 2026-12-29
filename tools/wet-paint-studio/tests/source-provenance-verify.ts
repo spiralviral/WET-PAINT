@@ -9,9 +9,9 @@ assert.equal(manifest.repo, 'spiralviral/WET-PAINT');
 assert.equal(manifest.commitSha, PINNED_COMMIT_SHA);
 assert.equal(manifest.sourceBranch, PINNED_SOURCE_BRANCH);
 assert.equal(manifest.gameVersion, PINNED_GAME_VERSION);
-assert.equal(manifest.files.length, 56);
-assert.equal(new Set(manifest.files.map((f: { path: string }) => f.path)).size, 56);
-assert.equal(PINNED_SOURCE_FILES.length, 56);
+assert.equal(manifest.files.length, 57);
+assert.equal(new Set(manifest.files.map((f: { path: string }) => f.path)).size, 57);
+assert.equal(PINNED_SOURCE_FILES.length, 57);
 
 for (const entry of manifest.files as Array<{ path: string; sha256: string; byteLength: number }>) {
   const snapshotPath = 'public/canon/source-files/' + entry.path + '.txt';
@@ -80,4 +80,4 @@ const metadata = JSON.parse(fs.readFileSync('metadata.json', 'utf8'));
 assert.ok(!JSON.stringify(metadata).includes('GEMINI'));
 assert.ok(!fs.readFileSync('.env.example', 'utf8').includes('GEMINI_API_KEY'));
 
-console.log('PASS: 56 pinned source hashes, 9 playable story modules, UTF-8 byte lengths, exact source commit, active Okafor canon, historical story archive and no-provider checks.');
+console.log('PASS: 57 pinned source hashes, 9 playable story modules, UTF-8 byte lengths, exact source commit, active Okafor canon, historical story archive and no-provider checks.');
