@@ -1,4 +1,4 @@
-// Generated from spiralviral/WET-PAINT src/types/game.ts at af57f06e4a81edce6a319cd4cd3d5247036b5a6d.
+// Generated from spiralviral/WET-PAINT src/types/game.ts at 2940a7a3e70684eb5df1ef3ba51d41b935949e1c.
 
 // Read-only subset required by Studio story proposal contracts.
 

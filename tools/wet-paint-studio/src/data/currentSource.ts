@@ -2,10 +2,10 @@
 export const CURRENT_SOURCE = {
   "repo": "spiralviral/WET-PAINT",
   "sourceBranch": "integration/studio-monorepo",
-  "sourceCommitSha": "af57f06e4a81edce6a319cd4cd3d5247036b5a6d",
-  "sourceCommitDate": "2026-12-29T07:51:04+05:30",
-  "sourceCommitMessage": "ci: audit new source limits and generate isolated npm lockfiles",
+  "sourceCommitSha": "2940a7a3e70684eb5df1ef3ba51d41b935949e1c",
+  "sourceCommitDate": "2026-12-29T07:53:58+05:30",
+  "sourceCommitMessage": "compat: retain superseded Studio validation entry points",
   "gameVersion": 2,
-  "sourceManifestSha256": "5fdf6fdd26ed85f078094258f9f3f531d7a4b21c5742d404402266408ccb7347",
+  "sourceManifestSha256": "817d627b2778420187e9fa018f671ec672446c20e9ab634372912292904d3c62",
   "sourceManifestPath": "public/canon/source-hashes.json"
 } as const;
