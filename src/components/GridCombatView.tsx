@@ -102,7 +102,6 @@ export function GridCombatView({
                   } else if (unit?.team === 'companion') {
                     cellClass = 'border-[3px] border-[#FFFFFF] dither-25 text-[#FFFFFF]';
                   }
-                  }
 
                   return (
                     <button
