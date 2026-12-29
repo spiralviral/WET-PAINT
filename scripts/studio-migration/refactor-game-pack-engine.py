@@ -2,7 +2,7 @@ from pathlib import Path
 import sys
 p=Path(sys.argv[1])/'src/lib/gamePackEngine.ts'
 s=p.read_text()
-const_start=s.index('const FORBIDDEN_KEYS')
+const_start=s.index('export const SHA256_HEX_RE')
 const_end=s.index('const RULES_STRING_ARRAY_FIELDS',const_start)
 const_block=s[const_start:const_end]
 for n in ['FORBIDDEN_KEYS','FORBIDDEN_EXEC_FIELDS','RECORD_ID_RE','VALID_COLLECTIONS','REQUIRED_FIELDS_ON_ADD']:
@@ -81,7 +81,7 @@ import { reviewChangeSetOperations } from './gamePackOperationValidation';
 
 export { buildChatGptPrompt, buildGamePack, buildManifest, buildReviewedChangeReport } from './gamePackExports';
 export { applyAcceptedOperations } from './gamePackOperations';
-export { COLLECTION_ALLOWED_FIELDS, COLLECTION_ALLOWED_SOURCE_FILES, COLLECTION_TO_DEFAULT_FILE, SHA256_HEX_RE } from './gamePackValidationSupport';
+export { COLLECTION_ALLOWED_FIELDS, COLLECTION_ALLOWED_SOURCE_FILES, COLLECTION_TO_DEFAULT_FILE, COMMIT_SHA_RE, SHA256_HEX_RE } from './gamePackValidationSupport';
 
 """+validate_header
 new_main+="  const { reviewed, added, modified, deleted } = reviewChangeSetOperations(cs, currentCanon, sourceFiles, hashMap, globalIssues, isStaleRevision);\n\n"
