@@ -6,6 +6,7 @@ on:
       - integration/studio-monorepo
     paths:
       - ".github/workflows/studio-migration.yml"
+      - ".github/workflows/studio-source-audit.yml"
       - "scripts/studio-migration/**"
       - "scripts/generate-studio-canon.ts"
       - "scripts/generate-wetpaint-studio-defaults.ts"
