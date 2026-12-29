@@ -14,9 +14,26 @@ The repository tree contained 376 tracked files. The source inventory contained 
 
 ### Source-size enforcement
 
-At the audit baseline, six legacy source files exceeded 500 lines:
+The six oversized legacy files identified in the initial audit have now been split into focused modules while preserving their existing public import entry points and exports:
 
-| File | Lines |
+| Compatibility entry point | Refactor |
+| --- | --- |
+| `src/App.tsx` | State orchestration moved into focused hooks; render tree moved to `src/components/AppView.tsx`. |
+| `src/components/CombatView.tsx` | Enemy panel, command panel and combat presentation primitives extracted. |
+| `src/components/Portraits.tsx` | Primary, secondary and supporting SVG portrait groups extracted. |
+| `src/components/SideLedgerModal.tsx` | Journal tab content separated into primary, inventory, truth and support tab modules. |
+| `src/game/engine.ts` | Core state transitions, encounters, combat support, player actions and turn resolution split into modules; `engine.ts` remains a barrel. |
+| `src/game/sound.ts` | Shared audio state/types, music data, audio core, music scheduler and effects split into modules; `sound.ts` remains the singleton/export facade. |
+
+Every changed source file is now 500 lines or fewer. Existing public entry points were retained so the rest of the game does not need to change its import paths. The journal's portrait preview selections remain owned by the parent modal so switching tabs does not reset them.
+
+The source-size guard continues to reject every newly added or modified source file over 500 lines, including staged, unstaged and untracked generated code. Five regression tests cover unchanged legacy files, modified legacy files, untracked additions, staged additions and the 500-line boundary.
+
+The original six-file size inventory is retained below as the audit baseline and refactor rationale, not as current violations:
+
+
+
+| Original file | Lines before split |
 | --- | ---: |
 | `src/App.tsx` | 1,266 |
 | `src/components/CombatView.tsx` | 736 |
