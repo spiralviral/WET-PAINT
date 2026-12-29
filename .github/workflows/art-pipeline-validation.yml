@@ -34,10 +34,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: package.json
+          cache-dependency-path: package-lock.json
 
       - name: Install game dependencies
-        run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
 
       - name: Install isolated VTracer dependency from committed lockfile
         run: npm ci --prefix tools/art-pipeline --no-audit --no-fund
